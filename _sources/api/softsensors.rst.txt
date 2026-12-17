@@ -1,0 +1,61 @@
+Soft sensors
+============
+
+.. currentmodule:: datareconciliation.softsensors
+
+.. automodule:: datareconciliation.softsensors
+   :no-members:
+
+Benchmark data (debutanizer, SRU, Tennessee Eastman), lagged regressors, time-aware validation, hybrid and adaptive models, the applicability domain, uncertainty propagation and deployment.
+
+Classes
+-------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+
+   LagFeatures
+   BlockedSplit
+   ForwardSplit
+   ParallelHybrid
+   SerialHybrid
+   MovingWindowRegressor
+   RecursivePLS
+   JustInTimeRegressor
+   ApplicabilityDomain
+   Historian
+   SoftSensorRuntime
+   ShadowDeployment
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   load_debutanizer
+   load_sru
+   load_tep
+   data_home
+   lagged
+   cross_correlation_delay
+   vip_scores
+   chronological_split
+   regression_metrics
+   evaluate
+   mixing_filter
+   kernel_pls
+   model_jacobian
+   propagate
+   opcua_write
+
+Constants
+---------
+
+.. autosummary::
+   :toctree: generated/
+
+   TEP_FAULTS
+   TEP_VARIABLES

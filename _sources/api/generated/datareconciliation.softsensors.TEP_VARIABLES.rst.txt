@@ -1,0 +1,6 @@
+﻿datareconciliation.softsensors.TEP\_VARIABLES
+=============================================
+
+.. currentmodule:: datareconciliation.softsensors
+
+.. autodata:: TEP_VARIABLES

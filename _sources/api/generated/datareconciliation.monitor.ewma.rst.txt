@@ -1,0 +1,12 @@
+﻿datareconciliation.monitor.ewma
+===============================
+
+.. currentmodule:: datareconciliation.monitor
+
+.. autofunction:: ewma
+
+.. include:: datareconciliation.monitor.ewma.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

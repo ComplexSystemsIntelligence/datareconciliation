@@ -1,0 +1,12 @@
+﻿datareconciliation.benchmarks.utility\_network
+==============================================
+
+.. currentmodule:: datareconciliation.benchmarks
+
+.. autofunction:: utility_network
+
+.. include:: datareconciliation.benchmarks.utility_network.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿datareconciliation.gross.nodal\_test
+====================================
+
+.. currentmodule:: datareconciliation.gross
+
+.. autofunction:: nodal_test
+
+.. include:: datareconciliation.gross.nodal_test.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

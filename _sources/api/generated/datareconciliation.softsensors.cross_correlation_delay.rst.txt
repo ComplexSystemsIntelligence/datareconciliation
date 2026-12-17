@@ -1,0 +1,12 @@
+﻿datareconciliation.softsensors.cross\_correlation\_delay
+========================================================
+
+.. currentmodule:: datareconciliation.softsensors
+
+.. autofunction:: cross_correlation_delay
+
+.. include:: datareconciliation.softsensors.cross_correlation_delay.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

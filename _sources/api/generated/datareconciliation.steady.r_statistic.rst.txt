@@ -1,0 +1,12 @@
+﻿datareconciliation.steady.r\_statistic
+======================================
+
+.. currentmodule:: datareconciliation.steady
+
+.. autofunction:: r_statistic
+
+.. include:: datareconciliation.steady.r_statistic.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

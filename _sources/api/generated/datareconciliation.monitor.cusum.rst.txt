@@ -1,0 +1,12 @@
+﻿datareconciliation.monitor.cusum
+================================
+
+.. currentmodule:: datareconciliation.monitor
+
+.. autofunction:: cusum
+
+.. include:: datareconciliation.monitor.cusum.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

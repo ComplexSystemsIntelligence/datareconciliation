@@ -1,0 +1,12 @@
+﻿datareconciliation.design.greedy\_placement
+===========================================
+
+.. currentmodule:: datareconciliation.design
+
+.. autofunction:: greedy_placement
+
+.. include:: datareconciliation.design.greedy_placement.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

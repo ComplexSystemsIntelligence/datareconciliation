@@ -1,0 +1,12 @@
+﻿datareconciliation.softsensors.mixing\_filter
+=============================================
+
+.. currentmodule:: datareconciliation.softsensors
+
+.. autofunction:: mixing_filter
+
+.. include:: datareconciliation.softsensors.mixing_filter.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

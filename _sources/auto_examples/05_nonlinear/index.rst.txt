@@ -1,0 +1,120 @@
+
+
+.. _sphx_glr_auto_examples_05_nonlinear:
+
+Nonlinear reconciliation
+------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The teaching plant converts a reactant A into a product B (an isomerisation, so the total mass is conserved). Composition analysers measure the mass fraction of A in the reactor feed (w2), the reactor effluent (w3), the product (w4) and the bottoms (w5); the fresh feed is pure A, and the splitter does not change the composition, so the recycle and the purge have the composition of the bottoms.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_nonlinear/images/thumb/sphx_glr_plot_01_bilinear_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_nonlinear/plot_01_bilinear`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Component balances: a bilinear reconciliation problem</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A feed of benzene and toluene (F mol/h, benzene mole fraction z) is partly vaporised in a flash drum at pressure P and temperature T into a vapour V (benzene fraction y) and a liquid L (fraction x). Mass balances link the flows and compositions; vapour--liquid equilibrium links the compositions to the temperature and the pressure. For an ideal mixture (Raoult&#x27;s law, Antoine vapour pressures) the equilibrium is">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_nonlinear/images/thumb/sphx_glr_plot_02_flash_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_nonlinear/plot_02_flash`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Thermodynamics as a constraint: a flash drum</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A thermal oil is cooled by water in a heat exchanger. Both flows and all four temperatures are measured, and the energy balance links them:">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_nonlinear/images/thumb/sphx_glr_plot_03_heat_exchanger_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_nonlinear/plot_03_heat_exchanger`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Energy balances: a heat exchanger with temperature-dependent heat capacity</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Reconciliation is not limited to balances. An ultra-wideband (UWB) positioning system in a warehouse measures the distances between a tag on a forklift and four anchors in the corners of a 20 m x 10 m hall. The position of the tag is not measured; it is linked to the measured distances by the geometry,">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_nonlinear/images/thumb/sphx_glr_plot_04_positioning_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_nonlinear/plot_04_positioning`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Beyond process plants: reconciling an indoor positioning system</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The bilinear problem of the teaching plant (example 1 of this section) is solved from a poor starting point, the measured values with rough guesses for the unmeasured flows and the extent of reaction, by three methods:">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_nonlinear/images/thumb/sphx_glr_plot_05_solvers_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_nonlinear/plot_05_solvers`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Solving nonlinear reconciliation problems</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/05_nonlinear/plot_01_bilinear
+   /auto_examples/05_nonlinear/plot_02_flash
+   /auto_examples/05_nonlinear/plot_03_heat_exchanger
+   /auto_examples/05_nonlinear/plot_04_positioning
+   /auto_examples/05_nonlinear/plot_05_solvers
+

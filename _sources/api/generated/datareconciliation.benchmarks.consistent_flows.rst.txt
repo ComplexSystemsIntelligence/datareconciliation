@@ -1,0 +1,12 @@
+﻿datareconciliation.benchmarks.consistent\_flows
+===============================================
+
+.. currentmodule:: datareconciliation.benchmarks
+
+.. autofunction:: consistent_flows
+
+.. include:: datareconciliation.benchmarks.consistent_flows.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

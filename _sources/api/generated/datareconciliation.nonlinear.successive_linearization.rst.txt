@@ -1,0 +1,12 @@
+﻿datareconciliation.nonlinear.successive\_linearization
+======================================================
+
+.. currentmodule:: datareconciliation.nonlinear
+
+.. autofunction:: successive_linearization
+
+.. include:: datareconciliation.nonlinear.successive_linearization.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

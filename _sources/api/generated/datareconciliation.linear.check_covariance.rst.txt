@@ -1,0 +1,12 @@
+﻿datareconciliation.linear.check\_covariance
+===========================================
+
+.. currentmodule:: datareconciliation.linear
+
+.. autofunction:: check_covariance
+
+.. include:: datareconciliation.linear.check_covariance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

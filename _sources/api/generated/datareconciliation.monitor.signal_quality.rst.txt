@@ -1,0 +1,12 @@
+﻿datareconciliation.monitor.signal\_quality
+==========================================
+
+.. currentmodule:: datareconciliation.monitor
+
+.. autofunction:: signal_quality
+
+.. include:: datareconciliation.monitor.signal_quality.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,49 @@
+
+:orphan:
+
+.. _sphx_glr_auto_examples_06_gross_sg_execution_times:
+
+
+Computation times
+=================
+**00:25.615** total execution time for 5 files **from auto_examples/06_gross**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_06_gross_plot_03_power.py` (``plot_03_power.py``)
+     - 00:14.385
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_gross_plot_04_robust.py` (``plot_04_robust.py``)
+     - 00:10.639
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_gross_plot_05_model_error.py` (``plot_05_model_error.py``)
+     - 00:00.356
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_gross_plot_01_smearing_tests.py` (``plot_01_smearing_tests.py``)
+     - 00:00.218
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_gross_plot_02_identification.py` (``plot_02_identification.py``)
+     - 00:00.018
+     - 0.0

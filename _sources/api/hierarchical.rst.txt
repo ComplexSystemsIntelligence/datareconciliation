@@ -1,0 +1,28 @@
+Hierarchical reconciliation
+===========================
+
+.. currentmodule:: datareconciliation.hierarchical
+
+.. automodule:: datareconciliation.hierarchical
+   :no-members:
+
+Hierarchies, summing matrices and WLS/MinT reconciliation of measurements and predictions.
+
+Classes
+-------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+
+   Hierarchy
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   reconcile_hierarchy
+   error_weights

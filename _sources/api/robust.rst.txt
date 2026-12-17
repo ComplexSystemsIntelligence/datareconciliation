@@ -1,0 +1,26 @@
+Robust reconciliation
+=====================
+
+.. currentmodule:: datareconciliation.robust
+
+.. automodule:: datareconciliation.robust
+   :no-members:
+
+M-estimators (Huber, Fair, Cauchy, Hampel, Tukey) solved by IRLS.
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   reconcile_robust
+
+Constants
+---------
+
+.. autosummary::
+   :toctree: generated/
+
+   WEIGHTS

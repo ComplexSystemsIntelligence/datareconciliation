@@ -1,0 +1,120 @@
+
+
+.. _sphx_glr_auto_examples_06_gross:
+
+Gross errors, non-Gaussian errors and model errors
+--------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Least squares assumes zero-mean errors. When one meter is biased, reconciliation does not leave the bias where it is: it spreads it over every meter that shares a balance with the faulty one. This is called smearing. The statistical tests work on the same quantities and turn the spread back into evidence.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_gross/images/thumb/sphx_glr_plot_01_smearing_tests_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_gross/plot_01_smearing_tests`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A biased meter: smearing and the statistical tests</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Detection says that something is wrong; identification says what. Serial elimination repeats three steps: find the meter with the largest measurement test statistic, remove it (treat it as unmeasured), reconcile again, until the global test is passed. The example runs it on three scenarios of the steam network:">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_gross/images/thumb/sphx_glr_plot_02_identification_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_gross/plot_02_identification`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Identifying gross errors: serial elimination and its limits</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The power of the tests depends on the size of the bias relative to the uncertainty of the meter and on how strongly the meter is checked by the rest of the network. The example simulates 400 measurement sets for every bias size and counts how often the global test detects a gross error and how often the measurement test points to the right meter, for three meters of the steam network: the boiler steam S3, the LP user S14 and the let-down outlet S10, which is nonredundant.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_gross/images/thumb/sphx_glr_plot_03_power_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_gross/plot_03_power`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How large must a gross error be to be found?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Least squares gives every residual a quadratic penalty, so a single large error dominates the solution. Robust M-estimators replace the square by a loss that grows more slowly for large residuals; the Huber loss is quadratic near zero and linear beyond a threshold, the Cauchy and the Tukey losses grow even more slowly and practically ignore outliers. They are solved by iteratively reweighted least squares (IRLS): reconcile, down-weight the meters with large standardised adjustments, reconcile again.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_gross/images/thumb/sphx_glr_plot_04_robust_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_gross/plot_04_robust`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Non-Gaussian errors: robust reconciliation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Reconciliation trusts the model. If the separator of the teaching plant loses 6 kg/h through a relief valve that is not in the model, the separator balance is wrong, and least squares makes the meters pay for it. The example measures all seven flows and compares four treatments:">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_gross/images/thumb/sphx_glr_plot_05_model_error_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_gross/plot_05_model_error`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Model errors: a leak that the model does not know about</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/06_gross/plot_01_smearing_tests
+   /auto_examples/06_gross/plot_02_identification
+   /auto_examples/06_gross/plot_03_power
+   /auto_examples/06_gross/plot_04_robust
+   /auto_examples/06_gross/plot_05_model_error
+

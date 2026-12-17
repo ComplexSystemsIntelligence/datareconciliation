@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>16 Hybrid soft sensors · Data Reconciliation in Python</title>
+<meta name="description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/16-hybrid-soft-sensors.html" />
+<meta property="og:title" content="16 Hybrid soft sensors · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/16-hybrid-soft-sensors.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li class='current'><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 16</span><br/><a id="x18-12200016"></a>Hybrid soft sensors</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   A data-driven soft sensor knows nothing about the process except what its
+training data show; outside them it guesses. A first-principles model knows the
+balances but rarely the kinetics, the efficiencies and the correlations that make it
+accurate. Hybrid, or semi-mechanistic, soft sensors combine the two: the balances
+provide the structure, data supply the parts that theory cannot. This chapter
+introduces the two classical structures, parallel and serial, shows on the CSTR
+why the serial structure extrapolates, and develops a melt-index soft sensor
+in which reconciled flows set the residence time of the known mixing
+dynamics. State estimators, the dynamic form of the same idea, close the
+chapter.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-63"><colgroup id="TBL-63-1g"><col id="TBL-63-1"/><col id="TBL-63-2"/></colgroup><tr id="TBL-63-1-"><td class="td01" id="TBL-63-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-63-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">How
+  do
+  balances
+  and
+  data-driven
+  models
+  combine
+  into
+  a
+  soft
+  sensor
+  that
+  remains
+  valid
+  outside
+  its
+  training
+  data?</span> </p></td>
+</tr><tr id="TBL-63-2-"><td class="td01" id="TBL-63-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Given</span> </p></td><td class="td10" id="TBL-63-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">A
+  balance
+  model
+  with
+  unknown
+  parts
+  (rates,
+  correlations,
+  efficiencies);
+  data
+  with
+  laboratory
+  values
+  of
+  the
+  target</span> </p></td>
+</tr><tr id="TBL-63-3-"><td class="td01" id="TBL-63-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Assumptions</span> </p></td><td class="td10" id="TBL-63-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">The
+  balance
+  structure
+  is
+  right;
+  the
+  unknown
+  parts
+  depend
+  on
+  measured
+  variables
+  in
+  a
+  way
+  that
+  data
+  can
+  learn</span> </p></td>
+</tr><tr id="TBL-63-4-"><td class="td01" id="TBL-63-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-63-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">A
+  hybrid
+  model;
+  the
+  learned
+  unknown
+  parts
+  as
+  interpretable
+  functions;
+  predictions
+  that
+  respect
+  the
+  balances</span> </p></td>
+</tr><tr id="TBL-63-5-"><td class="td01" id="TBL-63-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">In
+the
+package</span> </p></td><td class="td10" id="TBL-63-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">SerialHybrid</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">ParallelHybrid</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">mixing_filter</span> </p></td>
+</tr><tr id="TBL-63-6-"><td class="td01" id="TBL-63-6-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-16-1"><span class="titlemark">16.1   </span> <a id="x18-12300016.1"></a>Two ways to combine knowledge and data</h3>
+<!-- l. 14 --><p class="noindent">Hybrid modelling has a long history in process systems engineering [<a id="x18-123001"></a><a href="bibliography.html#cite.0@psichogios1992">84</a>, <a id="x18-123002"></a><a href="bibliography.html#cite.0@thompson1994">85</a>, <a id="x18-123003"></a><a href="bibliography.html#cite.0@vonstosch2014">86</a>].
+Figure <a href="#x18-123006r1">16.1</a> shows its two basic structures. In the <span class="ec-lmri-10x-x-109">parallel </span>structure a first-principles model
+<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>f</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> makes a prediction and
+a data-driven model <!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>g</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+learns its residual, </p><table class="equation"><tr><td>
+<!-- l. 15 --><p class="indent">
+</p><!-- l. 15 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x18-123004r1"></mstyle><!-- endlabel --><mover accent="true"><mrow><mi>q</mi></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>f</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>g</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(16.1)</td></tr></table>
+<!-- l. 18 --><p class="indent">   The first-principles model carries the extrapolation; the correction is trusted only
+where it was trained. In the <span class="ec-lmri-10x-x-109">serial </span>structure the data-driven model supplies a
+quantity <!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>𝜃</mi></math>
+that the first-principles model needs but cannot compute, and the first-principles
+model turns it into the prediction, </p><table class="equation"><tr><td>
+<!-- l. 19 --><p class="indent">
+</p><!-- l. 19 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x18-123005r2"></mstyle><!-- endlabel --><mover accent="true"><mrow><mi>q</mi></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>f</mi><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">(</mo><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><mi>𝜃</mi></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">)</mo></mrow><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mi>𝜃</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>g</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(16.2)</td></tr></table>
+<!-- l. 22 --><p class="indent">   The unknown quantity is usually a rate, a kinetic constant, a transfer coefficient or an
+efficiency, and <!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math>
+often depends on few variables (a rate constant on the
+                                                                     
+
+                                                                     
+temperature). The difficulty of the serial structure is that
+<!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>𝜃</mi></math> is not measured.
+When <!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi></math> can be
+inverted, <!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝜃</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <msup><mrow><mi>f</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msup><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mi>q</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> gives
+training targets for <!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math>
+from the laboratory values; otherwise the parameters of
+<!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math> are fitted
+through <!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi></math>,
+which is a nonlinear regression [<a href="bibliography.html#cite.0@psichogios1992">84</a>].
+</p>
+<figure class="figure">
+<!-- l. 25 --><p class="noindent"><img alt="Figure 16.1" src="main_web25x.svg"/>
+<a id="x18-123006r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 16.1.  </span></span><span class="content"><span class="ec-lmr-10">Parallel  and  serial  hybrid  models.  In  the  parallel  structure  the
+data-driven part corrects the prediction of the first-principles model; in the serial
+structure it supplies a quantity that the first-principles model needs.</span>
+</span></figcaption><!-- tex4ht:label?: x18-123006r1  -->
+</figure>
+<!-- l. 52 --><p class="indent">   Recent work adds a third flavour: physics-informed learning, in which a
+flexible model is fitted with the residuals of the governing equations as an extra
+penalty [<a id="x18-123007"></a><a href="bibliography.html#cite.0@raissi2019">65</a>], or with linear balances imposed as hard constraints [<a id="x18-123008"></a><a href="bibliography.html#cite.0@chen2024hpinn">64</a>]. The
+penalty version is a soft-constraint relative of the serial structure, in which the
+balances hold exactly. Bikmukhametov and Jäschke showed on virtual flow
+metering of oil wells that features derived from first principles make data-driven
+models both more accurate and easier to explain, at the price of modelling effort
+[<a id="x18-123009"></a><a href="bibliography.html#cite.0@bikmukhametov2020">87</a>].
+</p>
+<h3 class="sectionHead" id="sec-16-2"><span class="titlemark">16.2   </span> <a id="x18-12400016.2"></a>Extrapolation: the CSTR</h3>
+<!-- l. 56 --><p class="noindent">The outlet concentration of the reactor of chapter <a href="07-dynamic-reconciliation.html#x9-680007">7</a> is to be inferred from the feed rate
+<!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>q</mi></math>, the feed concentration
+<!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mi mathvariant="italic">Af</mi></mrow></msub></math> and the reactor
+temperature <!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi></math>,
+all measured online. The steady-state component balance is known, </p><table class="equation"><tr><td>
+<!-- l. 57 --><p class="indent">
+</p><!-- l. 57 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x18-124001r3"></mstyle><!-- endlabel --><msub><mrow><mi>C</mi></mrow><mrow><mi>A</mi></mrow></msub><mspace class="thickpace" width="0.28em"></mspace> <mo class="MathClass-rel" stretchy="false">=</mo> <mspace class="thickpace" width="0.28em"></mspace> <mfrac><mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>q</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>V</mi> <mo class="MathClass-close" stretchy="false">)</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>C</mi></mrow><mrow><mi mathvariant="italic">Af</mi></mrow></msub></mrow>
+<mrow><mi>q</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>V</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>k</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>T</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></mfrac><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(16.3)</td></tr></table>
+<!-- l. 60 --><p class="indent">   the rate constant <!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>T</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> is
+not. Solving (<a href="#x18-124001r3">16.3<!-- tex4ht:ref: eq:hybrid:cstr  --></a>) for <!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>
+turns every laboratory value into a measured rate constant, and the serial hybrid learns
+<!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>k</mi></mrow></math> as a linear
+function of <!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mi>T</mi></mrow></math>
+— the Arrhenius form, chosen from chemistry, not from the
+data. The training data cover reactor temperatures from 335 to
+352<!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>K</mi></mstyle></mrow></math>; the soft sensor is
+                                                                     
+
+                                                                     
+used from 352 to 375<!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>K</mi></mstyle></mrow></math>.
+</p>
+<!-- l. 62 --><pre class="lstinputlisting" id="listing-50"><span class="label"><a id="x18-124003r59"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">balance(X, k):</span>                                     </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the known part: CA = (q/V) CAf / (q/V + k)</span> 
+</span><span class="label"><a id="x18-124004r60"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">X[:, 0] / V * X[:, 1] / (X[:, 0] / V + k)</span> 
+</span><span class="label"><a id="x18-124005r61"></a></span> 
+<span class="label"><a id="x18-124006r62"></a></span> 
+<span class="label"><a id="x18-124007r63"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rate_from_data(X, CA):</span>                             </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the balance solved for k</span> 
+</span><span class="label"><a id="x18-124008r64"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">X[:, 0] / V * (X[:, 1] - CA) / np.clip(CA, 1e-3,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x18-124009r65"></a></span> 
+<span class="label"><a id="x18-124010r66"></a></span> 
+<span class="label"><a id="x18-124011r67"></a></span><span style="color:#000000"><span class="ec-lmtt-9">textbook</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">X: balance(X, 0.6 * k_true(X[:, 2]))</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">a first-principles model with a wrong k0</span> 
+</span><span class="label"><a id="x18-124012r68"></a></span><span style="color:#000000"><span class="ec-lmtt-9">models</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x18-124013r69"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">data</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">driven</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(cubic)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">make_pipeline(StandardScaler(), PolynomialFeatures(3), Ridge(1e-3)),</span> 
+</span><span class="label"><a id="x18-124014r70"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">boosted</span></span><span style="color:#008662"> <span class="ec-lmtt-9">trees"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">HistGradientBoostingRegressor(random_state=0),</span> 
+</span><span class="label"><a id="x18-124015r71"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">parallel</span></span><span style="color:#008662"> <span class="ec-lmtt-9">hybrid"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ParallelHybrid(textbook, make_pipeline(StandardScaler(), PolynomialFeatures(2), Ridge(1e-3))),</span> 
+</span><span class="label"><a id="x18-124016r72"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">serial</span></span><span style="color:#008662"> <span class="ec-lmtt-9">hybrid"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">SerialHybrid(balance, rate_from_data, inputs=[2],</span> 
+</span><span class="label"><a id="x18-124017r73"></a></span><span style="color:#000000">                                  <span class="ec-lmtt-9">estimator=make_pipeline(FunctionTransformer(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">T: 1 / T), LinearRegression()),</span> 
+</span><span class="label"><a id="x18-124018r74"></a></span><span style="color:#000000">                                  <span class="ec-lmtt-9">transform=np.log, inverse_transform=np.exp),</span> 
+</span><span class="label"><a id="x18-124019r75"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x18-124020r76"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{’</span></span><span style="color:#008662"><span class="ec-lmtt-9">model</span></span><span style="color:#008662"><span class="ec-lmtt-9">’:22</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{’RMSE train’:&gt;10s} {’RMSE 352-375 K’:&gt;15s}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x18-124021r77"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{’</span></span><span style="color:#008662"><span class="ec-lmtt-9">textbook</span></span><span style="color:#008662"> <span class="ec-lmtt-9">k only’:22s} {regression_metrics(lab_tr, textbook(X_tr))[’RMSE’]:10.4f} "</span> 
+</span><span class="label"><a id="x18-124022r78"></a></span><span style="color:#000000">      <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">regression_metrics</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">CA_te</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">textbook(X_te))[’RMSE’]:15.4f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x18-124023r79"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">models.items():</span> 
+</span><span class="label"><a id="x18-124024r80"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">m.fit(X_tr, lab_tr)</span> 
+</span><span class="label"><a id="x18-124025r81"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:22</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{regression_metrics(lab_tr, m.predict(X_tr))[’RMSE’]:10.4f} "</span> 
+</span><span class="label"><a id="x18-124026r82"></a></span><span style="color:#000000">          <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">regression_metrics</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">CA_te</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">m.predict(X_te))[’RMSE’]:15.4f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x18-124027r83"></a></span><span style="color:#000000"><span class="ec-lmtt-9">arr</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= models[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">serial</span></span><span style="color:#008662"> <span class="ec-lmtt-9">hybrid"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">estimator_</span></span><span style="color:#000000"><span class="ec-lmtt-9">[-1]</span></span> 
+<span class="label"><a id="x18-124028r84"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">learned</span></span><span style="color:#008662"> <span class="ec-lmtt-9">Arrhenius law: k0 = {np.exp(arr.intercept_):.3g} 1/min, E/R = {-arr.coef_[0]:.0f} K "</span> 
+</span><span class="label"><a id="x18-124029r85"></a></span><span style="color:#000000">      <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">true</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{cstr.k0:.3g}, {cstr.E_R:.0f})"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 62 --><p class="noindent"><span class="ec-lmr-8">Example
+                                                  </span><span class="ec-lmtt-8">16_hybrid/plot_01_cstr</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/16_hybrid/plot_01_cstr.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/16_hybrid/plot_01_cstr.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<div class="table">
+<!-- l. 64 --><p class="indent"> </p><figure class="float">
+<a id="x18-124032r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 16.1. </span></span><span class="content"><span class="ec-lmr-10">Root-mean-square error of four soft sensors of the outlet concentration
+(mol/L), on the training data and at reactor temperatures above the training range.</span></span></figcaption><!-- tex4ht:label?: x18-124032r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-64"><colgroup id="TBL-64-1g"><col id="TBL-64-1"/><col id="TBL-64-2"/><col id="TBL-64-3"/></colgroup><tr id="TBL-64-1-"><td class="td11" id="TBL-64-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">soft sensor                             </span></td><td class="td11" id="TBL-64-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">335–352</span><!-- l. 68 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>K</mi></mstyle></mrow></math> </td><td class="td11" id="TBL-64-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">352–375</span><!-- l. 68 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>K</mi></mstyle></mrow></math> </td>
+</tr><tr id="TBL-64-2-"><td class="td11" id="TBL-64-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">balance, textbook rate constant  </span></td><td class="td11" id="TBL-64-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.113  </span></td><td class="td11" id="TBL-64-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.111  </span></td>
+</tr><tr id="TBL-64-3-"><td class="td11" id="TBL-64-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">data-driven, cubic regression      </span></td><td class="td11" id="TBL-64-3-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.010  </span></td><td class="td11" id="TBL-64-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.045  </span></td>
+</tr><tr id="TBL-64-4-"><td class="td11" id="TBL-64-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">data-driven, boosted trees         </span></td><td class="td11" id="TBL-64-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.007  </span></td><td class="td11" id="TBL-64-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.205  </span></td>
+</tr><tr id="TBL-64-5-"><td class="td11" id="TBL-64-5-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">parallel hybrid                        </span></td><td class="td11" id="TBL-64-5-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.010  </span></td><td class="td11" id="TBL-64-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.008  </span></td>
+</tr><tr id="TBL-64-6-"><td class="td11" id="TBL-64-6-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">serial hybrid                           </span></td><td class="td11" id="TBL-64-6-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.011  </span></td><td class="td11" id="TBL-64-6-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.003  </span></td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 79 --><p class="indent">   All models but the uncorrected balance fit the training
+data equally well, with errors at the level of the laboratory
+(0.01<!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>mol</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>L</mi></mstyle></mrow></math>).
+Outside the training range they separate (table <a href="#x18-124032r1">16.1</a> and fig. <a href="#x18-124033r2">16.2</a>). The
+trees predict the last value they have seen; the cubic regression bends
+away; the parallel hybrid, whose balance carries the trend, keeps the
+error at 0.008; the serial hybrid is the most accurate, 0.003, because it
+has learned the right function in the right place. Its learned law,
+<!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>k</mi></mrow><mrow><mn>0</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>7.03</mn> <mo class="MathClass-bin" stretchy="false">⋅</mo><mn>1</mn><msup><mrow><mn>0</mn></mrow><mrow><mn>10</mn></mrow></msup></mrow></math><!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mi>min</mi></mstyle></mrow></math>
+and <!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>R</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>8742</mn></mrow></math><!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>K</mi></mstyle></mrow></math>,
+is within 2.5 and 0.1 percent of the true values: the data-driven part of a serial
+hybrid is often a physically meaningful quantity that can be checked against the
+literature and monitored over time.
+</p>
+<figure class="figure">
+<!-- l. 81 --><p class="noindent"><img alt="Figure 16.2" class="exfig" src="figures/16_hybrid/plot_01_cstr_1.png"/> <a id="x18-124033r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 16.2. </span></span><span class="content"><span class="ec-lmr-10">Outlet concentration of the CSTR along a temperature sweep at
+nominal  feed:  the  true  balance  and  four  soft  sensors  trained  between  335  and
+352</span><!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>K</mi></mstyle></mrow></math>
+<span class="ec-lmr-10">(shaded).</span> </span></figcaption><!-- tex4ht:label?: x18-124033r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/16_hybrid/plot_01_cstr.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/16_hybrid/plot_01_cstr.html" target="_blank" rel="noopener">Example <code>plot_01_cstr.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-16-3"><span class="titlemark">16.3   </span> <a id="x18-12500016.3"></a>A melt-index soft sensor</h3>
+<!-- l. 85 --><p class="noindent">The melt index (MI) is the standard quality of polyolefins: the mass of molten
+polymer extruded through a standard die in ten minutes. It is measured in the
+laboratory, a few times a shift; operators need it continuously, above all during
+the transitions between grades, when off-specification polymer is produced. The
+structure of the soft sensor used here goes back to McAuley and MacGregor’s
+inference of polyethylene properties [<a id="x18-125001"></a><a href="bibliography.html#cite.0@mcauley1991">88</a>]; the group of the author has
+worked on melt-index soft sensors for industrial polyolefin plants, both
+semi-mechanistic [<a id="x18-125002"></a><a href="bibliography.html#cite.0@feil2004">89</a>] and reconciliation-based [<a id="x18-125003"></a><a href="bibliography.html#cite.0@farsang2015mfi">63</a>]. It has two parts.
+</p>
+<ul class="itemize1">
+<li class="itemize">
+<!-- l. 87 --><p class="noindent">The polymer made at time <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math>
+   has an <span class="ec-lmri-10x-x-109">instantaneous </span>melt index that depends on the hydrogen-to-ethylene ratio
+   <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>r</mi></math> and the
+   temperature <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi></math>
+   of the reactor, </p><table class="equation"><tr><td>
+<!-- l. 88 --><p class="noindent">
+</p><!-- l. 88 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x18-125004r4"></mstyle><!-- endlabel --><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><msub><mrow><mstyle mathvariant="normal"><mi>MI</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>b</mi></mrow><mrow><mn>0</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>b</mi></mrow><mrow><mn>1</mn></mrow></msub><mtext class="qopname"> ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>r</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>b</mi></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><mi>T</mi><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(16.4)</td></tr></table>
+<!-- l. 91 --><p class="noindent">The coefficients are plant-specific and are learned from data.
+   </p></li>
+<li class="itemize">
+<!-- l. 92 --><p class="noindent">The bed is a well-mixed blend of the polymer made over the last few residence
+   times, and the logarithm of the melt index mixes linearly, so that
+   </p><table class="equation"><tr><td>
+<!-- l. 93 --><p class="noindent">
+</p><!-- l. 93 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x18-125005r5"></mstyle><!-- endlabel --><mi>τ</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>t</mi><mo class="MathClass-close" stretchy="false">)</mo><mspace class="thinspace" width="0.17em"></mspace><mfrac><mrow><mstyle mathvariant="normal"><mi>d</mi></mstyle><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mstyle mathvariant="normal"><mi>MI</mi></mstyle></mrow>
+<mrow><mstyle mathvariant="normal"><mi>d</mi></mstyle><mi>t</mi></mrow></mfrac> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><msub><mrow><mstyle mathvariant="normal"><mi>MI</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mstyle mathvariant="normal"><mi>MI</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mi>τ</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>W</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>P</mi><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(16.5)</td></tr></table>
+<!-- l. 96 --><p class="noindent">with the bed mass <!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>W</mi></math> and
+   the discharge rate <!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>P</mi></math>.
+   This part is known.</p></li></ul>
+<!-- l. 98 --><p class="noindent">The mixing equation (<a href="#x18-125005r5">16.5<!-- tex4ht:ref: eq:hybrid:mixing  --></a>) is linear in <!-- l. 98 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><msub><mrow><mstyle mathvariant="normal"><mi>MI</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>,
+and (<a href="#x18-125004r4">16.4<!-- tex4ht:ref: eq:hybrid:mii  --></a>) is linear in its coefficients. Passing the features
+<!-- l. 98 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>r</mi><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mi>T</mi><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>
+through the mixing filter with the current residence time therefore gives
+features that enter the laboratory values linearly, and the coefficients
+follow from ordinary least squares. The serial hybrid needs no nonlinear
+fitting.
+</p><!-- l. 100 --><p class="indent">   The residence time needs the discharge rate, and the discharge rate of a
+gas-phase reactor is hard to meter: the polymer leaves in batches through a system
+of discharge valves, and its rate is often inferred from their cycles. Here it reads
+15 percent high. The ethylene feed and the vent are metered well, and the mass
+balance <!-- l. 100 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>P</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>V</mi> </mrow></math>
+lets reconciliation correct the discharge rate (fig. <a href="#x18-125017r3">16.3</a>):
+</p>
+<!-- l. 102 --><pre class="lstinputlisting" id="listing-51"><span class="label"><a id="x18-125007r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">A</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([[1.0, -1.0, -1.0]])</span>                     </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">E - P - V = 0</span> 
+</span><span class="label"><a id="x18-125008r47"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([0.15, 1.0, 0.03])</span>                   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">t/h: ethylene, discharge, vent meters</span> 
+</span><span class="label"><a id="x18-125009r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= df[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">E_meas</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P_meas</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">V_meas</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_numpy</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x18-125010r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">r</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= Y @ A.T</span>                                           </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">balance residual of every sample</span> 
+</span><span class="label"><a id="x18-125011r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">K</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (sigma ** 2 * A) / (A @ (sigma ** 2 * A).T)</span>       </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">WLS gain Sigma A^T (A Sigma A^T)^-1</span> 
+</span><span class="label"><a id="x18-125012r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">df</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P_rec</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (Y - r * K)[:, 1]</span> 
+</span><span class="label"><a id="x18-125013r52"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"> <span class="ec-lmtt-9">discharge: meter {df.P_meas.mean():.2f}, reconciled {df.P_rec.mean():.2f}, "</span> 
+</span><span class="label"><a id="x18-125014r53"></a></span><span style="color:#000000">      <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">true</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{df.P.mean():.2f} t/h"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 102 --><p class="noindent"><span class="ec-lmr-8">Example
+                                             </span><span class="ec-lmtt-8">16_hybrid/plot_02_melt_index</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/16_hybrid/plot_02_melt_index.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 102 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/16_hybrid/plot_02_melt_index.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<figure class="figure">
+<!-- l. 105 --><p class="noindent"><img alt="Figure 16.3" src="main_web26x.svg"/>
+<a id="x18-125017r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 16.3. </span></span><span class="content"><span class="ec-lmr-10">The melt-index soft sensor: reconciled flows give the residence time
+of the known mixing dynamics; the instantaneous melt index is learned from the
+laboratory values through them.</span>
+</span></figcaption><!-- tex4ht:label?: x18-125017r3  -->
+</figure>
+<!-- l. 125 --><p class="indent">   The reconciled discharge rate averages
+19.45<!-- l. 125 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>t</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> against a true 19.38
+and a metered 22.28<!-- l. 125 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>t</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>.
+The hybrid is then fitted twice, with the metered and with the reconciled
+residence time, on 30 days with four grades, and tested on the next 30 days,
+which include a grade never seen in training:
+</p>
+<!-- l. 127 --><pre class="lstinputlisting" id="listing-52"><span class="label"><a id="x18-125019r57"></a></span><span style="color:#000000"><span class="ec-lmtt-9">phi</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.column_stack([np.ones(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">df</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.log(df[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">r_meas</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">clip</span></span><span style="color:#000000"><span class="ec-lmtt-9">(0.01)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1 / df[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_meas</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]])</span></span> 
+<span class="label"><a id="x18-125020r58"></a></span><span style="color:#000000"><span class="ec-lmtt-9">lab</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= df[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnMI_lab</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_numpy</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x18-125021r59"></a></span><span style="color:#000000"><span class="ec-lmtt-9">has</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ~np.isnan(lab)</span> 
+</span><span class="label"><a id="x18-125022r60"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pred</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
+</span><span class="label"><a id="x18-125023r61"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, P</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hybrid</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">metered P"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">df[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P_meas</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hybrid</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">reconciled P"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">df[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P_rec</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">]:</span></span> 
+<span class="label"><a id="x18-125024r62"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">F = mixing_filter(phi, W / P.to_numpy(), dt)</span>      </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the known mixing dynamics</span> 
+</span><span class="label"><a id="x18-125025r63"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">b = LinearRegression(fit_intercept=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">F</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">has</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&amp; train], lab[has &amp; train]).coef_</span> 
+</span><span class="label"><a id="x18-125026r64"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">pred[name] = F @ b</span> 
+</span><span class="label"><a id="x18-125027r65"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">ln MI_i = {b[0]:.1f} + {b[1]:.2f} ln r {b[2]:+.0f}/T"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x18-125028r66"></a></span><span style="color:#000000"><span class="ec-lmtt-9">b</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= LinearRegression(fit_intercept=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">phi</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">has</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&amp; train], lab[has &amp; train]).coef_</span> 
+</span><span class="label"><a id="x18-125029r67"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pred</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">static</span></span><span style="color:#008662"> <span class="ec-lmtt-9">regression"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= phi @ b</span>                    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the same features without the dynamics</span> 
+</span><span class="label"><a id="x18-125030r68"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pred</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">laboratory</span></span><span style="color:#008662"> <span class="ec-lmtt-9">hold"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.Series(lab, index=df.index).ffill().to_numpy()</span></span>
+   </pre>
+<!-- l. 127 --><p class="noindent"><span class="ec-lmr-8">Example
+                                             </span><span class="ec-lmtt-8">16_hybrid/plot_02_melt_index</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/16_hybrid/plot_02_melt_index.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 127 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/16_hybrid/plot_02_melt_index.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<div class="table">
+<!-- l. 129 --><p class="indent"> </p><figure class="float">
+<a id="x18-125033r2"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 16.2.                   </span></span><span class="content"><span class="ec-lmr-10">Root-mean-square                  error                  of</span>
+<!-- l. 130 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mstyle mathvariant="normal"><mi>MI</mi></mstyle></mrow></math>
+<span class="ec-lmr-10">on the 30 test days and in the first 12 hours of each grade.</span> </span></figcaption><!-- tex4ht:label?: x18-125033r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-65"><colgroup id="TBL-65-1g"><col id="TBL-65-1"/><col id="TBL-65-2"/><col id="TBL-65-3"/></colgroup><tr id="TBL-65-1-"><td class="td11" id="TBL-65-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">soft sensor                                                                                                                         </span></td><td class="td11" id="TBL-65-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">test period  </span></td><td class="td11" id="TBL-65-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">first 12 h of a grade  </span></td>
+</tr><tr id="TBL-65-2-"><td class="td11" id="TBL-65-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">laboratory hold (last value)                                                                                                    </span></td><td class="td11" id="TBL-65-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.155  </span></td><td class="td11" id="TBL-65-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.366  </span></td>
+</tr><tr id="TBL-65-3-"><td class="td11" id="TBL-65-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">static regression on </span><!-- l. 136 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>r</mi><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mi>T</mi><mo class="MathClass-close" stretchy="false">]</mo></mrow></math> </td><td class="td11" id="TBL-65-3-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.199  </span></td><td class="td11" id="TBL-65-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.459  </span></td>
+</tr><tr id="TBL-65-4-"><td class="td11" id="TBL-65-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">hybrid, metered discharge rate                                                                                                </span></td><td class="td11" id="TBL-65-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.023  </span></td><td class="td11" id="TBL-65-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.050  </span></td>
+</tr><tr id="TBL-65-5-"><td class="td11" id="TBL-65-5-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">hybrid, reconciled discharge rate                                                                                             </span></td><td class="td11" id="TBL-65-5-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.007  </span></td><td class="td11" id="TBL-65-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.006  </span></td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 143 --><p class="indent">   The static regression, which uses the same features without the
+mixing dynamics, is worse than holding the last laboratory value;
+during transitions it is wrong by almost 60 percent of the melt index
+(<!-- l. 143 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>e</mi></mrow><mrow><mn>0.46</mn></mrow></msup></math>).
+The hybrid follows the transitions, including those to the new grade (fig. <a href="#x18-125034r4">16.4</a>).
+With the metered discharge rate it assumes a residence time 13 percent
+too short: its transitions run ahead of the true ones, its error in the
+first twelve hours of a grade is eight times that of the hybrid with the
+reconciled rate (table <a href="#x18-125033r2">16.2</a>), and its kinetic coefficients are distorted
+(<!-- l. 143 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>b</mi></mrow><mrow><mn>2</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mn>8504</mn></mrow></math> against
+<!-- l. 143 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>8923</mn></mrow></math><!-- l. 143 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>K</mi></mstyle></mrow></math>
+with  reconciled  flows  and
+<!-- l. 143 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>9000</mn></mrow></math><!-- l. 143 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>K</mi></mstyle></mrow></math>
+in the simulation). The learned part of a hybrid absorbs the errors of the known
+part; reconciliation keeps the known part right.
+</p>
+<figure class="figure">
+<!-- l. 145 --><p class="noindent"><img alt="Figure 16.4" class="exfig" src="figures/16_hybrid/plot_02_melt_index_1.png"/> <a id="x18-125034r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 16.4. </span></span><span class="content"><span class="ec-lmr-10">The first transition to the new grade and the next change: true and
+laboratory melt index with four soft sensors (top) and the error of the two hybrids in</span>
+<!-- l. 145 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mstyle mathvariant="normal"><mi>MI</mi></mstyle></mrow></math>
+<span class="ec-lmr-10">(bottom).</span> </span></figcaption><!-- tex4ht:label?: x18-125034r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/16_hybrid/plot_02_melt_index.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/16_hybrid/plot_02_melt_index.html" target="_blank" rel="noopener">Example <code>plot_02_melt_index.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-16-4"><span class="titlemark">16.4   </span> <a id="x18-12600016.4"></a>State estimators as soft sensors</h3>
+<!-- l. 149 --><p class="noindent">When a dynamic first-principles model exists, the most complete hybrid is a state
+estimator: a Kalman filter, an extended Kalman filter or a moving-horizon
+estimator (sections <a href="07-dynamic-reconciliation.html#x9-700007.2">7.2</a> and <a href="07-dynamic-reconciliation.html#x9-710007.3">7.3</a>) that propagates the model between
+measurements and corrects it with every online and laboratory value. Unknown
+kinetic parameters and disturbances become states, estimated together with the
+quality. The estimator is a soft sensor that uses the laboratory as a measurement
+rather than as training data, and its covariance gives the uncertainty of every
+prediction. Its price is a dynamic model good enough to propagate, and tuning of
+the noise covariances; data-driven parts can supply what the model lacks, as in
+the semi-mechanistic MI estimator of Feil and co-workers, in which a neural
+network represents the unknown part of the model inside an extended Kalman
+filter [<a id="x18-126001"></a><a href="bibliography.html#cite.0@feil2004">89</a>].
+</p>
+<div class="box summarybox">
+<!-- l. 151 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Hybrid soft sensors</span>
+</p><!-- l. 152 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+1. </dt><dd class="enumerate-enumitem">Use the balances as the structure and learn only what they lack: in series
+   when an unknown rate or coefficient is needed, in parallel when a known
+   model needs a correction.
+   </dd><dt class="enumerate-enumitem">
+2. </dt><dd class="enumerate-enumitem">Choose  the  form  of  the  learned  part  from  physics  (Arrhenius  in
+   <!-- l. 154 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mi>T</mi></mrow></math>,
+   power laws in ratios) and check the learned values against the literature.
+   </dd><dt class="enumerate-enumitem">
+3. </dt><dd class="enumerate-enumitem">Keep the known part right: reconcile the flows and holdups that set
+   residence times and throughputs, otherwise the learned part absorbs their
+   errors.
+   </dd><dt class="enumerate-enumitem">
+4. </dt><dd class="enumerate-enumitem">With a dynamic model, a state estimator is the most complete hybrid
+   soft sensor.</dd></dl>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch16.html"></a> </p>
+<nav class='pager'><a class='prev' href='15-reconciliation-before-and-beside-the.html'><small>Previous</small>Reconciliation before and beside the soft sensor</a><a class='next' href='17-monitoring-diagnosis-and-the-applicability.html'><small>Next</small>Monitoring, diagnosis and the applicability domain</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x18-12300016.1'>16.1 Two ways to combine knowledge and data</a></li><li><a href='#x18-12400016.2'>16.2 Extrapolation: the CSTR</a></li><li><a href='#x18-12500016.3'>16.3 A melt-index soft sensor</a></li><li><a href='#x18-12600016.4'>16.4 State estimators as soft sensors</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

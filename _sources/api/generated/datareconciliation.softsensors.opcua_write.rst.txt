@@ -1,0 +1,12 @@
+﻿datareconciliation.softsensors.opcua\_write
+===========================================
+
+.. currentmodule:: datareconciliation.softsensors
+
+.. autofunction:: opcua_write
+
+.. include:: datareconciliation.softsensors.opcua_write.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

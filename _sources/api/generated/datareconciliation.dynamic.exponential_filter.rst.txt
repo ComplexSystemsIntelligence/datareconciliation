@@ -1,0 +1,12 @@
+﻿datareconciliation.dynamic.exponential\_filter
+==============================================
+
+.. currentmodule:: datareconciliation.dynamic
+
+.. autofunction:: exponential_filter
+
+.. include:: datareconciliation.dynamic.exponential_filter.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

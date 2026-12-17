@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_09_design:
+
+Designing measurement networks
+------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The precision of reconciled values can be computed before a single value is measured (equation 4.4 of the book), so the choice of meters is an optimisation problem. The teaching plant has seven streams and therefore 128 possible sets of flow meters. The example evaluates all of them for two key variables, the product F4 and the purge F7 (the purge is the loss of the plant), with a cost of one unit for a meter on a boundary stream and 1.5 units for a meter inside the recycle loop, and extracts the Pareto front: the sets that no other set beats in both cost and precision. For every Pareto-optimal set it also reports how many redundant meters it has and whether every redundant meter can be told apart from the others (no equivalent sets).">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_design/images/thumb/sphx_glr_plot_01_pareto_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_design/plot_01_pareto`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Choosing the meters: cost against precision</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Exhaustive enumeration grows as 2^n; the steam network with sixteen streams already has 65,536 sensor sets. Greedy algorithms give good designs at a fraction of the effort. Forward selection adds meters one at a time, always the one that improves the design most per unit cost. Backward elimination starts from the fully instrumented network and removes meters one at a time, always the one whose loss hurts least. The example compares both, for the mean standard deviation of all sixteen flows, with 300 random sets of each size.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_design/images/thumb/sphx_glr_plot_02_greedy_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_design/plot_02_greedy`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Greedy placement on the steam network: forward and backward</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A meter set that is excellent in one operating regime can be poor in another. When the uncertainty of a meter is a percentage of its reading, the precision of the reconciled values depends on the flows, and the flows change with the regime. Dörgő, Haragovics and Abonyi (2019) proposed to evaluate every candidate set in every regime and to optimise the worst case.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_design/images/thumb/sphx_glr_plot_03_regimes_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_design/plot_03_regimes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Designing for several operating regimes</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/09_design/plot_01_pareto
+   /auto_examples/09_design/plot_02_greedy
+   /auto_examples/09_design/plot_03_regimes
+

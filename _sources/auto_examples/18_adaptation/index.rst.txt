@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_18_adaptation:
+
+Adaptive soft sensors
+---------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An adaptive model trades stability for plasticity: a short memory follows changes quickly but learns the noise, the outliers and the collinearities of the latest few samples; a long memory is stable but slow. The right memory depends on what changes in the process.">
+
+.. only:: html
+
+  .. image:: /auto_examples/18_adaptation/images/thumb/sphx_glr_plot_01_memory_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/18_adaptation/plot_01_memory`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How long should an adaptive soft sensor remember?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The melt-index reactor of chapter 16 is run for 60 days with a slowly deactivating catalyst: the instantaneous ln MI falls by 0.006 per day, and on day 40 a new catalyst batch lowers it by a further 0.12. The online measurements do not see either change; only the laboratory does, four-hourly and one hour late.">
+
+.. only:: html
+
+  .. image:: /auto_examples/18_adaptation/images/thumb/sphx_glr_plot_02_drift_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/18_adaptation/plot_02_drift`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Matching the adaptation to the change: a catalyst that loses activity</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Continuous adaptation (previous example) changes the model with every laboratory value. Many plants prefer discrete, documented versions: a model is retrained when a rule says so, the new version runs in the shadow of the production model on the same inputs, and it is promoted only when the laboratory confirms that it is better. Every version has a model card in a registry, so every prediction can be traced to the model that made it.">
+
+.. only:: html
+
+  .. image:: /auto_examples/18_adaptation/images/thumb/sphx_glr_plot_03_lifecycle_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/18_adaptation/plot_03_lifecycle`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Retraining under control: policy, registry and shadow operation</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/18_adaptation/plot_01_memory
+   /auto_examples/18_adaptation/plot_02_drift
+   /auto_examples/18_adaptation/plot_03_lifecycle
+

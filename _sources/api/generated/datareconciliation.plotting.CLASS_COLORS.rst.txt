@@ -1,0 +1,6 @@
+﻿datareconciliation.plotting.CLASS\_COLORS
+=========================================
+
+.. currentmodule:: datareconciliation.plotting
+
+.. autodata:: CLASS_COLORS

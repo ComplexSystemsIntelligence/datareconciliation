@@ -1,0 +1,12 @@
+﻿datareconciliation.softsensors.model\_jacobian
+==============================================
+
+.. currentmodule:: datareconciliation.softsensors
+
+.. autofunction:: model_jacobian
+
+.. include:: datareconciliation.softsensors.model_jacobian.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

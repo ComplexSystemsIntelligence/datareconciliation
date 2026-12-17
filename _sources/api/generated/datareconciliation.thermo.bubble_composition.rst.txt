@@ -1,0 +1,12 @@
+﻿datareconciliation.thermo.bubble\_composition
+=============================================
+
+.. currentmodule:: datareconciliation.thermo
+
+.. autofunction:: bubble_composition
+
+.. include:: datareconciliation.thermo.bubble_composition.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

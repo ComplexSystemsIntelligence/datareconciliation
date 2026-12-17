@@ -1,0 +1,20 @@
+Nonlinear reconciliation
+========================
+
+.. currentmodule:: datareconciliation.nonlinear
+
+.. automodule:: datareconciliation.nonlinear
+   :no-members:
+
+Bilinear and nonlinear constraints: SQP, trust-region and successive linearisation.
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   numerical_jacobian
+   reconcile_nonlinear
+   successive_linearization

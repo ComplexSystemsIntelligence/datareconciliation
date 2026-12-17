@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>7 Dynamic reconciliation · Data Reconciliation in Python</title>
+<meta name="description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/07-dynamic-reconciliation.html" />
+<meta property="og:title" content="7 Dynamic reconciliation · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/07-dynamic-reconciliation.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li class='current'><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 7</span><br/><a id="x9-680007"></a>Dynamic reconciliation</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Plants are rarely at steady state, and steady-state reconciliation applied to a
+moving plant mistakes accumulation for measurement error. This chapter first
+shows how to recognise steady periods and what goes wrong outside them, then
+makes the model dynamic: an inventory balance turns reconciliation into the
+Kalman filter, and a nonlinear model with bounds turns it into moving-horizon
+estimation, the modern standard of dynamic reconciliation. The examples are a
+storage tank and the exothermic reactor that serves as the nonlinear benchmark
+of the estimation literature.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-29"><colgroup id="TBL-29-1g"><col id="TBL-29-1"/><col id="TBL-29-2"/></colgroup><tr id="TBL-29-1-"><td class="td01" id="TBL-29-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-29-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">How
+  are
+  measurements
+  reconciled
+  when
+  the
+  system
+  moves?</span> </p></td>
+</tr><tr id="TBL-29-2-"><td class="td01" id="TBL-29-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Given</span> </p></td><td class="td10" id="TBL-29-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Time
+  series
+  of
+  measurements;
+  a
+  dynamic
+  model</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>f</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">+</mo><msub><mrow> <mstyle mathvariant="bold"><mi>w</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub></mrow></math><span class="ec-lmr-10">,</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>h</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">+</mo><msub><mrow> <mstyle mathvariant="bold"><mi>v</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub></mrow></math></p></td>
+</tr><tr id="TBL-29-3-"><td class="td01" id="TBL-29-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Assumptions</span> </p></td><td class="td10" id="TBL-29-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Process
+  noise</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>w</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub></math>
+<span class="ec-lmr-10">and
+  measurement
+  noise</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>v</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub></math>
+<span class="ec-lmr-10">with
+  covariances</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>Q</mi></mstyle></math>
+<span class="ec-lmr-10">and</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>R</mi></mstyle></math><span class="ec-lmr-10">;
+  known
+  inputs;
+  bounds
+  on
+  the
+  states</span> </p></td>
+</tr><tr id="TBL-29-4-"><td class="td01" id="TBL-29-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-29-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Steady
+  periods;
+  filtered
+  and
+  smoothed
+  estimates
+  of
+  measured
+  and
+  unmeasured
+  states,
+  including
+  unknown
+  disturbances</span> </p></td>
+</tr><tr id="TBL-29-5-"><td class="td01" id="TBL-29-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">In
+the
+package</span> </p></td><td class="td10" id="TBL-29-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">steady_state_mask</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">KalmanFilter</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">ExtendedKalmanFilter</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">MovingHorizonEstimator</span> </p></td>
+</tr><tr id="TBL-29-6-"><td class="td01" id="TBL-29-6-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-7-1"><span class="titlemark">7.1   </span> <a id="x9-690007.1"></a>Steady state or not</h3>
+<!-- l. 14 --><p class="noindent">A balance written without an accumulation term is a statement about a steady
+plant. When the throughput of the teaching plant increases by 10 percent, the
+separator does not pass the change on at once: its level rises until the outflows
+catch up, and for a while the inflow exceeds the outflows. Figure <a href="#x9-69009r1">7.1</a> simulates
+eight hours of the plant at one sample per minute, with the load step after three
+hours and a separator that responds with a time constant of 20 minutes, and
+reconciles every sample with the steady-state model. In the steady periods the
+global test rejects in 5 percent of the samples, its nominal false-alarm rate. In the
+transient it rejects in 58 percent: the accumulation in the separator is read
+as a gross error, and the reconciled values are wrong in a systematic
+way.
+</p>
+<!-- l. 16 --><pre class="lstinputlisting" id="listing-23"><span class="label"><a id="x9-69002r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">steady</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= steady_state_mask(Y[:, 2], r_crit=2.0)</span> 
+</span><span class="label"><a id="x9-69003r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rejects</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([global_test(reconcile_linear(B, y, sigma))[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">gross_error</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Y])</span> 
+</span><span class="label"><a id="x9-69004r47"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">samples</span></span><span style="color:#008662"> <span class="ec-lmtt-9">judged steady: %d of %d"</span></span><span style="color:#000000"> <span class="ec-lmtt-9">% (steady.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">t</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-69005r48"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">global</span></span><span style="color:#008662"> <span class="ec-lmtt-9">test rejects: %.0f %% of steady samples, %.0f %% of transient samples"</span> 
+</span><span class="label"><a id="x9-69006r49"></a></span><span style="color:#000000">      <span class="ec-lmtt-9">% (100 * rejects[steady].mean(), 100 * rejects[~steady].mean()))</span></span>
+   </pre>
+<!-- l. 16 --><p class="noindent"><span class="ec-lmr-8">Example
+                                           </span><span class="ec-lmtt-8">07_dynamic/plot_01_steady_state</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/07_dynamic/plot_01_steady_state.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 16 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/07_dynamic/plot_01_steady_state.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<figure class="figure">
+<!-- l. 18 --><p class="noindent"><img alt="Figure 7.1" class="exfig" src="figures/07_dynamic/plot_01_steady_state_1.png"/> <a id="x9-69009r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.1. </span></span><span class="content"><span class="ec-lmr-10">A 10 percent load increase of the teaching plant. Top: the separator
+inflow and its outflows; they differ while the level settles. Bottom: the global test of
+sample-by-sample steady-state reconciliation, which rejects mostly in the transient
+(shaded) detected by the R statistic.</span> </span></figcaption><!-- tex4ht:label?: x9-69009r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/07_dynamic/plot_01_steady_state.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_dynamic/plot_01_steady_state.html" target="_blank" rel="noopener">Example <code>plot_01_steady_state.py</code> in the gallery</a></p></figure>
+<!-- l. 20 --><p class="indent">   Two practical answers exist. The first is to reconcile only where the plant is
+steady. Steady-state detection tests whether a signal is drifting; the R statistic of
+Cao and Rhinehart compares two estimates of the variance, one from the
+deviations around an exponentially filtered mean and one from successive
+differences, whose ratio is near one for a steady signal and grows when the signal
+moves [<a id="x9-69010"></a><a href="bibliography.html#cite.0@cao1995">46</a>]. Industrial reconciliation packages reconcile averages over steady
+windows of an hour or a shift, which also reduces the random errors by averaging.
+The second answer, the subject of the rest of the chapter, is to put the
+accumulation into the model.
+</p>
+<h3 class="sectionHead" id="sec-7-2"><span class="titlemark">7.2   </span> <a id="x9-700007.2"></a>Inventory balances and the Kalman filter</h3>
+<!-- l. 24 --><p class="noindent">A storage tank receives a feed <!-- l. 24 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>F</mi></mrow><mrow><mstyle mathvariant="normal"><mi>in</mi></mstyle></mrow></msub></math>
+and supplies a consumer <!-- l. 24 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>F</mi></mrow><mrow><mstyle mathvariant="normal"><mi>out</mi></mstyle></mrow></msub></math>;
+the inflow, the outflow and the level, converted to the mass
+<!-- l. 24 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>M</mi></math> in
+the tank, are measured every minute. The tank balance </p><table class="equation"><tr><td>
+<!-- l. 25 --><p class="indent">
+</p><!-- l. 25 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x9-70001r1"></mstyle><!-- endlabel --><msub><mrow><mi>M</mi></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>M</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mi mathvariant="normal">Δ</mi><mi>t</mi><mspace class="thinspace" width="0.17em"></mspace><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>F</mi></mrow><mrow><mstyle mathvariant="normal"><mi>in</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>F</mi></mrow><mrow><mstyle mathvariant="normal"><mi>out</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo>
+</mrow></math></td><td class="eq-no">(7.1)</td></tr></table>
+<!-- l. 28 --><p class="indent">   is a dynamic constraint: the flows need not be equal, but their difference
+must match the change of the inventory. Mah, Stanley and Downing
+formulated the reconciliation of flows and inventories in exactly these terms
+[<a id="x9-70002"></a><a href="bibliography.html#cite.0@mah1976">25</a>]. Treating the flows as states that change slowly, as random walks
+<!-- l. 28 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>F</mi></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>F</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>w</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math>, gives
+a linear state-space model </p><table class="equation"><tr><td>
+<!-- l. 29 --><p class="indent">
+</p><!-- l. 29 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x9-70003r2"></mstyle><!-- endlabel --><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>F</mi></mstyle><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">+</mo><msub><mrow><mstyle mathvariant="bold"><mi>w</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>H</mi></mstyle><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">+</mo><msub><mrow><mstyle mathvariant="bold"><mi>v</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mrow><mo fence="true" form="prefix"> [</mo><mrow><mtable align="axis" class="array" columnlines="none none none none none none none none none" displaystyle="true" equalcolumns="false" equalrows="false" style=""> <mtr class="array-row"><mtd class="array-td" columnalign="center"> <mi>M</mi> </mtd></mtr> <mtr class="array-row"><mtd class="array-td" columnalign="center"> <msub><mrow><mi>F</mi></mrow><mrow>
+<mstyle mathvariant="normal"><mi>in</mi></mstyle></mrow></msub> </mtd>
+</mtr> <!-- *\c@MaxMatrixCols c --></mtable> </mrow><mo fence="true" form="postfix">]</mo></mrow> <mo class="MathClass-punc" stretchy="false">,</mo><mspace class="quad" width="1em"></mspace><mstyle mathvariant="bold"><mi>F</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mrow><mo fence="true" form="prefix"> [</mo><mrow><mtable align="axis" class="array" columnlines="none none none none none none none none none" displaystyle="true" equalcolumns="false" equalrows="false" style=""> <mtr class="array-row"><mtd class="array-td" columnalign="center"> <mn>1</mn> </mtd><mtd class="array-td" columnalign="center"> <mi mathvariant="normal">Δ</mi><mi>t</mi> </mtd><mtd class="array-td" columnalign="center"> <mo class="MathClass-bin" stretchy="false">−</mo><mi mathvariant="normal">Δ</mi><mi>t</mi> </mtd></mtr> <mtr class="array-row"><mtd class="array-td" columnalign="center"> <mn>0</mn> </mtd> <mtd class="array-td" columnalign="center"> <mn>1</mn> </mtd> <mtd class="array-td" columnalign="center"> <mn>0</mn></mtd>
+</mtr> <!-- *\c@MaxMatrixCols c --></mtable> </mrow><mo fence="true" form="postfix">]</mo></mrow><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(7.2)</td></tr></table>
+<!-- l. 32 --><p class="indent">   with process noise <!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>w</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">∼</mo><mstyle mathvariant="script"><mi>N</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mn>0</mn></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>Q</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+and measurement noise <!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>v</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">∼</mo><mstyle mathvariant="script"><mi>N</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mn>0</mn></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>R</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>.
+</p><!-- l. 34 --><p class="indent">   The Kalman filter [<a id="x9-70004"></a><a href="bibliography.html#cite.0@kalman1960">47</a>] is reconciliation applied recursively. At every step it predicts the state
+from the model, <!-- l. 34 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi>k</mi><mo class="MathClass-rel" stretchy="false">|</mo><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>F</mi></mstyle><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub></mrow></math>
+with covariance <!-- l. 34 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle></mrow><mrow><mi>k</mi><mo class="MathClass-rel" stretchy="false">|</mo><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>F</mi></mstyle><msub><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub><msup><mrow><mstyle mathvariant="bold"><mi>F</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle mathvariant="bold"><mi>Q</mi></mstyle></mrow></math>,
+and then reconciles the prediction with the new measurement exactly as in
+chapter <a href="04-linear-reconciliation.html#x6-320004">4</a>: the prediction plays the role of one more measurement with covariance
+<!-- l. 34 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle></mrow><mrow><mi>k</mi><mo class="MathClass-rel" stretchy="false">|</mo><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub></math>, and the
+gain <!-- l. 34 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>K</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mstyle mathvariant="bold"><mi>P</mi></mstyle></mrow><mrow><mi>k</mi><mo class="MathClass-rel" stretchy="false">|</mo><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub><msup><mrow><mstyle mathvariant="bold"><mi>H</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>H</mi></mstyle><msub><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle></mrow><mrow><mi>k</mi><mo class="MathClass-rel" stretchy="false">|</mo><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub><msup><mrow><mstyle mathvariant="bold"><mi>H</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle mathvariant="bold"><mi>R</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>
+weighs the two. Equality constraints that hold at every instant, such as a steady
+node inside a dynamic network, can be imposed on each estimate by
+the same projection as in (<a href="04-linear-reconciliation.html#x6-34002r3">4.3<!-- tex4ht:ref: eq:linear:solution  --></a>), with the filter covariance in place of
+<!-- l. 34 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math> [<a id="x9-70005"></a><a href="bibliography.html#cite.0@simon2002">48</a>]. The ratio
+<!-- l. 34 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>Q</mi></mstyle><mo class="MathClass-bin" stretchy="false">∕</mo><mstyle mathvariant="bold"><mi>R</mi></mstyle></mrow></math> is the tuning
+knob: a small <!-- l. 34 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>Q</mi></mstyle></math>
+trusts the model and smooths more, a large one follows the measurements.
+</p>
+<!-- l. 36 --><pre class="lstinputlisting" id="listing-24"><span class="label"><a id="x9-70007r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">dt</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 1 / 60</span>                                             </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">h (one-minute samples)</span> 
+</span><span class="label"><a id="x9-70008r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">n</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 360</span> 
+</span><span class="label"><a id="x9-70009r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">t</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.arange(n) * dt</span> 
+</span><span class="label"><a id="x9-70010r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">F_in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 50 + 8 * (t &gt; 2) - 5 * (t &gt; 4)</span>                   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">t/h, two step changes</span> 
+</span><span class="label"><a id="x9-70011r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">F_out</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 50 + 3 * np.sin(2 * np.pi * t / 3)</span>              </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">consumer demand</span> 
+</span><span class="label"><a id="x9-70012r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">M</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 40 + np.concatenate([[0], np.cumsum((F_in - F_out)[:-1] * dt)])</span> 
+</span><span class="label"><a id="x9-70013r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sd</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([0.4, 2.0, 2.0])</span>                          </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">inventory (t), inflow and outflow (t/h)</span> 
+</span><span class="label"><a id="x9-70014r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.column_stack([M, F_in, F_out]) + rng.normal(0, sd, (n, 3))</span> 
+</span><span class="label"><a id="x9-70015r37"></a></span> 
+<span class="label"><a id="x9-70016r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">kf</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= KalmanFilter(F=np.array([[1, dt, -dt], [0, 1, 0], [0, 0, 1]]), H=np.eye(3),</span> 
+</span><span class="label"><a id="x9-70017r39"></a></span><span style="color:#000000">                  <span class="ec-lmtt-9">Q=np.diag([1e-6, 0.5, 0.5]), R=np.diag(sd ** 2), x=Y[0], P=np.diag(sd ** 2))</span> 
+</span><span class="label"><a id="x9-70018r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">est</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= kf.run(Y).iloc[:, :3].to_numpy()</span> 
+</span><span class="label"><a id="x9-70019r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ss</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([reconcile_linear(np.array([[1.0, -1.0]]), y[1:], sd[1:]).x_hat</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Y])</span> 
+</span><span class="label"><a id="x9-70020r42"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, j</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">inflow</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1), (</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">outflow</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2)]:</span> 
+</span><span class="label"><a id="x9-70021r43"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">true = (F_in, F_out)[j - 1]</span> 
+</span><span class="label"><a id="x9-70022r44"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:8</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">RMS error  raw {np.sqrt(np.mean((Y[:, j] - true) ** 2)):.2f}"</span> 
+</span><span class="label"><a id="x9-70023r45"></a></span><span style="color:#000000">          <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662">  <span class="ec-lmtt-9">steady-state {np.sqrt(np.mean((ss[:, j - 1] - true) ** 2)):.2f}"</span> 
+</span><span class="label"><a id="x9-70024r46"></a></span><span style="color:#000000">          <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662">  <span class="ec-lmtt-9">Kalman {np.sqrt(np.mean((est[:, j] - true) ** 2)):.2f} t/h"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 36 --><p class="noindent"><span class="ec-lmr-8">Example
+                                        </span><span class="ec-lmtt-8">07_dynamic/plot_02_inventory_kalman</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/07_dynamic/plot_02_inventory_kalman.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/07_dynamic/plot_02_inventory_kalman.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 38 --><p class="indent">   Figure <a href="#x9-70027r2">7.2</a> compares three estimates of the flows over six hours with two step
+changes of the feed and an oscillating demand. The raw meters have errors of about
+2<!-- l. 38 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>t</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>.
+Steady-state reconciliation, which forces the inflow and the outflow to be
+                                                                     
+
+                                                                     
+equal, is worse than the raw meters, with root-mean-square errors above
+3<!-- l. 38 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>t</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>: whenever
+the level moves, it averages two flows that are genuinely different. The Kalman filter
+uses the level as the link between them and halves the error of both flows, to 0.9 and
+0.8<!-- l. 38 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>t</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>.
+</p>
+<figure class="figure">
+<!-- l. 40 --><p class="noindent"><img alt="Figure 7.2" class="exfig" src="figures/07_dynamic/plot_02_inventory_kalman_1.png"/> <a id="x9-70027r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.2. </span></span><span class="content"><span class="ec-lmr-10">Inflow and outflow of a storage tank: measured (grey), reconciled with
+the steady-state model (orange), estimated by the Kalman filter with the inventory
+balance (blue), and true (dashed).</span> </span></figcaption><!-- tex4ht:label?: x9-70027r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/07_dynamic/plot_02_inventory_kalman.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_dynamic/plot_02_inventory_kalman.html" target="_blank" rel="noopener">Example <code>plot_02_inventory_kalman.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-7-3"><span class="titlemark">7.3   </span> <a id="x9-710007.3"></a>Nonlinear dynamics and moving-horizon estimation</h3>
+<!-- l. 44 --><p class="noindent">The extended Kalman filter (EKF) carries the recursion to nonlinear models by
+linearising <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>f</mi></mstyle></math>
+and <!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>h</mi></mstyle></math>
+at the current estimate. It is cheap and often good, but it has two weaknesses
+that matter for reconciliation: the simplest way to impose bounds is to clip the
+estimate after the update, a pragmatic fix without a statistical justification, and
+a poor linearisation can make it converge slowly or to a wrong state
+[<a id="x9-71001"></a><a href="bibliography.html#cite.0@haseltine2005">49</a>].
+</p><!-- l. 46 --><p class="indent">   Moving-horizon estimation (MHE) treats the last
+<!-- l. 46 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>
+states as the unknowns of one reconciliation problem, </p><table class="equation"><tr><td>
+<!-- l. 47 --><p class="indent">
+</p><!-- l. 47 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x9-71002r3"></mstyle><!-- endlabel --><munder class="msub"><mrow><mtext class="qopname">min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mi>N</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mtext class="qopname">…</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub></mrow></munder><mspace class="thickpace" width="0.28em"></mspace><msubsup><mrow> <mrow><mo fence="true" form="prefix"> ‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mi>N</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">¯</mo></mover></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mi>N</mi></mrow></msub></mrow><mo fence="true" form="postfix">‖</mo></mrow> </mrow><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo class="MathClass-bin" stretchy="false">+</mo><munderover accent="false" accentunder="false"><mrow><mtext>∑</mtext></mrow><mrow>
+<mi>i</mi><mo class="MathClass-rel" stretchy="false">=</mo><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mi>N</mi></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></munderover><msubsup><mrow> <mrow><mo fence="true" form="prefix"> ‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow>
+<mi>i</mi><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>f</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow><mo fence="true" form="postfix">‖</mo></mrow></mrow><mrow><mstyle mathvariant="bold"><mi>Q</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo class="MathClass-bin" stretchy="false">+</mo><munderover accent="false" accentunder="false"><mrow><mtext>∑</mtext></mrow><mrow>
+<mi>i</mi><mo class="MathClass-rel" stretchy="false">=</mo><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mi>N</mi></mrow><mrow><mi>k</mi></mrow></munderover><msubsup><mrow> <mrow><mo fence="true" form="prefix"> ‖</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow>
+<mi>i</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>h</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow><mo fence="true" form="postfix">‖</mo></mrow></mrow><mrow><mstyle mathvariant="bold"><mi>R</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup>
+</mrow></math></td><td class="eq-no">(7.3)</td></tr></table>
+<!-- l. 50 --><p class="indent">   subject to <!-- l. 50 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mstyle mathvariant="normal"><mi>min</mi></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">≤</mo><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">≤</mo><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub></mrow></math>,
+and moves the window forward by one sample at every step [<a id="x9-71003"></a><a href="bibliography.html#cite.0@rao2003">50</a>].
+The three terms are the three sources of information: the <span class="ec-lmri-10x-x-109">arrival
+cost</span>, which summarises the data before the window by a prior
+<!-- l. 50 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">¯</mo></mover></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mi>N</mi></mrow></msub></math> with
+covariance <!-- l. 50 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>P</mi></mstyle></math>;
+the model, as a soft constraint with the process-noise covariance; and the
+measurements. Problem (<a href="#x9-71002r3">7.3<!-- tex4ht:ref: eq:dynamic:mhe  --></a>) is dynamic data reconciliation in the sense of
+Liebman, Edgar and Lasdon [<a id="x9-71004"></a><a href="bibliography.html#cite.0@liebman1992">51</a>] and Albuquerque and Biegler [<a id="x9-71005"></a><a href="bibliography.html#cite.0@albuquerque1996">52</a>]; the Kalman
+filter is its special case for linear models, no bounds and a horizon of one sample.
+More generally, for a linear model without bounds and with the exact arrival cost
+                                                                     
+
+                                                                     
+(the Kalman filter’s estimate and covariance at the start of the window), MHE
+returns the Kalman-filter estimate of the last state for every horizon length; the
+horizon matters only when bounds, nonlinearity or an approximate arrival cost
+come into play. With bounds and nonlinear models MHE is a nonlinear
+least-squares problem, which the package solves with SciPy’s bounded
+trust-region solver; plant-scale problems use IPOPT through CasADi or
+Pyomo.
+</p>
+<!-- l. 52 --><p class="noindent"><span class="paragraphHead"><a id="x9-72000"></a><span class="ec-lmbx-10x-x-109">The CSTR benchmark.</span></span>
+   The exothermic reactor of Seborg et al. [<a id="x9-72001"></a><a href="bibliography.html#cite.0@seborg2016">53</a>] has the concentration
+<!-- l. 52 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>C</mi></mrow><mrow><mi>A</mi></mrow></msub></math> and the
+temperature <!-- l. 52 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi></math>
+as states. The temperature is measured every 0.1 minutes with a standard deviation
+of 0.5<!-- l. 52 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>K</mi></mstyle></mrow></math>;
+the concentration only by an analyser every two minutes with a standard deviation
+of 0.03<!-- l. 52 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>mol</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>L</mi></mstyle></mrow></math>.
+After six minutes the feed concentration drops from 1.0 to
+0.75<!-- l. 52 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>mol</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>L</mi></mstyle></mrow></math>, and the
+reaction cannot sustain itself: the reactor extinguishes, its temperature falls from 350 to
+321<!-- l. 52 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>K</mi></mstyle></mrow></math> and the concentration
+rises from 0.50 to 0.68<!-- l. 52 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>mol</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>L</mi></mstyle></mrow></math>.
+The feed concentration is not measured; both estimators add it to the states as a
+random walk, so that it is reconciled along with them.
+</p>
+<!-- l. 54 --><pre class="lstinputlisting" id="listing-25"><span class="label"><a id="x9-72003r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">dt</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 0.1</span> 
+</span><span class="label"><a id="x9-72004r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plant</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= CSTR()</span> 
+</span><span class="label"><a id="x9-72005r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sim</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= simulate_cstr(t_end=20.0, dt=dt, CAf=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t: 1.0</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t &lt; 6</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.75, Tc=300.0,</span> 
+</span><span class="label"><a id="x9-72006r35"></a></span><span style="color:#000000">                    <span class="ec-lmtt-9">noise={</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.5,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">CA</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.03}, seed=4)</span> 
+</span><span class="label"><a id="x9-72007r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">analyser</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.arange(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">sim</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> <span class="ec-lmtt-9">% 20 == 0</span>               </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">concentration every 2 minutes</span> 
+</span><span class="label"><a id="x9-72008r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.column_stack([sim[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_meas</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.where(analyser, sim[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">CA_meas</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.nan)])</span> 
+</span><span class="label"><a id="x9-72009r38"></a></span> 
+<span class="label"><a id="x9-72010r39"></a></span> 
+<span class="label"><a id="x9-72011r40"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">f(x):</span>                                               </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">x = (CA, T, CAf): one sampling interval</span> 
+</span><span class="label"><a id="x9-72012r41"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">sol = solve_ivp(plant.rhs, (0, dt), x[:2], args=(x[2], 350.0, 300.0), rtol=1e-6, atol=1e-8)</span> 
+</span><span class="label"><a id="x9-72013r42"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.r_[sol.y[:, -1], x[2]]</span> 
+</span><span class="label"><a id="x9-72014r43"></a></span> 
+<span class="label"><a id="x9-72015r44"></a></span> 
+<span class="label"><a id="x9-72016r45"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">h(x):</span> 
+</span><span class="label"><a id="x9-72017r46"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.array([x[1], x[0]])</span> 
+</span><span class="label"><a id="x9-72018r47"></a></span> 
+<span class="label"><a id="x9-72019r48"></a></span> 
+<span class="label"><a id="x9-72020r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Q</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">R = np.diag([1e-6, 1e-3, 2e-4]), np.diag([0.5 ** 2, 0.03 ** 2])</span> 
+</span><span class="label"><a id="x9-72021r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">x0</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">P0 = np.array([0.6, 345.0, 0.9]), np.diag([0.05, 4.0, 0.05])</span> 
+</span><span class="label"><a id="x9-72022r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">lo</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hi = np.array([0.0, 250.0, 0.0]), np.array([2.0, 450.0, 2.0])</span> 
+</span><span class="label"><a id="x9-72023r52"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ekf</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ExtendedKalmanFilter(f, h, Q, R, x0.copy(), P0.copy(), lower=lo, upper=hi)</span> 
+</span><span class="label"><a id="x9-72024r53"></a></span><span style="color:#000000"><span class="ec-lmtt-9">e</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ekf.run(Y, names=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">CA</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">CAf</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x9-72025r54"></a></span><span style="color:#000000"><span class="ec-lmtt-9">mhe</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= MovingHorizonEstimator(f, h, Q, R, x0, P0, horizon=15, lower=lo, upper=hi)</span> 
+</span><span class="label"><a id="x9-72026r55"></a></span><span style="color:#000000"><span class="ec-lmtt-9">m</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= mhe.run(Y, names=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">CA</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">CAf</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x9-72027r56"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, est</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">EKF</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">e), (</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">MHE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">m)]:</span> 
+</span><span class="label"><a id="x9-72028r57"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">RMS error CA {np.sqrt(np.mean((est[’CA’] - sim[’CA’]) ** 2)):.4f} mol/L,"</span> 
+</span><span class="label"><a id="x9-72029r58"></a></span><span style="color:#000000">          <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">CAf {np.sqrt(np.mean((est[’CAf’] - sim[’CAf’]) ** 2)):.4f} mol/L"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 54 --><p class="noindent"><span class="ec-lmr-8">Example
+                                              </span><span class="ec-lmtt-8">07_dynamic/plot_03_mhe_cstr</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/07_dynamic/plot_03_mhe_cstr.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 54 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/07_dynamic/plot_03_mhe_cstr.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<figure class="figure">
+<!-- l. 56 --><p class="noindent"><img alt="Figure 7.3" class="exfig" src="figures/07_dynamic/plot_03_mhe_cstr_1.png"/> <a id="x9-72032r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.3. </span></span><span class="content"><span class="ec-lmr-10">Estimates of the reactor concentration (top) and of the unmeasured
+feed  concentration  (bottom)  by  the  extended  Kalman  filter  (orange)  and
+moving-horizon estimation with a 15-sample window (blue); dashed: true values,
+dots: analyser readings every two minutes.</span> </span></figcaption><!-- tex4ht:label?: x9-72032r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/07_dynamic/plot_03_mhe_cstr.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_dynamic/plot_03_mhe_cstr.html" target="_blank" rel="noopener">Example <code>plot_03_mhe_cstr.py</code> in the gallery</a></p></figure>
+<!-- l. 58 --><p class="indent">   Both estimators track the extinction and identify the drop of the
+feed concentration within a minute or two, from the temperature
+alone between analyser readings (fig. <a href="#x9-72032r3">7.3</a>). Their errors are close:
+0.017<!-- l. 58 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>mol</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>L</mi></mstyle></mrow></math>
+for the reactor concentration with both, 0.052 and
+0.050<!-- l. 58 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>mol</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>L</mi></mstyle></mrow></math>
+for the feed concentration. This is the typical result for a well-instrumented,
+mildly constrained system, and it is worth stating plainly: MHE is not
+automatically more accurate than the EKF. Its advantages are elsewhere. It
+handles bounds as constraints of the problem rather than by clipping, which
+matters when estimates live near their limits (concentrations near zero, valve
+positions near saturation); it can use measurements that arrive late or at
+irregular times, since every measurement is simply a term in the window; and it
+extends naturally to robust losses and to unknown parameters, the subject of
+chapter <a href="10-reconciliation-and-parameter-estimation.html#x12-8400010">10</a>. Its price is computation: one nonlinear program per sample instead
+of one matrix update.
+</p>
+<!-- l. 60 --><p class="noindent"><span class="paragraphHead"><a id="x9-73000"></a><span class="ec-lmbx-10x-x-109">Gross errors in dynamic reconciliation.</span></span>
+   The tests of chapter <a href="06-when-the-assumptions-fail-gross.html#x8-540006">6</a> carry over to the innovations
+<!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>h</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi>k</mi><mo class="MathClass-rel" stretchy="false">|</mo><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+of the filter: under the null hypothesis their normalised squares are
+<!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>χ</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
+distributed, and a bias shows up as a persistent shift [<a id="x9-73001"></a><a href="bibliography.html#cite.0@narasimhan1988">54</a>]. In MHE a robust
+loss on the measurement term plays the role of the robust estimators of
+section <a href="06-when-the-assumptions-fail-gross.html#x8-630006.4">6.4</a>.
+</p>
+<div class="box summarybox">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Dynamic reconciliation</span>
+</p><!-- l. 63 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+1. </dt><dd class="enumerate-enumitem">Test for steady state (R statistic); reconcile steady windows with the
+   steady-state model, never transients.
+   </dd><dt class="enumerate-enumitem">
+2. </dt><dd class="enumerate-enumitem">If accumulation matters, write the inventory balances as a state-space
+   model;  treat  slowly  varying  flows  and  disturbances  as  random-walk
+   states.
+                                                                     
+
+                                                                     
+   </dd><dt class="enumerate-enumitem">
+3. </dt><dd class="enumerate-enumitem">Linear model, no bounds:  Kalman filter, with the equality-constraint
+   projection where needed. Tune <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>Q</mi></mstyle></math>
+   against <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>R</mi></mstyle></math>.
+   </dd><dt class="enumerate-enumitem">
+4. </dt><dd class="enumerate-enumitem">Nonlinear model or bounds: EKF as a fast baseline, MHE (<a href="#x9-71002r3">7.3<!-- tex4ht:ref: eq:dynamic:mhe  --></a>) when
+   bounds, irregular measurements or robustness matter.
+   </dd><dt class="enumerate-enumitem">
+5. </dt><dd class="enumerate-enumitem">Monitor the innovations as the dynamic counterpart of the residual tests.</dd></dl>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch7.html"></a> </p>
+<nav class='pager'><a class='prev' href='06-when-the-assumptions-fail-gross.html'><small>Previous</small>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a><a class='next' href='08-hierarchical-and-multi-scale-reconciliation.html'><small>Next</small>Hierarchical and multi-scale reconciliation</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x9-690007.1'>7.1 Steady state or not</a></li><li><a href='#x9-700007.2'>7.2 Inventory balances and the Kalman filter</a></li><li><a href='#x9-710007.3'>7.3 Nonlinear dynamics and moving-horizon estimation</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

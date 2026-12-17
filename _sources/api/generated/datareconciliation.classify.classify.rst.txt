@@ -1,0 +1,12 @@
+﻿datareconciliation.classify.classify
+====================================
+
+.. currentmodule:: datareconciliation.classify
+
+.. autofunction:: classify
+
+.. include:: datareconciliation.classify.classify.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

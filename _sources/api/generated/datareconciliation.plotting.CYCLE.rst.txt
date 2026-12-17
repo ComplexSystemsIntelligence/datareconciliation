@@ -1,0 +1,6 @@
+﻿datareconciliation.plotting.CYCLE
+=================================
+
+.. currentmodule:: datareconciliation.plotting
+
+.. autodata:: CYCLE

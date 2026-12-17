@@ -1,0 +1,12 @@
+﻿datareconciliation.thermo.raoult\_k
+===================================
+
+.. currentmodule:: datareconciliation.thermo
+
+.. autofunction:: raoult_k
+
+.. include:: datareconciliation.thermo.raoult_k.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

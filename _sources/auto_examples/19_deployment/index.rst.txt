@@ -1,0 +1,48 @@
+
+
+.. _sphx_glr_auto_examples_19_deployment:
+
+Deployment and a complete case
+------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The example puts the pieces of the book together on the teaching plant. The purity of the product is measured in the laboratory three times a day; a soft sensor predicts it every hour from the seven flow meters. The chain is:">
+
+.. only:: html
+
+  .. image:: /auto_examples/19_deployment/images/thumb/sphx_glr_plot_01_runtime_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/19_deployment/plot_01_runtime`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A complete case: from the flowsheet to a soft sensor in operation</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/19_deployment/plot_01_runtime
+

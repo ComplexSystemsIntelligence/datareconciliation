@@ -1,0 +1,12 @@
+﻿datareconciliation.plotting.plot\_network
+=========================================
+
+.. currentmodule:: datareconciliation.plotting
+
+.. autofunction:: plot_network
+
+.. include:: datareconciliation.plotting.plot_network.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

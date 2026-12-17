@@ -1,0 +1,12 @@
+﻿datareconciliation.plotting.plot\_ellipse
+=========================================
+
+.. currentmodule:: datareconciliation.plotting
+
+.. autofunction:: plot_ellipse
+
+.. include:: datareconciliation.plotting.plot_ellipse.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

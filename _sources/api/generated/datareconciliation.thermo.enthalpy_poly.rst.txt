@@ -1,0 +1,12 @@
+﻿datareconciliation.thermo.enthalpy\_poly
+========================================
+
+.. currentmodule:: datareconciliation.thermo
+
+.. autofunction:: enthalpy_poly
+
+.. include:: datareconciliation.thermo.enthalpy_poly.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

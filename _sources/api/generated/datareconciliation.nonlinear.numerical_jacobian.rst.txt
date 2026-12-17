@@ -1,0 +1,12 @@
+﻿datareconciliation.nonlinear.numerical\_jacobian
+================================================
+
+.. currentmodule:: datareconciliation.nonlinear
+
+.. autofunction:: numerical_jacobian
+
+.. include:: datareconciliation.nonlinear.numerical_jacobian.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

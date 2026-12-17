@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>datareconciliation.plotting.plot_ellipse &#8212; datareconciliation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=dc1e8a81" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=4621528c"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/generated/datareconciliation.plotting.plot_ellipse';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <script async="async" data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="datareconciliation.plotting.BRAND" href="datareconciliation.plotting.BRAND.html" />
+    <link rel="prev" title="datareconciliation.plotting.plot_reconciliation" href="datareconciliation.plotting.plot_reconciliation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.3.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">datareconciliation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/datareconciliation" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/datareconciliation" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../network.html">Process networks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.network.FlowNetwork.html">datareconciliation.network.FlowNetwork</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.network.ENV.html">datareconciliation.network.ENV</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../classify.html">Observability and redundancy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.classify.Classification.html">datareconciliation.classify.Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.classify.classify.html">datareconciliation.classify.classify</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.classify.classify_graph.html">datareconciliation.classify.classify_graph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.classify.equivalent_sets.html">datareconciliation.classify.equivalent_sets</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../linear.html">Linear reconciliation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.linear.ReconciliationResult.html">datareconciliation.linear.ReconciliationResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.linear.ReconciliationError.html">datareconciliation.linear.ReconciliationError</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.linear.Projection.html">datareconciliation.linear.Projection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.linear.project.html">datareconciliation.linear.project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.linear.reconcile_linear.html">datareconciliation.linear.reconcile_linear</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.linear.reconcile.html">datareconciliation.linear.reconcile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.linear.estimate_variances.html">datareconciliation.linear.estimate_variances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.linear.check_covariance.html">datareconciliation.linear.check_covariance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.linear.check_consistency.html">datareconciliation.linear.check_consistency</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../nonlinear.html">Nonlinear reconciliation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.nonlinear.numerical_jacobian.html">datareconciliation.nonlinear.numerical_jacobian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.nonlinear.reconcile_nonlinear.html">datareconciliation.nonlinear.reconcile_nonlinear</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.nonlinear.successive_linearization.html">datareconciliation.nonlinear.successive_linearization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../thermo.html">Thermodynamic relations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.thermo.antoine.html">datareconciliation.thermo.antoine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.thermo.raoult_k.html">datareconciliation.thermo.raoult_k</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.thermo.bubble_composition.html">datareconciliation.thermo.bubble_composition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.thermo.enthalpy_poly.html">datareconciliation.thermo.enthalpy_poly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.thermo.ANTOINE.html">datareconciliation.thermo.ANTOINE</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../gross.html">Gross-error detection</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.gross.GrossErrorReport.html">datareconciliation.gross.GrossErrorReport</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.gross.sidak.html">datareconciliation.gross.sidak</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.gross.global_test.html">datareconciliation.gross.global_test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.gross.nodal_test.html">datareconciliation.gross.nodal_test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.gross.measurement_test.html">datareconciliation.gross.measurement_test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.gross.glr_test.html">datareconciliation.gross.glr_test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.gross.serial_elimination.html">datareconciliation.gross.serial_elimination</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.gross.power_simulation.html">datareconciliation.gross.power_simulation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../robust.html">Robust reconciliation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.robust.reconcile_robust.html">datareconciliation.robust.reconcile_robust</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.robust.WEIGHTS.html">datareconciliation.robust.WEIGHTS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../dynamic.html">Dynamic reconciliation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.dynamic.KalmanFilter.html">datareconciliation.dynamic.KalmanFilter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.dynamic.ExtendedKalmanFilter.html">datareconciliation.dynamic.ExtendedKalmanFilter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.dynamic.MovingHorizonEstimator.html">datareconciliation.dynamic.MovingHorizonEstimator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.dynamic.augment_input_model.html">datareconciliation.dynamic.augment_input_model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.dynamic.moving_window_reconciliation.html">datareconciliation.dynamic.moving_window_reconciliation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.dynamic.exponential_filter.html">datareconciliation.dynamic.exponential_filter</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../steady.html">Steady-state detection</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.steady.r_statistic.html">datareconciliation.steady.r_statistic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.steady.steady_state_mask.html">datareconciliation.steady.steady_state_mask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.steady.steady_segments.html">datareconciliation.steady.steady_segments</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../hierarchical.html">Hierarchical reconciliation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.hierarchical.Hierarchy.html">datareconciliation.hierarchical.Hierarchy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.hierarchical.reconcile_hierarchy.html">datareconciliation.hierarchical.reconcile_hierarchy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.hierarchical.error_weights.html">datareconciliation.hierarchical.error_weights</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../design.html">Measurement network design</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.design.evaluate_sensor_set.html">datareconciliation.design.evaluate_sensor_set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.design.enumerate_sensor_sets.html">datareconciliation.design.enumerate_sensor_sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.design.pareto_front.html">datareconciliation.design.pareto_front</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.design.greedy_placement.html">datareconciliation.design.greedy_placement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.design.backward_elimination.html">datareconciliation.design.backward_elimination</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../identification.html">Parameter estimation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.identification.EIVResult.html">datareconciliation.identification.EIVResult</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.identification.errors_in_variables.html">datareconciliation.identification.errors_in_variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.identification.profile_objective.html">datareconciliation.identification.profile_objective</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../learning.html">Learning</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.learning.PCAConstraints.html">datareconciliation.learning.PCAConstraints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.learning.ReconcilingTransformer.html">datareconciliation.learning.ReconcilingTransformer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.learning.ConstraintProjector.html">datareconciliation.learning.ConstraintProjector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.learning.ConformalRegressor.html">datareconciliation.learning.ConformalRegressor</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../bayes.html">Bayesian reconciliation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.bayes.gaussian_posterior.html">datareconciliation.bayes.gaussian_posterior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.bayes.sample_bounded_posterior.html">datareconciliation.bayes.sample_bounded_posterior</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../monitor.html">Monitoring</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.monitor.PCAMonitor.html">datareconciliation.monitor.PCAMonitor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.monitor.PageHinkley.html">datareconciliation.monitor.PageHinkley</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.monitor.BalanceMonitor.html">datareconciliation.monitor.BalanceMonitor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.monitor.ewma.html">datareconciliation.monitor.ewma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.monitor.cusum.html">datareconciliation.monitor.cusum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.monitor.population_stability_index.html">datareconciliation.monitor.population_stability_index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.monitor.signal_quality.html">datareconciliation.monitor.signal_quality</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../lifecycle.html">Lifecycle</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.lifecycle.ModelCard.html">datareconciliation.lifecycle.ModelCard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.lifecycle.ModelRegistry.html">datareconciliation.lifecycle.ModelRegistry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.lifecycle.RetrainPolicy.html">datareconciliation.lifecycle.RetrainPolicy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.lifecycle.Decision.html">datareconciliation.lifecycle.Decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.lifecycle.SoftSensorService.html">datareconciliation.lifecycle.SoftSensorService</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.lifecycle.data_fingerprint.html">datareconciliation.lifecycle.data_fingerprint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.lifecycle.log_to_mlflow.html">datareconciliation.lifecycle.log_to_mlflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.lifecycle.STAGES.html">datareconciliation.lifecycle.STAGES</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../softsensors.html">Soft sensors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.LagFeatures.html">datareconciliation.softsensors.LagFeatures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.BlockedSplit.html">datareconciliation.softsensors.BlockedSplit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.ForwardSplit.html">datareconciliation.softsensors.ForwardSplit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.ParallelHybrid.html">datareconciliation.softsensors.ParallelHybrid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.SerialHybrid.html">datareconciliation.softsensors.SerialHybrid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.MovingWindowRegressor.html">datareconciliation.softsensors.MovingWindowRegressor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.RecursivePLS.html">datareconciliation.softsensors.RecursivePLS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.JustInTimeRegressor.html">datareconciliation.softsensors.JustInTimeRegressor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.ApplicabilityDomain.html">datareconciliation.softsensors.ApplicabilityDomain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.Historian.html">datareconciliation.softsensors.Historian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.SoftSensorRuntime.html">datareconciliation.softsensors.SoftSensorRuntime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.ShadowDeployment.html">datareconciliation.softsensors.ShadowDeployment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.load_debutanizer.html">datareconciliation.softsensors.load_debutanizer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.load_sru.html">datareconciliation.softsensors.load_sru</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.load_tep.html">datareconciliation.softsensors.load_tep</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.data_home.html">datareconciliation.softsensors.data_home</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.lagged.html">datareconciliation.softsensors.lagged</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.cross_correlation_delay.html">datareconciliation.softsensors.cross_correlation_delay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.vip_scores.html">datareconciliation.softsensors.vip_scores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.chronological_split.html">datareconciliation.softsensors.chronological_split</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.regression_metrics.html">datareconciliation.softsensors.regression_metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.evaluate.html">datareconciliation.softsensors.evaluate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.mixing_filter.html">datareconciliation.softsensors.mixing_filter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.kernel_pls.html">datareconciliation.softsensors.kernel_pls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.model_jacobian.html">datareconciliation.softsensors.model_jacobian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.propagate.html">datareconciliation.softsensors.propagate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.opcua_write.html">datareconciliation.softsensors.opcua_write</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.TEP_FAULTS.html">datareconciliation.softsensors.TEP_FAULTS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.softsensors.TEP_VARIABLES.html">datareconciliation.softsensors.TEP_VARIABLES</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../plotting.html">Figures</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.plotting.use_style.html">datareconciliation.plotting.use_style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.plotting.plot_network.html">datareconciliation.plotting.plot_network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.plotting.plot_reconciliation.html">datareconciliation.plotting.plot_reconciliation</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">datareconciliation.plotting.plot_ellipse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.plotting.BRAND.html">datareconciliation.plotting.BRAND</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.plotting.PALETTE.html">datareconciliation.plotting.PALETTE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.plotting.CYCLE.html">datareconciliation.plotting.CYCLE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.plotting.CLASS_COLORS.html">datareconciliation.plotting.CLASS_COLORS</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../benchmarks.html">Benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.benchmarks.CSTR.html">datareconciliation.benchmarks.CSTR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.benchmarks.PolymerReactor.html">datareconciliation.benchmarks.PolymerReactor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.benchmarks.simulate_cstr.html">datareconciliation.benchmarks.simulate_cstr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.benchmarks.teaching_plant.html">datareconciliation.benchmarks.teaching_plant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.benchmarks.recycle_plant.html">datareconciliation.benchmarks.recycle_plant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.benchmarks.steam_network.html">datareconciliation.benchmarks.steam_network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.benchmarks.utility_network.html">datareconciliation.benchmarks.utility_network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.benchmarks.consistent_flows.html">datareconciliation.benchmarks.consistent_flows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.benchmarks.make_measurements.html">datareconciliation.benchmarks.make_measurements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.benchmarks.simulate_blending.html">datareconciliation.benchmarks.simulate_blending</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.benchmarks.simulate_positioning.html">datareconciliation.benchmarks.simulate_positioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datareconciliation.benchmarks.simulate_polymer.html">datareconciliation.benchmarks.simulate_polymer</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">API reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../plotting.html" class="nav-link">Figures</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">datareconciliation.plotting.plot_ellipse</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="datareconciliation-plotting-plot-ellipse">
+<h1>datareconciliation.plotting.plot_ellipse<a class="headerlink" href="#datareconciliation-plotting-plot-ellipse" title="Link to this heading">#</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="datareconciliation.plotting.plot_ellipse">
+<span class="sig-prename descclassname"><span class="pre">datareconciliation.plotting.</span></span><span class="sig-name descname"><span class="pre">plot_ellipse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cov</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/datareconciliation/plotting.html#plot_ellipse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#datareconciliation.plotting.plot_ellipse" title="Link to this definition">#</a></dt>
+<dd><p>Draw the k-sigma ellipse of a two-dimensional Gaussian.</p>
+</dd></dl>
+
+<section id="examples-using-datareconciliation-plotting-plot-ellipse">
+<h2>Examples using <code class="docutils literal notranslate"><span class="pre">datareconciliation.plotting.plot_ellipse</span></code><a class="headerlink" href="#examples-using-datareconciliation-plotting-plot-ellipse" title="Link to this heading">#</a></h2>
+<div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Two meters measure the same flow, so the true values satisfy x1 - x2 = 0: they lie on a line. A measurement pair (y1, y2) is almost never on that line. Reconciliation moves it to the line along the shortest path, where distance is measured in units of the measurement uncertainty: the reconciled point is where the smallest uncertainty ellipse around the measurement touches the line. With equal uncertainties the path is perpendicular to the line; with unequal ones the imprecise meter moves more."><img alt="" src="../../_images/sphx_glr_plot_01_geometry_thumb.png" />
+<p><a class="reference internal" href="../../auto_examples/04_linear/plot_01_geometry.html"><span class="doc">The geometry of reconciliation</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The geometry of reconciliation</div>
+</div></div><div class="clearer"></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="datareconciliation.plotting.plot_reconciliation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">datareconciliation.plotting.plot_reconciliation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="datareconciliation.plotting.BRAND.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">datareconciliation.plotting.BRAND</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#datareconciliation.plotting.plot_ellipse"><code class="docutils literal notranslate"><span class="pre">plot_ellipse()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-using-datareconciliation-plotting-plot-ellipse">Examples using <code class="docutils literal notranslate"><span class="pre">datareconciliation.plotting.plot_ellipse</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/api/generated/datareconciliation.plotting.plot_ellipse.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

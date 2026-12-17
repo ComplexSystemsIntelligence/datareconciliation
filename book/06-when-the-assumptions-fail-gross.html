@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>6 When the assumptions fail: gross errors, non-Gaussian errors and
+model errors · Data Reconciliation in Python</title>
+<meta name="description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/06-when-the-assumptions-fail-gross.html" />
+<meta property="og:title" content="6 When the assumptions fail: gross errors, non-Gaussian errors and
+model errors · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/06-when-the-assumptions-fail-gross.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li class='current'><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 6</span><br/><a id="x8-540006"></a>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Weighted least squares is optimal when its assumptions hold, and it fails
+gracelessly when they do not: a single biased meter is spread over its neighbours,
+a few large errors pull the whole estimate, and an error of the model is silently
+charged to the instruments. This chapter treats the three failures in turn. It first
+shows the spreading, then the statistical tests that detect and locate gross errors
+and their limits, then the robust estimators that tolerate non-Gaussian errors,
+and finally the errors of the model itself: leaks, missing streams and wrong
+correlations.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-26"><colgroup id="TBL-26-1g"><col id="TBL-26-1"/><col id="TBL-26-2"/></colgroup><tr id="TBL-26-1-"><td class="td01" id="TBL-26-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-26-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Are
+  the
+  measurements
+  and
+  the
+  model
+  consistent,
+  and
+  if
+  not,
+  which
+  meter
+  or
+  which
+  equation
+  is
+  wrong?</span> </p></td>
+</tr><tr id="TBL-26-2-"><td class="td01" id="TBL-26-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Given</span> </p></td><td class="td10" id="TBL-26-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">A
+  reconciliation
+  result:
+  residuals</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>r</mi></mstyle></math><span class="ec-lmr-10">,
+  their
+  covariance</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>V</mi></mstyle></math><span class="ec-lmr-10">,
+  adjustments</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>a</mi></mstyle></math>
+<span class="ec-lmr-10">and
+  their
+  covariance</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>W</mi></mstyle></math></p></td>
+</tr><tr id="TBL-26-3-"><td class="td01" id="TBL-26-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Assumptions</span> </p></td><td class="td10" id="TBL-26-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Under
+  the
+  null
+  hypothesis,
+  the
+  assumptions
+  of
+  table </span><a href="02-measurements-errors-and-the-assumptions.html#x4-13001r1"><span class="ec-lmr-10">2.1</span></a><span class="ec-lmr-10">;
+  under
+  the
+  alternatives,
+  one
+  or
+  a
+  few
+  biases
+  or
+  leaks</span> </p></td>
+</tr><tr id="TBL-26-4-"><td class="td01" id="TBL-26-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-26-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Test
+  statistics,
+  suspect
+  meters
+  and
+  units,
+  robust
+  estimates,
+  an
+  estimate
+  of
+  the
+  model
+  error</span> </p></td>
+</tr><tr id="TBL-26-5-"><td class="td01" id="TBL-26-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">In
+the
+package</span> </p></td><td class="td10" id="TBL-26-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">global_test</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">nodal_test</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">measurement_test</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">glr_test</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">serial_elimination</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">reconcile_robust</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">model_cov</span> </p></td>
+</tr><tr id="TBL-26-6-"><td class="td01" id="TBL-26-6-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-6-1"><span class="titlemark">6.1   </span> <a id="x8-550006.1"></a>Smearing: what a biased meter does to its neighbours</h3>
+<!-- l. 14 --><p class="noindent">Suppose meter <!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math>
+has a bias <!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>β</mi></math>:
+<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>β</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>𝜀</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math>. The reconciliation (<a href="04-linear-reconciliation.html#x6-34002r3">4.3<!-- tex4ht:ref: eq:linear:solution  --></a>)
+is linear in <!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>y</mi></mstyle></math>,
+so the bias enters the estimate through the gain, </p><table class="equation"><tr><td>
+<!-- l. 15 --><p class="indent">
+</p><!-- l. 15 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x8-55001r1"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow><mn>0</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>K</mi></mstyle><mstyle mathvariant="bold"><mi>A</mi></mstyle><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="bold"><mi>e</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub><mi>β</mi> <mo class="MathClass-bin" stretchy="false">+</mo><msub><mrow> <mstyle mathvariant="bold"><mi>e</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub><mi>β</mi><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mstyle mathvariant="bold"><mi>K</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>V</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(6.1)</td></tr></table>
+<!-- l. 18 --><p class="indent">   where <!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow><mn>0</mn></mrow></msub></math> is the estimate
+without the bias and <!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi>e</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub></math>
+the <!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math>-th unit
+vector. The bias is not removed; it is redistributed over every meter that shares a balance
+with meter <!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math>,
+weighted by their variances. This is called <span class="ec-lmri-10x-x-109">smearing</span>, and it is why reconciliation
+without a check for gross errors can make good meters look bad.
+</p><!-- l. 20 --><p class="indent">   The steam network of section <a href="03-from-flowsheet-to-equations-process.html#x5-310003.7">3.7</a> shows the effect. Its twelve meters have
+standard deviations of 2.5 percent of the flow; the boiler steam meter S3 reads
+12<!-- l. 20 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>t</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> too
+high, about four standard deviations. Figure <a href="#x8-55002r1">6.1</a> shows the adjustments. S3 is
+adjusted most, by 3.9 standard deviations, but its bias leaks into the others: the
+deaerator outlet S2 is adjusted by 1.8 standard deviations and the LP and MP
+users by 0.6 to 0.8. Here the faulty meter still stands out; with a smaller bias or a
+less precise neighbour, an engineer looking only at the adjustments would suspect
+several meters.
+</p>
+<figure class="figure">
+<!-- l. 22 --><p class="noindent"><img alt="Figure 6.1" class="exfig" src="figures/06_gross/plot_01_smearing_tests_1.png"/> <a id="x8-55002r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.1. </span></span><span class="content"><span class="ec-lmr-10">A bias of four standard deviations in the boiler steam meter S3 of the
+steam network. Left: adjustments in units of the meter’s standard deviation; the bias
+is spread over the neighbouring meters. Right: the measurement test standardises
+the adjustments by their own standard deviation and points at S3 (dashed: the
+critical value).</span> </span></figcaption><!-- tex4ht:label?: x8-55002r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/06_gross/plot_01_smearing_tests.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_gross/plot_01_smearing_tests.html" target="_blank" rel="noopener">Example <code>plot_01_smearing_tests.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-6-2"><span class="titlemark">6.2   </span> <a id="x8-560006.2"></a>Statistical tests</h3>
+<!-- l. 26 --><p class="noindent">Under the assumptions of chapter <a href="02-measurements-errors-and-the-assumptions.html#x4-90002">2</a> the residuals
+<!-- l. 26 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>r</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow></math> of
+the (projected) constraints are Gaussian with zero mean and covariance
+<!-- l. 26 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>V</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup></mrow></math>, and the adjustments
+<!-- l. 26 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>a</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>V</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mstyle mathvariant="bold"><mi>r</mi></mstyle></mrow></math> are Gaussian
+with covariance <!-- l. 26 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>V</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow></math>.
+A gross error shifts their means. Three classical tests look for the shift at three
+levels of detail [<a id="x8-56001"></a><a href="bibliography.html#cite.0@narasimhan1999">2</a>, <a id="x8-56002"></a><a href="bibliography.html#cite.0@mah1982tests">36</a>, <a id="x8-56003"></a><a href="bibliography.html#cite.0@tamhane1985">37</a>].
+</p>
+<!-- l. 28 --><p class="noindent"><span class="paragraphHead"><a id="x8-57000"></a><span class="ec-lmbx-10x-x-109">The global test.</span></span>
+   The statistic </p><table class="equation"><tr><td>
+<!-- l. 29 --><p class="indent">
+</p><!-- l. 29 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x8-57001r2"></mstyle><!-- endlabel --><mi>γ</mi> <mo class="MathClass-rel" stretchy="false">=</mo><msup><mrow> <mstyle mathvariant="bold"><mi>r</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>V</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mstyle mathvariant="bold"><mi>r</mi></mstyle>
+</mrow></math></td><td class="eq-no">(6.2)</td></tr></table>
+<!-- l. 32 --><p class="indent">   is the minimum of the reconciliation objective. Without gross errors it has a
+<!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>χ</mi></mrow><mrow><mn>2</mn></mrow></msup></math> distribution with
+<!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ν</mi> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> rank</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mstyle mathvariant="bold"><mi>V</mi></mstyle></mrow></math> degrees of freedom;
+a value above the <!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>α</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+quantile signals a gross error somewhere. With exact constraints and a regular measurement
+covariance, <!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">rank</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mstyle mathvariant="bold"><mi>V</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> rank</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mstyle mathvariant="bold"><mi>G</mi></mstyle></mrow></math>,
+the degree of redundancy; when constraint errors are part of the null model (section <a href="#x8-640006.5">6.5</a>),
+<!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>V</mi></mstyle></math>
+                                                                     
+
+                                                                     
+contains their covariance as well and its rank can be larger.
+The package computes the rank and the pseudo-inverse of
+<!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>V</mi></mstyle></math> with one shared
+tolerance, so that <!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ν</mi></math>
+always matches the statistic. The global test is a general-purpose test for the
+presence of a gross error; it says nothing about where.
+</p>
+<!-- l. 34 --><p class="noindent"><span class="paragraphHead"><a id="x8-58000"></a><span class="ec-lmbx-10x-x-109">The nodal test.</span></span>
+   Each standardised residual <!-- l. 34 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>z</mi></mrow><mrow><mi>r</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>r</mi></mrow><mrow><mi>i</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><msqrt><mrow><msub><mrow><mi>V</mi> </mrow><mrow><mi mathvariant="italic">ii</mi></mrow></msub></mrow></msqrt></mrow></math>
+is standard normal; a large value points at the balance
+<!-- l. 34 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>. For
+projected constraints the balances are combinations of units, which makes the
+result harder to read.
+</p>
+<!-- l. 36 --><p class="noindent"><span class="paragraphHead"><a id="x8-59000"></a><span class="ec-lmbx-10x-x-109">The measurement test.</span></span>
+   Each standardised adjustment </p><table class="equation"><tr><td>
+<!-- l. 37 --><p class="indent">
+</p><!-- l. 37 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x8-59001r3"></mstyle><!-- endlabel --><msub><mrow><mi>z</mi></mrow><mrow><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow>
+<mrow><msqrt><mrow><msub><mrow><mi>W</mi></mrow><mrow><mi mathvariant="italic">jj</mi></mrow></msub></mrow></msqrt></mrow></mfrac>
+</mrow></math></td><td class="eq-no">(6.3)</td></tr></table>
+<!-- l. 40 --><p class="indent">   is standard normal for a meter without gross error [<a id="x8-59002"></a><a href="bibliography.html#cite.0@mah1982tests">36</a>]. It is the most
+natural test for an engineer, since it speaks of meters. With independent
+measurement errors, the squared standardised adjustment equals the
+GLR statistic for a bias in that meter (below), so for that alternative it
+is the likelihood-ratio test; with correlated errors the two differ, and
+the GLR should be computed from the projected fault signature. With
+                                                                     
+
+                                                                     
+many meters tested at once, the level of each test is corrected (Šidák:
+<!-- l. 40 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>α</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>α</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mi>p</mi></mrow></msup></mrow></math>). The
+correction assumes independent tests; the measurement tests of one network are
+correlated, and then it is conservative. In the extreme case of the mixer
+of section <a href="01-where-models-meet-measurements.html#x3-40001.2">1.2</a>, whose three standardised adjustments are identical in
+absolute value, the overall false-alarm rate is about 1.7 percent instead of
+5.
+</p>
+<!-- l. 42 --><pre class="lstinputlisting" id="listing-16"><span class="label"><a id="x8-59004r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x_true = steam_network()</span> 
+</span><span class="label"><a id="x8-59005r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">meters</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">net.stream_names</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">not</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S8</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S16</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x8-59006r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (0.025 * x_true).clip(lower=0.5)</span> 
+</span><span class="label"><a id="x8-59007r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= make_measurements(x_true, sigma.to_numpy(), seed=3, bias={</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">12.0}).iloc[0]</span> 
+</span><span class="label"><a id="x8-59008r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= reconcile(net, {s: y[s]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">meters}, sigma[meters].to_dict())</span> 
+</span><span class="label"><a id="x8-59009r36"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">global_test</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-59010r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">mt</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= measurement_test(res)</span> 
+</span><span class="label"><a id="x8-59011r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">mt</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= meters</span> 
+</span><span class="label"><a id="x8-59012r39"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">mt</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">adjustment</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">z</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">T</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 42 --><p class="noindent"><span class="ec-lmr-8">Example
+                                           </span><span class="ec-lmtt-8">06_gross/plot_01_smearing_tests</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/06_gross/plot_01_smearing_tests.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/06_gross/plot_01_smearing_tests.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 44 --><p class="indent">   In the example the global statistic is 19.8 against a critical value of 11.1
+for five degrees of freedom: a gross error is present. The measurement
+test of S3 is 4.18, clearly the largest, while the smeared neighbours S1
+and S2 stay at 2.04, just above the uncorrected 5-percent level of 1.96
+but well below the Šidák-corrected critical value (fig. <a href="#x8-55002r1">6.1</a>, right).
+Standardising by the standard deviation of the adjustment, rather than of
+the meter, undoes most of the smearing. For a given meter variance,
+<!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>W</mi></mrow><mrow><mi mathvariant="italic">jj</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi mathvariant="normal">Σ</mi></mrow><mrow><mi mathvariant="italic">jj</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mover accent="true"><mrow><mi mathvariant="normal">Σ</mi></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi mathvariant="italic">jj</mi></mrow></msub></mrow></math>: a
+larger adjustment variance means a greater reduction of the estimation
+variance, that is, a meter the network checks more strongly. Such a meter is
+expected to be adjusted more, and its adjustment is judged against a larger
+<!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mrow><msub><mrow>
+<mi>W</mi></mrow><mrow><mi mathvariant="italic">jj</mi></mrow></msub></mrow></msqrt></math>; a
+neighbour that only absorbs part of the bias is judged against its own, different
+scale. Across meters of different precision the informative comparison is
+<!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>W</mi></mrow><mrow><mi mathvariant="italic">jj</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mi mathvariant="normal">Σ</mi></mrow><mrow><mi mathvariant="italic">jj</mi></mrow></msub></mrow></math>, the
+share of the meter’s variance that the network can check.
+</p>
+<!-- l. 46 --><p class="noindent"><span class="paragraphHead"><a id="x8-60000"></a><span class="ec-lmbx-10x-x-109">The generalised likelihood ratio.</span></span>
+   The GLR test of Narasimhan and Mah [<a id="x8-60001"></a><a href="bibliography.html#cite.0@narasimhan1987glr">38</a>] formulates every possible
+gross error as an alternative hypothesis with a signature vector
+                                                                     
+
+                                                                     
+<!-- l. 46 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>f</mi></mstyle></math>: a bias in meter
+<!-- l. 46 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math> shifts the
+residuals by <!-- l. 46 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><msub><mrow><mstyle mathvariant="bold"><mi>e</mi></mstyle></mrow><mrow><mi>j</mi></mrow></msub><mi>β</mi></mrow></math>,
+a leak of size <!-- l. 46 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ℓ</mi></math>
+in unit <!-- l. 46 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math> shifts
+them by <!-- l. 46 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>e</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mi>ℓ</mi></mrow></math>
+in the balance of that unit. For each hypothesis the magnitude and the likelihood
+ratio follow in closed form, </p><table class="equation"><tr><td>
+<!-- l. 47 --><p class="indent">
+</p><!-- l. 47 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x8-60002r4"></mstyle><!-- endlabel --><mover accent="true"><mrow><mi>β</mi></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><msup><mrow><mstyle mathvariant="bold"><mi>f</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>V</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mstyle mathvariant="bold"><mi>r</mi></mstyle></mrow>
+<mrow><msup><mrow><mstyle mathvariant="bold"><mi>f</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>V</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mstyle mathvariant="bold"><mi>f</mi></mstyle></mrow></mfrac><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mi>T</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><msup><mrow><mstyle mathvariant="bold"><mi>f</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>V</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mstyle mathvariant="bold"><mi>r</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow>
+<mrow><msup><mrow><mstyle mathvariant="bold"><mi>f</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>V</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mstyle mathvariant="bold"><mi>f</mi></mstyle></mrow></mfrac> <mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(6.4)</td></tr></table>
+<!-- l. 50 --><p class="indent">   and the hypothesis with the largest
+<!-- l. 50 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>T</mi></math> is the
+most likely explanation. For biases the GLR statistic is the square of the
+measurement test statistic; its strength is that leaks and other model errors enter
+the same comparison (section <a href="#x8-640006.5">6.5</a>).
+</p><!-- l. 52 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-6-3"><span class="titlemark">6.3   </span> <a id="x8-610006.3"></a>Identification and its limits</h3>
+<!-- l. 54 --><p class="noindent">A test detects; identification decides which meters to blame, and with several
+gross errors this is a combinatorial problem. <span class="ec-lmri-10x-x-109">Serial elimination </span>[<a id="x8-61001"></a><a href="bibliography.html#cite.0@rosenberg1987">39</a>] is the
+classical strategy: find the meter with the largest measurement-test statistic,
+remove its measurement (treat it as unmeasured), reconcile again, and repeat
+until the global test is passed. Collective strategies test combinations of suspects
+simultaneously [<a id="x8-61002"></a><a href="bibliography.html#cite.0@keller1994">40</a>], and simultaneous strategies estimate the biases inside the
+reconciliation problem, at the cost of a mixed-integer or nonconvex program [<a id="x8-61003"></a><a href="bibliography.html#cite.0@tjoa1991">41</a>,
+<a id="x8-61004"></a><a href="bibliography.html#cite.0@ozyurt2004">42</a>].
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 56 --><pre class="lstinputlisting" id="listing-17"><span class="label"><a id="x8-61006r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x_true = steam_network()</span> 
+</span><span class="label"><a id="x8-61007r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">meters</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">net.stream_names</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">not</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S8</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S16</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x8-61008r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (0.025 * x_true).clip(lower=0.5)</span> 
+</span><span class="label"><a id="x8-61009r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">scenarios</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S3</span></span><span style="color:#008662"> <span class="ec-lmtt-9">+12"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">12.0},</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S5</span></span><span style="color:#008662"> <span class="ec-lmtt-9">+6"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">6.0},</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S3</span></span><span style="color:#008662"> <span class="ec-lmtt-9">+12, S12 -6"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">12.0,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S12</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">-6.0}}</span> 
+</span><span class="label"><a id="x8-61010r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x8-61011r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, bias</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">scenarios.items():</span> 
+</span><span class="label"><a id="x8-61012r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">y = make_measurements(x_true, sigma.to_numpy(), seed=3, bias=bias).iloc[0]</span> 
+</span><span class="label"><a id="x8-61013r32"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rep = serial_elimination(net.incidence(), y.to_numpy(), sigma.to_numpy(), measured=net.mask(meters),</span> 
+</span><span class="label"><a id="x8-61014r33"></a></span><span style="color:#000000">                             <span class="ec-lmtt-9">names=net.stream_names)</span> 
+</span><span class="label"><a id="x8-61015r34"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">scenario</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">identified</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rep</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">suspects</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">or</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">})</span></span> 
+<span class="label"><a id="x8-61016r35"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pd</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">DataFrame</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 56 --><p class="noindent"><span class="ec-lmr-8">Example
+                                           </span><span class="ec-lmtt-8">06_gross/plot_02_identification</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/06_gross/plot_02_identification.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/06_gross/plot_02_identification.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 58 --><p class="indent">   On the steam network serial elimination finds a single bias in S3 at once. It
+also stops after one meter for a bias in the turbine inlet S5, but this answer
+deserves a closer look:
+</p>
+<!-- l. 60 --><pre class="lstinputlisting" id="listing-18"><span class="label"><a id="x8-61020r46"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">datareconciliation</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">measurement_test, reconcile</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">noqa: E402</span> 
+</span><span class="label"><a id="x8-61021r47"></a></span> 
+<span class="label"><a id="x8-61022r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= make_measurements(x_true, sigma.to_numpy(), seed=3, bias={</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">6.0}).iloc[0]</span> 
+</span><span class="label"><a id="x8-61023r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">mt</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= measurement_test(reconcile(net, {s: y[s]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">meters}, sigma[meters].to_dict()))</span> 
+</span><span class="label"><a id="x8-61024r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">mt</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= meters</span> 
+</span><span class="label"><a id="x8-61025r51"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">mt</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">loc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S9</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">z</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">T</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 60 --><p class="noindent"><span class="ec-lmr-8">Example
+                                           </span><span class="ec-lmtt-8">06_gross/plot_02_identification</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/06_gross/plot_02_identification.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 60 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/06_gross/plot_02_identification.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 62 --><p class="indent">   The measurement-test statistics of S5 and S9 are exactly equal in magnitude,
+because the two meters are in series around turbine T2 and form an equivalent
+set (section <a href="03-from-flowsheet-to-equations-process.html#x5-310003.7">3.7</a>). No test can tell which of the two is biased; the algorithm
+removes the first one it meets. The honest report is “S5 or S9”. In the
+third scenario, with biases in S3 and in the MP user meter S12, serial
+elimination removes S3 and stops, because the global test is passed after the
+removal: the smaller second bias, about five standard deviations of S12, is
+masked. Masking and the opposite effect, swamping, where a good meter is
+blamed for the bias of its neighbour, are the main limits of all identification
+strategies.
+</p>
+<!-- l. 64 --><p class="noindent"><span class="paragraphHead"><a id="x8-62000"></a><span class="ec-lmbx-10x-x-109">Power.</span></span>
+   How large must a bias be to be found? Figure <a href="#x8-62016r2">6.2</a> answers by simulation for
+                                                                     
+
+                                                                     
+three meters of the steam network. A bias of four standard deviations in the
+boiler steam meter S3 is detected by the global test in 83 percent of the cases and
+correctly identified by the measurement test in 79 percent. The same relative bias
+in the LP user meter S14 is detected in 52 percent and identified in only 23
+percent, because S14 is in an equivalent set with S15 and the test picks the
+wrong one half of the time. The let-down outlet S10 is nonredundant: its
+bias is invisible whatever its size, detected only at the false-alarm rate.
+Detectability is a property of the network, decided at design time; chapter <a href="09-designing-measurement-networks.html#x11-790009">9</a> uses
+it.
+</p>
+<!-- l. 66 --><pre class="lstinputlisting" id="listing-19"><span class="label"><a id="x8-62002r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x_true = steam_network()</span> 
+</span><span class="label"><a id="x8-62003r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">meters</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">net.stream_names</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">not</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S8</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S16</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x8-62004r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (0.025 * x_true).clip(lower=0.5).to_numpy()</span> 
+</span><span class="label"><a id="x8-62005r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">mask</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= net.mask(meters)</span> 
+</span><span class="label"><a id="x8-62006r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sizes</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.arange(0, 8.5, 1.0)</span>                     </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">bias in units of the meter’s sigma</span> 
+</span><span class="label"><a id="x8-62007r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">curves</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
+</span><span class="label"><a id="x8-62008r31"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S14</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S10</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]:</span></span> 
+<span class="label"><a id="x8-62009r32"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">j = net.stream_names.index(s)</span> 
+</span><span class="label"><a id="x8-62010r33"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">out = [power_simulation(net.incidence(), x_true.to_numpy(), sigma, mask, j, k * sigma[j], n=400, seed=1)</span> 
+</span><span class="label"><a id="x8-62011r34"></a></span><span style="color:#000000">           </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sizes]</span> 
+</span><span class="label"><a id="x8-62012r35"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">curves[s] = (np.array([o[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">power_global</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">o</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">out]), np.array([o[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">correct_identification</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">o</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">out]))</span> 
+</span><span class="label"><a id="x8-62013r36"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">detected</span></span><span style="color:#008662"> <span class="ec-lmtt-9">at 4 sigma: %.2f, identified: %.2f"</span></span><span style="color:#000000"> <span class="ec-lmtt-9">% (curves[s][0][4], curves[s][1][4]))</span></span>
+   </pre>
+<!-- l. 66 --><p class="noindent"><span class="ec-lmr-8">Example
+                                                  </span><span class="ec-lmtt-8">06_gross/plot_03_power</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/06_gross/plot_03_power.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/06_gross/plot_03_power.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<figure class="figure">
+<!-- l. 68 --><p class="noindent"><img alt="Figure 6.2" class="exfig" src="figures/06_gross/plot_03_power_1.png"/> <a id="x8-62016r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.2. </span></span><span class="content"><span class="ec-lmr-10">Share of 400 simulations in which a bias of the given size is detected
+by the global test (left) and correctly identified by the measurement test (right),
+for three meters of the steam network.</span> </span></figcaption><!-- tex4ht:label?: x8-62016r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/06_gross/plot_03_power.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_gross/plot_03_power.html" target="_blank" rel="noopener">Example <code>plot_03_power.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-6-4"><span class="titlemark">6.4   </span> <a id="x8-630006.4"></a>Non-Gaussian errors: robust estimation</h3>
+<!-- l. 72 --><p class="noindent">Tests treat gross errors as rare events to be found and removed. Robust
+estimation treats them as part of the error distribution and limits their
+influence instead [<a id="x8-63001"></a><a href="bibliography.html#cite.0@huber1964">43</a>]. The squared loss of least squares is replaced by a loss
+<!-- l. 72 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ρ</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>u</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> of the standardised
+adjustment <!-- l. 72 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>u</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mi>σ</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math>
+that grows more slowly, </p><table class="equation"><tr><td>
+<!-- l. 73 --><p class="indent">
+</p><!-- l. 73 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x8-63002r5"></mstyle><!-- endlabel --><munder class="msub"><mrow><mtext class="qopname">min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow></munder><munder class="msub"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>j</mi></mrow></munder><mi>ρ</mi><mspace class="negthinspace" width="-0.17em"></mspace> <mrow><mo fence="true" form="prefix"> (</mo><mrow><mfrac><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow>
+<mrow><msub><mrow><mi>σ</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></mfrac> </mrow><mo fence="true" form="postfix">)</mo></mrow> <mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>subject to</mtext></mstyle><mspace class="quad" width="1em"></mspace><mstyle mathvariant="bold"><mi>f</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>u</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(6.5)</td></tr></table>
+<!-- l. 76 --><p class="indent">   The Huber loss is quadratic for <!-- l. 76 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>u</mi><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-rel" stretchy="false">&lt;</mo> <mi>c</mi></mrow></math>
+and linear beyond; the Cauchy (Lorentzian) and the Tukey biweight losses flatten
+out and practically ignore large residuals; the latter are <span class="ec-lmri-10x-x-109">redescending</span>,
+their influence returns to zero [<a id="x8-63003"></a><a href="bibliography.html#cite.0@arora2001">44</a>, <a id="x8-63004"></a><a href="bibliography.html#cite.0@llanos2015">45</a>]. Robust problems are solved by
+iteratively reweighted least squares: reconcile, give every meter the weight
+<!-- l. 76 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msup><mrow><mi>ρ</mi></mrow><mrow><mi>′</mi></mrow></msup><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>u</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mi>u</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math>,
+which shrinks for large adjustments, and reconcile again. The final weights are
+themselves a diagnostic: a weight near zero marks a meter whose measurement
+was effectively ignored.
+</p>
+<!-- l. 78 --><pre class="lstinputlisting" id="listing-20"><span class="label"><a id="x8-63006r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x_true = steam_network()</span> 
+</span><span class="label"><a id="x8-63007r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= net.incidence()</span> 
+</span><span class="label"><a id="x8-63008r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (0.025 * x_true).clip(lower=0.5).to_numpy()</span> 
+</span><span class="label"><a id="x8-63009r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= x_true.to_numpy()</span> 
+</span><span class="label"><a id="x8-63010r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">configs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">12</span></span><span style="color:#008662"> <span class="ec-lmtt-9">meters"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S8</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S16</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">16</span></span><span style="color:#008662"> <span class="ec-lmtt-9">meters"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">()}</span> 
+</span><span class="label"><a id="x8-63011r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">mse</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
+</span><span class="label"><a id="x8-63012r38"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cfg, unmeasured</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">configs.items():</span> 
+</span><span class="label"><a id="x8-63013r39"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">mask = np.array([s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">not</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">unmeasured</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">net.stream_names])</span> 
+</span><span class="label"><a id="x8-63014r40"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rng = np.random.default_rng(17)</span> 
+</span><span class="label"><a id="x8-63015r41"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">err = {k: []</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">least</span></span><span style="color:#008662"> <span class="ec-lmtt-9">squares"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">huber</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cauchy</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">tukey</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]}</span></span> 
+<span class="label"><a id="x8-63016r42"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(300)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x8-63017r43"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">scale = np.where(rng.random(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&lt; 0.1, 10.0, 1.0)</span> 
+</span><span class="label"><a id="x8-63018r44"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">y_m = np.where(mask, x + rng.normal(0, sigma * scale), np.nan)</span> 
+</span><span class="label"><a id="x8-63019r45"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">err[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">least</span></span><span style="color:#008662"> <span class="ec-lmtt-9">squares"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">append</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">reconcile_linear</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y_m, sigma, mask).x_hat - x)</span> 
+</span><span class="label"><a id="x8-63020r46"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">est</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">huber</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cauchy</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">tukey</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x8-63021r47"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">err[est].append(reconcile_robust(B, y_m, sigma, mask, estimator=est).x_hat - x)</span> 
+</span><span class="label"><a id="x8-63022r48"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">mse[cfg] = {k: np.mean(np.square(v))</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">err.items()}</span> 
+</span><span class="label"><a id="x8-63023r49"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">cfg</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{k:</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">v</span></span><span style="color:#000000"> <span class="ec-lmtt-9">/ mse[cfg][</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">least</span></span><span style="color:#008662"> <span class="ec-lmtt-9">squares"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">mse[cfg].items()})</span></span>
+   </pre>
+<!-- l. 78 --><p class="noindent"><span class="ec-lmr-8">Example
+                                                  </span><span class="ec-lmtt-8">06_gross/plot_04_robust</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/06_gross/plot_04_robust.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/06_gross/plot_04_robust.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 80 --><p class="indent">   The example draws the errors of the steam network from a contaminated
+distribution: with probability 0.9 a normal error with the meter’s standard
+deviation, with probability 0.1 one ten times as large, the classic model of
+occasional outliers [<a id="x8-63026"></a><a href="bibliography.html#cite.0@tjoa1991">41</a>]. With the twelve meters of the previous examples the
+robust estimators reduce the mean squared error of the reconciled flows by only
+about ten percent. With all sixteen streams measured they halve it (fig. <a href="#x8-63027r3">6.3</a>).
+The difference is instructive: a robust estimator can only down-weight an outlier
+if the other meters can take over its role, so robustness, like detection, needs
+redundancy. The redescending Tukey loss is slightly worse than Huber and
+Cauchy here; its nonconvexity makes the result depend on the starting
+point, a known drawback that is managed by starting from a Huber
+solution.
+</p>
+<figure class="figure">
+<!-- l. 82 --><p class="noindent"><img alt="Figure 6.3" class="exfig" src="figures/06_gross/plot_04_robust_1.png"/> <a id="x8-63027r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.3. </span></span><span class="content"><span class="ec-lmr-10">Left: the loss functions of least squares and three robust estimators.
+Right: mean squared error of the reconciled steam flows under contaminated errors,
+relative to least squares, with twelve and with sixteen meters.</span> </span></figcaption><!-- tex4ht:label?: x8-63027r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/06_gross/plot_04_robust.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_gross/plot_04_robust.html" target="_blank" rel="noopener">Example <code>plot_04_robust.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-6-5"><span class="titlemark">6.5   </span> <a id="x8-640006.5"></a>Errors of the model</h3>
+<!-- l. 86 --><p class="noindent">The last failure is the most dangerous because it looks like the first. A model
+error is a constraint that the true values do not satisfy: a leak or an unmetered
+drain, a stream missing from the model, an approximate reaction stoichiometry, a
+wrong thermodynamic correlation (section <a href="05-nonlinear-reconciliation.html#x7-460005.3">5.3</a>). Writing the model as
+</p><table class="equation"><tr><td>
+<!-- l. 87 --><p class="indent">
+</p><!-- l. 87 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x8-64001r6"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>c</mi></mstyle> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle mathvariant="bold"><mi>δ</mi></mstyle>
+</mrow></math></td><td class="eq-no">(6.6)</td></tr></table>
+<!-- l. 90 --><p class="indent">   with a model error <!-- l. 90 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>δ</mi></mstyle></math>,
+three treatments are available.
+</p>
+<!-- l. 92 --><p class="noindent"><span class="paragraphHead"><a id="x8-65000"></a><span class="ec-lmbx-10x-x-109">Test for it.</span></span>
+   A leak in unit <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math> is a gross
+error with the signature <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>e</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>
+and competes with the biases in the GLR test. In the example the separator of the teaching
+plant loses 6<!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>
+through a relief valve that is not in the model, all seven flows are
+measured, and the exact model is used. The global test rejects in 151 of
+200 samples, and on average every meter is adjusted, the fresh feed by
+<!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>2.0</mn></mrow></math> and the
+product by <!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>2.3</mn></mrow></math>
+standard deviations. The GLR test ranks the separator leak first — tied exactly
+                                                                     
+
+                                                                     
+with a bias in the product meter F4:
+</p>
+<!-- l. 94 --><pre class="lstinputlisting" id="listing-21"><span class="label"><a id="x8-65002r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">g</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= glr_test(exact[0], A=B, leaks=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-65003r44"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">g</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 94 --><p class="noindent"><span class="ec-lmr-8">Example
+                                             </span><span class="ec-lmtt-8">06_gross/plot_05_model_error</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/06_gross/plot_05_model_error.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 94 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/06_gross/plot_05_model_error.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 96 --><p class="indent">   The tie is not a weakness of the test but a property of the plant. The product
+F4 leaves the separator and goes nowhere else, so “the product meter reads
+6<!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> too low”
+and “6<!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> leave
+the separator by another route” change the balances in exactly the same way: both
+make <!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>F</mi></mrow><mrow><mn>3</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>F</mi></mrow><mrow><mn>4</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>F</mi></mrow><mrow><mn>5</mn></mrow></msub></mrow></math>
+equal to <!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>6</mn></mrow></math>.
+The two-sided GLR statistic is the same for both explanations;
+the sign of the estimated magnitude tells the direction (here
+<!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>8.0</mn></mrow></math> for a
+bias of F4, a meter reading low). A leak in a unit is indistinguishable from a bias
+in any meter whose stream connects the unit only with the environment; only a
+second, independent product measurement or a physical inspection can
+decide.
+</p>
+<!-- l. 98 --><p class="noindent"><span class="paragraphHead"><a id="x8-66000"></a><span class="ec-lmbx-10x-x-109">Model it.</span></span>
+   If the leak is known to exist, it is a stream: adding an
+unmeasured column from the separator to the environment restores
+an exact model, and reconciliation estimates the leak, here at 5.9
+<!-- l. 98 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">±</mo></math>
+1.8<!-- l. 98 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> on
+average. The same device covers unmetered drains, flare losses and accumulation
+in tanks.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 100 --><p class="noindent"><span class="paragraphHead"><a id="x8-67000"></a><span class="ec-lmbx-10x-x-109">Give it an uncertainty.</span></span>
+   When a balance is known to be approximate without a known cause,
+the model error can be treated as a random variable with covariance
+<!-- l. 100 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mrow><mi>δ</mi></mrow></msub></math>, so
+that it competes with the measurement errors on equal terms: </p><table class="equation"><tr><td>
+<!-- l. 101 --><p class="indent">
+</p><!-- l. 101 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x8-67001r7"></mstyle><!-- endlabel --><munder class="msub"><mrow><mtext class="qopname">min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>δ</mi></mstyle></mrow></munder><mspace class="thickpace" width="0.28em"></mspace><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">+</mo><msup><mrow> <mstyle mathvariant="bold"><mi>δ</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><msub><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mrow>
+<mi>δ</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mstyle mathvariant="bold"><mi>δ</mi></mstyle><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>subject to</mtext></mstyle><mspace class="quad" width="1em"></mspace><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>c</mi></mstyle> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle mathvariant="bold"><mi>δ</mi></mstyle><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(6.7)</td></tr></table>
+<!-- l. 104 --><p class="indent">   The solution has the form (<a href="04-linear-reconciliation.html#x6-34002r3">4.3<!-- tex4ht:ref: eq:linear:solution  --></a>) with
+<!-- l. 104 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>V</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup> <mo class="MathClass-bin" stretchy="false">+</mo><msub><mrow> <mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mrow><mi>δ</mi></mrow></msub></mrow></math>: the
+reconciled values satisfy the balances only up to the estimated model
+error, and the residual covariance includes it, so the tests no longer blame
+the meters for it. Giving the separator balance a standard deviation of
+4<!-- l. 104 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>
+reduces the rejections of the global test from 151 to 17 of 200. The price
+is a weaker separator balance: what it can no longer check, it can no
+longer correct. In the material-flow-analysis community, where balances of
+whole economies are reconciled, such uncertain constraints are standard
+[<a id="x8-67002"></a><a href="bibliography.html#cite.0@cencic2016">7</a>].
+</p>
+<!-- l. 106 --><pre class="lstinputlisting" id="listing-22"><span class="label"><a id="x8-67004r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">B_leak</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.column_stack([B, [0, 0, -1, 0]])</span>            </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">unmeasured leak stream from S1 to the environment</span> 
+</span><span class="label"><a id="x8-67005r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">r_leak</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [reconcile_linear(B_leak, np.r_[y, np.nan], np.r_[sigma, 1.0], np.r_[np.ones(7,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">bool</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Y]</span> 
+</span><span class="label"><a id="x8-67006r50"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">leak</span></span><span style="color:#008662"> <span class="ec-lmtt-9">estimate: %.2f +- %.2f kg/h"</span></span><span style="color:#000000"> <span class="ec-lmtt-9">% (np.mean([r.x_hat[-1]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">r</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">r_leak]), r_leak[0].std_hat[-1]))</span> 
+</span><span class="label"><a id="x8-67007r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">r_soft</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [reconcile_linear(B, y, sigma, model_cov=[0.0, 0.0, 4.0, 0.0])</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Y]</span> 
+</span><span class="label"><a id="x8-67008r52"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">global</span></span><span style="color:#008662"> <span class="ec-lmtt-9">test with model uncertainty rejects in %d of 200 samples"</span> 
+</span><span class="label"><a id="x8-67009r53"></a></span><span style="color:#000000">      <span class="ec-lmtt-9">%</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">global_test</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">r</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">gross_error</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">r</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">r_soft))</span></span>
+   </pre>
+<!-- l. 106 --><p class="noindent"><span class="ec-lmr-8">Example
+                                             </span><span class="ec-lmtt-8">06_gross/plot_05_model_error</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/06_gross/plot_05_model_error.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/06_gross/plot_05_model_error.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 108 --><p class="indent">   The practical rule is to suspect the model whenever the adjustments are
+systematic: the same meters adjusted in the same direction sample after
+sample, as in fig. <a href="05-nonlinear-reconciliation.html#x7-46025r2">5.2</a>. Random gross errors come and go; model errors
+stay.
+</p>
+<div class="box summarybox">
+<!-- l. 110 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Gross errors, non-Gaussian errors and model errors</span>
+</p><!-- l. 111 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+1. </dt><dd class="enumerate-enumitem">Reconcile and compute the global test <!-- l. 112 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>γ</mi> <mo class="MathClass-rel" stretchy="false">=</mo><msup><mrow> <mstyle mathvariant="bold"><mi>r</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>V</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mstyle mathvariant="bold"><mi>r</mi></mstyle></mrow></math>
+   against <!-- l. 112 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>χ</mi></mrow><mrow><mi>ν</mi></mrow><mrow><mn>2</mn></mrow></msubsup></math>;
+   if it passes, stop.
+   </dd><dt class="enumerate-enumitem">
+2. </dt><dd class="enumerate-enumitem">Locate: measurement test <!-- l. 113 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>z</mi></mrow><mrow><mi>a</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>a</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><msqrt><mrow><msub><mrow><mi>W</mi></mrow><mrow><mi mathvariant="italic">jj</mi></mrow></msub></mrow></msqrt></mrow></math>
+   with a Šidák-corrected level; GLR to compare biases with leaks.
+   </dd><dt class="enumerate-enumitem">
+3. </dt><dd class="enumerate-enumitem">Identify by serial elimination; report equivalent sets as sets, and beware
+   of masking.
+   </dd><dt class="enumerate-enumitem">
+4. </dt><dd class="enumerate-enumitem">If outliers are frequent, reconcile robustly (Huber, Cauchy) by IRLS and
+   read the final weights; robustness needs redundancy.
+   </dd><dt class="enumerate-enumitem">
+5. </dt><dd class="enumerate-enumitem">If the adjustments are systematic, suspect the model: add the missing
+   stream, or give the uncertain balance a covariance <!-- l. 116 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mrow><mi>δ</mi></mrow></msub></math>.</dd></dl>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch6.html"></a> </p>
+<nav class='pager'><a class='prev' href='05-nonlinear-reconciliation.html'><small>Previous</small>Nonlinear reconciliation</a><a class='next' href='07-dynamic-reconciliation.html'><small>Next</small>Dynamic reconciliation</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x8-550006.1'>6.1 Smearing: what a biased meter does to its neighbours</a></li><li><a href='#x8-560006.2'>6.2 Statistical tests</a></li><li><a href='#x8-610006.3'>6.3 Identification and its limits</a></li><li><a href='#x8-630006.4'>6.4 Non-Gaussian errors: robust estimation</a></li><li><a href='#x8-640006.5'>6.5 Errors of the model</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

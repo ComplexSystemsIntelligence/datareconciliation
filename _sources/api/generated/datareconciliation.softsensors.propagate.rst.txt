@@ -1,0 +1,12 @@
+﻿datareconciliation.softsensors.propagate
+========================================
+
+.. currentmodule:: datareconciliation.softsensors
+
+.. autofunction:: propagate
+
+.. include:: datareconciliation.softsensors.propagate.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

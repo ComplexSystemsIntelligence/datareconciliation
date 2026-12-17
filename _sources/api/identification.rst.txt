@@ -1,0 +1,28 @@
+Parameter estimation
+====================
+
+.. currentmodule:: datareconciliation.identification
+
+.. automodule:: datareconciliation.identification
+   :no-members:
+
+Errors-in-variables estimation of model parameters from reconciled data.
+
+Classes
+-------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+
+   EIVResult
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   errors_in_variables
+   profile_objective

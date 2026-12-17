@@ -1,0 +1,66 @@
+
+
+.. _sphx_glr_auto_examples_15_beside:
+
+Reconciliation before and beside the soft sensor
+------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A soft sensor computes its prediction from measured inputs, and the errors of those inputs pass through the model into the prediction. For a smooth model y = f(x) the law of propagation of uncertainty gives, to first order, u(y)^2 = J Sigma J^T with the gradient J of the model and the covariance Sigma of the input errors. Reconciliation replaces the raw covariance by the much smaller posterior covariance of the reconciled values.">
+
+.. only:: html
+
+  .. image:: /auto_examples/15_beside/images/thumb/sphx_glr_plot_01_uncertainty_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/15_beside/plot_01_uncertainty`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How input uncertainty reaches the prediction</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The purity soft sensor of the teaching plant reads the recycle ratio F6 / F1. Between hours 80 and 140 the recycle meter F6 reads 8 kg/h too high. Three versions of the same model run through the event:">
+
+.. only:: html
+
+  .. image:: /auto_examples/15_beside/images/thumb/sphx_glr_plot_02_gross_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/15_beside/plot_02_gross`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A failing meter and three soft sensors</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/15_beside/plot_01_uncertainty
+   /auto_examples/15_beside/plot_02_gross
+

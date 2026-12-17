@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>9 Designing measurement networks · Data Reconciliation in Python</title>
+<meta name="description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/09-designing-measurement-networks.html" />
+<meta property="og:title" content="9 Designing measurement networks · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/09-designing-measurement-networks.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li class='current'><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 9</span><br/><a id="x11-790009"></a>Designing measurement networks</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Everything reconciliation can do is decided when the meters are placed: which
+variables are observable, which measurements are redundant, which gross errors
+can be detected and told apart, and how precise the results can be. Because all of
+these properties follow from the model and the error covariance alone, the
+meters can be chosen by computation before any of them is bought.
+This chapter states the criteria, solves the design problem exhaustively
+for the teaching plant and greedily for the steam network, and shows
+why a design must be checked in every operating regime the plant will
+see.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-37"><colgroup id="TBL-37-1g"><col id="TBL-37-1"/><col id="TBL-37-2"/></colgroup><tr id="TBL-37-1-"><td class="td01" id="TBL-37-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-37-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Which
+  variables
+  should
+  be
+  measured,
+  and
+  with
+  which
+  instruments?</span> </p></td>
+</tr><tr id="TBL-37-2-"><td class="td01" id="TBL-37-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Given</span> </p></td><td class="td10" id="TBL-37-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">The
+  model;
+  candidate
+  meters
+  with
+  their
+  uncertainty
+  and
+  cost;
+  key
+  variables</span> </p></td>
+</tr><tr id="TBL-37-3-"><td class="td01" id="TBL-37-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Assumptions</span> </p></td><td class="td10" id="TBL-37-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">The
+  model
+  and
+  the
+  meter
+  uncertainties
+  are
+  known;
+  costs
+  are
+  additive</span> </p></td>
+</tr><tr id="TBL-37-4-"><td class="td01" id="TBL-37-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-37-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Pareto-optimal
+  meter
+  sets;
+  the
+  precision,
+  redundancy
+  and
+  detectability
+  of
+  each</span> </p></td>
+</tr><tr id="TBL-37-5-"><td class="td01" id="TBL-37-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">In
+the
+package</span> </p></td><td class="td10" id="TBL-37-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">evaluate_sensor_set</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">enumerate_sensor_sets</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">pareto_front</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">greedy_placement</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">backward_elimination</span> </p></td>
+</tr><tr id="TBL-37-6-"><td class="td01" id="TBL-37-6-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-9-1"><span class="titlemark">9.1   </span> <a id="x11-800009.1"></a>What makes a good measurement network</h3>
+<!-- l. 14 --><p class="noindent">A measurement network is good when it serves the purpose of the data.
+Five criteria cover most purposes, and each has been met in an earlier
+chapter.
+   </p><dl class="description"><dt class="description">
+<span class="ec-lmbx-10x-x-109">Observability</span> </dt><dd class="description">
+<!-- l. 16 --><p class="noindent"> Every  key  variable  —  a  product  flow  for  accounting,  a  loss  for  the
+   environmental  report,  a  yield  for  optimisation  —  must  be  estimable
+   (section <a href="03-from-flowsheet-to-equations-process.html#x5-240003.4">3.4</a>).
+   </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Precision</span> </dt><dd class="description">
+<!-- l. 17 --><p class="noindent"> The key variables must be estimated precisely enough. Their covariance
+   follows from (<a href="04-linear-reconciliation.html#x6-34003r4">4.4<!-- tex4ht:ref: eq:linear:cov  --></a>) and (<a href="04-linear-reconciliation.html#x6-36003r6">4.6<!-- tex4ht:ref: eq:linear:unmeasured  --></a>) with the model and <!-- l. 17 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math>
+   alone.
+   </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Redundancy</span> </dt><dd class="description">
+<!-- l. 18 --><p class="noindent"> Only redundant measurements are corrected and tested; a nonredundant
+   meter can fail without anyone noticing (section <a href="06-when-the-assumptions-fail-gross.html#x8-610006.3">6.3</a>).
+   </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Detectability</span> </dt><dd class="description">
+<!-- l. 19 --><p class="noindent"> Gross errors of a given size should be detected with a given probability
+   and located; equivalent sets defeat location (section <a href="03-from-flowsheet-to-equations-process.html#x5-260003.6">3.6</a>).
+   </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Reliability</span> </dt><dd class="description">
+<!-- l. 20 --><p class="noindent"> Key variables should remain observable when one meter fails; this is
+   redundancy viewed from the other side [<a id="x11-80001"></a><a href="bibliography.html#cite.0@bagajewicz1997">59</a>].</p></dd></dl>
+<!-- l. 22 --><p class="noindent">Cost is the counterweight of all five. Bagajewicz formulated the classical design
+problem as the minimisation of the cost of the meters subject to precision
+constraints on the key variables [<a id="x11-80002"></a><a href="bibliography.html#cite.0@bagajewicz2010">5</a>, <a href="bibliography.html#cite.0@bagajewicz1997">59</a>]; Madron and Veverka developed
+the same ideas for balancing systems [<a id="x11-80003"></a><a href="bibliography.html#cite.0@veverka1997">4</a>]. With binary decision variables
+<!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>q</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">∈</mo><mo class="MathClass-open" stretchy="false">{</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">}</mo></mrow></math> (meter on
+stream <!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math>
+or not), </p><table class="equation"><tr><td>
+<!-- l. 23 --><p class="indent">
+</p><!-- l. 23 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x11-80004r1"></mstyle><!-- endlabel --><munder class="msub"><mrow><mtext class="qopname">min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mstyle mathvariant="bold"><mi>q</mi></mstyle><mo class="MathClass-rel" stretchy="false">∈</mo><msup><mrow><mo class="MathClass-open" stretchy="false">{</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">}</mo></mrow><mrow><mi>n</mi></mrow></msup></mrow></munder><mspace class="thickpace" width="0.28em"></mspace><munder class="msub"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>j</mi></mrow></munder><msub><mrow><mi>c</mi></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>q</mi></mrow><mrow><mi>j</mi></mrow></msub><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>subject to</mtext></mstyle><mspace class="quad" width="1em"></mspace><msub><mrow><mover accent="true"><mrow><mi>σ</mi></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>q</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">≤</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msubsup><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><mi>k</mi> <mo class="MathClass-rel" stretchy="false">∈</mo><mstyle mathvariant="script"><mi>K</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(9.1)</td></tr></table>
+<!-- l. 26 --><p class="indent">   where <!-- l. 26 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="script"><mi>K</mi></mstyle></math>
+is the set of key variables: a nonlinear integer program, since
+<!-- l. 26 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mover accent="true"><mrow><mi>σ</mi></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi>k</mi></mrow></msub></math> depends
+on <!-- l. 26 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>q</mi></mstyle></math>
+through the projection and the matrix inverse of chapter <a href="04-linear-reconciliation.html#x6-320004">4</a>. Variants add
+redundancy, detectability or reliability constraints, or choose among several
+instruments for each stream.
+</p><!-- l. 28 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-9-2"><span class="titlemark">9.2   </span> <a id="x11-810009.2"></a>Exhaustive search on the teaching plant</h3>
+<!-- l. 30 --><p class="noindent">The teaching plant has seven streams and therefore
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mn>2</mn></mrow><mrow><mn>7</mn></mrow></msup> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>128</mn></mrow></math> meter
+sets, few enough to evaluate them all. The key variables are the product F4 and
+the purge F7, the loss of the plant. A meter on a stream crossing the plant
+boundary costs one unit, a meter inside the recycle loop, which needs a larger
+and hotter installation, 1.5 units. Ninety of the 128 sets make both key variables
+observable.
+</p>
+<!-- l. 32 --><pre class="lstinputlisting" id="listing-29"><span class="label"><a id="x11-81002r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x = teaching_plant()</span> 
+</span><span class="label"><a id="x11-81003r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">names = net.incidence(), net.stream_names</span> 
+</span><span class="label"><a id="x11-81004r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([1.5, 2.5, 2.5, 1.2, 1.8, 1.6, 0.4])</span>          </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">meter on each stream</span> 
+</span><span class="label"><a id="x11-81005r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cost</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([1.0, 1.5, 1.5, 1.0, 1.5, 1.5, 1.0])</span>            </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">boundary 1, inside the loop 1.5</span> 
+</span><span class="label"><a id="x11-81006r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">key</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [names.index(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">names.index(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F7</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x11-81007r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sets</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= enumerate_sensor_sets(B, sigma, key=key, cost=cost)</span> 
+</span><span class="label"><a id="x11-81008r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">front</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pareto_front(sets, cost=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cost</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">quality=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">max_sd_key</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-81009r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">front</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">meters</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">names</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">i</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">front[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sensors</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]]</span></span> 
+<span class="label"><a id="x11-81010r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">front</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">equivalent</span></span><span style="color:#008662"> <span class="ec-lmtt-9">sets"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">equivalent_sets</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[names[i]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s], names))</span> 
+</span><span class="label"><a id="x11-81011r37"></a></span><span style="color:#000000">                           </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">front[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sensors</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]]</span></span> 
+<span class="label"><a id="x11-81012r38"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">observable</span></span><span style="color:#008662"> <span class="ec-lmtt-9">sets:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">sets</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-81013r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cols</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">meters</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cost</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">max_sd_key</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_redundant</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">equivalent</span></span><span style="color:#008662"> <span class="ec-lmtt-9">sets"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x11-81014r40"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">front</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">cols</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 32 --><p class="noindent"><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">09_design/plot_01_pareto</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/09_design/plot_01_pareto.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/09_design/plot_01_pareto.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<figure class="figure">
+<!-- l. 34 --><p class="noindent"><img alt="Figure 9.1" class="exfig" src="figures/09_design/plot_01_pareto_1.png"/> <a id="x11-81017r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.1. </span></span><span class="content"><span class="ec-lmr-10">All observable meter sets of the teaching plant: cost against the worst
+standard deviation of the product F4 and the purge F7 (grey), and the Pareto front
+(blue) of sets that no other set beats in both.</span> </span></figcaption><!-- tex4ht:label?: x11-81017r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/09_design/plot_01_pareto.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/09_design/plot_01_pareto.html" target="_blank" rel="noopener">Example <code>plot_01_pareto.py</code> in the gallery</a></p></figure>
+<!-- l. 36 --><p class="indent">   Figure <a href="#x11-81017r1">9.1</a> shows the result, and the Pareto front reads like
+a design narrative. The cheapest observable design measures
+the two key variables directly: cost 2, worst standard deviation
+1.2<!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>,
+the uncertainty of the product meter, and no redundancy at all — a
+failure of either meter goes unnoticed. Adding the fresh-feed meter for
+one more unit closes the overall balance F1 = F4 + F7: all three
+meters become redundant, the worst standard deviation drops to
+0.95<!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>,
+and gross errors become detectable, although not locatable, since the three
+meters form one equivalent set. Every further step costs more and gains less; the
+fully instrumented plant, at 4.5 times the cost of the cheapest design, improves
+the precision by only 27 percent, but it is the only design on the front without
+any equivalent set. Where to stop on the front is not a mathematical question
+but an engineering one, and the front is the information needed to answer
+it.
+</p>
+<h3 class="sectionHead" id="sec-9-3"><span class="titlemark">9.3   </span> <a id="x11-820009.3"></a>Greedy placement on the steam network</h3>
+<!-- l. 40 --><p class="noindent">Exhaustive search grows as <!-- l. 40 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mn>2</mn></mrow><mrow><mi>n</mi></mrow></msup></math>.
+The steam network already has 65 536 sets, and plant-wide networks have
+hundreds of streams. The integer program (<a href="#x11-80004r1">9.1<!-- tex4ht:ref: eq:design:problem  --></a>) can be solved by branch and
+bound or by genetic algorithms [<a id="x11-82001"></a><a href="bibliography.html#cite.0@bagajewicz2010">5</a>], but greedy heuristics are often good
+enough, and they come in two directions. <span class="ec-lmri-10x-x-109">Forward selection </span>starts from
+no meters and adds, one at a time, the meter that improves the design
+most per unit cost; while the key variables are not yet all observable
+it ranks candidates by the number of variables they make estimable.
+<span class="ec-lmri-10x-x-109">Backward elimination </span>starts from the fully instrumented network and
+removes, one at a time, the meter whose loss increases the uncertainty
+least.
+</p>
+<!-- l. 42 --><pre class="lstinputlisting" id="listing-30"><span class="label"><a id="x11-82003r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x = steam_network()</span> 
+</span><span class="label"><a id="x11-82004r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">names = net.incidence(), net.stream_names</span> 
+</span><span class="label"><a id="x11-82005r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (0.025 * x).clip(lower=0.5).to_numpy()</span> 
+</span><span class="label"><a id="x11-82006r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">steps</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= greedy_placement(B, sigma)</span> 
+</span><span class="label"><a id="x11-82007r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">back</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= backward_elimination(B, sigma)</span> 
+</span><span class="label"><a id="x11-82008r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fwd</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= steps.set_index(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_sensors</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean_sd_key</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">rename</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">forward</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-82009r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">bwd</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= back.set_index(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_sensors</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean_sd_key</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">rename</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">backward</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-82010r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cmp_</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= fwd.to_frame().join(bwd)</span> 
+</span><span class="label"><a id="x11-82011r34"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">cmp_</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">loc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[7:].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">T</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-82012r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">seven</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= back.set_index(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n_sensors</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">loc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[7,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sensors</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x11-82013r36"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">backward</span></span><span style="color:#008662"> <span class="ec-lmtt-9">design with 7 meters:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[names[i]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">seven])</span></span>
+                                                                     
+
+                                                                     
+   </pre>
+<!-- l. 42 --><p class="noindent"><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">09_design/plot_02_greedy</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/09_design/plot_02_greedy.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 42 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/09_design/plot_02_greedy.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<figure class="figure">
+<!-- l. 44 --><p class="noindent"><img alt="Figure 9.2" class="exfig" src="figures/09_design/plot_02_greedy_1.png"/> <a id="x11-82016r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.2. </span></span><span class="content"><span class="ec-lmr-10">Mean standard deviation of all sixteen steam flows for the designs of
+forward selection (orange) and backward elimination (blue), and for 300 random
+sets of each size (boxes). Seven meters are the minimum for observability.</span> </span></figcaption><!-- tex4ht:label?: x11-82016r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/09_design/plot_02_greedy.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/09_design/plot_02_greedy.html" target="_blank" rel="noopener">Example <code>plot_02_greedy.py</code> in the gallery</a></p></figure>
+<!-- l. 46 --><p class="indent">   The network has seven degrees of freedom, so seven meters are the
+minimum for observability. Figure <a href="#x11-82016r2">9.2</a> shows that the two greedy directions
+are not equally good. Forward selection reaches observability with
+a poor design: its first six meters were chosen only to make variables
+estimable, and with seven meters its mean standard deviation is
+1.95<!-- l. 46 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>t</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>, worse than the best
+of the random sets (1.31<!-- l. 46 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>t</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>).
+It catches up as meters are added, but stays slightly above the best random set
+at every size below the full sixteen. Backward elimination never leaves the region
+of good designs: at every size from 7 to 16 meters it is at least as good as the best
+of 300 random sets, and with seven meters it finds the same design as the best
+random one. The reason is structural. Precision is a smooth function of the meter
+set once the network is observable, and backward elimination stays in that
+region; observability is a threshold, and forward selection must cross it with a
+criterion that says nothing about precision. Neither direction guarantees
+optimality, and for networks of hundreds of streams the integer program
+with redundancy and reliability constraints is the rigorous route. The
+greedy sequences remain useful as starting points and as installation plans:
+they give the order in which to buy meters when the budget arrives in
+instalments.
+</p>
+<h3 class="sectionHead" id="sec-9-4"><span class="titlemark">9.4   </span> <a id="x11-830009.4"></a>Designing for several operating regimes</h3>
+<!-- l. 50 --><p class="noindent">The precision of a meter set depends on the operating point whenever the
+uncertainty of the meters depends on their reading, as it does for most
+instruments, and whenever the model is nonlinear and its linearisation changes
+with the state. A design that is optimal in one regime can be poor in another.
+Dörgő, Haragovics and Abonyi proposed to evaluate each candidate set with
+the model of every operating regime and to optimise a multi-objective or
+worst-case criterion [<a id="x11-83001"></a><a href="bibliography.html#cite.0@dorgo2019">60</a>].
+</p><!-- l. 52 --><p class="indent">   The teaching plant runs in two regimes: normal operation, with a recycle of
+80<!-- l. 52 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> and a
+purge of 8<!-- l. 52 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>,
+and a high-recycle regime used for off-specification feed, with a recycle of
+240<!-- l. 52 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> and a
+purge of 30<!-- l. 52 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>.
+                                                                     
+
+                                                                     
+All meters have a 2 percent uncertainty, and the purge itself cannot be metered:
+it must be computed from three meters on the other streams.
+</p>
+<!-- l. 54 --><pre class="lstinputlisting" id="listing-31"><span class="label"><a id="x11-83003r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x_normal = teaching_plant()</span> 
+</span><span class="label"><a id="x11-83004r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">names = net.incidence(), net.stream_names</span> 
+</span><span class="label"><a id="x11-83005r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">x_high</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.Series({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">100.0,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">340.0,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">340.0,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">70.0,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">270.0,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">240.0,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F7</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">30.0})</span> 
+</span><span class="label"><a id="x11-83006r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">assert</span></span><span style="color:#000000"> <span class="ec-lmtt-9">net.is_consistent(x_high.to_numpy())</span> 
+</span><span class="label"><a id="x11-83007r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sig</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">normal</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.02 * x_normal.to_numpy(),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">high</span></span><span style="color:#008662"> <span class="ec-lmtt-9">recycle"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.02 * x_high.to_numpy()}</span> 
+</span><span class="label"><a id="x11-83008r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">key</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [names.index(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F7</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x11-83009r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x11-83010r36"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">itertools.combinations(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(6)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3):</span>       </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">no meter on F7 itself</span> 
+</span><span class="label"><a id="x11-83011r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">sd = {r: evaluate_sensor_set(B, s, sg, key=key)[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">max_sd_key</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">r, sg</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sig.items()}</span> 
+</span><span class="label"><a id="x11-83012r38"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">meters</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">names</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">i</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s), **sd,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">worst</span></span><span style="color:#008662"> <span class="ec-lmtt-9">case"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">max</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">sd</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">values</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">})</span></span> 
+<span class="label"><a id="x11-83013r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">df</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(rows)</span> 
+</span><span class="label"><a id="x11-83014r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">df</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= df[np.isfinite(df[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">worst</span></span><span style="color:#008662"> <span class="ec-lmtt-9">case"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x11-83015r41"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">crit</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">normal</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">high</span></span><span style="color:#008662"> <span class="ec-lmtt-9">recycle"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">worst</span></span><span style="color:#008662"> <span class="ec-lmtt-9">case"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]:</span></span> 
+<span class="label"><a id="x11-83016r42"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">best = df.loc[df[crit].idxmin()]</span> 
+</span><span class="label"><a id="x11-83017r43"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">best</span></span><span style="color:#008662"> <span class="ec-lmtt-9">for {crit:12s}: {best[’meters’]:16s}  sd(F7) normal {best[’normal’]:.2f}, "</span> 
+</span><span class="label"><a id="x11-83018r44"></a></span><span style="color:#000000">          <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">high</span></span><span style="color:#008662"> <span class="ec-lmtt-9">recycle {best[’high recycle’]:.2f} kg/h"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 54 --><p class="noindent"><span class="ec-lmr-8">Example
+                                                </span><span class="ec-lmtt-8">09_design/plot_03_regimes</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/09_design/plot_03_regimes.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 54 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/09_design/plot_03_regimes.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 56 --><p class="indent">   In normal operation the best design computes the
+purge from the bottoms and the recycle, F7 = F5
+<!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> F6, with a standard
+deviation of 2.4<!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>.
+In the high-recycle regime the same design is three times worse,
+7.2<!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>,
+because the two large flows of the loop are subtracted and their 2-percent
+errors are large. Computing the purge from the plant boundary, F7 = F1
+<!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> F4, is slightly worse in
+normal operation (2.7<!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>)
+but stays good in the high-recycle regime
+(2.4<!-- l. 56 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>),
+and it is the worst-case optimum. The general lesson is that differences of large
+flows are poor estimates of small ones, and which flows are large depends on the
+regime.
+</p>
+<div class="box summarybox">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Designing measurement networks</span>
+</p><!-- l. 59 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+1. </dt><dd class="enumerate-enumitem">Fix the key variables, the candidate meters with their uncertainty and
+   cost, and the operating regimes.
+   </dd><dt class="enumerate-enumitem">
+2. </dt><dd class="enumerate-enumitem">Evaluate a candidate set by classification (observability, redundancy),
+   the covariance (<a href="04-linear-reconciliation.html#x6-34003r4">4.4<!-- tex4ht:ref: eq:linear:cov  --></a>) of the key variables, and the equivalent sets.
+   </dd><dt class="enumerate-enumitem">
+                                                                     
+
+                                                                     
+3. </dt><dd class="enumerate-enumitem">Small networks: enumerate and extract the Pareto front of cost against
+   precision.  Large  networks:  backward  elimination  (more  reliable  than
+   forward selection for precision objectives), or integer programming when
+   constraints on redundancy and reliability must be met exactly.
+   </dd><dt class="enumerate-enumitem">
+4. </dt><dd class="enumerate-enumitem">Evaluate every candidate in every regime and choose by the worst case
+   or by a multi-objective front.</dd></dl>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch9.html"></a> </p>
+<nav class='pager'><a class='prev' href='08-hierarchical-and-multi-scale-reconciliation.html'><small>Previous</small>Hierarchical and multi-scale reconciliation</a><a class='next' href='10-reconciliation-and-parameter-estimation.html'><small>Next</small>Reconciliation and parameter estimation</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x11-800009.1'>9.1 What makes a good measurement network</a></li><li><a href='#x11-810009.2'>9.2 Exhaustive search on the teaching plant</a></li><li><a href='#x11-820009.3'>9.3 Greedy placement on the steam network</a></li><li><a href='#x11-830009.4'>9.4 Designing for several operating regimes</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

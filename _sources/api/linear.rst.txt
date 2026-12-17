@@ -1,0 +1,34 @@
+Linear reconciliation
+=====================
+
+.. currentmodule:: datareconciliation.linear
+
+.. automodule:: datareconciliation.linear
+   :no-members:
+
+Weighted least squares with linear constraints, the projection method, bounds and model-error covariance.
+
+Classes
+-------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+
+   ReconciliationResult
+   ReconciliationError
+   Projection
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   project
+   reconcile_linear
+   reconcile
+   estimate_variances
+   check_covariance
+   check_consistency

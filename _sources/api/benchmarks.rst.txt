@@ -1,0 +1,37 @@
+Benchmarks
+==========
+
+.. currentmodule:: datareconciliation.benchmarks
+
+.. automodule:: datareconciliation.benchmarks
+   :no-members:
+
+The teaching plant, the steam network, the heat exchanger, the CSTR and the polymerisation reactor.
+
+Classes
+-------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+
+   CSTR
+   PolymerReactor
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   simulate_cstr
+   teaching_plant
+   recycle_plant
+   steam_network
+   utility_network
+   consistent_flows
+   make_measurements
+   simulate_blending
+   simulate_positioning
+   simulate_polymer

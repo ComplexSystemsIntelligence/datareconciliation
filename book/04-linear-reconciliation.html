@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>4 Linear reconciliation · Data Reconciliation in Python</title>
+<meta name="description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/04-linear-reconciliation.html" />
+<meta property="og:title" content="4 Linear reconciliation · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/04-linear-reconciliation.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li class='current'><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 4</span><br/><a id="x6-320004"></a>Linear reconciliation</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Linear constraints are the core of reconciliation: total mass balances are
+linear, and every nonlinear problem of the next chapter is solved as a sequence of
+linear ones. This chapter derives the estimator twice, first when every
+variable is measured and then when some are not, and reads its results: the
+reconciled values, their covariance, the gain in precision and its limits. It
+then shows that principal component analysis solves the same problem
+when the model is not known, and closes by placing reconciliation among
+optimisation problems, from the closed-form solution to bounded and nonlinear
+programs.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-18"><colgroup id="TBL-18-1g"><col id="TBL-18-1"/><col id="TBL-18-2"/></colgroup><tr id="TBL-18-1-"><td class="td01" id="TBL-18-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-18-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">What
+  are
+  the
+  most
+  probable
+  values
+  of
+  all
+  variables,
+  given
+  the
+  measurements
+  and
+  linear
+  constraints?</span> </p></td>
+</tr><tr id="TBL-18-2-"><td class="td01" id="TBL-18-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Given</span> </p></td><td class="td10" id="TBL-18-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Measurements</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>y</mi></mstyle></math>
+<span class="ec-lmr-10">with
+  covariance</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math><span class="ec-lmr-10">;
+  constraints</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>x</mi><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi><mstyle mathvariant="bold"><mi>u</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow></math></p></td>
+</tr><tr id="TBL-18-3-"><td class="td01" id="TBL-18-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Assumptions</span> </p></td><td class="td10" id="TBL-18-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Errors
+  with
+  zero
+  mean
+  and
+  known
+  covariance;
+  exact
+  constraints
+  (assumptions
+  A1,
+  A2,
+  A5
+  of
+  table </span><a href="02-measurements-errors-and-the-assumptions.html#x4-13001r1"><span class="ec-lmr-10">2.1</span></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-18-4-"><td class="td01" id="TBL-18-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-18-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Reconciled</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover></math><span class="ec-lmr-10">,
+  estimated</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow><mo accent="true">^</mo></mover></math><span class="ec-lmr-10">,
+  their
+  covariance,
+  the
+  class
+  of
+  every
+  variable</span> </p></td>
+</tr><tr id="TBL-18-5-"><td class="td01" id="TBL-18-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">In
+the
+package</span> </p></td><td class="td10" id="TBL-18-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">reconcile</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">reconcile_linear</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">project</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">classify</span> </p></td>
+</tr><tr id="TBL-18-6-"><td class="td01" id="TBL-18-6-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-4-1"><span class="titlemark">4.1   </span> <a id="x6-330004.1"></a>The problem</h3>
+<!-- l. 14 --><p class="noindent">Reconciliation chooses, among all values that satisfy the model, the ones closest
+to the measurements, with distance measured in units of the measurement
+uncertainty: </p><table class="equation"><tr><td>
+<!-- l. 15 --><p class="indent">
+</p><!-- l. 15 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x6-33001r1"></mstyle><!-- endlabel --><munder class="msub"><mrow><mtext class="qopname">min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow></munder><mspace class="thickpace" width="0.28em"></mspace><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>subject to</mtext></mstyle><mspace class="quad" width="1em"></mspace><mstyle mathvariant="bold"><mi>A</mi></mstyle>
+<mi>x</mi><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi><mstyle mathvariant="bold"><mi>u</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>c</mi></mstyle><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(4.1)</td></tr></table>
+<!-- l. 18 --><p class="indent">   The objective is the squared Mahalanobis distance between
+the measurements and the estimates; under Gaussian errors it is
+<!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>2</mn></mrow></math>
+times the log-likelihood up to a constant, so the solution is
+the maximum-likelihood estimate. The unmeasured variables
+<!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>u</mi></mstyle></math> do
+not appear in the objective: they are free to take whatever values the constraints
+require. The problem dates back to Kuehn and Davidson [<a id="x6-33002"></a><a href="bibliography.html#cite.0@kuehn1961">1</a>], who formulated it
+for the material balance of a refinery, and its solution with unmeasured variables
+to Mah, Stanley and Downing [<a id="x6-33003"></a><a href="bibliography.html#cite.0@mah1976">25</a>] and Crowe, Garcia Campos and Hrymak
+[<a id="x6-33004"></a><a href="bibliography.html#cite.0@crowe1983">26</a>].
+</p><!-- l. 20 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-4-2"><span class="titlemark">4.2   </span> <a id="x6-340004.2"></a>All variables measured</h3>
+<!-- l. 22 --><p class="noindent">When every variable is measured, the constraints are
+<!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow></math> and the
+problem is a quadratic objective with linear equality constraints. With Lagrange
+multipliers <!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>λ</mi></mstyle></math>,
+</p><table class="equation"><tr><td>
+<!-- l. 23 --><p class="indent">
+</p><!-- l. 23 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x6-34001r2"></mstyle><!-- endlabel --><mi>L</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>λ</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>2</mn><msup><mrow><mstyle mathvariant="bold"><mi>λ</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>c</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(4.2)</td></tr></table>
+<!-- l. 26 --><p class="indent">   and setting the derivative with respect to
+<!-- l. 26 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>x</mi></mstyle></math> to zero gives
+<!-- l. 26 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>λ</mi></mstyle></mrow></math>. Substituting into the
+constraints yields <!-- l. 26 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>λ</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow></math>,
+so </p><table class="equation"><tr><td>
+<!-- l. 27 --><p class="indent">
+</p><!-- l. 27 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x6-34002r3"></mstyle><!-- endlabel --><menclose notation="box"><mrow> <mspace class="thickpace" width="0.28em"></mspace><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>V</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>c</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mstyle mathvariant="bold"><mi>V</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-punc" stretchy="false">.</mo><mspace class="thickpace" width="0.28em"></mspace> </mrow></menclose>
+</mrow></math></td><td class="eq-no">(4.3)</td></tr></table>
+<!-- l. 30 --><p class="indent">   The vector <!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>r</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow></math>
+is the <span class="ec-lmri-10x-x-109">constraint residual </span>or imbalance of the measurements and
+<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>V</mi></mstyle></math> its
+covariance; the correction is the residual mapped back to the measurements by the
+gain <!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>K</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>V</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>.
+Three properties follow directly. </p>
+<ul class="itemize1">
+<li class="itemize">The reconciled values satisfy the constraints exactly: <!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>V</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mstyle mathvariant="bold"><mi>r</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow></math>.
+                                                                     
+
+                                                                     
+   </li>
+<li class="itemize">They are unbiased: <!-- l. 33 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝔼</mi><mo class="MathClass-open" stretchy="false">[</mo><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover><mo class="MathClass-close" stretchy="false">]</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow></math>,
+   because <!-- l. 33 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝔼</mi><mo class="MathClass-open" stretchy="false">[</mo><mstyle mathvariant="bold"><mi>r</mi></mstyle><mo class="MathClass-close" stretchy="false">]</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle></mrow></math>
+   when <!-- l. 33 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow></math>
+   and <!-- l. 33 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝔼</mi><mo class="MathClass-open" stretchy="false">[</mo><mstyle mathvariant="bold"><mi>𝜀</mi></mstyle><mo class="MathClass-close" stretchy="false">]</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle></mrow></math>.
+   </li>
+<li class="itemize">
+<!-- l. 34 --><p class="noindent">Their covariance is smaller than that of the measurements: </p><table class="equation"><tr><td>
+<!-- l. 35 --><p class="noindent">
+</p><!-- l. 35 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x6-34003r4"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> cov</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>V</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(4.4)</td></tr></table>
+<!-- l. 38 --><p class="noindent">and the subtracted term, which is the covariance
+   <!-- l. 38 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>W</mi></mstyle></math> of the
+   adjustments <!-- l. 38 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>a</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover></mrow></math>,
+   is positive semidefinite.</p></li></ul>
+<!-- l. 41 --><p class="noindent"><span class="paragraphHead"><a id="x6-35000"></a><span class="ec-lmbx-10x-x-109">Geometry.</span></span>
+   (The two figures are drawn by <span class="ec-lmtt-10x-x-109">04_linear/plot_01_geometry</span>
+( <a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/04_linear/plot_01_geometry.html" target="_blank" rel="noopener">gallery</a>,  <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/04_linear/plot_01_geometry.ipynb" target="_blank" rel="noopener">Colab</a>).) Figure <a href="#x6-35001r1">4.1</a> shows the simplest case: two
+meters on the same flow, so that the true values lie on the line
+<!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math>.
+The measurement (101.5, 97.0) is off the line. Reconciliation
+moves it onto the line along the shortest path in the metric of
+<!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>:
+the reconciled point is where the smallest uncertainty ellipse centred at
+the measurement touches the line. With equal uncertainties the path
+is perpendicular to the line. When the second meter is half as precise
+(<!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>2</mn><msub><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></math>), the ellipse is
+                                                                     
+
+                                                                     
+stretched along <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></math>
+and the path tilts: both meters are corrected to
+100.6<!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>,
+the precise one by 0.9 and the imprecise one by 3.6, four times as much, because
+its variance is four times as large. Every reconciliation in this book, however
+many variables it has, is this picture in more dimensions: an orthogonal
+projection onto the constraint surface in the metric defined by the inverse
+covariance.
+</p>
+<figure class="figure">
+<!-- l. 43 --><p class="noindent"><img alt="Figure 4.1" class="exfig" src="figures/04_linear/plot_01_geometry_1.png"/> <a id="x6-35001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.1.                                    </span></span><span class="content"><span class="ec-lmr-10">Two                                    meters
+of the same flow. The measurement (vermilion) is projected onto the model line</span>
+<!-- l. 43 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math>
+<span class="ec-lmr-10">along the shortest path in units of uncertainty; the reconciled point (blue) is where
+the uncertainty ellipse touches the line. Left: equal uncertainties; right: the second
+meter is half as precise and is corrected four times as much.</span> </span></figcaption><!-- tex4ht:label?: x6-35001r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/04_linear/plot_01_geometry.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_linear/plot_01_geometry.html" target="_blank" rel="noopener">Example <code>plot_01_geometry.py</code> in the gallery</a></p></figure>
+<!-- l. 45 --><p class="indent">   Figure <a href="#x6-35002r2">4.2</a> adds the statistical view. Two hundred measurement
+pairs scatter in an ellipse around the true value; after reconciliation
+all of them lie on the line, and their spread along it is
+0.91<!-- l. 45 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>, smaller than
+the 1.0 and 2.0<!-- l. 45 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>
+of the two meters. This is the weighted mean of section <a href="02-measurements-errors-and-the-assumptions.html#x4-180002.6">2.6</a>: for two
+measurements of one quantity, reconciliation and inverse-variance weighting
+coincide.
+</p>
+<figure class="figure">
+<!-- l. 47 --><p class="noindent"><img alt="Figure 4.2" class="exfig" src="figures/04_linear/plot_01_geometry_2.png"/> <a id="x6-35002r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.2.  </span></span><span class="content"><span class="ec-lmr-10">Two  hundred  measurement  pairs  (vermilion)  and  their  reconciled
+values (blue), with the projection paths of sixty of them. Reconciliation collapses
+the two-dimensional cloud onto the line and reduces the spread along it.</span> </span></figcaption><!-- tex4ht:label?: x6-35002r2  -->
+</figure>
+<h3 class="sectionHead" id="sec-4-3"><span class="titlemark">4.3   </span> <a id="x6-360004.3"></a>Unmeasured variables: the projection method</h3>
+<!-- l. 51 --><p class="noindent">With unmeasured variables the constraints
+<!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>x</mi><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi><mstyle mathvariant="bold"><mi>u</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow></math>
+contain unknowns that the objective does not penalise. The method of Crowe,
+Garcia Campos and Hrymak [<a id="x6-36001"></a><a href="bibliography.html#cite.0@crowe1983">26</a>] eliminates them before reconciling. Let
+<!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>P</mi></mstyle></math>
+be a matrix whose rows span the left null space of
+<!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi></mrow></math>, so that
+<!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle></mrow></math>. Multiplying the
+constraints by <!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>P</mi></mstyle></math>
+removes <!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>u</mi></mstyle></math>:
+</p><table class="equation"><tr><td>
+<!-- l. 52 --><p class="indent">
+</p><!-- l. 52 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x6-36002r5"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mi>P</mi></mstyle><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>x</mi><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>P</mi></mstyle><mstyle mathvariant="bold"><mi>c</mi></mstyle><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(4.5)</td></tr></table>
+<!-- l. 55 --><p class="indent">   These <span class="ec-lmri-10x-x-109">projected constraints </span>contain only measured variables,
+and problem (<a href="#x6-33001r1">4.1<!-- tex4ht:ref: eq:linear:problem  --></a>) reduces to the fully measured case with
+<!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle> <mo class="MathClass-punc" stretchy="false">:</mo><mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>P</mi></mstyle><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>x</mi></mrow></math> and
+<!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>c</mi></mstyle> <mo class="MathClass-punc" stretchy="false">:</mo><mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>P</mi></mstyle><mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow></math>;
+equations (<a href="#x6-34002r3">4.3<!-- tex4ht:ref: eq:linear:solution  --></a>) and (<a href="#x6-34003r4">4.4<!-- tex4ht:ref: eq:linear:cov  --></a>) apply unchanged. A convenient
+<!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>P</mi></mstyle></math> comes from the QR
+decomposition of <!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi></mrow></math>:
+if <!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi><mi mathvariant="normal">Π</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">[</mo><msub><mrow><mstyle mathvariant="bold"><mi>Q</mi></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mstyle mathvariant="bold"><mi>Q</mi></mstyle></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-close" stretchy="false">]</mo> <mrow><mo fence="true" form="prefix"> [</mo><mrow><mtable><mtr class="smallmatrix">
+<mtd><msub><mrow><mstyle mathvariant="bold"><mi>R</mi></mstyle></mrow><mrow><mn>1</mn></mrow></msub></mtd>
+</mtr><mtr class="smallmatrix">
+<mtd><mstyle mathvariant="bold"><mn>0</mn></mstyle></mtd>
+</mtr> </mtable></mrow><mo fence="true" form="postfix">]</mo></mrow></mrow></math> with a column
+permutation <!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">Π</mi></math>
+and <!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">rank</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><msub><mrow><mstyle mathvariant="bold"><mi>R</mi></mstyle></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> rank</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi></mrow></math>,
+                                                                     
+
+                                                                     
+then <!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><msubsup><mrow> <mstyle mathvariant="bold"><mi>Q</mi></mstyle></mrow><mrow><mn>2</mn></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup></mrow></math>.
+Once <!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover></math>
+is known, the unmeasured variables follow from the original constraints,
+</p><table class="equation"><tr><td>
+<!-- l. 56 --><p class="indent">
+</p><!-- l. 56 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x6-36003r6"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><msup><mrow><mi>u</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">+</mo></mrow></msup><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>c</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle>
+<mi>x</mi><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mtext class="qopname">cov</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow><mo accent="true">^</mo></mover><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><msup><mrow><mi>u</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">+</mo></mrow></msup><mstyle mathvariant="bold"><mi>A</mi></mstyle>
+<mi>x</mi><mspace class="thinspace" width="0.17em"></mspace><mover accent="true"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mo accent="true">^</mo></mover><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="bold"><mi>A</mi></mstyle><msup><mrow><mi>x</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><msup><mrow>
+<mi>u</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">+</mo></mrow></msup><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(4.6)</td></tr></table>
+<!-- l. 59 --><p class="indent">   where <!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><msup><mrow><mi>u</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">+</mo></mrow></msup></mrow></math>
+is the pseudo-inverse. The estimate is unique for the observable unmeasured
+variables; for the unobservable ones any value would do, and they are reported as
+unknown. Figure <a href="#x6-36005r3">4.3</a> summarises the procedure, and the classification of section <a href="03-from-flowsheet-to-equations-process.html#x5-250003.5">3.5</a>
+reappears in it: a measured variable is redundant exactly when its column of
+<!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>x</mi></mrow></math>
+is not zero, and an unmeasured variable is observable exactly
+when it has a zero component in every vector of the null space of
+<!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi></mrow></math>
+[<a id="x6-36004"></a><a href="bibliography.html#cite.0@crowe1989">23</a>].
+</p>
+<figure class="figure">
+<!-- l. 62 --><p class="noindent"><img alt="Figure 4.3" src="main_web15x.svg"/>
+<a id="x6-36005r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.3.  </span></span><span class="content"><span class="ec-lmr-10">Linear  reconciliation  with  unmeasured  variables.  The  projection
+eliminates the unmeasured variables and yields the classification as a by-product;
+the measured variables are reconciled against the projected constraints and the
+observable unmeasured variables computed from the result.</span>
+</span></figcaption><!-- tex4ht:label?: x6-36005r3  -->
+</figure>
+<!-- l. 79 --><p class="noindent"><span class="paragraphHead"><a id="x6-37000"></a><span class="ec-lmbx-10x-x-109">The teaching plant.</span></span>
+   Five meters, on F1, F2, F3, F4 and F6, measure the plant; the bottoms F5
+and the purge F7 are not measured. This is meter set (d) of fig. <a href="03-from-flowsheet-to-equations-process.html#x5-26001r4">3.4</a>:
+F5 and F7 are observable, F4 is nonredundant, the other four meters
+are redundant. The projection leaves two constraints in five measured
+flows:
+</p>
+<!-- l. 81 --><pre class="lstinputlisting" id="listing-6"><span class="label"><a id="x6-37002r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">P</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= project(net.incidence(), net.mask(meters))</span> 
+</span><span class="label"><a id="x6-37003r39"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pd</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">DataFrame</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">P</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">G</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">columns=meters).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 81 --><p class="noindent"><span class="ec-lmr-8">Example
+                                       </span><span class="ec-lmtt-8">04_linear/plot_02_partially_measured</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/04_linear/plot_02_partially_measured.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/04_linear/plot_02_partially_measured.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 83 --><p class="indent">   The QR decomposition returns an orthonormal basis of the space spanned by the mixer
+balance <!-- l. 83 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>F</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>F</mi></mrow><mrow><mn>6</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>F</mi></mrow><mrow><mn>2</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math> and the
+reactor balance <!-- l. 83 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>F</mi></mrow><mrow><mn>2</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>F</mi></mrow><mrow><mn>3</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math>;
+its first row is their sum, its second a combination as well. The basis is not
+unique, but the space is, and so is the reconciled result. The separator and
+splitter balances contain the unmeasured flows and drop out. The column of F4 is
+zero: the product meter is nonredundant. One set of measurements and its
+reconciliation:
+</p>
+<!-- l. 85 --><pre class="lstinputlisting" id="listing-7"><span class="label"><a id="x6-37007r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= reconcile(net, {s: y[s]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">meters}, sigma)</span> 
+</span><span class="label"><a id="x6-37008r52"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_frame</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">measured</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sigma</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reconciled</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sigma_hat</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">status</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x6-37009r53"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">balances</span></span><span style="color:#008662"> <span class="ec-lmtt-9">closed:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.allclose(net.incidence() @ res.x_hat, 0))</span></span>
+   </pre>
+<!-- l. 85 --><p class="noindent"><span class="ec-lmr-8">Example
+                                       </span><span class="ec-lmtt-8">04_linear/plot_02_partially_measured</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/04_linear/plot_02_partially_measured.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/04_linear/plot_02_partially_measured.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<div class="table">
+<!-- l. 87 --><p class="indent"> </p><figure class="float">
+<a id="x6-37012r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 4.1. </span></span><span class="content"><span class="ec-lmr-10">One reconciliation of the teaching plant with five meters (kg/h). The
+reconciled values close every balance; the redundant meters are corrected and gain
+precision, the nonredundant F4 is not touched, F5 and F7 are computed.</span> </span></figcaption><!-- tex4ht:label?: x6-37012r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-19"><colgroup id="TBL-19-1g"><col id="TBL-19-1"/><col id="TBL-19-2"/><col id="TBL-19-3"/><col id="TBL-19-4"/><col id="TBL-19-5"/><col id="TBL-19-6"/></colgroup><tr id="TBL-19-1-"><td class="td01" id="TBL-19-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Stream                </span></td><td class="td11" id="TBL-19-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">Measured  </span></td><td class="td11" id="TBL-19-1-3" style="text-align:right; white-space:nowrap;"> <!-- l. 91 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>σ</mi></math> </td><td class="td11" id="TBL-19-1-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">Reconciled  </span></td><td class="td11" id="TBL-19-1-5" style="text-align:right; white-space:nowrap;"> <!-- l. 91 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mover accent="true"><mrow><mi>σ</mi></mrow><mo accent="true">^</mo></mover></math> </td><td class="td10" id="TBL-19-1-6" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Class           </span></td>
+</tr><tr id="TBL-19-2-"><td class="td01" id="TBL-19-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">F1 fresh feed         </span></td><td class="td11" id="TBL-19-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">99.02  </span></td><td class="td11" id="TBL-19-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.5  </span></td><td class="td11" id="TBL-19-2-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">99.83  </span></td><td class="td11" id="TBL-19-2-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.27  </span></td><td class="td10" id="TBL-19-2-6" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">redundant     </span></td></tr><tr id="TBL-19-3-"><td class="td01" id="TBL-19-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">F2 reactor feed </span></td><td class="td11" id="TBL-19-3-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">179.56 </span></td><td class="td11" id="TBL-19-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2.5 </span></td><td class="td11" id="TBL-19-3-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">180.74 </span></td><td class="td11" id="TBL-19-3-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.38 </span></td><td class="td10" id="TBL-19-3-6" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">redundant</span></td>
+</tr><tr id="TBL-19-4-"><td class="td01" id="TBL-19-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">F3 reactor effluent  </span></td><td class="td11" id="TBL-19-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">184.16  </span></td><td class="td11" id="TBL-19-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2.5  </span></td><td class="td11" id="TBL-19-4-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">180.74  </span></td><td class="td11" id="TBL-19-4-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.38  </span></td><td class="td10" id="TBL-19-4-6" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">redundant     </span></td>
+</tr><tr id="TBL-19-5-"><td class="td01" id="TBL-19-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">F4 product           </span></td><td class="td11" id="TBL-19-5-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">92.79  </span></td><td class="td11" id="TBL-19-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.2  </span></td><td class="td11" id="TBL-19-5-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">92.79  </span></td><td class="td11" id="TBL-19-5-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.20  </span></td><td class="td10" id="TBL-19-5-6" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">nonredundant</span></td>
+</tr><tr id="TBL-19-6-"><td class="td01" id="TBL-19-6-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">F5 bottoms           </span></td><td class="td11" id="TBL-19-6-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">—  </span></td><td class="td11" id="TBL-19-6-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">—  </span></td><td class="td11" id="TBL-19-6-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">87.95  </span></td><td class="td11" id="TBL-19-6-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.83  </span></td><td class="td10" id="TBL-19-6-6" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">observable     </span></td>
+</tr><tr id="TBL-19-7-"><td class="td01" id="TBL-19-7-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">F6 recycle             </span></td><td class="td11" id="TBL-19-7-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">79.99  </span></td><td class="td11" id="TBL-19-7-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.6  </span></td><td class="td11" id="TBL-19-7-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">80.91  </span></td><td class="td11" id="TBL-19-7-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.32  </span></td><td class="td10" id="TBL-19-7-6" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">redundant     </span></td>
+</tr><tr id="TBL-19-8-"><td class="td01" id="TBL-19-8-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">F7 purge              </span></td><td class="td11" id="TBL-19-8-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">—  </span></td><td class="td11" id="TBL-19-8-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">—  </span></td><td class="td11" id="TBL-19-8-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">7.04  </span></td><td class="td11" id="TBL-19-8-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.75  </span></td><td class="td10" id="TBL-19-8-6" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">observable     </span></td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 104 --><p class="indent">   Table <a href="#x6-37012r1">4.1</a> and fig. <a href="#x6-37013r4">4.4</a> show the result. The two reactor meters disagreed by
+4.6<!-- l. 104 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>; the
+reconciled values agree, at 180.74, and the disagreement has been shared between
+them and passed on, through the mixer balance, to F1 and F6. The product meter
+F4 is unchanged, as a nonredundant measurement must be. The purge is estimated
+at 7.04<!-- l. 104 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>
+with a standard deviation of 1.75: it is computed as the small difference F1
+<!-- l. 104 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> F4 of
+two large flows, and inherits their uncertainty.
+</p>
+<figure class="figure">
+<!-- l. 106 --><p class="noindent"><img alt="Figure 4.4" class="exfig" src="figures/04_linear/plot_02_partially_measured_1.png"/> <a id="x6-37013r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.4.  </span></span><span class="content"><span class="ec-lmr-10">The  reconciled  and  estimated  flows  of  the  teaching  plant  (kg/h).
+Instrument bubbles mark the five measured streams; F5 and F7 are computed from
+the reconciled measurements.</span> </span></figcaption><!-- tex4ht:label?: x6-37013r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/04_linear/plot_02_partially_measured.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_linear/plot_02_partially_measured.html" target="_blank" rel="noopener">Example <code>plot_02_partially_measured.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-4-4"><span class="titlemark">4.4   </span> <a id="x6-380004.4"></a>How much precision is gained</h3>
+<!-- l. 110 --><p class="noindent">Equation (<a href="#x6-34003r4">4.4<!-- tex4ht:ref: eq:linear:cov  --></a>) predicts the precision of every reconciled value from the model
+and <!-- l. 110 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math>
+alone, before any data arrive, which is why it is the basis of sensor-network design in
+chapter <a href="09-designing-measurement-networks.html#x11-790009">9</a>. Figure <a href="#x6-38013r5">4.5</a> checks the prediction by reconciling five thousand independent
+measurement sets: the simulated standard deviations agree with the theoretical
+ones to within one percent, and the means agree with the true values to within
+0.02<!-- l. 110 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>,
+as unbiasedness requires.
+</p>
+<!-- l. 112 --><pre class="lstinputlisting" id="listing-8"><span class="label"><a id="x6-38002r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x_true = teaching_plant()</span> 
+</span><span class="label"><a id="x6-38003r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">meters</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x6-38004r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1.5,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2.5,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2.5,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1.2,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1.6}</span> 
+</span><span class="label"><a id="x6-38005r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= make_measurements(x_true, [sigma.get(s, 1.0)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">net.stream_names], n=5000, seed=11)</span> 
+</span><span class="label"><a id="x6-38006r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([reconcile(net, {s: row[s]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">meters}, sigma).x_hat</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_, row</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Y.iterrows()])</span> 
+</span><span class="label"><a id="x6-38007r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">theory</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= reconcile(net, {s: x_true[s]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">meters}, sigma).std_hat</span> 
+</span><span class="label"><a id="x6-38008r31"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, emp, th</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">zip</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">stream_names</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">X.std(axis=0), theory):</span> 
+</span><span class="label"><a id="x6-38009r32"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">simulated {emp:.3f}  theoretical {th:.3f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x6-38010r33"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">largest</span></span><span style="color:#008662"> <span class="ec-lmtt-9">bias of the estimates:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">abs</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">mean</span></span><span style="color:#000000"><span class="ec-lmtt-9">(0)</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- x_true.to_numpy()).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">max</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 112 --><p class="noindent"><span class="ec-lmr-8">Example
+                                              </span><span class="ec-lmtt-8">04_linear/plot_03_precision</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/04_linear/plot_03_precision.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 112 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/04_linear/plot_03_precision.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<figure class="figure">
+<!-- l. 114 --><p class="noindent"><img alt="Figure 4.5" class="exfig" src="figures/04_linear/plot_03_precision_1.png"/> <a id="x6-38013r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.5. </span></span><span class="content"><span class="ec-lmr-10">Standard deviations of the measured flows (grey), of the reconciled
+and  estimated  flows  predicted  by  equation (</span><a href="#x6-34003r4"><span class="ec-lmr-10">4.4</span><!-- tex4ht:ref: eq:linear:cov  --></a><span class="ec-lmr-10">)  (blue)  and  found  in  5000
+simulations  (vermilion).  The  redundant  meters  gain  15  to  45  percent;  the
+nonredundant F4 gains nothing.</span> </span></figcaption><!-- tex4ht:label?: x6-38013r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/04_linear/plot_03_precision.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_linear/plot_03_precision.html" target="_blank" rel="noopener">Example <code>plot_03_precision.py</code> in the gallery</a></p></figure>
+<!-- l. 116 --><p class="indent">   The gain is not uniform, and the pattern explains what redundancy buys.
+The two reactor meters have the largest variance and gain the most, 45
+percent, because each is checked by the other and by the mixer balance.
+The fresh-feed and recycle meters gain 15 and 18 percent. The product
+meter gains nothing. The unmeasured purge has a standard deviation of
+1.75<!-- l. 116 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>,
+a quarter of its value; a direct purge meter, even a poor one, would make the
+purge redundant with F1 and F4 and improve all three. The general rule is that
+reconciliation improves a variable in proportion to how much independent
+information the rest of the system carries about it.
+</p>
+<!-- l. 118 --><p class="noindent"><span class="paragraphHead"><a id="x6-39000"></a><span class="ec-lmbx-10x-x-109">Correlated errors and wrong weights.</span></span>
+   Equation (<a href="#x6-34002r3">4.3<!-- tex4ht:ref: eq:linear:solution  --></a>) holds for any positive definite
+<!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math>,
+including correlated errors. Correlation changes which meters move: in the balance
+<!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math> with a third meter
+<!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msub></math> that appears in
+no constraint, <!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><mn>4</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>2</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>0</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
+unit variances and a covariance of 0.5 between the errors of meters 1 and 3, the
+reconciled <!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo accent="true">^</mo></mover></mrow><mrow><mn>3</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mn>0.5</mn></mrow></math>.
+The third meter is structurally nonredundant, yet its value changes, because the
+adjustment of meter 1 tells something about its error. The solver checks that
+<!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math> is
+finite, symmetric and positive semidefinite and refuses it otherwise. If
+<!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math> is wrong,
+the estimate remains unbiased, since the constraints are still satisfied by the truth,
+but it is no longer the most precise, and the covariance (<a href="#x6-34003r4">4.4<!-- tex4ht:ref: eq:linear:cov  --></a>) computed with the
+wrong <!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math> is
+no longer the true covariance. The tests of chapter <a href="06-when-the-assumptions-fail-gross.html#x8-540006">6</a> rely on that covariance, so a
+wrong <!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math>
+shows up first as a wrong rate of alarms; the variance estimation of section <a href="02-measurements-errors-and-the-assumptions.html#x4-140002.5">2.5</a> is
+the remedy.
+</p><!-- l. 120 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-4-5"><span class="titlemark">4.5   </span> <a id="x6-400004.5"></a>The PCA view</h3>
+<!-- l. 122 --><p class="noindent">Principal component analysis (PCA) approaches the same problem from
+the data side. Suppose the model is unknown but many samples are
+available. The true flows of the teaching plant satisfy four balances, so
+they vary only in a three-dimensional subspace of the seven-dimensional
+space of flows; the measurement errors spread the samples in all seven
+directions. After scaling every variable by its error standard deviation,
+<!-- l. 122 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>z</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><msup><mrow> <mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></msup><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow></math>, the
+noise is isotropic with unit variance, and the covariance of the scaled data has
+three eigenvalues that contain the process variation and four that equal
+one, the noise level. The eigenvectors of the three large eigenvalues span
+the subspace in which the true values move; the four others span its
+orthogonal complement, which is the row space of the scaled constraint matrix
+<!-- l. 122 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></msup></mrow></math>.
+Projecting a scaled sample onto the leading subspace, </p><table class="equation"><tr><td>
+<!-- l. 123 --><p class="indent">
+</p><!-- l. 123 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x6-40001r7"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>z</mi></mstyle></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>W</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>z</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(4.7)</td></tr></table>
+<!-- l. 126 --><p class="indent">   is then exactly the reconciliation (<a href="#x6-34002r3">4.3<!-- tex4ht:ref: eq:linear:solution  --></a>) with the learned constraints: PCA
+with the right scaling <span class="ec-lmri-10x-x-109">is </span>reconciliation with a model estimated from data [<a id="x6-40002"></a><a href="bibliography.html#cite.0@narasimhan2008">20</a>,
+<a id="x6-40003"></a><a href="bibliography.html#cite.0@narasimhan2015">27</a>].
+</p>
+<!-- l. 128 --><pre class="lstinputlisting" id="listing-9"><span class="label"><a id="x6-40005r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Z</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (Y - Y.mean(0)) / sigma</span>                      </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">scale by the error standard deviations</span> 
+</span><span class="label"><a id="x6-40006r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">evals</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">evecs = np.linalg.eigh(np.cov(Z, rowvar=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x6-40007r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">evals</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">evecs = evals[::-1], evecs[:, ::-1]</span> 
+</span><span class="label"><a id="x6-40008r52"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">eigenvalues</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">evals.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x6-40009r53"></a></span><span style="color:#000000"><span class="ec-lmtt-9">W_res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= evecs[:, 3:]</span>                              </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">four smallest: the learned constraints (scaled space)</span> 
+</span><span class="label"><a id="x6-40010r54"></a></span><span style="color:#000000"><span class="ec-lmtt-9">A_learned</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (W_res / sigma[:,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">T</span></span><span style="color:#000000">            </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">back to the original variables: A_learned @ x = const</span> 
+</span><span class="label"><a id="x6-40011r55"></a></span><span style="color:#000000"><span class="ec-lmtt-9">angles</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.degrees(subspace_angles(A_learned.T, B.T))</span> 
+</span><span class="label"><a id="x6-40012r56"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">largest</span></span><span style="color:#008662"> <span class="ec-lmtt-9">angle between learned and true constraint spaces: %.2f degrees"</span></span><span style="color:#000000"> <span class="ec-lmtt-9">% angles.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">max</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 128 --><p class="noindent"><span class="ec-lmr-8">Example
+                                               </span><span class="ec-lmtt-8">04_linear/plot_04_pca_view</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/04_linear/plot_04_pca_view.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 128 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/04_linear/plot_04_pca_view.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 130 --><p class="indent">   Figure <a href="#x6-40015r6">4.6</a> confirms this on 1000 samples of the teaching plant with
+varying feed, recycle and purge fraction. The eigenvalues of the scaled
+covariance are 91.4, 32.1 and 8.6 for the three process directions and
+1.12, 1.04, 1.00 and 0.94 for the four noise directions. The constraint
+space learned from the four small eigenvectors differs from the row space
+of the true incidence matrix by at most 3.2 degrees, and the PCA
+reconstruction of the purge agrees with its reconciled value to within
+0.45<!-- l. 130 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>
+over 200 samples; the remaining difference is the estimation error of the learned
+subspace, which shrinks as the data grow.
+</p>
+<figure class="figure">
+<!-- l. 132 --><p class="noindent"><img alt="Figure 4.6" class="exfig" src="figures/04_linear/plot_04_pca_view_1.png"/> <a id="x6-40015r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.6. </span></span><span class="content"><span class="ec-lmr-10">Left: eigenvalues of the covariance of the scaled plant data; three
+process directions stand out above the unit noise level, four do not. Right: the purge
+F7 reconstructed by PCA against the value reconciled with the true balances, for
+200 samples.</span> </span></figcaption><!-- tex4ht:label?: x6-40015r6  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/04_linear/plot_04_pca_view.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_linear/plot_04_pca_view.html" target="_blank" rel="noopener">Example <code>plot_04_pca_view.py</code> in the gallery</a></p></figure>
+<!-- l. 134 --><p class="indent">   The correspondence has two practical consequences, developed in chapter <a href="11-learning-models-and-constraints-from.html#x13-9000011">11</a>.
+It gives a way to learn balances from data when the model is unknown or
+uncertain, and it shows what PCA needs to do this correctly: the error variances,
+because unscaled PCA treats a large true variation and a large measurement
+error alike. The iterative PCA of Narasimhan and Shah estimates the variances
+and the constraints together [<a id="x6-40016"></a><a href="bibliography.html#cite.0@narasimhan2008">20</a>].
+</p>
+<h3 class="sectionHead" id="sec-4-6"><span class="titlemark">4.6   </span> <a id="x6-410004.6"></a>Reconciliation as an optimisation problem</h3>
+<!-- l. 138 --><p class="noindent">The closed-form solution (<a href="#x6-34002r3">4.3<!-- tex4ht:ref: eq:linear:solution  --></a>) exists because the problem has a quadratic
+objective and only linear equality constraints. Real problems leave this class
+quickly, and the solver has to follow. Figure <a href="#x6-41001r7">4.7</a> orders the problem classes met in
+this book.
+</p>
+<figure class="figure">
+<!-- l. 141 --><p class="noindent"><img alt="Figure 4.7" src="main_web16x.svg"/>
+<a id="x6-41001r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.7. </span></span><span class="content"><span class="ec-lmr-10">The ladder of reconciliation problems and the Python tools that solve
+them. Each step adds a feature of real plants and costs the closed form of the step
+above.</span>
+</span></figcaption><!-- tex4ht:label?: x6-41001r7  -->
+</figure>
+<!-- l. 157 --><p class="indent">   The first step is already needed for linear balances. Nothing in (<a href="#x6-34002r3">4.3<!-- tex4ht:ref: eq:linear:solution  --></a>) prevents
+a negative flow, and a small flow computed as the difference of large ones is often
+estimated negative. The example runs the teaching plant with a purge of
+0.8<!-- l. 157 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>
+instead of 8; the purge is computed as F1
+<!-- l. 157 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> F4 with a standard
+deviation of 1.75<!-- l. 157 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>,
+and in 127 of 400 samples, about a third, its closed-form estimate is negative. Adding
+the bounds <!-- l. 157 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">≥</mo><mstyle mathvariant="bold"><mn>0</mn></mstyle></mrow></math>,
+<!-- l. 157 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>u</mi></mstyle> <mo class="MathClass-rel" stretchy="false">≥</mo><mstyle mathvariant="bold"><mn>0</mn></mstyle></mrow></math>
+turns the problem into a quadratic program with inequality constraints,
+which the package solves only when the closed-form solution violates a
+bound:
+</p>
+<!-- l. 159 --><pre class="lstinputlisting" id="listing-10"><span class="label"><a id="x6-41003r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x = teaching_plant()</span> 
+</span><span class="label"><a id="x6-41004r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= x.copy()</span> 
+</span><span class="label"><a id="x6-41005r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F7</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 0.8, 80.8, 99.2</span>           </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">low purge, still balanced</span> 
+</span><span class="label"><a id="x6-41006r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">assert</span></span><span style="color:#000000"> <span class="ec-lmtt-9">net.is_consistent(x.to_numpy())</span> 
+</span><span class="label"><a id="x6-41007r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">meters</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x6-41008r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1.5,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2.5,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2.5,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1.2,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1.6}</span> 
+</span><span class="label"><a id="x6-41009r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= make_measurements(x, [sigma.get(s, 1.0)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">net.stream_names], n=400, seed=3)</span> 
+</span><span class="label"><a id="x6-41010r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">free</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">bounded, active = [], [], 0</span> 
+</span><span class="label"><a id="x6-41011r36"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_, row</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Y.iterrows():</span> 
+</span><span class="label"><a id="x6-41012r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">y = {s: row[s]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">meters}</span> 
+</span><span class="label"><a id="x6-41013r38"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">free.append(reconcile(net, y, sigma).x_hat)</span> 
+</span><span class="label"><a id="x6-41014r39"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">r = reconcile(net, y, sigma, bounds=(0.0, np.inf))</span> 
+</span><span class="label"><a id="x6-41015r40"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">bounded.append(r.x_hat)</span> 
+</span><span class="label"><a id="x6-41016r41"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">active +=</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F7</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">r.info[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">active</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x6-41017r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">free</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">bounded = np.array(free), np.array(bounded)</span> 
+</span><span class="label"><a id="x6-41018r43"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">negative</span></span><span style="color:#008662"> <span class="ec-lmtt-9">purge estimates without bounds: %d of %d"</span></span><span style="color:#000000"> <span class="ec-lmtt-9">% ((free[:, 6] &lt; 0).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">free</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x6-41019r44"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bound</span></span><span style="color:#008662"> <span class="ec-lmtt-9">active on F7: %d; smallest bounded estimate %.3f"</span></span><span style="color:#000000"> <span class="ec-lmtt-9">% (active, bounded[:, 6].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">min</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 159 --><p class="noindent"><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">04_linear/plot_05_bounds</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/04_linear/plot_05_bounds.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 159 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/04_linear/plot_05_bounds.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<figure class="figure">
+<!-- l. 161 --><p class="noindent"><img alt="Figure 4.8" class="exfig" src="figures/04_linear/plot_05_bounds_1.png"/> <a id="x6-41022r8"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.8.     </span></span><span class="content"><span class="ec-lmr-10">Estimates     of     a     small     purge     flow     (true     value
+0.8</span><!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math><span class="ec-lmr-10">,
+dashed) in 400 samples. The closed-form estimate (grey) is negative in about a
+third of the samples; with non-negativity bounds (blue) these samples are put on
+the bound.</span> </span></figcaption><!-- tex4ht:label?: x6-41022r8  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/04_linear/plot_05_bounds.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_linear/plot_05_bounds.html" target="_blank" rel="noopener">Example <code>plot_05_bounds.py</code> in the gallery</a></p></figure>
+<!-- l. 163 --><p class="indent">   Bounds make the estimates physically meaningful, but they have a price that
+fig. <a href="#x6-41022r8">4.8</a> makes visible: the bounded estimator piles the negative estimates up at
+zero and is therefore biased upwards for flows near their bound, and its
+covariance is no longer given by (<a href="#x6-34003r4">4.4<!-- tex4ht:ref: eq:linear:cov  --></a>). A bound that is active often is a sign that
+the variable is poorly determined, and the better remedy is a meter. The general
+tools for the higher steps of the ladder are the sequential quadratic programming
+(SQP) and the interior-point methods; SciPy provides both for problems of
+moderate size [<a id="x6-41023"></a><a href="bibliography.html#cite.0@virtanen2020">28</a>], and IPOPT [<a id="x6-41024"></a><a href="bibliography.html#cite.0@wachter2006">29</a>], accessible through Pyomo [<a id="x6-41025"></a><a href="bibliography.html#cite.0@hart2011">30</a>] or CasADi
+[<a id="x6-41026"></a><a href="bibliography.html#cite.0@andersson2019">31</a>], solves large sparse problems with exact derivatives. Chapter <a href="05-nonlinear-reconciliation.html#x7-420005">5</a> uses
+them.
+</p>
+<div class="box summarybox">
+<!-- l. 165 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Linear reconciliation</span>
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+1. </dt><dd class="enumerate-enumitem">Write the constraints as <!-- l. 167 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>x</mi><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi><mstyle mathvariant="bold"><mi>u</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow></math>
+   and choose <!-- l. 167 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math>.
+   </dd><dt class="enumerate-enumitem">
+2. </dt><dd class="enumerate-enumitem">Project: <!-- l. 168 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><msubsup><mrow> <mstyle mathvariant="bold"><mi>Q</mi></mstyle></mrow><mrow><mn>2</mn></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msubsup></mrow></math>
+   from the QR decomposition of <!-- l. 168 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi></mrow></math>;
+   classify the variables from <!-- l. 168 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>x</mi></mrow></math>
+   and the null space of <!-- l. 168 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi></mrow></math>.
+   </dd><dt class="enumerate-enumitem">
+3. </dt><dd class="enumerate-enumitem">Reconcile: <!-- l. 169 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>V</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>c</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+   with <!-- l. 169 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>P</mi></mstyle><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>x</mi></mrow></math>,
+   <!-- l. 169 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>c</mi></mstyle> <mo class="MathClass-punc" stretchy="false">:</mo><mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>P</mi></mstyle><mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow></math>,
+   <!-- l. 169 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>V</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup></mrow></math>.
+   </dd><dt class="enumerate-enumitem">
+4. </dt><dd class="enumerate-enumitem">Estimate the observable unmeasured variables: <!-- l. 170 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><msup><mrow><mi>u</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">+</mo></mrow></msup><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>c</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>x</mi><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>.
+   </dd><dt class="enumerate-enumitem">
+5. </dt><dd class="enumerate-enumitem">Report <!-- l. 171 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>V</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow></math>
+   and the residuals for the tests of chapter <a href="06-when-the-assumptions-fail-gross.html#x8-540006">6</a>.
+   </dd><dt class="enumerate-enumitem">
+6. </dt><dd class="enumerate-enumitem">If a bound is violated, solve the bounded quadratic program instead.</dd></dl>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch4.html"></a> </p>
+<nav class='pager'><a class='prev' href='03-from-flowsheet-to-equations-process.html'><small>Previous</small>From flowsheet to equations: process models as graphs</a><a class='next' href='05-nonlinear-reconciliation.html'><small>Next</small>Nonlinear reconciliation</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x6-330004.1'>4.1 The problem</a></li><li><a href='#x6-340004.2'>4.2 All variables measured</a></li><li><a href='#x6-360004.3'>4.3 Unmeasured variables: the projection method</a></li><li><a href='#x6-380004.4'>4.4 How much precision is gained</a></li><li><a href='#x6-400004.5'>4.5 The PCA view</a></li><li><a href='#x6-410004.6'>4.6 Reconciliation as an optimisation problem</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

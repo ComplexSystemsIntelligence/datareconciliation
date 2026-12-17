@@ -1,0 +1,32 @@
+Monitoring
+==========
+
+.. currentmodule:: datareconciliation.monitor
+
+.. automodule:: datareconciliation.monitor
+   :no-members:
+
+Balance monitors, CUSUM, EWMA, Page-Hinkley and signal quality checks.
+
+Classes
+-------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+
+   PCAMonitor
+   PageHinkley
+   BalanceMonitor
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   ewma
+   cusum
+   population_stability_index
+   signal_quality

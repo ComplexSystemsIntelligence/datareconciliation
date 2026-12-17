@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2 Measurements, errors and the assumptions behind reconciliation · Data Reconciliation in Python</title>
+<meta name="description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/02-measurements-errors-and-the-assumptions.html" />
+<meta property="og:title" content="2 Measurements, errors and the assumptions behind reconciliation · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/02-measurements-errors-and-the-assumptions.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li class='current'><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 2</span><br/><a id="x4-90002"></a>Measurements, errors and the assumptions behind reconciliation</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Reconciliation corrects measurements, so it needs a model of how
+measurements go wrong. This chapter separates the components of a
+measurement error by their cause, states the statistical model that reconciliation
+assumes, lists every assumption of that model together with the chapter that
+deals with its failure, and shows how the error variances, the weights of the whole
+method, are obtained from instrument data and from the plant data
+themselves.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-7"><colgroup id="TBL-7-1g"><col id="TBL-7-1"/><col id="TBL-7-2"/></colgroup><tr id="TBL-7-1-"><td class="td01" id="TBL-7-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-7-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">What
+  does
+  a
+  measured
+  value
+  tell
+  us
+  about
+  the
+  true
+  value,
+  and
+  how
+  much
+  should
+  it
+  be
+  trusted?</span> </p></td>
+</tr><tr id="TBL-7-2-"><td class="td01" id="TBL-7-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Given</span> </p></td><td class="td10" id="TBL-7-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Instrument
+  specifications,
+  calibration
+  records,
+  historical
+  data
+  of
+  the
+  plant</span> </p></td>
+</tr><tr id="TBL-7-3-"><td class="td01" id="TBL-7-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Assumptions</span> </p></td><td class="td10" id="TBL-7-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">—</span> </p></td>
+</tr><tr id="TBL-7-4-"><td class="td01" id="TBL-7-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-7-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">An
+  error
+  model</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle mathvariant="bold"><mi>𝜀</mi></mstyle></mrow></math>
+<span class="ec-lmr-10">with
+  a
+  covariance
+  matrix</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math><span class="ec-lmr-10">;
+  a
+  list
+  of
+  the
+  assumptions
+  that
+  the
+  later
+  chapters
+  rely
+  on</span> </p></td>
+</tr><tr id="TBL-7-5-"><td class="td01" id="TBL-7-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">In
+the
+package</span> </p></td><td class="td10" id="TBL-7-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">estimate_variances</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">benchmarks.make_measurements</span> </p></td>
+</tr><tr id="TBL-7-6-"><td class="td01" id="TBL-7-6-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-2-1"><span class="titlemark">2.1   </span> <a id="x4-100002.1"></a>What a measurement says</h3>
+<!-- l. 14 --><p class="noindent">A flow meter on the fresh feed of a plant shows
+103.4<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>.
+The number is the result of a chain: a primary element (an orifice plate, a vortex
+shedder, a Coriolis tube) responds to the flow, a transmitter converts the
+response into a signal, the control system converts the signal into engineering
+units, and the historian stores the result with some resolution and some delay.
+Each link adds an error. The value that the meter is meant to show, the true flow
+<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>x</mi></math>,
+is never known; what is known is the measured value
+<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>y</mi></math> and some knowledge
+about the error <!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>𝜀</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>y</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>x</mi></mrow></math>.
+</p><!-- l. 16 --><p class="indent">   The Guide to the Expression of Uncertainty in Measurement
+(GUM) gives the vocabulary used throughout this book [<a id="x4-10001"></a><a href="bibliography.html#cite.0@gum2008">16</a>]. The
+<span class="ec-lmri-10x-x-109">standard uncertainty </span>of a measurement is the standard deviation
+<!-- l. 16 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>σ</mi></math> of the probability
+distribution that describes what we know about its error. An <span class="ec-lmri-10x-x-109">expanded uncertainty</span>
+<!-- l. 16 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi mathvariant="italic">kσ</mi></mrow></math> with a coverage
+factor <!-- l. 16 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>,
+usually 2, defines an interval that contains the true value with high probability
+(about 95 percent for a normal distribution). Instrument data sheets state
+accuracy in many ways: as a percentage of the reading, as a percentage of the
+span, as a maximum permissible error. These have to be converted into standard
+uncertainties before they can be used as weights; a maximum permissible error
+<!-- l. 16 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">±</mo><mi>e</mi></mrow></math> with no
+further information, for example, is read as a uniform distribution, whose standard
+deviation is <!-- l. 16 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>e</mi><mo class="MathClass-bin" stretchy="false">∕</mo><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow></math>
+[<a href="bibliography.html#cite.0@gum2008">16</a>]. The German guideline VDI 2048, which prescribes data reconciliation
+for acceptance tests of power plants, works with the same quantities
+[<a id="x4-10002"></a><a href="bibliography.html#cite.0@vdi2048">6</a>].
+</p><!-- l. 18 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-2-2"><span class="titlemark">2.2   </span> <a id="x4-110002.2"></a>The components of an error</h3>
+<!-- l. 20 --><p class="noindent">Errors differ in their cause, and the cause decides the remedy. Figure <a href="#x4-11001r1">2.1</a> shows
+                                                                     
+
+                                                                     
+the classification used in this book.
+</p>
+<figure class="figure">
+<!-- l. 23 --><p class="noindent"><img alt="Figure 2.1" src="main_web2x.svg"/>
+<a id="x4-11001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.1. </span></span><span class="content"><span class="ec-lmr-10">The components of a measurement error, their typical causes and the
+part of the book that deals with them. Reconciliation by weighted least squares is
+designed for the random component; the other two must be detected or modelled.</span>
+</span></figcaption><!-- tex4ht:label?: x4-11001r1  -->
+</figure>
+<!-- l. 39 --><p class="indent"> <span class="ec-lmri-10x-x-109">Random errors </span>come from the noise of the sensor and the electronics, from
+turbulence at the primary element, from quantisation. They change from sample
+to sample, average out over time, and are well described by a zero-mean
+distribution with a standard deviation that the instrument specification and the
+plant data can supply.
+</p><!-- l. 41 --><p class="indent"> <span class="ec-lmri-10x-x-109">Systematic errors </span>persist. A wrongly calibrated transmitter reads too high
+by the same amount day after day; an orifice plate whose edge wears
+reads increasingly wrong; a thermocouple in a poorly insulated well reads
+systematically low. Averaging does not remove a systematic error, because every
+sample has it. A constant offset is called a <span class="ec-lmri-10x-x-109">bias</span>, a slowly growing one a
+<span class="ec-lmri-10x-x-109">drift</span>.
+</p><!-- l. 43 --><p class="indent"> <span class="ec-lmri-10x-x-109">Gross errors </span>are large deviations caused by something going wrong: a failed
+sensor, a signal frozen at its last value, a transmitter at the end of its range, a
+spike from an electrical disturbance, a wrong unit or a wrong range in the
+configuration. A biased meter is often also called a gross error when the bias is
+large compared with the random error; the distinction is one of size, and the tests
+of chapter <a href="06-when-the-assumptions-fail-gross.html#x8-540006">6</a> treat both.
+</p><!-- l. 45 --><p class="indent">   The figures of this section are drawn by <span class="ec-lmtt-10x-x-109">02_errors/plot_01_error_types</span>
+( <a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/02_errors/plot_01_error_types.html" target="_blank" rel="noopener">gallery</a>,  <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/02_errors/plot_01_error_types.ipynb" target="_blank" rel="noopener">Colab</a>). Figure <a href="#x4-11002r2">2.2</a> builds a signal from these components.
+The fresh-feed flow of the teaching plant steps from 100 to
+108<!-- l. 45 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>
+at 20 hours; the meter adds noise with a standard deviation of
+1.5<!-- l. 45 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>, a constant
+bias of 3<!-- l. 45 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>, a
+drift of 0.25<!-- l. 45 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>
+per hour after 30 hours, three spikes and a frozen period of four hours. The point
+of the figure is that the components are not equally visible. The spikes are
+obvious; the frozen period is visible to an eye that knows to look for a flat line;
+the bias and the drift are invisible in the signal itself, because there is nothing to
+compare it with. Only a second source of information — another meter, a
+balance, a laboratory analysis — can reveal them. This is the role of the model in
+reconciliation.
+</p>
+<figure class="figure">
+<!-- l. 47 --><p class="noindent"><img alt="Figure 2.2" class="exfig" src="figures/02_errors/plot_01_error_types_1.png"/> <a id="x4-11002r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.2. </span></span><span class="content"><span class="ec-lmr-10">A simulated flow measurement built from its components: random
+error, a constant bias, a drift after 30 hours, and gross errors (spikes and a frozen
+signal, shaded). The bias and the drift cannot be seen in the signal alone.</span> </span></figcaption><!-- tex4ht:label?: x4-11002r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/02_errors/plot_01_error_types.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_errors/plot_01_error_types.html" target="_blank" rel="noopener">Example <code>plot_01_error_types.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="sec-2-3"><span class="titlemark">2.3   </span> <a id="x4-120002.3"></a>The statistical model of reconciliation</h3>
+<!-- l. 51 --><p class="noindent">Reconciliation describes a set of <!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi></math>
+simultaneous measurements by the additive model </p><table class="equation"><tr><td>
+<!-- l. 52 --><p class="indent">
+</p><!-- l. 52 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x4-12001r1"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle mathvariant="bold"><mi>𝜀</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mi>𝔼</mi><mo class="MathClass-open" stretchy="false">[</mo><mstyle mathvariant="bold"><mi>𝜀</mi></mstyle><mo class="MathClass-close" stretchy="false">]</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mtext class="qopname">cov</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>𝜀</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(2.1)</td></tr></table>
+<!-- l. 55 --><p class="indent">   where <!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>x</mi></mstyle></math>
+holds the true values of the measured variables and
+<!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math> is the
+<!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi> <mo class="MathClass-bin" stretchy="false">×</mo><mi>p</mi></mrow></math> covariance
+matrix of the random errors. In most plants the errors of different instruments are
+independent, so <!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> diag</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo class="MathClass-punc" stretchy="false">,</mo><mtext class="qopname">…</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-punc" stretchy="false">,</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+is diagonal; correlation appears when several values are computed
+from a shared signal (a temperature used in the compensation of
+two flow meters, a common analyser that measures several streams
+through a sample switching system) and must then be included in
+<!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math>.
+</p><!-- l. 57 --><p class="indent">   The model needs a second ingredient, the laws that the
+true values obey. Denoting the unmeasured variables by
+<!-- l. 57 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>u</mi></mstyle></math>, the
+model of the system is a set of constraints </p><table class="equation"><tr><td>
+<!-- l. 58 --><p class="indent">
+</p><!-- l. 58 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x4-12002r2"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mi>f</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>u</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(2.2)</td></tr></table>
+<!-- l. 61 --><p class="indent">   linear balances <!-- l. 61 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>x</mi><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi><mstyle mathvariant="bold"><mi>u</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow></math>
+in the simplest case. Chapter <a href="03-from-flowsheet-to-equations-process.html#x5-190003">3</a> shows how they are written down. Given
+the measurements, reconciliation looks for the values that satisfy the
+constraints and are as close to the measurements as their uncertainty
+allows. When the errors are Gaussian, the most probable such values solve
+</p><table class="equation"><tr><td>
+<!-- l. 62 --><p class="indent">
+</p><!-- l. 62 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x4-12003r3"></mstyle><!-- endlabel --><munder class="msub"><mrow><mtext class="qopname">min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>u</mi></mstyle></mrow></munder><mspace class="thickpace" width="0.28em"></mspace><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>subject to</mtext></mstyle><mspace class="quad" width="1em"></mspace><mstyle mathvariant="bold"><mi>f</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>u</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(2.3)</td></tr></table>
+<!-- l. 65 --><p class="indent">   which is the weighted least-squares problem behind most of this book. The
+weights <!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>
+make a precise meter expensive to adjust and an imprecise one cheap.
+</p><!-- l. 67 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-2-4"><span class="titlemark">2.4   </span> <a id="x4-130002.4"></a>The assumptions and what happens when they fail</h3>
+<!-- l. 69 --><p class="noindent">Problem (<a href="#x4-12003r3">2.3<!-- tex4ht:ref: eq:errors:wls  --></a>) gives the maximum-likelihood estimate, with all the optimality
+that this implies, only under a set of assumptions. Every one of them can fail in a
+real plant, and each failure has a remedy. Table <a href="#x4-13001r1">2.1</a> lists them; it is also a map of
+                                                                     
+
+                                                                     
+the rest of the book.
+</p>
+<div class="table">
+<!-- l. 71 --><p class="indent"> </p><figure class="float">
+<a id="x4-13001r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 2.1. </span></span><span class="content"><span class="ec-lmr-10">The assumptions behind weighted least-squares reconciliation, what
+their failure does, and where the book deals with it.</span> </span></figcaption><!-- tex4ht:label?: x4-13001r1  -->
+<table class="tabular" id="TBL-10"><colgroup id="TBL-10-1g"><col id="TBL-10-1"/><col id="TBL-10-2"/><col id="TBL-10-3"/></colgroup><tr id="TBL-10-1-"><td class="td01" id="TBL-10-1-1" style="text-align:left;"><!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">Assumption</span> </p></td><td class="td11" id="TBL-10-1-2" style="text-align:left;"> <!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">If
+  it
+  fails</span> </p></td><td class="td10" id="TBL-10-1-3" style="text-align:left;"> <!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">Remedy</span> </p></td>
+</tr><tr id="TBL-10-2-"><td class="td01" id="TBL-10-2-1" style="text-align:left;"><!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">A1.
+The
+errors
+have
+zero
+mean</span> </p></td><td class="td11" id="TBL-10-2-2" style="text-align:left;"> <!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">a
+  bias
+  is
+  spread
+  over
+  the
+  neighbouring
+  measurements
+  (smearing)</span> </p></td><td class="td10" id="TBL-10-2-3" style="text-align:left;"> <!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">tests,
+  chapter </span><a href="06-when-the-assumptions-fail-gross.html#x8-540006"><span class="ec-lmr-10">6</span></a> </p></td>
+</tr><tr id="TBL-10-3-"><td class="td01" id="TBL-10-3-1" style="text-align:left;"><!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">A2.
+The
+covariance</span>
+<!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math>
+<span class="ec-lmr-10">is
+known</span> </p></td><td class="td11" id="TBL-10-3-2" style="text-align:left;"> <!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">wrong
+  weights;
+  the
+  statistical
+  tests
+  lose
+  their
+  level</span> </p></td><td class="td10" id="TBL-10-3-3" style="text-align:left;"> <!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">section </span><a href="#x4-140002.5"><span class="ec-lmr-10">2.5</span></a><span class="ec-lmr-10">,
+  chapter </span><a href="11-learning-models-and-constraints-from.html#x13-9000011"><span class="ec-lmr-10">11</span></a> </p> </td>
+</tr><tr id="TBL-10-4-"><td class="td01" id="TBL-10-4-1" style="text-align:left;"><!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">A3.
+The
+errors
+are
+Gaussian</span> </p></td><td class="td11" id="TBL-10-4-2" style="text-align:left;"> <!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">outliers
+  pull
+  the
+  estimate;
+  least
+  squares
+  is
+  no
+  longer
+  efficient</span> </p></td><td class="td10" id="TBL-10-4-3" style="text-align:left;"> <!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">robust
+  estimators,
+  chapter </span><a href="06-when-the-assumptions-fail-gross.html#x8-540006"><span class="ec-lmr-10">6</span></a> </p></td>
+</tr><tr id="TBL-10-5-"><td class="td01" id="TBL-10-5-1" style="text-align:left;"><!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">A4.
+Samples
+are
+independent
+in
+time</span> </p></td><td class="td11" id="TBL-10-5-2" style="text-align:left;"> <!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">the
+  tests
+  reject
+  too
+  often;
+  information
+  is
+  double
+  counted</span> </p></td><td class="td10" id="TBL-10-5-3" style="text-align:left;"> <!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">chapter </span><a href="07-dynamic-reconciliation.html#x9-680007"><span class="ec-lmr-10">7</span></a> </p></td>
+</tr><tr id="TBL-10-6-"><td class="td01" id="TBL-10-6-1" style="text-align:left;"><!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">A5.
+The
+model
+is
+exact</span> </p></td><td class="td11" id="TBL-10-6-2" style="text-align:left;"> <!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">a
+  leak
+  or
+  an
+  unmodelled
+  stream
+  is
+  blamed
+  on
+  the
+  meters</span> </p></td><td class="td10" id="TBL-10-6-3" style="text-align:left;"> <!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">model
+  errors,
+  chapter </span><a href="06-when-the-assumptions-fail-gross.html#x8-540006"><span class="ec-lmr-10">6</span></a> </p></td>
+</tr><tr id="TBL-10-7-"><td class="td01" id="TBL-10-7-1" style="text-align:left;"><!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">A6.
+The
+system
+is
+at
+steady
+state</span> </p></td><td class="td11" id="TBL-10-7-2" style="text-align:left;"> <!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">accumulation
+  is
+  mistaken
+  for
+  imbalance</span> </p></td><td class="td10" id="TBL-10-7-3" style="text-align:left;"> <!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">chapter </span><a href="07-dynamic-reconciliation.html#x9-680007"><span class="ec-lmr-10">7</span></a> </p></td>
+</tr><tr id="TBL-10-8-"><td class="td01" id="TBL-10-8-1" style="text-align:left;"><!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">A7.
+Parameters
+of
+the
+model
+are
+known</span> </p></td><td class="td11" id="TBL-10-8-2" style="text-align:left;"> <!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">parameter
+  errors
+  look
+  like
+  measurement
+  errors</span> </p></td><td class="td10" id="TBL-10-8-3" style="text-align:left;"> <!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">chapter </span><a href="10-reconciliation-and-parameter-estimation.html#x12-8400010"><span class="ec-lmr-10">10</span></a> </p> </td>
+</tr><tr id="TBL-10-9-"><td class="td01" id="TBL-10-9-1" style="text-align:left;"><!-- l. 85 --><p class="noindent"> </p></td></tr></table>
+</figure>
+</div>
+<!-- l. 88 --><p class="indent">   Two of the assumptions deserve a comment here. Assumption A5, the exact
+model, is the one most often forgotten. A balance written for a unit with an
+unmetered drain, a heat balance that ignores the heat loss of an uninsulated
+pipe, a component balance with an approximate reaction stoichiometry: all are
+models with errors. Reconciliation treats the model as the truth and the
+measurements as the suspects, so a model error is silently converted into
+adjustments of the meters. Section <a href="06-when-the-assumptions-fail-gross.html#x8-640006.5">6.5</a> shows how a model error can be given its
+own uncertainty, so that it competes with the measurement errors on fair
+terms.
+</p><!-- l. 90 --><p class="indent">   Assumption A3, Gaussian errors, matters for two reasons. The
+weighted least-squares estimate remains the best <span class="ec-lmri-10x-x-109">linear </span>unbiased
+estimate whatever the distribution, as long as A1 and A2 hold; but an
+estimate that is optimal for Gaussian errors can be poor when large
+deviations are more frequent than the normal distribution allows. The
+second panel of the example, fig. <a href="#x4-13002r3">2.3</a>, compares a normal error with a
+Student-<!-- l. 90 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math>
+error of the same standard deviation. Beyond three standard
+deviations the normal distribution puts 0.3 percent of the errors; the
+<!-- l. 90 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math>
+distribution with three degrees of freedom puts 1.4 percent, almost five
+times as many. The squared loss of (<a href="#x4-12003r3">2.3<!-- tex4ht:ref: eq:errors:wls  --></a>) gives these rare large errors a
+dominating influence, which is the motivation of the robust estimators in
+section <a href="06-when-the-assumptions-fail-gross.html#x8-630006.4">6.4</a>.
+</p>
+<figure class="figure">
+<!-- l. 92 --><p class="noindent"><img alt="Figure 2.3" class="exfig" src="figures/02_errors/plot_01_error_types_2.png"/> <a id="x4-13002r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.3.       </span></span><span class="content"><span class="ec-lmr-10">Density      of      a      normal      error      and      of      a
+Student-</span><!-- l. 92 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math>
+<span class="ec-lmr-10">error with three degrees of freedom, both with unit standard deviation (logarithmic
+scale). The heavy tail produces large errors almost five times as often beyond three
+standard deviations.</span> </span></figcaption><!-- tex4ht:label?: x4-13002r3  -->
+</figure>
+<h3 class="sectionHead" id="sec-2-5"><span class="titlemark">2.5   </span> <a id="x4-140002.5"></a>Where the variances come from</h3>
+<!-- l. 96 --><p class="noindent">The covariance matrix <!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math>
+is the most important input of reconciliation and usually the least known one.
+There are three sources, and in practice they are combined.
+</p>
+<!-- l. 98 --><p class="noindent"><span class="paragraphHead"><a id="x4-15000"></a><span class="ec-lmbx-10x-x-109">Instrument specifications.</span></span>
+   A data sheet gives the accuracy of a new, correctly installed and calibrated
+instrument. It is a lower bound of the real uncertainty in the plant, which also
+contains installation effects, the age of the instrument and the conversions in the
+control system. It is the right starting point for a new plant and for instruments
+without history.
+</p>
+<!-- l. 100 --><p class="noindent"><span class="paragraphHead"><a id="x4-16000"></a><span class="ec-lmbx-10x-x-109">The direct method.</span></span>
+   The variance of each signal during a period that looks steady is an
+estimate of its error variance, provided the true value does not move. This
+proviso is rarely met: throughput, feed composition and ambient conditions
+change all the time, and every change of the true value inflates the sample
+variance. Morad, Svrcek and McKay made the direct method more robust
+against slow trends [<a id="x4-16001"></a><a href="bibliography.html#cite.0@morad1999">17</a>], but it cannot separate fast process variation from
+noise.
+</p>
+<!-- l. 102 --><p class="noindent"><span class="paragraphHead"><a id="x4-17000"></a><span class="ec-lmbx-10x-x-109">The indirect method.</span></span>
+   The balances themselves separate the two. If the true values satisfy
+<!-- l. 102 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle></mrow></math>, then
+the balance residuals of the measurements, </p><table class="equation"><tr><td>
+<!-- l. 103 --><p class="indent">
+</p><!-- l. 103 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x4-17001r4"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mi>r</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>𝜀</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>𝜀</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(2.4)</td></tr></table>
+<!-- l. 106 --><p class="indent">   contain no process variation at all, only measurement errors, and their covariance is
+<!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">cov</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>r</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup></mrow></math>. With a diagonal
+<!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math> this is linear in the
+unknown variances <!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>j</mi></mrow><mrow><mn>2</mn></mrow></msubsup></math>,
+and the variances can be fitted by least squares to the sample covariance of the
+residuals. This is the indirect method of Almasy and Mah [<a id="x4-17002"></a><a href="bibliography.html#cite.0@almasy1984">18</a>]; Keller, Zasadzinski
+and Darouach gave an analytical form [<a id="x4-17003"></a><a href="bibliography.html#cite.0@keller1992">19</a>]. The residual covariance has
+<!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>m</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mn>2</mn></mrow></math> distinct
+elements for <!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math>
+balances, which limits the number of variances that can be identified. The mixer
+of section <a href="01-where-models-meet-measurements.html#x3-40001.2">1.2</a> is the extreme counterexample: its single balance gives one residual
+variance, <!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup> <mo class="MathClass-bin" stretchy="false">+</mo> <msubsup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup> <mo class="MathClass-bin" stretchy="false">+</mo> <msubsup><mrow><mi>σ</mi></mrow><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math>,
+and no amount of data separates the three terms. Only their sum is identifiable.
+Before trusting estimated variances, check the rank of the linear system that
+links them to the residual covariance (<span class="ec-lmtt-10x-x-109">estimate_variances </span>solves it by least
+squares and cannot do better than that rank allows).
+</p>
+<!-- l. 108 --><pre class="lstinputlisting" id="listing-2"><span class="label"><a id="x4-17005r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">direct</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= Y.std(axis=0, ddof=1)</span> 
+</span><span class="label"><a id="x4-17006r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">indirect</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.sqrt(estimate_variances(A, Y))</span> 
+</span><span class="label"><a id="x4-17007r47"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, s, d, i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">zip</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">stream_names</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sigma, direct, indirect):</span> 
+</span><span class="label"><a id="x4-17008r48"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">true {s:.2f}  direct {d:.2f}  indirect {i:.2f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 108 --><p class="noindent"><span class="ec-lmr-8">Example
+                                      </span><span class="ec-lmtt-8">02_errors/plot_02_variance_estimation</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/02_errors/plot_02_variance_estimation.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 108 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/02_errors/plot_02_variance_estimation.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 110 --><p class="indent">   The example measures all seven streams of the teaching plant (chapter <a href="03-from-flowsheet-to-equations-process.html#x5-190003">3</a>) for
+500 samples while the fresh feed and the recycle vary slowly by a few percent, as
+they do in a real plant. Figure <a href="#x4-17011r4">2.4</a> compares the two estimates with the true
+standard deviations. The direct estimates are two to three and a half times too
+large for every stream that carries the variation; only the purge, whose
+                                                                     
+
+                                                                     
+flow varies little, comes out a modest 30 percent too high. The indirect
+estimates are within about ten percent of the truth for six streams. The
+seventh, the purge F7, is estimated as zero: its true standard deviation of
+0.4<!-- l. 110 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> is
+small compared with those of the two other streams of the same balance, F5 and
+F6, and with 500 samples the residual variance of the splitter cannot be split
+finely enough to see it. The indirect method needs enough data to resolve the
+smallest variance of a balance, and a lower bound from the instrument
+specification is the sensible safeguard.
+</p>
+<figure class="figure">
+<!-- l. 112 --><p class="noindent"><img alt="Figure 2.4" class="exfig" src="figures/02_errors/plot_02_variance_estimation_1.png"/> <a id="x4-17011r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.4. </span></span><span class="content"><span class="ec-lmr-10">Estimated standard deviations of the seven flow meters of the teaching
+plant divided by the true ones. The direct method mistakes the variation of the
+throughput for measurement noise; the indirect method uses the balance residuals,
+from which the true values cancel.</span> </span></figcaption><!-- tex4ht:label?: x4-17011r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/02_errors/plot_02_variance_estimation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_errors/plot_02_variance_estimation.html" target="_blank" rel="noopener">Example <code>plot_02_variance_estimation.py</code> in the gallery</a></p></figure>
+<!-- l. 114 --><p class="indent">   Chapter <a href="11-learning-models-and-constraints-from.html#x13-9000011">11</a> returns to the problem from a different direction: when neither
+the variances nor the balances are known, iterative principal component analysis
+estimates both from data [<a id="x4-17012"></a><a href="bibliography.html#cite.0@narasimhan2008">20</a>].
+</p>
+<h3 class="sectionHead" id="sec-2-6"><span class="titlemark">2.6   </span> <a id="x4-180002.6"></a>Redundancy is information</h3>
+<!-- l. 118 --><p class="noindent">The simplest case of reconciliation shows why the model is worth
+having. Two independent thermometers in the same pipe read
+<!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>y</mi></mrow><mrow><mn>1</mn></mrow></msub></math> and
+<!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msub></math> with standard
+deviations <!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+and <!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow></msub></math>.
+The model says that they measure the same temperature,
+<!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math>.
+Problem (<a href="#x4-12003r3">2.3<!-- tex4ht:ref: eq:errors:wls  --></a>) gives the familiar weighted mean </p><table class="equation"><tr><td>
+<!-- l. 119 --><p class="indent">
+</p><!-- l. 119 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x4-18001r5"></mstyle><!-- endlabel --><mover accent="true"><mrow><mi>x</mi></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><msub><mrow><mi>y</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow>
+<mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac> <mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace> <mfrac><mrow><mn>1</mn></mrow>
+<mrow><msup><mrow><mover accent="true"><mrow><mi>σ</mi></mrow><mo accent="true">^</mo></mover></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mn>1</mn></mrow>
+<mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac> <mo class="MathClass-bin" stretchy="false">+</mo> <mfrac><mrow><mn>1</mn></mrow>
+<mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(2.5)</td></tr></table>
+<!-- l. 122 --><p class="indent">   whose variance is smaller than either of the two. Two equally good thermometers give a
+standard deviation <!-- l. 122 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math>,
+about 71 percent, of either one. The difference
+<!-- l. 122 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>y</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math>, on
+the other hand, has nothing to do with the temperature; its variance
+<!-- l. 122 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup> <mo class="MathClass-bin" stretchy="false">+</mo> <msubsup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math> is known, so a difference
+much larger than <!-- l. 122 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn> </mrow> <mrow> <mn>2</mn> </mrow> </msubsup> <mo class="MathClass-bin" stretchy="false">+</mo> <msubsup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn> </mrow> <mrow> <mn>2</mn></mrow></msubsup></mrow></msqrt></math>
+tells that one of the thermometers is wrong. Precision gained by averaging and
+errors exposed by inconsistency are the two products of redundancy. A balance
+                                                                     
+
+                                                                     
+around a mixer does the same with three different quantities instead of one, as
+chapter <a href="01-where-models-meet-measurements.html#x3-20001">1</a> showed, and the next chapters generalise it to any network and any
+model.
+</p>
+<div class="box summarybox">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: The error model of reconciliation</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">A measurement is <!-- l. 126 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>x</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>𝜀</mi></mrow></math>;
+   the error has random, systematic and gross components with different
+   causes and remedies.
+   </li>
+<li class="itemize">Reconciliation assumes zero-mean errors with known covariance <!-- l. 127 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math>
+   and exact constraints <!-- l. 127 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>f</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>u</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle></mrow></math>;
+   under Gaussian errors the weighted least-squares problem (<a href="#x4-12003r3">2.3<!-- tex4ht:ref: eq:errors:wls  --></a>) gives the
+   maximum-likelihood estimate.
+   </li>
+<li class="itemize">Seven assumptions (table <a href="#x4-13001r1">2.1</a>) can fail; each failure has a remedy in a
+   later chapter. The exact model (A5) is the most often forgotten.
+   </li>
+<li class="itemize">Variances come from specifications (a lower bound), the direct method
+   (inflated by process variation) and the indirect method (balance residuals,
+   free of process variation but data hungry).</li></ul>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch2.html"></a> </p>
+<nav class='pager'><a class='prev' href='01-where-models-meet-measurements.html'><small>Previous</small>Where models meet measurements</a><a class='next' href='03-from-flowsheet-to-equations-process.html'><small>Next</small>From flowsheet to equations: process models as graphs</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x4-100002.1'>2.1 What a measurement says</a></li><li><a href='#x4-110002.2'>2.2 The components of an error</a></li><li><a href='#x4-120002.3'>2.3 The statistical model of reconciliation</a></li><li><a href='#x4-130002.4'>2.4 The assumptions and what happens when they fail</a></li><li><a href='#x4-140002.5'>2.5 Where the variances come from</a></li><li><a href='#x4-180002.6'>2.6 Redundancy is information</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

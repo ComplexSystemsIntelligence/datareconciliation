@@ -1,0 +1,26 @@
+Process networks
+================
+
+.. currentmodule:: datareconciliation.network
+
+.. automodule:: datareconciliation.network
+   :no-members:
+
+FlowNetwork: units, streams, the incidence matrix and the flowsheet layout.
+
+Classes
+-------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+
+   FlowNetwork
+
+Constants
+---------
+
+.. autosummary::
+   :toctree: generated/
+
+   ENV

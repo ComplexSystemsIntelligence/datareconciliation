@@ -1,0 +1,12 @@
+﻿datareconciliation.benchmarks.simulate\_blending
+================================================
+
+.. currentmodule:: datareconciliation.benchmarks
+
+.. autofunction:: simulate_blending
+
+.. include:: datareconciliation.benchmarks.simulate_blending.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

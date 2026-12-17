@@ -1,0 +1,12 @@
+﻿datareconciliation.linear.reconcile
+===================================
+
+.. currentmodule:: datareconciliation.linear
+
+.. autofunction:: reconcile
+
+.. include:: datareconciliation.linear.reconcile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

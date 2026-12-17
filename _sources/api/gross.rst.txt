@@ -1,0 +1,33 @@
+Gross-error detection
+=====================
+
+.. currentmodule:: datareconciliation.gross
+
+.. automodule:: datareconciliation.gross
+   :no-members:
+
+Global, nodal, measurement and GLR tests, serial elimination and power simulation.
+
+Classes
+-------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+
+   GrossErrorReport
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   sidak
+   global_test
+   nodal_test
+   measurement_test
+   glr_test
+   serial_elimination
+   power_simulation

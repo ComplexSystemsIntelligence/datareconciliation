@@ -1,0 +1,12 @@
+﻿datareconciliation.bayes.sample\_bounded\_posterior
+===================================================
+
+.. currentmodule:: datareconciliation.bayes
+
+.. autofunction:: sample_bounded_posterior
+
+.. include:: datareconciliation.bayes.sample_bounded_posterior.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

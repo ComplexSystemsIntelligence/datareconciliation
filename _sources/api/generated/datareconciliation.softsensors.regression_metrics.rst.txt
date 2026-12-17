@@ -1,0 +1,12 @@
+﻿datareconciliation.softsensors.regression\_metrics
+==================================================
+
+.. currentmodule:: datareconciliation.softsensors
+
+.. autofunction:: regression_metrics
+
+.. include:: datareconciliation.softsensors.regression_metrics.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

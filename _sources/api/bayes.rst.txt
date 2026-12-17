@@ -1,0 +1,19 @@
+Bayesian reconciliation
+=======================
+
+.. currentmodule:: datareconciliation.bayes
+
+.. automodule:: datareconciliation.bayes
+   :no-members:
+
+Gaussian posteriors with priors and bounded posterior sampling.
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   gaussian_posterior
+   sample_bounded_posterior

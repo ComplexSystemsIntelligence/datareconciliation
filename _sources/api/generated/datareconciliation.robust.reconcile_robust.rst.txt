@@ -1,0 +1,12 @@
+﻿datareconciliation.robust.reconcile\_robust
+===========================================
+
+.. currentmodule:: datareconciliation.robust
+
+.. autofunction:: reconcile_robust
+
+.. include:: datareconciliation.robust.reconcile_robust.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

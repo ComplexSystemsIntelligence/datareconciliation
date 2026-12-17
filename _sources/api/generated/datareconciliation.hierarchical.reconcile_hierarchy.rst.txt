@@ -1,0 +1,12 @@
+﻿datareconciliation.hierarchical.reconcile\_hierarchy
+====================================================
+
+.. currentmodule:: datareconciliation.hierarchical
+
+.. autofunction:: reconcile_hierarchy
+
+.. include:: datareconciliation.hierarchical.reconcile_hierarchy.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

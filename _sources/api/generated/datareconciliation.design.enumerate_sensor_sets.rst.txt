@@ -1,0 +1,12 @@
+﻿datareconciliation.design.enumerate\_sensor\_sets
+=================================================
+
+.. currentmodule:: datareconciliation.design
+
+.. autofunction:: enumerate_sensor_sets
+
+.. include:: datareconciliation.design.enumerate_sensor_sets.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

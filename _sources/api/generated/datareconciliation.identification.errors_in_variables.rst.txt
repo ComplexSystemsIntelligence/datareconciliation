@@ -1,0 +1,12 @@
+﻿datareconciliation.identification.errors\_in\_variables
+=======================================================
+
+.. currentmodule:: datareconciliation.identification
+
+.. autofunction:: errors_in_variables
+
+.. include:: datareconciliation.identification.errors_in_variables.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

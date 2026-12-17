@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B API reference · Data Reconciliation in Python</title>
+<meta name="description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/b-api-reference.html" />
+<meta property="og:title" content="B API reference · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/b-api-reference.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li class='current'><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead"><span class="titlemark">Appendix B</span><br/><a id="x23-149000B"></a>API reference</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   The public objects of the package, module by module, with their call
+signatures and the first sentence of their documentation. The complete
+reference with all parameters, attributes and examples is part of the online
+documentation.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-B-1"><span class="titlemark">B.1   </span> <a id="x23-150000B.1"></a>Process networks: <span class="ec-lmtt-10x-x-109">datareconciliation.network</span></h3>
+<!-- l. 7 --><p class="noindent">
+<a id="x23-150001r1"></a></p> <!-- l. 8 --><div class="longtable"> <table class="longtable" id="TBL-79"><colgroup id="TBL-79-1g"><col id="TBL-79-1"/><col id="TBL-79-2"/></colgroup>
+<tr id="TBL-79-1-"><td class="td01" colspan="2" id="TBL-79-1-1" style="text-align:left;"></td></tr><tr id="TBL-79-2-"><td class="td01" id="TBL-79-2-1" style="text-align:left;">
+<!-- l. 8 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-79-2-2" style="text-align:left;">
+<!-- l. 8 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-79-3-"><td class="td01" colspan="2" id="TBL-79-3-1" style="text-align:left;"></td></tr><tr id="TBL-79-4-"><td class="td01" id="TBL-79-4-1" style="text-align:left;">
+<!-- l. 8 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-79-5-"><td class="td01" id="TBL-79-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-79-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-79-14-"><td class="td01" id="TBL-79-14-1" style="text-align:left;">
+<!-- l. 9 --><p class="noindent"><span class="ec-lmtt-10">ENV
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-79-14-2" style="text-align:left;">
+<!-- l. 9 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-79-15-"><td class="td01" id="TBL-79-15-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">FlowNetwork
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-79-15-2" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">A
+  flowsheet
+  given
+  by
+  its
+  streams.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-79-18-"><td class="td01" id="TBL-79-18-1" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-79-19-"><td class="td01" id="TBL-79-19-1" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-79-20-"><td class="td01" id="TBL-79-20-1" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-79-11-"><td class="td01" colspan="2" id="TBL-79-11-1" style="text-align:left;"></td></tr><tr id="TBL-79-12-"><td class="td01" id="TBL-79-12-1" style="text-align:left;">
+<!-- l. 8 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-79-13-"><td class="td01" id="TBL-79-13-1" style="text-align:left;">
+<!-- l. 8 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 13 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-2"><span class="titlemark">B.2   </span> <a id="x23-151000B.2"></a>Observability and redundancy: <span class="ec-lmtt-10x-x-109">datareconciliation.classify</span></h3>
+<!-- l. 14 --><p class="noindent">
+<a id="x23-151001r2"></a></p> <!-- l. 15 --><div class="longtable"> <table class="longtable" id="TBL-80"><colgroup id="TBL-80-1g"><col id="TBL-80-1"/><col id="TBL-80-2"/></colgroup>
+<tr id="TBL-80-1-"><td class="td01" colspan="2" id="TBL-80-1-1" style="text-align:left;"></td></tr><tr id="TBL-80-2-"><td class="td01" id="TBL-80-2-1" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-80-2-2" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-80-3-"><td class="td01" colspan="2" id="TBL-80-3-1" style="text-align:left;"></td></tr><tr id="TBL-80-4-"><td class="td01" id="TBL-80-4-1" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-80-5-"><td class="td01" id="TBL-80-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-80-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-80-14-"><td class="td01" id="TBL-80-14-1" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmtt-10">Classification
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-80-14-2" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmr-10">Class
+  of
+  every
+  variable:
+  redundant,
+  nonredundant
+  (measured),
+  observable,
+  unobservable
+  (unmeasured).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-80-15-"><td class="td01" id="TBL-80-15-1" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmtt-10">classify
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-80-15-2" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmr-10">Algebraic
+  classification
+  of
+  the
+  variables
+  of
+  A
+  x
+  =
+  c.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-80-16-"><td class="td01" id="TBL-80-16-1" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmtt-10">classify_graph
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-80-16-2" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmr-10">Graph-based
+  classification
+  of
+  the
+  streams
+  of
+  a
+  FlowNetwork.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-80-17-"><td class="td01" id="TBL-80-17-1" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmtt-10">equivalent_sets
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-80-17-2" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmr-10">Groups
+  of
+  redundant
+  measured
+  variables
+  that
+  gross-error
+  tests
+  cannot
+  tell
+  apart.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-80-20-"><td class="td01" id="TBL-80-20-1" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-80-21-"><td class="td01" id="TBL-80-21-1" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-80-22-"><td class="td01" id="TBL-80-22-1" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-80-11-"><td class="td01" colspan="2" id="TBL-80-11-1" style="text-align:left;"></td></tr><tr id="TBL-80-12-"><td class="td01" id="TBL-80-12-1" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-80-13-"><td class="td01" id="TBL-80-13-1" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 22 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-3"><span class="titlemark">B.3   </span> <a id="x23-152000B.3"></a>Linear reconciliation: <span class="ec-lmtt-10x-x-109">datareconciliation.linear</span></h3>
+<!-- l. 23 --><p class="noindent">
+<a id="x23-152001r3"></a></p> <!-- l. 24 --><div class="longtable"> <table class="longtable" id="TBL-81"><colgroup id="TBL-81-1g"><col id="TBL-81-1"/><col id="TBL-81-2"/></colgroup>
+<tr id="TBL-81-1-"><td class="td01" colspan="2" id="TBL-81-1-1" style="text-align:left;"></td></tr><tr id="TBL-81-2-"><td class="td01" id="TBL-81-2-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-81-2-2" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-81-3-"><td class="td01" colspan="2" id="TBL-81-3-1" style="text-align:left;"></td></tr><tr id="TBL-81-4-"><td class="td01" id="TBL-81-4-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-81-5-"><td class="td01" id="TBL-81-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-81-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-81-14-"><td class="td01" id="TBL-81-14-1" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">ReconciliationResult
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-81-14-2" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">Everything
+  a
+  reconciliation
+  run
+  produces.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-15-"><td class="td01" id="TBL-81-15-1" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmtt-10">ReconciliationError
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-81-15-2" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmr-10">The
+  reconciliation
+  problem
+  has
+  no
+  valid
+  solution
+  (inconsistent
+  constraints,
+  an
+  invalid
+  covariance,
+  or
+  a
+  failed
+  bounded
+  solve).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-16-"><td class="td01" id="TBL-81-16-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-10">Projection
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-81-16-2" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmr-10">Result
+  of
+  eliminating
+  the
+  unmeasured
+  variables
+  from
+  A_m
+  x_m
+  +
+  A_u
+  x_u
+  +
+  b
+  =
+  0.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-17-"><td class="td01" id="TBL-81-17-1" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmtt-10">project
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-81-17-2" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">Crowe’s
+  projection:
+  eliminate
+  the
+  unmeasured
+  variables.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-18-"><td class="td01" id="TBL-81-18-1" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmtt-10">reconcile_linear
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-81-18-2" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">Reconcile
+  measurements
+  against
+  linear
+  constraints
+  A
+  x
+  =
+  c
+  (or
+  A
+  x
+  +
+  b
+  =
+  0).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-19-"><td class="td01" id="TBL-81-19-1" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmtt-10">reconcile
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-81-19-2" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmr-10">Convenience
+  wrapper:
+  reconcile
+  flow
+  measurements
+  on
+  a
+  FlowNetwork.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-20-"><td class="td01" id="TBL-81-20-1" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmtt-10">estimate_variances
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-81-20-2" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmr-10">Indirect
+  estimate
+  of
+  measurement
+  error
+  variances
+  from
+  balance
+  residuals.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-21-"><td class="td01" id="TBL-81-21-1" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmtt-10">check_covariance
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-81-21-2" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmr-10">Validate
+  a
+  covariance
+  matrix:
+  finite,
+  square,
+  symmetric,
+  positive
+  semidefinite.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-22-"><td class="td01" id="TBL-81-22-1" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmtt-10">check_consistency
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-81-22-2" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmr-10">Largest
+  violation
+  of
+  A
+  x
+  +
+  b
+  =
+  0
+  at
+  its
+  least-squares
+  solution,
+  relative
+  to
+  the
+  scale
+  of
+  b;
+  raises
+  ReconciliationError
+  when
+  the
+  constraints
+  contradict
+  each
+  other
+  (no
+  x
+  satisfies
+  them
+  all).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-81-25-"><td class="td01" id="TBL-81-25-1" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-81-26-"><td class="td01" id="TBL-81-26-1" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-81-27-"><td class="td01" id="TBL-81-27-1" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-81-11-"><td class="td01" colspan="2" id="TBL-81-11-1" style="text-align:left;"></td></tr><tr id="TBL-81-12-"><td class="td01" id="TBL-81-12-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-81-13-"><td class="td01" id="TBL-81-13-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 36 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-4"><span class="titlemark">B.4   </span> <a id="x23-153000B.4"></a>Nonlinear reconciliation: <span class="ec-lmtt-10x-x-109">datareconciliation.nonlinear</span></h3>
+<!-- l. 37 --><p class="noindent">
+<a id="x23-153001r4"></a></p> <!-- l. 38 --><div class="longtable"> <table class="longtable" id="TBL-82"><colgroup id="TBL-82-1g"><col id="TBL-82-1"/><col id="TBL-82-2"/></colgroup>
+<tr id="TBL-82-1-"><td class="td01" colspan="2" id="TBL-82-1-1" style="text-align:left;"></td></tr><tr id="TBL-82-2-"><td class="td01" id="TBL-82-2-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-82-2-2" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-82-3-"><td class="td01" colspan="2" id="TBL-82-3-1" style="text-align:left;"></td></tr><tr id="TBL-82-4-"><td class="td01" id="TBL-82-4-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-82-5-"><td class="td01" id="TBL-82-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-82-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-82-14-"><td class="td01" id="TBL-82-14-1" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmtt-10">numerical_jacobian
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-82-14-2" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-82-15-"><td class="td01" id="TBL-82-15-1" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmtt-10">reconcile_nonlinear
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-82-15-2" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmr-10">Reconcile
+  measurements
+  against
+  nonlinear
+  equality
+  constraints
+  f(x)
+  =
+  0.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-82-16-"><td class="td01" id="TBL-82-16-1" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmtt-10">successive_linearization
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-82-16-2" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmr-10">Successive
+  linearisation
+  (Knepper
+  and
+  Gorman,
+  1980).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-82-19-"><td class="td01" id="TBL-82-19-1" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-82-20-"><td class="td01" id="TBL-82-20-1" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-82-21-"><td class="td01" id="TBL-82-21-1" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-82-11-"><td class="td01" colspan="2" id="TBL-82-11-1" style="text-align:left;"></td></tr><tr id="TBL-82-12-"><td class="td01" id="TBL-82-12-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-82-13-"><td class="td01" id="TBL-82-13-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 44 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-5"><span class="titlemark">B.5   </span> <a id="x23-154000B.5"></a>Thermodynamic relations: <span class="ec-lmtt-10x-x-109">datareconciliation.thermo</span></h3>
+<!-- l. 45 --><p class="noindent">
+<a id="x23-154001r5"></a></p> <!-- l. 46 --><div class="longtable"> <table class="longtable" id="TBL-83"><colgroup id="TBL-83-1g"><col id="TBL-83-1"/><col id="TBL-83-2"/></colgroup>
+<tr id="TBL-83-1-"><td class="td01" colspan="2" id="TBL-83-1-1" style="text-align:left;"></td></tr><tr id="TBL-83-2-"><td class="td01" id="TBL-83-2-1" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-83-2-2" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-83-3-"><td class="td01" colspan="2" id="TBL-83-3-1" style="text-align:left;"></td></tr><tr id="TBL-83-4-"><td class="td01" id="TBL-83-4-1" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-83-5-"><td class="td01" id="TBL-83-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-83-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-83-14-"><td class="td01" id="TBL-83-14-1" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmtt-10">ANTOINE
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-83-14-2" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-83-15-"><td class="td01" id="TBL-83-15-1" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmtt-10">antoine
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-83-15-2" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmr-10">Vapour
+  pressure
+  in
+  mmHg
+  at
+  temperature
+  T
+  in
+  degrees
+  Celsius.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-83-16-"><td class="td01" id="TBL-83-16-1" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmtt-10">raoult_k
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-83-16-2" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmr-10">Equilibrium
+  ratio
+  K
+  =
+  y/x
+  of
+  an
+  ideal
+  mixture
+  (Raoult’s
+  law).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-83-17-"><td class="td01" id="TBL-83-17-1" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmtt-10">bubble_composition
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-83-17-2" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmr-10">Liquid
+  and
+  vapour
+  mole
+  fractions
+  of
+  the
+  light
+  component
+  of
+  an
+  ideal
+  binary
+  at
+  T,
+  P.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-83-18-"><td class="td01" id="TBL-83-18-1" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmtt-10">enthalpy_poly
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-83-18-2" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmr-10">Sensible
+  enthalpy
+  (kJ/kg)
+  for
+  cp
+  =
+  cp0
+  +
+  cp1
+  T
+  (kJ/kg/K),
+  relative
+  to
+  Tref
+  (degC).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-83-21-"><td class="td01" id="TBL-83-21-1" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-83-22-"><td class="td01" id="TBL-83-22-1" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-83-23-"><td class="td01" id="TBL-83-23-1" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-83-11-"><td class="td01" colspan="2" id="TBL-83-11-1" style="text-align:left;"></td></tr><tr id="TBL-83-12-"><td class="td01" id="TBL-83-12-1" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-83-13-"><td class="td01" id="TBL-83-13-1" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 54 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-6"><span class="titlemark">B.6   </span> <a id="x23-155000B.6"></a>Gross-error detection: <span class="ec-lmtt-10x-x-109">datareconciliation.gross</span></h3>
+<!-- l. 55 --><p class="noindent">
+<a id="x23-155001r6"></a></p> <!-- l. 56 --><div class="longtable"> <table class="longtable" id="TBL-84"><colgroup id="TBL-84-1g"><col id="TBL-84-1"/><col id="TBL-84-2"/></colgroup>
+<tr id="TBL-84-1-"><td class="td01" colspan="2" id="TBL-84-1-1" style="text-align:left;"></td></tr><tr id="TBL-84-2-"><td class="td01" id="TBL-84-2-1" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-84-2-2" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-84-3-"><td class="td01" colspan="2" id="TBL-84-3-1" style="text-align:left;"></td></tr><tr id="TBL-84-4-"><td class="td01" id="TBL-84-4-1" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-84-5-"><td class="td01" id="TBL-84-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-84-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-84-14-"><td class="td01" id="TBL-84-14-1" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmtt-10">sidak
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-84-14-2" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmr-10">Sidak-corrected
+  level
+  for
+  m
+  simultaneous
+  tests
+  (overall
+  level
+  alpha).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-84-15-"><td class="td01" id="TBL-84-15-1" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmtt-10">global_test
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-84-15-2" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-84-16-"><td class="td01" id="TBL-84-16-1" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmtt-10">nodal_test
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-84-16-2" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">Standardised
+  projected
+  constraint
+  residuals
+  r_i
+  /
+  sqrt(V_ii).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-84-17-"><td class="td01" id="TBL-84-17-1" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmtt-10">measurement_test
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-84-17-2" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">Measurement
+  test
+  of
+  Mah
+  and
+  Tamhane:
+  standardised
+  adjustments.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-84-18-"><td class="td01" id="TBL-84-18-1" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmtt-10">glr_test
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-84-18-2" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmr-10">Generalised
+  likelihood
+  ratio
+  test
+  for
+  biases
+  (and
+  optionally
+  leaks).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-84-19-"><td class="td01" id="TBL-84-19-1" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmtt-10">serial_elimination
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-84-19-2" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmr-10">Serial
+  elimination
+  with
+  the
+  global
+  test
+  as
+  stopping
+  rule.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-84-20-"><td class="td01" id="TBL-84-20-1" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmtt-10">GrossErrorReport
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-84-20-2" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">GrossErrorReport(suspects:
+  ’list[str]’,
+  result:
+  ’ReconciliationResult’,
+  history:
+  ’pd.DataFrame’)</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-84-21-"><td class="td01" id="TBL-84-21-1" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmtt-10">power_simulation
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-84-21-2" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmr-10">Monte
+  Carlo
+  estimate
+  of
+  the
+  detection
+  power
+  and
+  of
+  the
+  correct
+  identification
+  rate
+  of
+  the
+  measurement
+  test
+  for
+  one
+  bias.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-84-24-"><td class="td01" id="TBL-84-24-1" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-84-25-"><td class="td01" id="TBL-84-25-1" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-84-26-"><td class="td01" id="TBL-84-26-1" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-84-11-"><td class="td01" colspan="2" id="TBL-84-11-1" style="text-align:left;"></td></tr><tr id="TBL-84-12-"><td class="td01" id="TBL-84-12-1" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-84-13-"><td class="td01" id="TBL-84-13-1" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 67 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-7"><span class="titlemark">B.7   </span> <a id="x23-156000B.7"></a>Robust reconciliation: <span class="ec-lmtt-10x-x-109">datareconciliation.robust</span></h3>
+<!-- l. 68 --><p class="noindent">
+<a id="x23-156001r7"></a></p> <!-- l. 69 --><div class="longtable"> <table class="longtable" id="TBL-85"><colgroup id="TBL-85-1g"><col id="TBL-85-1"/><col id="TBL-85-2"/></colgroup>
+<tr id="TBL-85-1-"><td class="td01" colspan="2" id="TBL-85-1-1" style="text-align:left;"></td></tr><tr id="TBL-85-2-"><td class="td01" id="TBL-85-2-1" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-85-2-2" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-85-3-"><td class="td01" colspan="2" id="TBL-85-3-1" style="text-align:left;"></td></tr><tr id="TBL-85-4-"><td class="td01" id="TBL-85-4-1" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-85-5-"><td class="td01" id="TBL-85-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-85-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-85-14-"><td class="td01" id="TBL-85-14-1" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmtt-10">WEIGHTS
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-85-14-2" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-85-15-"><td class="td01" id="TBL-85-15-1" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmtt-10">reconcile_robust
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-85-15-2" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmr-10">Robust
+  linear
+  reconciliation
+  by
+  IRLS.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-85-18-"><td class="td01" id="TBL-85-18-1" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-85-19-"><td class="td01" id="TBL-85-19-1" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-85-20-"><td class="td01" id="TBL-85-20-1" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-85-11-"><td class="td01" colspan="2" id="TBL-85-11-1" style="text-align:left;"></td></tr><tr id="TBL-85-12-"><td class="td01" id="TBL-85-12-1" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-85-13-"><td class="td01" id="TBL-85-13-1" style="text-align:left;">
+<!-- l. 69 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 74 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-8"><span class="titlemark">B.8   </span> <a id="x23-157000B.8"></a>Dynamic reconciliation: <span class="ec-lmtt-10x-x-109">datareconciliation.dynamic</span></h3>
+<!-- l. 75 --><p class="noindent">
+<a id="x23-157001r8"></a></p> <!-- l. 76 --><div class="longtable"> <table class="longtable" id="TBL-86"><colgroup id="TBL-86-1g"><col id="TBL-86-1"/><col id="TBL-86-2"/></colgroup>
+<tr id="TBL-86-1-"><td class="td01" colspan="2" id="TBL-86-1-1" style="text-align:left;"></td></tr><tr id="TBL-86-2-"><td class="td01" id="TBL-86-2-1" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-86-2-2" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-86-3-"><td class="td01" colspan="2" id="TBL-86-3-1" style="text-align:left;"></td></tr><tr id="TBL-86-4-"><td class="td01" id="TBL-86-4-1" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-86-5-"><td class="td01" id="TBL-86-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-86-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-86-14-"><td class="td01" id="TBL-86-14-1" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmtt-10">KalmanFilter
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-86-14-2" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmr-10">Discrete
+  linear
+  Kalman
+  filter
+  x+
+  =
+  F
+  x
+  +
+  B
+  u
+  +
+  w,
+  y
+  =
+  H
+  x
+  +
+  v.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-86-15-"><td class="td01" id="TBL-86-15-1" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmtt-10">ExtendedKalmanFilter
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-86-15-2" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmr-10">Discrete
+  extended
+  Kalman
+  filter
+  for
+  x+
+  =
+  f(x,
+  u)
+  and
+  y
+  =
+  h(x).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-86-16-"><td class="td01" id="TBL-86-16-1" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"><span class="ec-lmtt-10">MovingHorizonEstimator
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-86-16-2" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"><span class="ec-lmr-10">Moving-horizon
+  estimation
+  (MHE)
+  for
+  x+
+  =
+  f(x,
+  u)
+  +
+  w,
+  y
+  =
+  h(x)
+  +
+  v.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-86-17-"><td class="td01" id="TBL-86-17-1" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmtt-10">augment_input_model
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-86-17-2" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmr-10">Augment
+  a
+  state-space
+  model
+  with
+  random-walk
+  input
+  states.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-86-18-"><td class="td01" id="TBL-86-18-1" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"><span class="ec-lmtt-10">moving_window_reconciliation
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-86-18-2" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"><span class="ec-lmr-10">Reconcile
+  window
+  averages
+  of
+  a
+  time
+  series
+  (pseudo
+  steady
+  state).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-86-19-"><td class="td01" id="TBL-86-19-1" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmtt-10">exponential_filter
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-86-19-2" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmr-10">First-order
+  exponential
+  filter,
+  column
+  by
+  column.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-86-22-"><td class="td01" id="TBL-86-22-1" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-86-23-"><td class="td01" id="TBL-86-23-1" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-86-24-"><td class="td01" id="TBL-86-24-1" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-86-11-"><td class="td01" colspan="2" id="TBL-86-11-1" style="text-align:left;"></td></tr><tr id="TBL-86-12-"><td class="td01" id="TBL-86-12-1" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-86-13-"><td class="td01" id="TBL-86-13-1" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 85 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-9"><span class="titlemark">B.9   </span> <a id="x23-158000B.9"></a>Steady-state detection: <span class="ec-lmtt-10x-x-109">datareconciliation.steady</span></h3>
+<!-- l. 86 --><p class="noindent">
+<a id="x23-158001r9"></a></p> <!-- l. 87 --><div class="longtable"> <table class="longtable" id="TBL-87"><colgroup id="TBL-87-1g"><col id="TBL-87-1"/><col id="TBL-87-2"/></colgroup>
+<tr id="TBL-87-1-"><td class="td01" colspan="2" id="TBL-87-1-1" style="text-align:left;"></td></tr><tr id="TBL-87-2-"><td class="td01" id="TBL-87-2-1" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-87-2-2" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-87-3-"><td class="td01" colspan="2" id="TBL-87-3-1" style="text-align:left;"></td></tr><tr id="TBL-87-4-"><td class="td01" id="TBL-87-4-1" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-87-5-"><td class="td01" id="TBL-87-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-87-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-87-14-"><td class="td01" id="TBL-87-14-1" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmtt-10">r_statistic
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-87-14-2" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">Cao–Rhinehart
+  R
+  statistic
+  of
+  a
+  single
+  series
+  (same
+  length
+  as
+  x).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-87-15-"><td class="td01" id="TBL-87-15-1" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmtt-10">steady_state_mask
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-87-15-2" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmr-10">True
+  where
+  *all*
+  columns
+  have
+  an
+  R
+  statistic
+  below
+  r_crit.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-87-16-"><td class="td01" id="TBL-87-16-1" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmtt-10">steady_segments
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-87-16-2" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmr-10">Start
+  and
+  end
+  indices
+  of
+  the
+  runs
+  of
+  True
+  in
+  a
+  boolean
+  mask.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-87-19-"><td class="td01" id="TBL-87-19-1" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-87-20-"><td class="td01" id="TBL-87-20-1" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-87-21-"><td class="td01" id="TBL-87-21-1" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-87-11-"><td class="td01" colspan="2" id="TBL-87-11-1" style="text-align:left;"></td></tr><tr id="TBL-87-12-"><td class="td01" id="TBL-87-12-1" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-87-13-"><td class="td01" id="TBL-87-13-1" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 93 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-10"><span class="titlemark">B.10   </span> <a id="x23-159000B.10"></a>Hierarchical reconciliation: <span class="ec-lmtt-10x-x-109">datareconciliation.hierarchical</span></h3>
+<!-- l. 94 --><p class="noindent">
+<a id="x23-159001r10"></a></p> <!-- l. 95 --><div class="longtable"> <table class="longtable" id="TBL-88"><colgroup id="TBL-88-1g"><col id="TBL-88-1"/><col id="TBL-88-2"/></colgroup>
+<tr id="TBL-88-1-"><td class="td01" colspan="2" id="TBL-88-1-1" style="text-align:left;"></td></tr><tr id="TBL-88-2-"><td class="td01" id="TBL-88-2-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-88-2-2" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-88-3-"><td class="td01" colspan="2" id="TBL-88-3-1" style="text-align:left;"></td></tr><tr id="TBL-88-4-"><td class="td01" id="TBL-88-4-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-88-5-"><td class="td01" id="TBL-88-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-88-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-88-14-"><td class="td01" id="TBL-88-14-1" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmtt-10">Hierarchy
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-88-14-2" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">A
+  tree
+  given
+  as
+  {parent:
+  [children]};
+  leaves
+  are
+  the
+  bottom
+  series.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-88-15-"><td class="td01" id="TBL-88-15-1" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"><span class="ec-lmtt-10">reconcile_hierarchy
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-88-15-2" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"><span class="ec-lmr-10">Reconcile
+  one
+  or
+  many
+  rows
+  of
+  base
+  predictions
+  Y_hat
+  (series
+  in
+  h.series
+  order).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-88-16-"><td class="td01" id="TBL-88-16-1" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmtt-10">error_weights
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-88-16-2" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmr-10">Weight
+  (covariance)
+  matrix
+  from
+  validation
+  errors,
+  one
+  column
+  per
+  series.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-88-19-"><td class="td01" id="TBL-88-19-1" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-88-20-"><td class="td01" id="TBL-88-20-1" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-88-21-"><td class="td01" id="TBL-88-21-1" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-88-11-"><td class="td01" colspan="2" id="TBL-88-11-1" style="text-align:left;"></td></tr><tr id="TBL-88-12-"><td class="td01" id="TBL-88-12-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-88-13-"><td class="td01" id="TBL-88-13-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 101 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-11"><span class="titlemark">B.11   </span> <a id="x23-160000B.11"></a>Measurement network design: <span class="ec-lmtt-10x-x-109">datareconciliation.design</span></h3>
+<!-- l. 102 --><p class="noindent">
+<a id="x23-160001r11"></a></p> <!-- l. 103 --><div class="longtable"> <table class="longtable" id="TBL-89"><colgroup id="TBL-89-1g"><col id="TBL-89-1"/><col id="TBL-89-2"/></colgroup>
+<tr id="TBL-89-1-"><td class="td01" colspan="2" id="TBL-89-1-1" style="text-align:left;"></td></tr><tr id="TBL-89-2-"><td class="td01" id="TBL-89-2-1" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-89-2-2" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-89-3-"><td class="td01" colspan="2" id="TBL-89-3-1" style="text-align:left;"></td></tr><tr id="TBL-89-4-"><td class="td01" id="TBL-89-4-1" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-89-5-"><td class="td01" id="TBL-89-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-89-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-89-14-"><td class="td01" id="TBL-89-14-1" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmtt-10">evaluate_sensor_set
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-14-2" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmr-10">Score
+  one
+  sensor
+  set.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-15-"><td class="td01" id="TBL-89-15-1" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"><span class="ec-lmtt-10">enumerate_sensor_sets
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-15-2" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"><span class="ec-lmr-10">Exhaustive
+  evaluation
+  of
+  all
+  sensor
+  sets
+  of
+  the
+  given
+  sizes
+  (small
+  networks
+  only).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-16-"><td class="td01" id="TBL-89-16-1" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmtt-10">pareto_front
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-16-2" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">Non-dominated
+  sensor
+  sets:
+  no
+  other
+  set
+  is
+  both
+  cheaper
+  and
+  more
+  precise.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-17-"><td class="td01" id="TBL-89-17-1" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmtt-10">greedy_placement
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-17-2" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmr-10">Add
+  sensors
+  one
+  by
+  one,
+  each
+  time
+  the
+  one
+  with
+  the
+  best
+  precision
+  gain
+  per
+  cost.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-18-"><td class="td01" id="TBL-89-18-1" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmtt-10">backward_elimination
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-89-18-2" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmr-10">Start
+  from
+  all
+  meters
+  and
+  remove,
+  one
+  at
+  a
+  time,
+  the
+  one
+  whose
+  removal
+  hurts
+  least.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-89-21-"><td class="td01" id="TBL-89-21-1" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-89-22-"><td class="td01" id="TBL-89-22-1" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-89-23-"><td class="td01" id="TBL-89-23-1" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-89-11-"><td class="td01" colspan="2" id="TBL-89-11-1" style="text-align:left;"></td></tr><tr id="TBL-89-12-"><td class="td01" id="TBL-89-12-1" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-89-13-"><td class="td01" id="TBL-89-13-1" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 111 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-12"><span class="titlemark">B.12   </span> <a id="x23-161000B.12"></a>Parameter estimation: <span class="ec-lmtt-10x-x-109">datareconciliation.identification</span></h3>
+<!-- l. 112 --><p class="noindent">
+<a id="x23-161001r12"></a></p> <!-- l. 113 --><div class="longtable"> <table class="longtable" id="TBL-90"><colgroup id="TBL-90-1g"><col id="TBL-90-1"/><col id="TBL-90-2"/></colgroup>
+<tr id="TBL-90-1-"><td class="td01" colspan="2" id="TBL-90-1-1" style="text-align:left;"></td></tr><tr id="TBL-90-2-"><td class="td01" id="TBL-90-2-1" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-90-2-2" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-90-3-"><td class="td01" colspan="2" id="TBL-90-3-1" style="text-align:left;"></td></tr><tr id="TBL-90-4-"><td class="td01" id="TBL-90-4-1" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-90-5-"><td class="td01" id="TBL-90-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-90-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-90-14-"><td class="td01" id="TBL-90-14-1" style="text-align:left;">
+<!-- l. 114 --><p class="noindent"><span class="ec-lmtt-10">EIVResult
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-90-14-2" style="text-align:left;">
+<!-- l. 114 --><p class="noindent"><span class="ec-lmr-10">EIVResult(theta:
+  ’np.ndarray’,
+  theta_sd:
+  ’np.ndarray’,
+  X:
+  ’np.ndarray’,
+  objective:
+  ’float’,
+  info:
+  ’dict’
+  =
+  &lt;factory&gt;)</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-90-15-"><td class="td01" id="TBL-90-15-1" style="text-align:left;">
+<!-- l. 115 --><p class="noindent"><span class="ec-lmtt-10">errors_in_variables
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-90-15-2" style="text-align:left;">
+<!-- l. 115 --><p class="noindent"><span class="ec-lmr-10">Errors-in-variables
+  estimation
+  of
+  theta
+  in
+  f(x,
+  theta)
+  =
+  0.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-90-16-"><td class="td01" id="TBL-90-16-1" style="text-align:left;">
+<!-- l. 116 --><p class="noindent"><span class="ec-lmtt-10">profile_objective
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-90-16-2" style="text-align:left;">
+<!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">Sum
+  of
+  the
+  reconciliation
+  objectives
+  of
+  all
+  samples
+  for
+  fixed
+  parameters.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-90-19-"><td class="td01" id="TBL-90-19-1" style="text-align:left;">
+<!-- l. 117 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-90-20-"><td class="td01" id="TBL-90-20-1" style="text-align:left;">
+<!-- l. 117 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-90-21-"><td class="td01" id="TBL-90-21-1" style="text-align:left;">
+<!-- l. 117 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-90-11-"><td class="td01" colspan="2" id="TBL-90-11-1" style="text-align:left;"></td></tr><tr id="TBL-90-12-"><td class="td01" id="TBL-90-12-1" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-90-13-"><td class="td01" id="TBL-90-13-1" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 119 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-13"><span class="titlemark">B.13   </span> <a id="x23-162000B.13"></a>Learning: <span class="ec-lmtt-10x-x-109">datareconciliation.learning</span></h3>
+<!-- l. 120 --><p class="noindent">
+<a id="x23-162001r13"></a></p> <!-- l. 121 --><div class="longtable"> <table class="longtable" id="TBL-91"><colgroup id="TBL-91-1g"><col id="TBL-91-1"/><col id="TBL-91-2"/></colgroup>
+<tr id="TBL-91-1-"><td class="td01" colspan="2" id="TBL-91-1-1" style="text-align:left;"></td></tr><tr id="TBL-91-2-"><td class="td01" id="TBL-91-2-1" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-91-2-2" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-91-3-"><td class="td01" colspan="2" id="TBL-91-3-1" style="text-align:left;"></td></tr><tr id="TBL-91-4-"><td class="td01" id="TBL-91-4-1" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-91-5-"><td class="td01" id="TBL-91-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-91-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-91-14-"><td class="td01" id="TBL-91-14-1" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"><span class="ec-lmtt-10">PCAConstraints
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-91-14-2" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"><span class="ec-lmr-10">Linear
+  constraints
+  and
+  error
+  variances
+  learned
+  from
+  data
+  (iterative
+  PCA).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-91-15-"><td class="td01" id="TBL-91-15-1" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"><span class="ec-lmtt-10">ReconcilingTransformer
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-91-15-2" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"><span class="ec-lmr-10">Reconcile
+  the
+  measured
+  columns
+  of
+  X
+  against
+  A
+  x
+  +
+  b
+  =
+  0.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-91-16-"><td class="td01" id="TBL-91-16-1" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmtt-10">ConstraintProjector
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-91-16-2" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmr-10">Make
+  the
+  predictions
+  of
+  a
+  multi-output
+  regressor
+  satisfy
+  A
+  y
+  =
+  c.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-91-17-"><td class="td01" id="TBL-91-17-1" style="text-align:left;">
+<!-- l. 125 --><p class="noindent"><span class="ec-lmtt-10">ConformalRegressor
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-91-17-2" style="text-align:left;">
+<!-- l. 125 --><p class="noindent"><span class="ec-lmr-10">Split
+  conformal
+  prediction
+  intervals
+  around
+  any
+  regressor.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-91-20-"><td class="td01" id="TBL-91-20-1" style="text-align:left;">
+<!-- l. 126 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-91-21-"><td class="td01" id="TBL-91-21-1" style="text-align:left;">
+<!-- l. 126 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-91-22-"><td class="td01" id="TBL-91-22-1" style="text-align:left;">
+<!-- l. 126 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-91-11-"><td class="td01" colspan="2" id="TBL-91-11-1" style="text-align:left;"></td></tr><tr id="TBL-91-12-"><td class="td01" id="TBL-91-12-1" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-91-13-"><td class="td01" id="TBL-91-13-1" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 128 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-14"><span class="titlemark">B.14   </span> <a id="x23-163000B.14"></a>Bayesian reconciliation: <span class="ec-lmtt-10x-x-109">datareconciliation.bayes</span></h3>
+<!-- l. 129 --><p class="noindent">
+<a id="x23-163001r14"></a></p> <!-- l. 130 --><div class="longtable"> <table class="longtable" id="TBL-92"><colgroup id="TBL-92-1g"><col id="TBL-92-1"/><col id="TBL-92-2"/></colgroup>
+<tr id="TBL-92-1-"><td class="td01" colspan="2" id="TBL-92-1-1" style="text-align:left;"></td></tr><tr id="TBL-92-2-"><td class="td01" id="TBL-92-2-1" style="text-align:left;">
+<!-- l. 130 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-92-2-2" style="text-align:left;">
+<!-- l. 130 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-92-3-"><td class="td01" colspan="2" id="TBL-92-3-1" style="text-align:left;"></td></tr><tr id="TBL-92-4-"><td class="td01" id="TBL-92-4-1" style="text-align:left;">
+<!-- l. 130 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-92-5-"><td class="td01" id="TBL-92-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-92-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-92-14-"><td class="td01" id="TBL-92-14-1" style="text-align:left;">
+<!-- l. 131 --><p class="noindent"><span class="ec-lmtt-10">gaussian_posterior
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-92-14-2" style="text-align:left;">
+<!-- l. 131 --><p class="noindent"><span class="ec-lmr-10">Posterior
+  mean
+  and
+  covariance
+  of
+  all
+  variables
+  of
+  A
+  x
+  =
+  c.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-92-15-"><td class="td01" id="TBL-92-15-1" style="text-align:left;">
+<!-- l. 132 --><p class="noindent"><span class="ec-lmtt-10">sample_bounded_posterior
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-92-15-2" style="text-align:left;">
+<!-- l. 132 --><p class="noindent"><span class="ec-lmr-10">Gibbs
+  samples
+  of
+  a
+  Gaussian
+  posterior
+  on
+  A
+  x
+  =
+  c
+  truncated
+  to
+  bounds.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-92-18-"><td class="td01" id="TBL-92-18-1" style="text-align:left;">
+<!-- l. 133 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-92-19-"><td class="td01" id="TBL-92-19-1" style="text-align:left;">
+<!-- l. 133 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-92-20-"><td class="td01" id="TBL-92-20-1" style="text-align:left;">
+<!-- l. 133 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-92-11-"><td class="td01" colspan="2" id="TBL-92-11-1" style="text-align:left;"></td></tr><tr id="TBL-92-12-"><td class="td01" id="TBL-92-12-1" style="text-align:left;">
+<!-- l. 130 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-92-13-"><td class="td01" id="TBL-92-13-1" style="text-align:left;">
+<!-- l. 130 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 135 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-15"><span class="titlemark">B.15   </span> <a id="x23-164000B.15"></a>Monitoring: <span class="ec-lmtt-10x-x-109">datareconciliation.monitor</span></h3>
+<!-- l. 136 --><p class="noindent">
+<a id="x23-164001r15"></a></p> <!-- l. 137 --><div class="longtable"> <table class="longtable" id="TBL-93"><colgroup id="TBL-93-1g"><col id="TBL-93-1"/><col id="TBL-93-2"/></colgroup>
+<tr id="TBL-93-1-"><td class="td01" colspan="2" id="TBL-93-1-1" style="text-align:left;"></td></tr><tr id="TBL-93-2-"><td class="td01" id="TBL-93-2-1" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-93-2-2" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-93-3-"><td class="td01" colspan="2" id="TBL-93-3-1" style="text-align:left;"></td></tr><tr id="TBL-93-4-"><td class="td01" id="TBL-93-4-1" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-93-5-"><td class="td01" id="TBL-93-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-93-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-93-14-"><td class="td01" id="TBL-93-14-1" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmtt-10">PCAMonitor
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-93-14-2" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmr-10">PCA-based
+  monitoring
+  with
+  T^2
+  and
+  Q
+  statistics.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-93-15-"><td class="td01" id="TBL-93-15-1" style="text-align:left;">
+<!-- l. 139 --><p class="noindent"><span class="ec-lmtt-10">ewma
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-93-15-2" style="text-align:left;">
+<!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">EWMA
+  chart
+  with
+  time-varying
+  limits.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-93-16-"><td class="td01" id="TBL-93-16-1" style="text-align:left;">
+<!-- l. 140 --><p class="noindent"><span class="ec-lmtt-10">cusum
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-93-16-2" style="text-align:left;">
+<!-- l. 140 --><p class="noindent"><span class="ec-lmr-10">Tabular
+  two-sided
+  CUSUM
+  (k
+  and
+  h
+  in
+  units
+  of
+  sigma).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-93-17-"><td class="td01" id="TBL-93-17-1" style="text-align:left;">
+<!-- l. 141 --><p class="noindent"><span class="ec-lmtt-10">PageHinkley
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-93-17-2" style="text-align:left;">
+<!-- l. 141 --><p class="noindent"><span class="ec-lmr-10">Page–Hinkley
+  test
+  for
+  an
+  increase
+  of
+  the
+  mean
+  (concept
+  drift
+  detector).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-93-18-"><td class="td01" id="TBL-93-18-1" style="text-align:left;">
+<!-- l. 142 --><p class="noindent"><span class="ec-lmtt-10">population_stability_index
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-93-18-2" style="text-align:left;">
+<!-- l. 142 --><p class="noindent"><span class="ec-lmr-10">PSI
+  between
+  two
+  samples
+  of
+  one
+  variable
+  (quantile
+  bins
+  of
+  the
+  reference).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-93-19-"><td class="td01" id="TBL-93-19-1" style="text-align:left;">
+<!-- l. 143 --><p class="noindent"><span class="ec-lmtt-10">BalanceMonitor
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-93-19-2" style="text-align:left;">
+<!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">Reconcile
+  every
+  incoming
+  sample
+  and
+  keep
+  the
+  balance
+  statistics.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-93-20-"><td class="td01" id="TBL-93-20-1" style="text-align:left;">
+<!-- l. 144 --><p class="noindent"><span class="ec-lmtt-10">signal_quality
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-93-20-2" style="text-align:left;">
+<!-- l. 144 --><p class="noindent"><span class="ec-lmr-10">Basic
+  validity
+  checks
+  of
+  one
+  raw
+  signal
+  before
+  it
+  reaches
+  reconciliation.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-93-23-"><td class="td01" id="TBL-93-23-1" style="text-align:left;">
+<!-- l. 145 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-93-24-"><td class="td01" id="TBL-93-24-1" style="text-align:left;">
+<!-- l. 145 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-93-25-"><td class="td01" id="TBL-93-25-1" style="text-align:left;">
+<!-- l. 145 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-93-11-"><td class="td01" colspan="2" id="TBL-93-11-1" style="text-align:left;"></td></tr><tr id="TBL-93-12-"><td class="td01" id="TBL-93-12-1" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-93-13-"><td class="td01" id="TBL-93-13-1" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 147 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-16"><span class="titlemark">B.16   </span> <a id="x23-165000B.16"></a>Lifecycle: <span class="ec-lmtt-10x-x-109">datareconciliation.lifecycle</span></h3>
+<!-- l. 148 --><p class="noindent">
+<a id="x23-165001r16"></a></p> <!-- l. 149 --><div class="longtable"> <table class="longtable" id="TBL-94"><colgroup id="TBL-94-1g"><col id="TBL-94-1"/><col id="TBL-94-2"/></colgroup>
+<tr id="TBL-94-1-"><td class="td01" colspan="2" id="TBL-94-1-1" style="text-align:left;"></td></tr><tr id="TBL-94-2-"><td class="td01" id="TBL-94-2-1" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-94-2-2" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-94-3-"><td class="td01" colspan="2" id="TBL-94-3-1" style="text-align:left;"></td></tr><tr id="TBL-94-4-"><td class="td01" id="TBL-94-4-1" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-94-5-"><td class="td01" id="TBL-94-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-94-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-94-14-"><td class="td01" id="TBL-94-14-1" style="text-align:left;">
+<!-- l. 150 --><p class="noindent"><span class="ec-lmtt-10">data_fingerprint
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-94-14-2" style="text-align:left;">
+<!-- l. 150 --><p class="noindent"><span class="ec-lmr-10">Short
+  SHA-256
+  fingerprint
+  of
+  a
+  data
+  set
+  (values,
+  index
+  and
+  column
+  names).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-94-15-"><td class="td01" id="TBL-94-15-1" style="text-align:left;">
+<!-- l. 151 --><p class="noindent"><span class="ec-lmtt-10">ModelCard
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-94-15-2" style="text-align:left;">
+<!-- l. 151 --><p class="noindent"><span class="ec-lmr-10">What
+  anyone
+  needs
+  to
+  know
+  before
+  trusting
+  a
+  soft
+  sensor
+  version.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-94-16-"><td class="td01" id="TBL-94-16-1" style="text-align:left;">
+<!-- l. 152 --><p class="noindent"><span class="ec-lmtt-10">ModelRegistry
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-94-16-2" style="text-align:left;">
+<!-- l. 152 --><p class="noindent"><span class="ec-lmr-10">A
+  minimal
+  file-based
+  model
+  registry
+  (one
+  folder
+  per
+  model
+  name).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-94-17-"><td class="td01" id="TBL-94-17-1" style="text-align:left;">
+<!-- l. 153 --><p class="noindent"><span class="ec-lmtt-10">RetrainPolicy
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-94-17-2" style="text-align:left;">
+<!-- l. 153 --><p class="noindent"><span class="ec-lmr-10">Rules
+  that
+  turn
+  monitoring
+  indicators
+  into
+  maintenance
+  actions.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-94-18-"><td class="td01" id="TBL-94-18-1" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"><span class="ec-lmtt-10">Decision
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-94-18-2" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"><span class="ec-lmr-10">Outcome
+  of
+  a
+  review.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-94-19-"><td class="td01" id="TBL-94-19-1" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"><span class="ec-lmtt-10">SoftSensorService
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-94-19-2" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"><span class="ec-lmr-10">Online
+  operation
+  of
+  a
+  soft
+  sensor:
+  reconcile,
+  predict,
+  monitor,
+  decide.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-94-20-"><td class="td01" id="TBL-94-20-1" style="text-align:left;">
+<!-- l. 156 --><p class="noindent"><span class="ec-lmtt-10">log_to_mlflow
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-94-20-2" style="text-align:left;">
+<!-- l. 156 --><p class="noindent"><span class="ec-lmr-10">Log
+  a
+  model
+  version
+  to
+  MLflow
+  if
+  MLflow
+  is
+  installed;
+  returns
+  the
+  run
+  id.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-94-21-"><td class="td01" id="TBL-94-21-1" style="text-align:left;">
+<!-- l. 157 --><p class="noindent"><span class="ec-lmtt-10">STAGES
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-94-21-2" style="text-align:left;">
+<!-- l. 157 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-94-24-"><td class="td01" id="TBL-94-24-1" style="text-align:left;">
+<!-- l. 158 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-94-25-"><td class="td01" id="TBL-94-25-1" style="text-align:left;">
+<!-- l. 158 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-94-26-"><td class="td01" id="TBL-94-26-1" style="text-align:left;">
+<!-- l. 158 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-94-11-"><td class="td01" colspan="2" id="TBL-94-11-1" style="text-align:left;"></td></tr><tr id="TBL-94-12-"><td class="td01" id="TBL-94-12-1" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-94-13-"><td class="td01" id="TBL-94-13-1" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 160 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-17"><span class="titlemark">B.17   </span> <a id="x23-166000B.17"></a>Soft sensors: <span class="ec-lmtt-10x-x-109">datareconciliation.softsensors</span></h3>
+<!-- l. 161 --><p class="noindent">
+<a id="x23-166001r17"></a></p> <!-- l. 162 --><div class="longtable"> <table class="longtable" id="TBL-95"><colgroup id="TBL-95-1g"><col id="TBL-95-1"/><col id="TBL-95-2"/></colgroup>
+<tr id="TBL-95-1-"><td class="td01" colspan="2" id="TBL-95-1-1" style="text-align:left;"></td></tr><tr id="TBL-95-2-"><td class="td01" id="TBL-95-2-1" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-95-2-2" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-95-3-"><td class="td01" colspan="2" id="TBL-95-3-1" style="text-align:left;"></td></tr><tr id="TBL-95-4-"><td class="td01" id="TBL-95-4-1" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-95-5-"><td class="td01" id="TBL-95-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-95-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-95-14-"><td class="td01" id="TBL-95-14-1" style="text-align:left;">
+<!-- l. 163 --><p class="noindent"><span class="ec-lmtt-10">load_debutanizer
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-95-14-2" style="text-align:left;">
+<!-- l. 163 --><p class="noindent"><span class="ec-lmr-10">Debutanizer
+  column:
+  inputs
+  u1
+  ...</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-15-"><td class="td01" id="TBL-95-15-1" style="text-align:left;">
+<!-- l. 164 --><p class="noindent"><span class="ec-lmtt-10">load_sru
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-95-15-2" style="text-align:left;">
+<!-- l. 164 --><p class="noindent"><span class="ec-lmr-10">Sulphur
+  recovery
+  unit:
+  inputs
+  u1
+  ...</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-16-"><td class="td01" id="TBL-95-16-1" style="text-align:left;">
+<!-- l. 165 --><p class="noindent"><span class="ec-lmtt-10">load_tep
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-95-16-2" style="text-align:left;">
+<!-- l. 165 --><p class="noindent"><span class="ec-lmr-10">Tennessee
+  Eastman
+  data
+  of
+  Braatz
+  et
+  al.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-17-"><td class="td01" id="TBL-95-17-1" style="text-align:left;">
+<!-- l. 166 --><p class="noindent"><span class="ec-lmtt-10">data_home
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-95-17-2" style="text-align:left;">
+<!-- l. 166 --><p class="noindent"><span class="ec-lmr-10">Folder
+  of
+  the
+  cached
+  data
+  sets.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-18-"><td class="td01" id="TBL-95-18-1" style="text-align:left;">
+<!-- l. 167 --><p class="noindent"><span class="ec-lmtt-10">TEP_FAULTS
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-95-18-2" style="text-align:left;">
+<!-- l. 167 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-19-"><td class="td01" id="TBL-95-19-1" style="text-align:left;">
+<!-- l. 168 --><p class="noindent"><span class="ec-lmtt-10">TEP_VARIABLES
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-95-19-2" style="text-align:left;">
+<!-- l. 168 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-20-"><td class="td01" id="TBL-95-20-1" style="text-align:left;">
+<!-- l. 169 --><p class="noindent"><span class="ec-lmtt-10">lagged
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-95-20-2" style="text-align:left;">
+<!-- l. 169 --><p class="noindent"><span class="ec-lmr-10">Columns
+  name[t-k]
+  for
+  every
+  input
+  and
+  lag.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-21-"><td class="td01" id="TBL-95-21-1" style="text-align:left;">
+<!-- l. 170 --><p class="noindent"><span class="ec-lmtt-10">LagFeatures
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-95-21-2" style="text-align:left;">
+<!-- l. 170 --><p class="noindent"><span class="ec-lmr-10">scikit-learn
+  transformer
+  producing
+  lagged
+  inputs.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-22-"><td class="td01" id="TBL-95-22-1" style="text-align:left;">
+<!-- l. 171 --><p class="noindent"><span class="ec-lmtt-10">cross_correlation_delay
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-95-22-2" style="text-align:left;">
+<!-- l. 171 --><p class="noindent"><span class="ec-lmr-10">Delay
+  (in
+  samples)
+  at
+  which
+  x
+  best
+  explains
+  y.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-23-"><td class="td01" id="TBL-95-23-1" style="text-align:left;">
+<!-- l. 172 --><p class="noindent"><span class="ec-lmtt-10">vip_scores
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-95-23-2" style="text-align:left;">
+<!-- l. 172 --><p class="noindent"><span class="ec-lmr-10">Variable
+  importance
+  in
+  projection
+  of
+  a
+  fitted
+  sklearn.cross_decomposition.PLSRegression
+  (one
+  output).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-24-"><td class="td01" id="TBL-95-24-1" style="text-align:left;">
+<!-- l. 173 --><p class="noindent"><span class="ec-lmtt-10">BlockedSplit
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-95-24-2" style="text-align:left;">
+<!-- l. 173 --><p class="noindent"><span class="ec-lmr-10">K
+  contiguous
+  folds;
+  the
+  samples
+  within
+  gap
+  of
+  the
+  test
+  block
+  are
+  removed
+  from
+  the
+  training
+  set
+  on
+  both
+  sides.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-25-"><td class="td01" id="TBL-95-25-1" style="text-align:left;">
+<!-- l. 174 --><p class="noindent"><span class="ec-lmtt-10">ForwardSplit
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-95-25-2" style="text-align:left;">
+<!-- l. 174 --><p class="noindent"><span class="ec-lmr-10">Expanding-window
+  (forward-chaining)
+  validation:
+  train
+  on
+  everything
+  before
+  a
+  block,
+  test
+  on
+  the
+  block,
+  with
+  a
+  gap
+  in
+  between.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-26-"><td class="td01" id="TBL-95-26-1" style="text-align:left;">
+<!-- l. 175 --><p class="noindent"><span class="ec-lmtt-10">chronological_split
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-95-26-2" style="text-align:left;">
+<!-- l. 175 --><p class="noindent"><span class="ec-lmr-10">Index
+  arrays
+  for
+  a
+  train
+  /
+  (validation)
+  /
+  test
+  split
+  in
+  time
+  order,
+  with
+  gap
+  samples
+  discarded
+  between
+  consecutive
+  parts.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-27-"><td class="td01" id="TBL-95-27-1" style="text-align:left;">
+<!-- l. 176 --><p class="noindent"><span class="ec-lmtt-10">regression_metrics
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-95-27-2" style="text-align:left;">
+<!-- l. 176 --><p class="noindent"><span class="ec-lmr-10">RMSE,
+  MAE,
+  coefficient
+  of
+  determination
+  and
+  maximum
+  absolute
+  error.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-28-"><td class="td01" id="TBL-95-28-1" style="text-align:left;">
+<!-- l. 177 --><p class="noindent"><span class="ec-lmtt-10">evaluate
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-95-28-2" style="text-align:left;">
+<!-- l. 177 --><p class="noindent"><span class="ec-lmr-10">Fit
+  every
+  model
+  on
+  the
+  training
+  indices
+  and
+  score
+  it
+  on
+  the
+  test
+  indices.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-29-"><td class="td01" id="TBL-95-29-1" style="text-align:left;">
+<!-- l. 178 --><p class="noindent"><span class="ec-lmtt-10">ParallelHybrid
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-95-29-2" style="text-align:left;">
+<!-- l. 178 --><p class="noindent"><span class="ec-lmr-10">y
+  =
+  first_principles(X)
+  +
+  estimator(X).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-30-"><td class="td01" id="TBL-95-30-1" style="text-align:left;">
+<!-- l. 179 --><p class="noindent"><span class="ec-lmtt-10">SerialHybrid
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-95-30-2" style="text-align:left;">
+<!-- l. 179 --><p class="noindent"><span class="ec-lmr-10">y
+  =
+  structure(X,
+  theta)
+  with
+  theta
+  =
+  estimator(X[:,
+  inputs]).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-31-"><td class="td01" id="TBL-95-31-1" style="text-align:left;">
+<!-- l. 180 --><p class="noindent"><span class="ec-lmtt-10">mixing_filter
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-95-31-2" style="text-align:left;">
+<!-- l. 180 --><p class="noindent"><span class="ec-lmr-10">Pass
+  every
+  column
+  of
+  Z
+  through
+  a
+  well-mixed
+  vessel
+  with
+  residence
+  time
+  tau.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-32-"><td class="td01" id="TBL-95-32-1" style="text-align:left;">
+<!-- l. 181 --><p class="noindent"><span class="ec-lmtt-10">MovingWindowRegressor
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-95-32-2" style="text-align:left;">
+<!-- l. 181 --><p class="noindent"><span class="ec-lmr-10">Refit
+  estimator
+  on
+  the
+  last
+  window
+  labelled
+  samples
+  after
+  every
+  refit_every
+  new
+  labels.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-33-"><td class="td01" id="TBL-95-33-1" style="text-align:left;">
+<!-- l. 182 --><p class="noindent"><span class="ec-lmtt-10">RecursivePLS
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-95-33-2" style="text-align:left;">
+<!-- l. 182 --><p class="noindent"><span class="ec-lmr-10">Exponentially
+  weighted
+  PLS
+  with
+  forgetting
+  factor
+  forgetting.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-34-"><td class="td01" id="TBL-95-34-1" style="text-align:left;">
+<!-- l. 183 --><p class="noindent"><span class="ec-lmtt-10">JustInTimeRegressor
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-95-34-2" style="text-align:left;">
+<!-- l. 183 --><p class="noindent"><span class="ec-lmr-10">Local
+  regression
+  on
+  the
+  k
+  nearest
+  stored
+  samples
+  of
+  every
+  query.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-35-"><td class="td01" id="TBL-95-35-1" style="text-align:left;">
+<!-- l. 184 --><p class="noindent"><span class="ec-lmtt-10">kernel_pls
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-95-35-2" style="text-align:left;">
+<!-- l. 184 --><p class="noindent"><span class="ec-lmr-10">PLS
+  regression
+  coefficients
+  from
+  the
+  cross-product
+  matrices
+  of
+  centred
+  (and
+  scaled)
+  data,
+  one
+  output
+  (improved
+  kernel
+  algorithm
+  of
+  Dayal
+  and
+  MacGregor,
+  1997).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-36-"><td class="td01" id="TBL-95-36-1" style="text-align:left;">
+<!-- l. 185 --><p class="noindent"><span class="ec-lmtt-10">ApplicabilityDomain
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-95-36-2" style="text-align:left;">
+<!-- l. 185 --><p class="noindent"><span class="ec-lmr-10">PCA
+  model
+  of
+  the
+  training
+  inputs
+  with
+  T^2,
+  Q
+  and
+  their
+  combined
+  index.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-37-"><td class="td01" id="TBL-95-37-1" style="text-align:left;">
+<!-- l. 186 --><p class="noindent"><span class="ec-lmtt-10">model_jacobian
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-95-37-2" style="text-align:left;">
+<!-- l. 186 --><p class="noindent"><span class="ec-lmr-10">Central-difference
+  gradient
+  of
+  a
+  scalar
+  prediction
+  with
+  respect
+  to
+  the
+  inputs.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-38-"><td class="td01" id="TBL-95-38-1" style="text-align:left;">
+<!-- l. 187 --><p class="noindent"><span class="ec-lmtt-10">propagate
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-95-38-2" style="text-align:left;">
+<!-- l. 187 --><p class="noindent"><span class="ec-lmr-10">Standard
+  uncertainty
+  of
+  predict(x)
+  caused
+  by
+  input
+  errors
+  with
+  covariance
+  cov.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-39-"><td class="td01" id="TBL-95-39-1" style="text-align:left;">
+<!-- l. 188 --><p class="noindent"><span class="ec-lmtt-10">Historian
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-95-39-2" style="text-align:left;">
+<!-- l. 188 --><p class="noindent"><span class="ec-lmr-10">Time-stamped
+  values
+  of
+  named
+  tags,
+  kept
+  in
+  memory.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-40-"><td class="td01" id="TBL-95-40-1" style="text-align:left;">
+<!-- l. 189 --><p class="noindent"><span class="ec-lmtt-10">SoftSensorRuntime
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-95-40-2" style="text-align:left;">
+<!-- l. 189 --><p class="noindent"><span class="ec-lmr-10">Connect
+  a
+  datareconciliation.lifecycle.SoftSensorService
+  to
+  a
+  Historian.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-41-"><td class="td01" id="TBL-95-41-1" style="text-align:left;">
+<!-- l. 190 --><p class="noindent"><span class="ec-lmtt-10">ShadowDeployment
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-95-41-2" style="text-align:left;">
+<!-- l. 190 --><p class="noindent"><span class="ec-lmr-10">Champion
+  and
+  challenger
+  on
+  the
+  same
+  inputs;
+  only
+  the
+  champion’s
+  prediction
+  is
+  used.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-42-"><td class="td01" id="TBL-95-42-1" style="text-align:left;">
+<!-- l. 191 --><p class="noindent"><span class="ec-lmtt-10">opcua_write
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-95-42-2" style="text-align:left;">
+<!-- l. 191 --><p class="noindent"><span class="ec-lmr-10">Write
+  {node_id:
+  value}
+  to
+  an
+  OPC
+  UA
+  server
+  and
+  report
+  each
+  write,
+  e.g.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-95-45-"><td class="td01" id="TBL-95-45-1" style="text-align:left;">
+<!-- l. 192 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-95-46-"><td class="td01" id="TBL-95-46-1" style="text-align:left;">
+<!-- l. 192 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-95-47-"><td class="td01" id="TBL-95-47-1" style="text-align:left;">
+<!-- l. 192 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-95-11-"><td class="td01" colspan="2" id="TBL-95-11-1" style="text-align:left;"></td></tr><tr id="TBL-95-12-"><td class="td01" id="TBL-95-12-1" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-95-13-"><td class="td01" id="TBL-95-13-1" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 194 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-18"><span class="titlemark">B.18   </span> <a id="x23-167000B.18"></a>Figures: <span class="ec-lmtt-10x-x-109">datareconciliation.plotting</span></h3>
+<!-- l. 195 --><p class="noindent">
+<a id="x23-167001r18"></a></p> <!-- l. 196 --><div class="longtable"> <table class="longtable" id="TBL-96"><colgroup id="TBL-96-1g"><col id="TBL-96-1"/><col id="TBL-96-2"/></colgroup>
+<tr id="TBL-96-1-"><td class="td01" colspan="2" id="TBL-96-1-1" style="text-align:left;"></td></tr><tr id="TBL-96-2-"><td class="td01" id="TBL-96-2-1" style="text-align:left;">
+<!-- l. 196 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-96-2-2" style="text-align:left;">
+<!-- l. 196 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-96-3-"><td class="td01" colspan="2" id="TBL-96-3-1" style="text-align:left;"></td></tr><tr id="TBL-96-4-"><td class="td01" id="TBL-96-4-1" style="text-align:left;">
+<!-- l. 196 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-96-5-"><td class="td01" id="TBL-96-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-96-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-96-14-"><td class="td01" id="TBL-96-14-1" style="text-align:left;">
+<!-- l. 197 --><p class="noindent"><span class="ec-lmtt-10">BRAND
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-96-14-2" style="text-align:left;">
+<!-- l. 197 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-96-15-"><td class="td01" id="TBL-96-15-1" style="text-align:left;">
+<!-- l. 198 --><p class="noindent"><span class="ec-lmtt-10">PALETTE
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-96-15-2" style="text-align:left;">
+<!-- l. 198 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-96-16-"><td class="td01" id="TBL-96-16-1" style="text-align:left;">
+<!-- l. 199 --><p class="noindent"><span class="ec-lmtt-10">CYCLE
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-96-16-2" style="text-align:left;">
+<!-- l. 199 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-96-17-"><td class="td01" id="TBL-96-17-1" style="text-align:left;">
+<!-- l. 200 --><p class="noindent"><span class="ec-lmtt-10">CLASS_COLORS
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-96-17-2" style="text-align:left;">
+<!-- l. 200 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-96-18-"><td class="td01" id="TBL-96-18-1" style="text-align:left;">
+<!-- l. 201 --><p class="noindent"><span class="ec-lmtt-10">use_style
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-96-18-2" style="text-align:left;">
+<!-- l. 201 --><p class="noindent"><span class="ec-lmr-10">Matplotlib
+  defaults
+  used
+  for
+  every
+  figure
+  of
+  the
+  book
+  and
+  the
+  gallery.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-96-19-"><td class="td01" id="TBL-96-19-1" style="text-align:left;">
+<!-- l. 202 --><p class="noindent"><span class="ec-lmtt-10">plot_network
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-96-19-2" style="text-align:left;">
+<!-- l. 202 --><p class="noindent"><span class="ec-lmr-10">Draw
+  a
+  datareconciliation.network.FlowNetwork
+  as
+  a
+  flowsheet.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-96-20-"><td class="td01" id="TBL-96-20-1" style="text-align:left;">
+<!-- l. 203 --><p class="noindent"><span class="ec-lmtt-10">plot_reconciliation
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-96-20-2" style="text-align:left;">
+<!-- l. 203 --><p class="noindent"><span class="ec-lmr-10">Measured
+  and
+  reconciled
+  values
+  with
+  one-sigma
+  bars
+  for
+  every
+  variable.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-96-21-"><td class="td01" id="TBL-96-21-1" style="text-align:left;">
+<!-- l. 204 --><p class="noindent"><span class="ec-lmtt-10">plot_ellipse
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-96-21-2" style="text-align:left;">
+<!-- l. 204 --><p class="noindent"><span class="ec-lmr-10">Draw
+  the
+  k-sigma
+  ellipse
+  of
+  a
+  two-dimensional
+  Gaussian.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-96-24-"><td class="td01" id="TBL-96-24-1" style="text-align:left;">
+<!-- l. 205 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-96-25-"><td class="td01" id="TBL-96-25-1" style="text-align:left;">
+<!-- l. 205 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-96-26-"><td class="td01" id="TBL-96-26-1" style="text-align:left;">
+<!-- l. 205 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-96-11-"><td class="td01" colspan="2" id="TBL-96-11-1" style="text-align:left;"></td></tr><tr id="TBL-96-12-"><td class="td01" id="TBL-96-12-1" style="text-align:left;">
+<!-- l. 196 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-96-13-"><td class="td01" id="TBL-96-13-1" style="text-align:left;">
+<!-- l. 196 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 207 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-B-19"><span class="titlemark">B.19   </span> <a id="x23-168000B.19"></a>Benchmarks: <span class="ec-lmtt-10x-x-109">datareconciliation.benchmarks</span></h3>
+<!-- l. 208 --><p class="noindent">
+<a id="x23-168001r19"></a></p> <!-- l. 209 --><div class="longtable"> <table class="longtable" id="TBL-97"><colgroup id="TBL-97-1g"><col id="TBL-97-1"/><col id="TBL-97-2"/></colgroup>
+<tr id="TBL-97-1-"><td class="td01" colspan="2" id="TBL-97-1-1" style="text-align:left;"></td></tr><tr id="TBL-97-2-"><td class="td01" id="TBL-97-2-1" style="text-align:left;">
+<!-- l. 209 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-97-2-2" style="text-align:left;">
+<!-- l. 209 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-97-3-"><td class="td01" colspan="2" id="TBL-97-3-1" style="text-align:left;"></td></tr><tr id="TBL-97-4-"><td class="td01" id="TBL-97-4-1" style="text-align:left;">
+<!-- l. 209 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-97-5-"><td class="td01" id="TBL-97-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-97-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-97-14-"><td class="td01" id="TBL-97-14-1" style="text-align:left;">
+<!-- l. 210 --><p class="noindent"><span class="ec-lmtt-10">CSTR
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-97-14-2" style="text-align:left;">
+<!-- l. 210 --><p class="noindent"><span class="ec-lmr-10">CSTR(q:
+  ’float’
+  =
+  100.0,
+  V:
+  ’float’
+  =
+  100.0,
+  rho:
+  ’float’
+  =
+  1000.0,
+  Cp:
+  ’float’
+  =
+  0.239,
+  dH:
+  ’float’
+  =
+  -50000.0,
+  E_R:
+  ’float’
+  =
+  8750.0,
+  k0:
+  ’float’
+  =
+  72000000000.0,
+  UA:
+  ’float’
+  =
+  50000.0)</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-97-15-"><td class="td01" id="TBL-97-15-1" style="text-align:left;">
+<!-- l. 211 --><p class="noindent"><span class="ec-lmtt-10">simulate_cstr
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-97-15-2" style="text-align:left;">
+<!-- l. 211 --><p class="noindent"><span class="ec-lmr-10">Simulate
+  the
+  CSTR
+  with
+  piecewise-constant
+  inputs
+  sampled
+  every
+  dt.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-97-16-"><td class="td01" id="TBL-97-16-1" style="text-align:left;">
+<!-- l. 212 --><p class="noindent"><span class="ec-lmtt-10">teaching_plant
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-97-16-2" style="text-align:left;">
+<!-- l. 212 --><p class="noindent"><span class="ec-lmr-10">The
+  running
+  example
+  of
+  the
+  book:
+  a
+  reactor–separator
+  loop
+  with
+  recycle
+  and
+  purge.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-97-17-"><td class="td01" id="TBL-97-17-1" style="text-align:left;">
+<!-- l. 213 --><p class="noindent"><span class="ec-lmtt-10">recycle_plant
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-97-17-2" style="text-align:left;">
+<!-- l. 213 --><p class="noindent"><span class="ec-lmr-10">Alias
+  of
+  teaching_plant
+  kept
+  for
+  backward
+  compatibility.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-97-18-"><td class="td01" id="TBL-97-18-1" style="text-align:left;">
+<!-- l. 214 --><p class="noindent"><span class="ec-lmtt-10">steam_network
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-97-18-2" style="text-align:left;">
+<!-- l. 214 --><p class="noindent"><span class="ec-lmr-10">A
+  steam
+  and
+  condensate
+  network:
+  9
+  units
+  and
+  16
+  streams.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-97-19-"><td class="td01" id="TBL-97-19-1" style="text-align:left;">
+<!-- l. 215 --><p class="noindent"><span class="ec-lmtt-10">utility_network
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-97-19-2" style="text-align:left;">
+<!-- l. 215 --><p class="noindent"><span class="ec-lmr-10">Alias
+  of
+  steam_network
+  kept
+  for
+  backward
+  compatibility.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-97-20-"><td class="td01" id="TBL-97-20-1" style="text-align:left;">
+<!-- l. 216 --><p class="noindent"><span class="ec-lmtt-10">consistent_flows
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-97-20-2" style="text-align:left;">
+<!-- l. 216 --><p class="noindent"><span class="ec-lmr-10">Project
+  an
+  arbitrary
+  flow
+  vector
+  onto
+  the
+  balance
+  subspace
+  (least
+  change).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-97-21-"><td class="td01" id="TBL-97-21-1" style="text-align:left;">
+<!-- l. 217 --><p class="noindent"><span class="ec-lmtt-10">make_measurements
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-97-21-2" style="text-align:left;">
+<!-- l. 217 --><p class="noindent"><span class="ec-lmr-10">Noisy
+  measurements
+  of
+  the
+  true
+  values,
+  with
+  optional
+  constant
+  biases.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-97-22-"><td class="td01" id="TBL-97-22-1" style="text-align:left;">
+<!-- l. 218 --><p class="noindent"><span class="ec-lmtt-10">simulate_blending
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-97-22-2" style="text-align:left;">
+<!-- l. 218 --><p class="noindent"><span class="ec-lmr-10">Tank
+  with
+  feeds
+  F1
+  (concentration
+  c1)
+  and
+  F2
+  (c2)
+  and
+  gravity
+  outflow.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-97-23-"><td class="td01" id="TBL-97-23-1" style="text-align:left;">
+<!-- l. 219 --><p class="noindent"><span class="ec-lmtt-10">simulate_positioning
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-97-23-2" style="text-align:left;">
+<!-- l. 219 --><p class="noindent"><span class="ec-lmr-10">Two
+  tags
+  on
+  a
+  forklift
+  moving
+  along
+  a
+  track,
+  measured
+  with
+  noise.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-97-24-"><td class="td01" id="TBL-97-24-1" style="text-align:left;">
+<!-- l. 220 --><p class="noindent"><span class="ec-lmtt-10">PolymerReactor
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-97-24-2" style="text-align:left;">
+<!-- l. 220 --><p class="noindent"><span class="ec-lmr-10">PolymerReactor(a0:
+  ’float’
+  =
+  2.2,
+  a1:
+  ’float’
+  =
+  1.15,
+  a2:
+  ’float’
+  =
+  -9000.0,
+  T0:
+  ’float’
+  =
+  358.0,
+  W:
+  ’float’
+  =
+  60.0,
+  grades:
+  ’tuple’
+  =
+  ((0.1,
+  356.0),
+  (0.22,
+  358.0),
+  (0.06,
+  354.0),
+  (0.35,
+  360.0),
+  (0.15,
+  357.0)))</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-97-25-"><td class="td01" id="TBL-97-25-1" style="text-align:left;">
+<!-- l. 221 --><p class="noindent"><span class="ec-lmtt-10">simulate_polymer
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-97-25-2" style="text-align:left;">
+<!-- l. 221 --><p class="noindent"><span class="ec-lmr-10">Simulate
+  the
+  reactor;
+  time
+  in
+  hours,
+  flows
+  in
+  t/h.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-97-28-"><td class="td01" id="TBL-97-28-1" style="text-align:left;">
+<!-- l. 222 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-97-29-"><td class="td01" id="TBL-97-29-1" style="text-align:left;">
+<!-- l. 222 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-97-30-"><td class="td01" id="TBL-97-30-1" style="text-align:left;">
+<!-- l. 222 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-97-11-"><td class="td01" colspan="2" id="TBL-97-11-1" style="text-align:left;"></td></tr><tr id="TBL-97-12-"><td class="td01" id="TBL-97-12-1" style="text-align:left;">
+<!-- l. 209 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-97-13-"><td class="td01" id="TBL-97-13-1" style="text-align:left;">
+<!-- l. 209 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webap2.html"></a> </p>
+<nav class='pager'><a class='prev' href='a-mathematical-background.html'><small>Previous</small>Mathematical background</a><a class='next' href='c-the-example-gallery.html'><small>Next</small>The example gallery</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x23-150000B.1'>B.1 Process networks: datareconciliation.network</a></li><li><a href='#x23-151000B.2'>B.2 Observability and redundancy: datareconciliation.classify</a></li><li><a href='#x23-152000B.3'>B.3 Linear reconciliation: datareconciliation.linear</a></li><li><a href='#x23-153000B.4'>B.4 Nonlinear reconciliation: datareconciliation.nonlinear</a></li><li><a href='#x23-154000B.5'>B.5 Thermodynamic relations: datareconciliation.thermo</a></li><li><a href='#x23-155000B.6'>B.6 Gross-error detection: datareconciliation.gross</a></li><li><a href='#x23-156000B.7'>B.7 Robust reconciliation: datareconciliation.robust</a></li><li><a href='#x23-157000B.8'>B.8 Dynamic reconciliation: datareconciliation.dynamic</a></li><li><a href='#x23-158000B.9'>B.9 Steady-state detection: datareconciliation.steady</a></li><li><a href='#x23-159000B.10'>B.10 Hierarchical reconciliation: datareconciliation.hierarchical</a></li><li><a href='#x23-160000B.11'>B.11 Measurement network design: datareconciliation.design</a></li><li><a href='#x23-161000B.12'>B.12 Parameter estimation: datareconciliation.identification</a></li><li><a href='#x23-162000B.13'>B.13 Learning: datareconciliation.learning</a></li><li><a href='#x23-163000B.14'>B.14 Bayesian reconciliation: datareconciliation.bayes</a></li><li><a href='#x23-164000B.15'>B.15 Monitoring: datareconciliation.monitor</a></li><li><a href='#x23-165000B.16'>B.16 Lifecycle: datareconciliation.lifecycle</a></li><li><a href='#x23-166000B.17'>B.17 Soft sensors: datareconciliation.softsensors</a></li><li><a href='#x23-167000B.18'>B.18 Figures: datareconciliation.plotting</a></li><li><a href='#x23-168000B.19'>B.19 Benchmarks: datareconciliation.benchmarks</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

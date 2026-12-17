@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>11 Learning models and constraints from reconciled data · Data Reconciliation in Python</title>
+<meta name="description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/11-learning-models-and-constraints-from.html" />
+<meta property="og:title" content="11 Learning models and constraints from reconciled data · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/11-learning-models-and-constraints-from.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li class='current'><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 11</span><br/><a id="x13-9000011"></a>Learning models and constraints from reconciled data</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Data-driven models and reconciliation meet in two directions. Reconciliation
+gives learning better data: inputs with less noise, labels that obey the laws of the
+plant, and a test of whether new data still look like the training data. Learning
+gives reconciliation models where first principles are missing: constraints
+estimated from data, and predictions that can themselves be reconciled. This
+chapter follows both directions. It learns the constraints and the error variances
+from data with iterative PCA, trains an inferential model on reconciled inputs,
+and makes the predictions of a multi-output model obey the balances. Soft
+sensors, the inferential models of process industry, appear as one application of
+this two-way relation.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-43"><colgroup id="TBL-43-1g"><col id="TBL-43-1"/><col id="TBL-43-2"/></colgroup><tr id="TBL-43-1-"><td class="td01" id="TBL-43-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-43-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">How
+  do
+  reconciliation
+  and
+  data-driven
+  modelling
+  help
+  each
+  other?</span> </p></td>
+</tr><tr id="TBL-43-2-"><td class="td01" id="TBL-43-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Given</span> </p></td><td class="td10" id="TBL-43-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Historical
+  data;
+  a
+  (partial)
+  model
+  or
+  none;
+  a
+  target
+  quality
+  measured
+  in
+  the
+  laboratory</span> </p></td>
+</tr><tr id="TBL-43-3-"><td class="td01" id="TBL-43-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Assumptions</span> </p></td><td class="td10" id="TBL-43-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">The
+  true
+  values
+  satisfy
+  linear
+  (or
+  linearisable)
+  constraints,
+  known
+  or
+  to
+  be
+  learned</span> </p></td>
+</tr><tr id="TBL-43-4-"><td class="td01" id="TBL-43-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-43-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Learned
+  constraints
+  and
+  error
+  variances;
+  models
+  trained
+  on
+  reconciled
+  data;
+  predictions
+  that
+  obey
+  the
+  balances</span> </p></td>
+</tr><tr id="TBL-43-5-"><td class="td01" id="TBL-43-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">In
+the
+package</span> </p></td><td class="td10" id="TBL-43-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">PCAConstraints</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">ReconcilingTransformer</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">ConstraintProjector</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">ConformalRegressor</span> </p></td>
+</tr><tr id="TBL-43-6-"><td class="td01" id="TBL-43-6-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-11-1"><span class="titlemark">11.1   </span> <a id="x13-9100011.1"></a>Two directions</h3>
+<!-- l. 14 --><p class="noindent">Figure <a href="#x13-91001r1">11.1</a> summarises the chapter. Reading it from left to right, reconciliation
+is a preprocessing and quality layer for learning: it reduces the noise of the
+inputs, removes the inconsistency of the labels, and provides test statistics that
+tell when the plant no longer looks like the data the model was trained on.
+Reading it from right to left, learning supplies what reconciliation needs: the
+constraints themselves when no balance model is available, the error variances,
+and models whose predictions enter reconciliation as additional, uncertain
+measurements, as in section <a href="08-hierarchical-and-multi-scale-reconciliation.html#x10-780008.4">8.4</a>.
+</p>
+<figure class="figure">
+<!-- l. 17 --><p class="noindent"><img alt="Figure 11.1" src="main_web20x.svg"/>
+<a id="x13-91001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 11.1.  </span></span><span class="content"><span class="ec-lmr-10">Reconciliation  and  learning  help  each  other  in  two  directions:
+reconciliation improves the data that models are learned from and checks their
+validity; learning provides constraints, variances and predictions to reconcile.</span>
+</span></figcaption><!-- tex4ht:label?: x13-91001r1  -->
+</figure>
+<h3 class="sectionHead" id="sec-11-2"><span class="titlemark">11.2   </span> <a id="x13-9200011.2"></a>Learning the constraints and the variances</h3>
+<!-- l. 30 --><p class="noindent">Section <a href="04-linear-reconciliation.html#x6-400004.5">4.5</a> showed that principal component analysis of data scaled by
+the error standard deviations finds the subspace of the constraints, and
+that projecting onto the complementary subspace is reconciliation. In
+practice the standard deviations are unknown as well, and the scaling
+matters: autoscaled PCA, which divides each variable by its total standard
+deviation, treats a large process variation and a large measurement error
+alike. Iterative PCA (IPCA) estimates the constraints and the variances
+together [<a id="x13-92001"></a><a href="bibliography.html#cite.0@narasimhan2008">20</a>]. Starting from some scaling, it alternates two steps until they
+agree:
+   </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+1. </dt><dd class="enumerate-enumitem">scale the centred data by the current error standard deviations and take
+   the eigenvectors of the <!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math>
+   smallest eigenvalues of their covariance as the constraints <!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math>;
+   </dd><dt class="enumerate-enumitem">
+2. </dt><dd class="enumerate-enumitem">re-estimate the error variances from the residuals <!-- l. 33 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow></math>
+   of these constraints by the indirect method of section <a href="02-measurements-errors-and-the-assumptions.html#x4-140002.5">2.5</a>.</dd></dl>
+<!-- l. 35 --><p class="noindent">Narasimhan and Bhatt showed that, with the error covariance estimated this way,
+PCA becomes a maximum-likelihood estimator of the constraint model and
+inherits the statistics of reconciliation [<a id="x13-92004"></a><a href="bibliography.html#cite.0@narasimhan2015">27</a>]. The number of constraints is read
+from the eigenvalues: those at the noise level, which in the scaled data is
+one.
+</p>
+<!-- l. 37 --><pre class="lstinputlisting" id="listing-35"><span class="label"><a id="x13-92006r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_ = teaching_plant()</span> 
+</span><span class="label"><a id="x13-92007r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= net.incidence()</span> 
+</span><span class="label"><a id="x13-92008r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">N</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 4000</span> 
+</span><span class="label"><a id="x13-92009r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">feed</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 100 + 8 * rng.standard_normal(N)</span> 
+</span><span class="label"><a id="x13-92010r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">recycle</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 80 + 6 * rng.standard_normal(N)</span> 
+</span><span class="label"><a id="x13-92011r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">purge</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (0.08 + 0.01 * rng.standard_normal(N)) * feed</span> 
+</span><span class="label"><a id="x13-92012r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.column_stack([feed, feed + recycle, feed + recycle, feed - purge, recycle + purge, recycle, purge])</span> 
+</span><span class="label"><a id="x13-92013r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([0.5, 2.5, 2.5, 1.2, 1.8, 5.0, 0.6])</span>     </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">a precise feed meter, a poor recycle meter</span> 
+</span><span class="label"><a id="x13-92014r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= X + rng.normal(0, sigma, X.shape)</span> 
+</span><span class="label"><a id="x13-92015r40"></a></span> 
+<span class="label"><a id="x13-92016r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ipca</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= PCAConstraints(n_constraints=4).fit(Y)</span> 
+</span><span class="label"><a id="x13-92017r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plain</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= PCAConstraints(n_constraints=4, iterative=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">Y</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x13-92018r43"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, model</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">IPCA</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ipca), (</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">autoscaled</span></span><span style="color:#008662"> <span class="ec-lmtt-9">PCA"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">plain)]:</span> 
+</span><span class="label"><a id="x13-92019r44"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">ang = np.degrees(subspace_angles(model.A_.T, B.T)).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">max</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x13-92020r45"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">err = np.sqrt(np.mean((model.transform(Y) - X) ** 2))</span> 
+</span><span class="label"><a id="x13-92021r46"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:15</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">largest angle to the true balances {ang:5.2f} deg, RMS error {err:.3f} kg/h"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x13-92022r47"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">estimated</span></span><span style="color:#008662"> <span class="ec-lmtt-9">sigma:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ipca.noise_std_.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">true:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sigma)</span> 
+</span><span class="label"><a id="x13-92023r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">err_true</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.sqrt(np.mean((np.array([reconcile_linear(B, y, sigma).x_hat</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Y[:1000]]) - X[:1000]) ** 2))</span> 
+</span><span class="label"><a id="x13-92024r49"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reconciliation</span></span><span style="color:#008662"> <span class="ec-lmtt-9">with the true model: RMS error %.3f kg/h; raw data %.3f kg/h"</span> 
+</span><span class="label"><a id="x13-92025r50"></a></span><span style="color:#000000">      <span class="ec-lmtt-9">% (err_true, np.sqrt(np.mean((Y - X) ** 2))))</span></span>
+   </pre>
+<!-- l. 37 --><p class="noindent"><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">11_learning/plot_01_ipca</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/11_learning/plot_01_ipca.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 37 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/11_learning/plot_01_ipca.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 39 --><p class="indent">   The example measures the seven flows of the teaching plant
+for 4000 samples with very different meters: a precise feed meter
+(<!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>σ</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.5</mn></mrow></math><!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>)
+                                                                     
+
+                                                                     
+and  a  poor  recycle  meter
+(<!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>σ</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>5</mn></mrow></math><!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>).
+IPCA recovers the seven standard deviations within about 15 percent
+(fig. <a href="#x13-92028r2">11.2</a>), and its learned constraints are within 6 degrees of the true
+balances; autoscaled PCA misses them by almost 10 degrees. The decisive
+number is the error of the reconciled flows. Reconciling with the true
+balances and the true variances leaves a root-mean-square error of
+1.01<!-- l. 39 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>
+from the 2.47 of the raw data; IPCA, which knew neither the balances nor the
+variances, reaches 1.03; autoscaled PCA only 1.52. Learned constraints are
+almost as good as known ones when the scaling is right.
+</p>
+<figure class="figure">
+<!-- l. 41 --><p class="noindent"><img alt="Figure 11.2" class="exfig" src="figures/11_learning/plot_01_ipca_1.png"/> <a id="x13-92028r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 11.2. </span></span><span class="content"><span class="ec-lmr-10">True standard deviations of the seven flow meters (grey) and their
+estimates by iterative PCA (blue), from 4000 samples and no model.</span> </span></figcaption><!-- tex4ht:label?: x13-92028r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/11_learning/plot_01_ipca.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/11_learning/plot_01_ipca.html" target="_blank" rel="noopener">Example <code>plot_01_ipca.py</code> in the gallery</a></p></figure>
+<!-- l. 43 --><p class="indent">   IPCA has the limits of the indirect method on which it rests: a variance that
+is small compared with the others in the same constraint cannot be resolved
+from a finite sample, and the package keeps such estimates at a floor
+rather than letting them collapse to zero. With the number of constraints
+chosen correctly, the learned model is linear and of the same form as
+a balance model; Farsang et al. used such PCA-based constraints to
+reconcile the inputs of a melt-index soft sensor of a polymerisation plant
+[<a id="x13-92029"></a><a href="bibliography.html#cite.0@farsang2015mfi">63</a>].
+</p>
+<h3 class="sectionHead" id="sec-11-3"><span class="titlemark">11.3   </span> <a id="x13-9300011.3"></a>Training on reconciled data</h3>
+<!-- l. 47 --><p class="noindent">An inferential model predicts a quality that is measured only in the laboratory,
+from process variables measured online. Its inputs are noisy, and section <a href="10-reconciliation-and-parameter-estimation.html#x12-8700010.2">10.2</a>
+showed what noisy inputs do to a fitted relation: they flatten it. Reconciling the
+inputs before they enter the model, in training and in operation, attacks the
+problem at its source. In scikit-learn this is one more step of a pipeline:
+<span class="ec-lmtt-10x-x-109">ReconcilingTransformer </span>reconciles the measured columns against the balances
+and passes them on.
+</p>
+<!-- l. 49 --><pre class="lstinputlisting" id="listing-36"><span class="label"><a id="x13-93002r55"></a></span><span style="color:#000000"><span class="ec-lmtt-9">raw</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= make_pipeline(ratio, PolynomialFeatures(3), Ridge(1e-6)).fit(Y_train, lab_train)</span> 
+</span><span class="label"><a id="x13-93003r56"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rec</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= make_pipeline(ReconcilingTransformer(B, sigma), ratio, PolynomialFeatures(3), Ridge(1e-6)).fit(Y_train, lab_train)</span> 
+</span><span class="label"><a id="x13-93004r57"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, model</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">raw</span></span><span style="color:#008662"> <span class="ec-lmtt-9">flows"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">raw), (</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reconciled</span></span><span style="color:#008662"> <span class="ec-lmtt-9">flows"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rec)]:</span> 
+</span><span class="label"><a id="x13-93005r58"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">e = model.predict(Y_test) - purity_test</span> 
+</span><span class="label"><a id="x13-93006r59"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:17</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">test RMSE {np.sqrt(np.mean(e ** 2)):.3f} %"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 49 --><p class="noindent"><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">11_learning/plot_02_training_data</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/11_learning/plot_02_training_data.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/11_learning/plot_02_training_data.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 51 --><p class="indent">   In the example the purity of the product of the teaching plant depends on the recycle
+ratio <!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>F</mi></mrow><mrow><mn>6</mn></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mi>F</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></math>;
+the relation is illustrative, chosen so that more recycle means more complete
+conversion. The ratio of two noisy flows is a noisy input. The same cubic
+regression is trained on 400 samples with laboratory purities, once on raw and
+once on reconciled flows, and tested on another 400. With raw flows the test error
+is 0.164 percentage points; with reconciled flows 0.116, 29 percent lower.
+Figure <a href="#x13-93009r3">11.3</a> shows why: the model trained on raw flows learns a relation that is
+                                                                     
+
+                                                                     
+too flat at the ends of the range, the model trained on reconciled flows follows the
+true curve more closely.
+</p>
+<figure class="figure">
+<!-- l. 53 --><p class="noindent"><img alt="Figure 11.3" class="exfig" src="figures/11_learning/plot_02_training_data_1.png"/> <a id="x13-93009r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 11.3. </span></span><span class="content"><span class="ec-lmr-10">Product purity against the recycle ratio: the true relation (dashed),
+test samples with the raw ratio (grey), and the relations learned from raw (orange)
+and from reconciled flows (blue).</span> </span></figcaption><!-- tex4ht:label?: x13-93009r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/11_learning/plot_02_training_data.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/11_learning/plot_02_training_data.html" target="_blank" rel="noopener">Example <code>plot_02_training_data.py</code> in the gallery</a></p></figure>
+<!-- l. 55 --><p class="indent">   Reconciliation also improves the labels when they are part of a balance, and
+it supplies two signals that a data-driven model cannot produce for itself: the
+global test statistic and the standardised adjustments. Appended as features or
+monitored beside the model, they tell when the inputs are inconsistent with the
+plant — a failing meter, a new operating regime — and the prediction should not
+be trusted. Chapter <a href="13-reconciliation-in-operation.html#x15-10500013">13</a> builds on them.
+</p>
+<h3 class="sectionHead" id="sec-11-4"><span class="titlemark">11.4   </span> <a id="x13-9400011.4"></a>Predictions that obey the balances</h3>
+<!-- l. 59 --><p class="noindent">A multi-output model that predicts several flows, compositions or energies of a plant
+knows nothing about the balances that link them, and its predictions do not close them.
+The cure is reconciliation with the predictions as measurements: project the predictions
+<!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mo accent="true">^</mo></mover></math> onto the constraint
+set <!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow></math> in the metric
+of a weight matrix <!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>W</mi></mstyle></math>,
+</p><table class="equation"><tr><td>
+<!-- l. 60 --><p class="indent">
+</p><!-- l. 60 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x13-94001r1"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mo accent="true">~</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mover accent="true"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>W</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>W</mi></mstyle><msup><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>c</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(11.1)</td></tr></table>
+<!-- l. 63 --><p class="indent">   Chen, Constante Flores and Li built exactly this projection, derived from the
+optimality conditions of the constrained problem, into the last layer of a
+neural network, which then satisfies linear constraints by construction [<a id="x13-94002"></a><a href="bibliography.html#cite.0@chen2024hpinn">64</a>].
+Physics-informed neural networks that add the balances to the loss as a penalty
+satisfy them only approximately [<a id="x13-94003"></a><a href="bibliography.html#cite.0@raissi2019">65</a>]. The projection has a property worth
+stating: if the true values satisfy the constraints, then for every single prediction
+</p><table class="equation"><tr><td>
+<!-- l. 64 --><p class="indent">
+</p><!-- l. 64 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x13-94004r2"></mstyle><!-- endlabel --><msub><mrow><mrow><mo fence="true" form="prefix"> ‖</mo><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mo accent="true">~</mo></mover> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mo fence="true" form="postfix">‖</mo></mrow></mrow><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">≤</mo><msub><mrow> <mrow><mo fence="true" form="prefix"> ‖</mo><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mo fence="true" form="postfix">‖</mo></mrow></mrow><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(11.2)</td></tr></table>
+<!-- l. 67 --><p class="indent">   because (<a href="#x13-94001r1">11.1<!-- tex4ht:ref: eq:learn:project  --></a>) is an orthogonal projection in the
+<!-- l. 67 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>
+metric onto a set that contains the truth. The projection never makes a
+prediction worse in this metric.
+</p>
+<!-- l. 69 --><pre class="lstinputlisting" id="listing-37"><span class="label"><a id="x13-94006r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_ = teaching_plant()</span> 
+</span><span class="label"><a id="x13-94007r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= net.incidence()</span> 
+</span><span class="label"><a id="x13-94008r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([1.5, 2.5, 2.5, 1.2, 1.8, 1.6, 0.4])</span> 
+</span><span class="label"><a id="x13-94009r35"></a></span> 
+<span class="label"><a id="x13-94010r36"></a></span> 
+<span class="label"><a id="x13-94011r37"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">plant(n):</span> 
+</span><span class="label"><a id="x13-94012r38"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">S = np.column_stack([rng.uniform(90, 110, n), rng.uniform(60, 100, n), rng.uniform(0.05, 0.11, n)])</span> 
+</span><span class="label"><a id="x13-94013r39"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">feed, recycle, purge = S[:, 0], S[:, 1], S[:, 2] * S[:, 0]</span> 
+</span><span class="label"><a id="x13-94014r40"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">X = np.column_stack([feed, feed + recycle, feed + recycle, feed - purge, recycle + purge, recycle, purge])</span> 
+</span><span class="label"><a id="x13-94015r41"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">S, X, X + rng.normal(0, sigma, X.shape)</span> 
+</span><span class="label"><a id="x13-94016r42"></a></span> 
+<span class="label"><a id="x13-94017r43"></a></span> 
+<span class="label"><a id="x13-94018r44"></a></span><span style="color:#000000"><span class="ec-lmtt-9">S_tr</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_, Y_tr = plant(300)</span> 
+</span><span class="label"><a id="x13-94019r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">S_te</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">X_te, _ = plant(300)</span> 
+</span><span class="label"><a id="x13-94020r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">knn</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= KNeighborsRegressor(10).fit(S_tr, Y_tr)</span> 
+</span><span class="label"><a id="x13-94021r47"></a></span><span style="color:#000000"><span class="ec-lmtt-9">proj</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ConstraintProjector(KNeighborsRegressor(10), B, W=sigma ** 2).fit(S_tr, Y_tr)</span> 
+</span><span class="label"><a id="x13-94022r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">P0</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">P1 = knn.predict(S_te), proj.predict(S_te)</span> 
+</span><span class="label"><a id="x13-94023r49"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, P</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">k</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">NN</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">P0), (</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">k</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">NN</span></span><span style="color:#008662"> <span class="ec-lmtt-9">+ projection"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">P1)]:</span> 
+</span><span class="label"><a id="x13-94024r50"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:18</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">RMSE per flow {np.sqrt(np.mean((P - X_te) ** 2, axis=0)).round(2)},"</span> 
+</span><span class="label"><a id="x13-94025r51"></a></span><span style="color:#000000">          <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">largest imbalance {np.abs(P @ B.T).max():.2f} kg/h"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x13-94026r52"></a></span><span style="color:#000000"><span class="ec-lmtt-9">w0</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">(((</span></span><span style="color:#000000"><span class="ec-lmtt-9">P0</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- X_te) / sigma) ** 2, axis=1)</span> 
+</span><span class="label"><a id="x13-94027r53"></a></span><span style="color:#000000"><span class="ec-lmtt-9">w1</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">(((</span></span><span style="color:#000000"><span class="ec-lmtt-9">P1</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- X_te) / sigma) ** 2, axis=1)</span> 
+</span><span class="label"><a id="x13-94028r54"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">weighted</span></span><span style="color:#008662"> <span class="ec-lmtt-9">error increased by the projection in %d of %d test points"</span></span><span style="color:#000000"> <span class="ec-lmtt-9">% ((w1 &gt; w0 + 1e-9).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">w0</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 69 --><p class="noindent"><span class="ec-lmr-8">Example
+                                            </span><span class="ec-lmtt-8">11_learning/plot_03_projection</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/11_learning/plot_03_projection.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 69 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/11_learning/plot_03_projection.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<figure class="figure">
+<!-- l. 71 --><p class="noindent"><img alt="Figure 11.4" class="exfig" src="figures/11_learning/plot_03_projection_1.png"/> <a id="x13-94031r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 11.4. </span></span><span class="content"><span class="ec-lmr-10">Test errors of a </span><!-- l. 71 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math><span class="ec-lmr-10">-nearest-neighbour
+model predicting the seven flows of the teaching plant, before (grey) and after
+(blue) projection onto the balances.</span> </span></figcaption><!-- tex4ht:label?: x13-94031r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/11_learning/plot_03_projection.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/11_learning/plot_03_projection.html" target="_blank" rel="noopener">Example <code>plot_03_projection.py</code> in the gallery</a></p></figure>
+<!-- l. 73 --><p class="indent">   The  example  trains  a
+<!-- l. 73 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math>-nearest-neighbour
+model to predict the seven flows from three setpoints, with noisy
+measured flows as targets. Its predictions violate the balances by up to
+3<!-- l. 73 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>.
+After the projection with the meter variances as weights the balances close
+exactly, the errors of the fresh feed, the reactor flows and the recycle drop by 7 to
+15 percent, and the weighted error increases for none of the 300 test points
+(fig. <a href="#x13-94031r4">11.4</a>). Flows that the model already predicts well, or that the balances do
+not link to better-predicted ones, are hardly changed, as the redundancy rules of
+chapter <a href="03-from-flowsheet-to-equations-process.html#x5-190003">3</a> predict.
+</p>
+<h3 class="sectionHead" id="sec-11-5"><span class="titlemark">11.5   </span> <a id="x13-9500011.5"></a>Soft sensors in this picture</h3>
+<!-- l. 77 --><p class="noindent">A soft sensor is an inferential model run online to estimate a quality that is
+measured rarely or not at all [<a id="x13-95001"></a><a href="bibliography.html#cite.0@fortuna2007">14</a>, <a id="x13-95002"></a><a href="bibliography.html#cite.0@kadlec2009">66</a>]. In the picture of this chapter it
+is a data-driven model whose inputs and training labels pass through
+reconciliation, whose predictions can be projected onto the balances or
+reconciled with other predictions in a hierarchy (section <a href="08-hierarchical-and-multi-scale-reconciliation.html#x10-780008.4">8.4</a>), and whose
+validity is checked by the test statistics of reconciliation. Hanzelik and
+co-authors developed this combination for industrial soft sensors, from the
+reconciliation of hierarchical predictions to the lifecycle of the models in
+operation [<a id="x13-95003"></a><a href="bibliography.html#cite.0@hanzelik2026thesis">57</a>]. What a soft sensor needs beyond the methods of this book —
+the choice of the model class, time delays, spectroscopic inputs — is
+covered by the soft-sensor literature [<a href="bibliography.html#cite.0@kadlec2009">66</a>, <a id="x13-95004"></a><a href="bibliography.html#cite.0@sun2021">67</a>]; what reconciliation adds is a
+physical anchor that a purely data-driven model does not have. Part IV
+develops this picture into complete soft sensors, from data-driven and hybrid
+models to their monitoring, adaptation and deployment (chapters 14
+to 19).
+</p>
+<div class="box summarybox">
+<!-- l. 79 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Learning and reconciliation</span>
+</p><!-- l. 80 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+1. </dt><dd class="enumerate-enumitem">No model: learn the constraints and the error variances together with
+                                                                     
+
+                                                                     
+   iterative PCA; choose the number of constraints from the eigenvalues at
+   the noise level.
+   </dd><dt class="enumerate-enumitem">
+2. </dt><dd class="enumerate-enumitem">Train data-driven models on reconciled inputs (and labels), and reconcile
+   the inputs in operation with the same transformer.
+   </dd><dt class="enumerate-enumitem">
+3. </dt><dd class="enumerate-enumitem">Use the global statistic and the standardised adjustments as validity
+   signals of the model.
+   </dd><dt class="enumerate-enumitem">
+4. </dt><dd class="enumerate-enumitem">Project multi-output predictions onto the balances; with the truth in the
+   constraint set, the projection never increases the weighted error.</dd></dl>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch11.html"></a> </p>
+<nav class='pager'><a class='prev' href='10-reconciliation-and-parameter-estimation.html'><small>Previous</small>Reconciliation and parameter estimation</a><a class='next' href='12-bayesian-and-learning-based-reconciliation.html'><small>Next</small>Bayesian and learning-based reconciliation</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x13-9100011.1'>11.1 Two directions</a></li><li><a href='#x13-9200011.2'>11.2 Learning the constraints and the variances</a></li><li><a href='#x13-9300011.3'>11.3 Training on reconciled data</a></li><li><a href='#x13-9400011.4'>11.4 Predictions that obey the balances</a></li><li><a href='#x13-9500011.5'>11.5 Soft sensors in this picture</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

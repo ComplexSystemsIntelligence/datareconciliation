@@ -1,0 +1,12 @@
+﻿datareconciliation.gross.serial\_elimination
+============================================
+
+.. currentmodule:: datareconciliation.gross
+
+.. autofunction:: serial_elimination
+
+.. include:: datareconciliation.gross.serial_elimination.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
