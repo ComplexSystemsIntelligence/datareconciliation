@@ -1,0 +1,168 @@
+# Reconciling predictions across a hierarchy {#sec-hierarchical}
+
+```{python}
+#| include: false
+import numpy as np, pandas as pd, matplotlib.pyplot as plt
+from sklearn.linear_model import RidgeCV
+import datareconciliation as dr
+from datareconciliation.plotting import use_style, PALETTE
+use_style(); pd.set_option("display.precision", 3)
+```
+
+::: {.outcomes}
+After this chapter you will be able to
+
+- recognise prediction problems with aggregation constraints and explain why independent models
+  violate them;
+- reconcile hierarchical predictions with weights estimated from validation errors, and relate the
+  result to MinT forecast reconciliation;
+- compare bottom-up, OLS and error-weighted reconciliation by accuracy and coherence.
+:::
+
+Plants, companies and supply chains are organised in hierarchies, and so are their data. Production
+of a site is the sum of its units; the emissions of a company are the sum of its sites; the waste
+collected in a region is the sum of its districts. Models are built at several of these levels, each
+with the data and the drivers available there. This chapter shows that the reconciliation machinery
+of Part II applies unchanged to such predictions: the aggregation rules are linear balances, and the
+prediction errors play the role of measurement errors. The method is the hierarchical reconciliation
+of machine learning models developed by Hanzelik, Kummer and Abonyi [@hanzelik2024].
+
+## The problem
+
+![Independent models at each level of a hierarchy produce predictions that do not add up.](../figures/gen/hierarchy.svg){#fig-hierarchy width=78%}
+
+Let the hierarchy have $n$ series, $n_b$ of them at the bottom level. The **summing matrix**
+$S \in \{0,1\}^{n \times n_b}$ expresses every series as a sum of bottom series; true values satisfy
+$y = S\,b$. Base predictions $\hat y$ made by independent models are **incoherent**: in general
+$\hat y \ne S\,\hat b$ for any $\hat b$. Equivalently, the aggregation rules can be written as
+balances, one per parent node: parent minus the sum of its children equals zero. This is a linear
+constraint $A y = 0$ of exactly the kind reconciled in @sec-linear.
+
+Treating the prediction errors as measurement errors with covariance $W$ (estimated from validation
+data) gives the reconciled predictions
+
+$$
+\tilde y = \hat y - W A^T (A W A^T)^{-1} A \hat y
+= S (S^T W^{-1} S)^{-1} S^T W^{-1} \hat y .
+$$ {#eq-hier}
+
+The second form is known in the forecasting literature as the MinT (minimum trace) reconciliation
+of Wickramasuriya, Athanasopoulos and Hyndman [@wickramasuriya2019]; with $W = I$ it reduces to the
+OLS reconciliation of @hyndman2011. That the two forms agree is a small exercise in linear algebra,
+and the package test suite checks it numerically. The reconciliation view adds the familiar extras:
+the posterior covariance of every reconciled prediction, the global test that says whether the
+base predictions are mutually consistent, and the measurement test that points at the model whose
+prediction disagrees most with the others.
+
+Three choices of $W$ are common:
+
+- **identity** (OLS): all models are equally trusted; simple but ignores that series have different
+  scales and predictability;
+- **variance** (WLS): a diagonal matrix of validation error variances; the typical choice;
+- **covariance** (MinT-shrink): the full validation error covariance, shrunk towards its diagonal
+  because it is estimated from few samples.
+
+## A production hierarchy
+
+A site with two units, each with two products, gives seven series. Each series is predicted one day
+ahead by its own ridge regression on lagged values, a weekly pattern and a load forecast. One model is
+weak on purpose: the model of product B2 was built without the weekly pattern and the load forecast,
+as happens when a series is handled by a different team or system.
+
+```{python}
+rng = np.random.default_rng(3)
+h = dr.Hierarchy({"Site": ["Unit A", "Unit B"], "Unit A": ["A1", "A2"], "Unit B": ["B1", "B2"]})
+n = 900; t = np.arange(n)
+drivers = pd.DataFrame({"load": 1 + 0.2 * np.sin(2 * np.pi * t / 365) + 0.005 * rng.standard_normal(n).cumsum(),
+                        "week": np.sin(2 * np.pi * t / 7)})
+level = {"A1": 40, "A2": 25, "B1": 30, "B2": 15}
+bottom = pd.DataFrame({k: v * drivers.load * (1 + 0.08 * drivers.week * (1 if i % 2 else -1)) + rng.normal(0, 0.06 * v, n)
+                       for i, (k, v) in enumerate(level.items())})
+S = h.summing_matrix()
+Y = pd.DataFrame(bottom.to_numpy() @ S.T, columns=h.series)
+
+def features(col):
+    f = pd.DataFrame({f"lag{l}": Y[col].shift(l) for l in [1, 2, 7]})
+    f["week"] = drivers.week; f["load_forecast"] = drivers.load + rng.normal(0, 0.03, n)
+    return f[["lag1"]] if col == "B2" else f        # the weak model
+
+train, valid, test = slice(10, 500), slice(500, 700), slice(700, n)
+P = pd.DataFrame({c: RidgeCV(alphas=np.logspace(-3, 3, 13)).fit(features(c).iloc[train], Y[c].iloc[train])
+                  .predict(features(c).fillna(0)) for c in h.series})
+E_valid = (Y - P).iloc[valid]
+rmse = lambda Q: ((Y - Q).iloc[test] ** 2).mean() ** 0.5
+table = {"base (incoherent)": rmse(P),
+         "bottom-up": rmse(pd.DataFrame(P[h.bottom].to_numpy() @ S.T, columns=h.series))}
+for label, kind in [("OLS (W = I)", "identity"), ("WLS (error variances)", "variance"),
+                    ("MinT-shrink (covariance)", "covariance")]:
+    W = dr.error_weights(E_valid, kind, shrink=0.5)
+    table[label] = rmse(pd.DataFrame(dr.reconcile_hierarchy(h, P.to_numpy(), W), columns=h.series))
+table = pd.DataFrame(table).T
+table
+```
+
+```{python}
+coh = h.coherence_error(P.iloc[test]).mean()
+gain_b2 = 100 * (1 - table.loc["WLS (error variances)", "B2"] / table.loc["base (incoherent)", "B2"])
+gain_site = 100 * (1 - table.loc["WLS (error variances)", "Site"] / table.loc["base (incoherent)", "Site"])
+```
+
+The base predictions miss the aggregation rules by `{python} f"{coh:.1f}"` units per day on average.
+Reconciliation makes them coherent and, with error-based weights, more accurate for most series
+(five of the seven here): the site total improves by `{python} f"{gain_site:.0f}"` %, and the weak model of B2 by
+`{python} f"{gain_b2:.0f}"` %, because its parent and its sibling carry the weekly pattern that its own
+model ignored. Bottom-up aggregation, the naive way to obtain coherent numbers, propagates the weakness
+of B2 into Unit B and is worse there than the base prediction. The well-predicted products A1 and B1 lose a
+little accuracy: reconciliation redistributes errors, and a strong model pays a small price for
+helping a weak neighbour. This is the same smearing that @sec-gross-errors warned about, and the same
+remedy applies: a model whose prediction is grossly wrong should be detected with the measurement
+test and down-weighted or excluded, not averaged in.
+
+::: {.practice title="From the doctoral research behind this chapter"}
+@hanzelik2024 applied hierarchical reconciliation of machine learning models to an industrial data
+set, to a benchmark data set and to a comprehensive waste management data set, comparing independent
+modelling of every level with reconciliation-based correction. Reconciliation improved the usability
+of the models by making their predictions consistent with the physical and organisational
+aggregation rules, which is a precondition for using them in planning and reporting
+[@hanzelik2026thesis].
+:::
+
+::: {.pitfall}
+The weights must come from errors on data the models did not see in training. Training errors are
+too small for flexible models and too similar across levels, and they make the reconciliation trust
+the wrong models.
+:::
+
+::: {.summary}
+1. Write the hierarchy as a tree; build the summing matrix $S$ or the balance matrix $A$.
+2. Predict every series that has a model; keep a validation period.
+3. Estimate the error covariance $W$ on the validation period: diagonal (WLS) or shrunk full
+   covariance (MinT-shrink).
+4. Reconcile with @eq-hier; report coherent predictions, their uncertainties and the global test.
+5. Check the measurement test for models that disagree grossly with the rest.
+:::
+
+::: {.selfcheck}
+1. Why are predictions made by independent models at different levels incoherent?
+2. What does reconciliation with $W = I$ assume about the models?
+3. Why can reconciliation improve the prediction of a bottom-level series that has a weak model?
+4. Why is bottom-up aggregation coherent but often less accurate?
+
+::: {.solution}
+1. Each model has its own error, and the errors do not respect the aggregation rules. 2. That all
+models have equally large, uncorrelated errors, regardless of the scale of their series. 3. Its
+parent and siblings contain information about it through the aggregation rule. 4. It uses only the
+bottom-level models and ignores the information in the upper-level predictions, which are often more
+accurate because aggregation averages out noise.
+:::
+:::
+
+::: {.reading}
+@hanzelik2024 for the reconciliation of hierarchical machine learning models; @hyndman2011 and
+@wickramasuriya2019 for forecast reconciliation; @hanzelik2026thesis for the industrial context.
+:::
+
+::: {.lab}
+Notebook [12 Hierarchical reconciliation](https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/main/notebooks/12-hierarchical.ipynb):
+make a different model weak, compare the weighting schemes, and add a gross error to one prediction.
+:::

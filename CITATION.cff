@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this book or the package, please cite it as below."
+type: software
+title: "Data Reconciliation and Soft Sensors: From Balance Equations to Reliable Machine Learning in Process Operations"
+version: 0.1.0
+date-released: 2026-12-17
+authors:
+  - family-names: Abonyi
+    given-names: János
+    email: janos@abonyilab.com
+    affiliation: University of Pannonia
+license: CC-BY-NC-SA-4.0
+repository-code: "https://github.com/ComplexSystemsIntelligence/datareconciliation"
+url: "https://complexsystemsintelligence.github.io/datareconciliation/"
+keywords: [data reconciliation, gross error detection, soft sensor, MLOps, process systems engineering]

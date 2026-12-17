@@ -1,0 +1,15 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\footnotesize}, level distance=17mm,
+  level 1/.style={sibling distance=62mm}, level 2/.style={sibling distance=31mm},
+  edge from parent/.style={draw=peSzurke, line width=0.6pt}]
+  \node[sotetdoboz=30mm] {process variables}
+    child {node[doboz=30mm] {measured}
+      child {node[zolddoboz=28mm] {redundant\\ \scriptsize adjusted and testable}}
+      child {node[szurkedoboz=28mm] {non-redundant\\ \scriptsize kept as measured}}}
+    child {node[doboz=30mm] {unmeasured}
+      child {node[zolddoboz=28mm] {observable\\ \scriptsize computed from the balances}}
+      child {node[pirosdoboz=28mm] {unobservable\\ \scriptsize no information}}};
+\end{tikzpicture}
+\end{document}

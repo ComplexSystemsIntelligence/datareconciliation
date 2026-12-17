@@ -1,0 +1,19 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\footnotesize}]
+  \node[doboz=30mm] (n0) at (0,3.0) {1 business and data understanding};
+  \node[kiemeltdoboz=30mm] (n1) at (4.6,1.6) {2 data preparation and reconciliation};
+  \node[doboz=30mm] (n2) at (4.6,-1.6) {3 modelling};
+  \node[doboz=30mm] (n3) at (0,-3.0) {4 evaluation with prediction intervals};
+  \node[zolddoboz=30mm] (n4) at (-4.6,-1.6) {5 deployment: shadow, then production};
+  \node[liladoboz=30mm] (n5) at (-4.6,1.6) {6 monitoring and maintenance};
+  \draw[nyil] (n0) to[bend left=15] (n1); \draw[nyil] (n1) -- (n2); \draw[nyil] (n2) to[bend left=15] (n3);
+  \draw[nyil] (n3) to[bend left=15] (n4); \draw[nyil] (n4) -- (n5); \draw[nyil] (n5) to[bend left=15] (n0);
+  \node[sotetdoboz=36mm] (c) at (0,0) {model registry\\ versions, model cards,\\ data fingerprints};
+  \draw[nyilv, szaggatott] (n2) -- (c); \draw[nyilv, szaggatott] (c) -- (n4); \draw[nyilv, szaggatott] (n5) -- (c);
+  \node[pirosdoboz=34mm] (i) at (-9.4,2.4) {balance violations\\ $\rightarrow$ instrument check};
+  \node[liladoboz=34mm] (rt) at (-9.4,0.8) {laboratory bias, drift, low coverage $\rightarrow$ retraining};
+  \draw[nyil] (n5.west) -- (i.east); \draw[nyil] (n5.west) -- (rt.east);
+\end{tikzpicture}
+\end{document}

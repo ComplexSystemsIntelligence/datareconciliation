@@ -1,0 +1,222 @@
+# Data-driven soft sensors {#sec-data-driven}
+
+```{python}
+#| include: false
+import numpy as np, pandas as pd, matplotlib.pyplot as plt
+import datareconciliation as dr
+from datareconciliation.plotting import use_style, PALETTE
+from datareconciliation.benchmarks import simulate_polymer_grade
+from sklearn.cross_decomposition import PLSRegression
+from sklearn.linear_model import RidgeCV
+from sklearn.ensemble import RandomForestRegressor, HistGradientBoostingRegressor
+from sklearn.neural_network import MLPRegressor
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import KFold, TimeSeriesSplit, cross_val_score
+use_style(); pd.set_option("display.precision", 3)
+```
+
+::: {.outcomes}
+After this chapter you will be able to
+
+- describe the uses of soft sensors and the steps of their development;
+- align process data with infrequent and delayed laboratory analyses and estimate input delays;
+- train and compare linear, kernel-free nonlinear and neural regression models with a time-ordered
+  validation;
+- attach distribution-free prediction intervals to any soft sensor.
+:::
+
+A soft sensor (also called virtual sensor or inferential sensor) estimates a variable that is
+difficult, expensive or slow to measure from variables that are measured routinely. This chapter
+develops the data-driven route. We start with what soft sensors are used for and the development
+workflow that experience has distilled, then work through the steps on running case B: aligning
+hourly process data with laboratory analyses, choosing inputs and delays, comparing model families
+with a validation that respects time, and quantifying the uncertainty of each prediction. The
+quality of the input data, which this chapter takes as given, is the subject of
+@sec-reconciled.
+
+## What soft sensors are used for
+
+Kadlec, Gabrys and Strandt [@kadlec2009] distinguish four uses that remain valid: **online
+prediction** of a quality variable for control (the most demanding use), **process monitoring** and
+fault detection, **sensor backup** when an analyser is out of service, and **what-if analysis**. A
+survey of industrial machine learning in the process industries [@survey2024] found that soft
+sensing is the area with the most reported industrial applications, and that the large majority of
+published soft sensors between 2015 and 2023 were data-driven; hybrid models, which Part III argues
+for, received the least attention. Deep learning has become popular for soft sensors
+[@sun2021], but the same survey notes that simple, well-validated models remain common in industry.
+
+![The soft sensor development workflow. Data quality (step 3) is where reconciliation enters; maintenance (step 8) closes the loop back to data selection.](../figures/gen/softsensor-workflow.svg){#fig-ss-workflow width=100%}
+
+## Running case B: data and alignment
+
+::: {.case eset="B"}
+The illustrative polyolefin reactor of the package is simulated for 2000 hours. The process data
+(propylene and hydrogen feed, reactor temperature, catalyst feed and bleed flow) are sampled every
+hour; the melt flow index (MFI) is analysed in the laboratory every 4 hours. Grades change every
+200 hours, and the MFI responds to the hydrogen-to-propylene ratio with a time constant of about
+three hours. The data are synthetic, so the truth is known; the structure follows the industrial MFI
+soft sensors of @feil2004, @balasko2007 and @farsang2015mfi.
+:::
+
+```{python}
+#| label: fig-mfi-data
+#| code-fold: true
+#| code-summary: \"Show the code\"
+#| fig-cap: "Running case B: the hourly hydrogen-to-propylene ratio (top) and the true MFI with the four-hourly laboratory analyses (bottom) over 600 hours."
+df = simulate_polymer_grade(2000, seed=0)
+inputs = ["C3_meas", "H2_meas", "T_meas", "catalyst_meas", "bleed_meas"]
+fig, ax = plt.subplots(2, 1, figsize=(6.8, 3.6), sharex=True)
+ax[0].plot(df.index[:600], (df.H2_meas / df.C3_meas)[:600] * 1e3, color=PALETTE["grey"], lw=0.8)
+ax[0].set_ylabel("H2/C3 (×10⁻³)")
+ax[1].plot(df.index[:600], df.MFI[:600], color=PALETTE["blue"], label="true MFI")
+ax[1].plot(df.index[:600], df.MFI_lab[:600], "o", ms=3, color=PALETTE["orange"], label="laboratory")
+ax[1].set_ylabel("MFI (g/10 min)"); ax[1].set_xlabel("hour"); ax[1].legend()
+plt.show()
+```
+
+Two alignment questions come first. **Which process values belong to a laboratory value?** The sample
+is taken at a known time; the analysis is reported later (here two hours), and the soft sensor may
+only use information available at prediction time. **Which delays apply?** The product leaving the
+reactor reflects the conditions of the previous hours. Process knowledge (residence time) gives a
+first answer; the cross-correlation between the inputs and the laboratory values refines it.
+
+```{python}
+lagged = dr.lagged_features(df[inputs], lags=[0, 1, 2, 3, 4, 6])
+lab = df["MFI_lab"].dropna()
+data = lagged.join(np.log(lab).rename("lnMFI"), how="inner")
+X, y = data.drop(columns="lnMFI"), data["lnMFI"]
+delays = dr.estimate_delays(df[inputs].loc[lab.index], np.log(lab), max_lag=8)
+delays
+```
+
+The model is trained for the logarithm of MFI, because MFI varies over a factor of three between
+grades and its relation to the hydrogen ratio is log-linear; this is a piece of process knowledge
+worth more than any choice of algorithm.
+
+## Validation that respects time
+
+Process data are serially correlated. A random split puts samples from the same hour of the same
+grade into both the training and the validation set, and the validation error becomes optimistic.
+Validation must imitate deployment: the model is trained on the past and tested on the future. We
+use the first 70 % of the laboratory samples for training and the rest for testing, and
+time-ordered folds within the training part for model selection.
+
+```{python}
+n_tr = int(0.7 * len(X))
+Xtr, Xte, ytr, yte = X.iloc[:n_tr], X.iloc[n_tr:], y.iloc[:n_tr], y.iloc[n_tr:]
+models = {
+    "ridge": make_pipeline(StandardScaler(), RidgeCV(alphas=np.logspace(-3, 3, 13))),
+    "PLS (5)": make_pipeline(StandardScaler(), PLSRegression(n_components=5)),
+    "random forest": RandomForestRegressor(n_estimators=300, min_samples_leaf=3, random_state=0, n_jobs=-1),
+    "gradient boosting": HistGradientBoostingRegressor(max_iter=300, learning_rate=0.05, random_state=0),
+    "neural network": make_pipeline(StandardScaler(), MLPRegressor(hidden_layer_sizes=(32, 16), alpha=1e-3, max_iter=3000,
+                                                                   random_state=0)),
+}
+rows = {}
+for name, m in models.items():
+    cv_random = -cross_val_score(m, Xtr, ytr, cv=KFold(5, shuffle=True, random_state=0),
+                                 scoring="neg_root_mean_squared_error").mean()
+    cv_time = -cross_val_score(m, Xtr, ytr, cv=TimeSeriesSplit(5),
+                               scoring="neg_root_mean_squared_error").mean()
+    m.fit(Xtr, ytr)
+    rows[name] = {"CV random": cv_random, "CV time-ordered": cv_time,
+                  "test RMSE": dr.regression_report(yte, np.ravel(m.predict(Xte)))["RMSE"]}
+comparison = pd.DataFrame(rows).T
+comparison
+```
+
+Three observations matter more than the ranking of the algorithms. First, random cross-validation
+is badly optimistic for the flexible models: the random forest's random-split error is
+`{python} f"{comparison.loc['random forest','CV random']:.3f}"`, its time-ordered error
+`{python} f"{comparison.loc['random forest','CV time-ordered']:.3f}"`. Second, on the future test
+period the tree ensembles are the most accurate here, because the grades of the test period lie
+inside the range covered by training; the linear models, helped by the logarithmic transformation,
+are not far behind and extrapolate more gracefully. Third, the neural network, with a few hundred
+laboratory samples, is clearly the worst: flexibility needs data. On real plants the ranking changes
+from case to case, but the habit of validating forward in time does not.
+
+The delay estimates deserve the same scepticism. For the flows and the temperature the
+cross-correlation peaks without delay, consistent with a three-hour time constant sampled hourly;
+for the catalyst feed it peaks at the edge of the searched range, which signals a weak, unreliable
+relationship rather than a long delay.
+
+::: {.pitfall}
+Never select hyperparameters, inputs or delays with random cross-validation on time series, and
+never let information from after the prediction time enter the features (for instance, a laboratory
+value of the same sample, or a centred moving average). Both errors produce soft sensors that look
+excellent in development and disappoint in operation.
+:::
+
+## Prediction intervals
+
+A soft sensor without an uncertainty estimate invites over-trust. **Split conformal prediction**
+[@lei2018] gives intervals for any regression model with a guaranteed coverage under the assumption
+that the calibration and future data are exchangeable: hold out a calibration set, compute the
+absolute residuals there, and use their $\lceil (n+1)(1-\alpha) \rceil / n$ quantile as the
+half-width of the interval. When the process drifts, exchangeability fails and the empirical
+coverage drops, which turns the intervals into a monitoring signal (@sec-lifecycle).
+
+```{python}
+#| label: fig-conformal
+#| code-fold: true
+#| code-summary: \"Show the code\"
+#| fig-cap: "Ridge soft sensor for running case B on the test period, with 90 % split conformal intervals (calibrated on the last quarter of the training data)."
+cm = dr.ConformalRegressor(make_pipeline(StandardScaler(), RidgeCV(alphas=np.logspace(-3, 3, 13))),
+                           alpha=0.1).fit(Xtr, ytr)
+p, lo, hi = cm.predict_interval(Xte)
+rep = dr.regression_report(yte, p, lo, hi)
+fig, ax = plt.subplots(figsize=(6.8, 2.8))
+ax.fill_between(yte.index, np.exp(lo), np.exp(hi), color=PALETTE["blue"], alpha=0.18, label="90 % interval")
+ax.plot(yte.index, np.exp(p), color=PALETTE["blue"], label="soft sensor")
+ax.plot(yte.index, np.exp(yte), "o", ms=3, color=PALETTE["orange"], label="laboratory")
+ax.set_xlabel("hour"); ax.set_ylabel("MFI (g/10 min)"); ax.legend(ncols=3)
+plt.show()
+```
+
+On the test period the empirical coverage of the nominal 90 % intervals is
+`{python} f"{100*rep['coverage']:.0f}"` % and the RMSE of ln MFI is `{python} f"{rep['RMSE']:.3f}"`,
+about `{python} f"{100*rep['RMSE']:.0f}"` % relative error in MFI. Part of this error is the
+laboratory's own: the simulated analysis has a relative standard deviation of 3 %, and no soft
+sensor can be validated more precisely than its reference.
+
+::: {.summary}
+1. Fix the purpose: control, monitoring, backup; it sets the required accuracy and update rate.
+2. Align process data with the sampling and reporting times of the laboratory; use only information
+   available at prediction time.
+3. Transform the target and the inputs with process knowledge (logarithms, ratios, physical
+   groups); choose delays from residence times and cross-correlation.
+4. Compare model families with time-ordered validation; prefer the simplest model that is not
+   significantly worse.
+5. Attach prediction intervals (conformal) and report coverage together with RMSE.
+:::
+
+::: {.selfcheck}
+1. Why is random cross-validation optimistic for time series?
+2. The laboratory reports MFI two hours after sampling. Which process values may the soft sensor
+   use for a prediction at the sampling time?
+3. Why does the logarithm of MFI make the regression easier?
+4. What does a falling empirical coverage of conformal intervals indicate?
+
+::: {.solution}
+1. Neighbouring samples are correlated, so the validation folds contain near-copies of training
+samples. 2. Any value up to the sampling time (for a real-time estimate) or up to the moment of
+prediction; never values after it. 3. The underlying relation between ln MFI and the log of the
+hydrogen ratio is linear. 4. The calibration residuals no longer represent the current errors: the
+process or the measurements have drifted.
+:::
+:::
+
+::: {.reading}
+@fortuna2007 is the classical book on soft sensor design; @kadlec2009 reviews the data issues;
+@sun2021 surveys deep learning soft sensors; @ge2017 and @perera2023 review machine learning and AI-driven
+soft sensors in the process industries; @survey2024 gives a practical, industry-oriented
+survey; @cao2025 discusses interpretability and stability; @lei2018 introduces split conformal
+prediction for regression.
+:::
+
+::: {.lab}
+Notebook [08 Data-driven soft sensors](https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/main/notebooks/08-data-driven.ipynb):
+build the MFI soft sensor, compare random and time-ordered validation, and calibrate conformal
+intervals at different levels.
+:::

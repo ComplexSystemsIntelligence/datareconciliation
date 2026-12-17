@@ -1,0 +1,111 @@
+# Open problems {#sec-open}
+
+::: {.outcomes}
+After this chapter you will be able to
+
+- identify the research questions at the boundary of reconciliation and machine learning;
+- judge new methods against the principles that run through the book;
+- formulate a research or development project in this area.
+:::
+
+The methods of this book are mature individually, but their combination is young. This last chapter
+collects the questions that, in the author's view, deserve the most attention, grouped by the parts of
+the book. It is deliberately short: each item is an invitation, not a survey.
+
+## Models that are themselves uncertain
+
+Classical reconciliation trusts the model and doubts the measurements. Real models are uncertain:
+physical properties, unmodelled streams, approximate kinetics. Treating model parameters as
+additional uncertain variables (@sec-nonlinear) is a start; a full treatment needs to separate
+measurement errors, model errors and process variability in one probabilistic framework, with
+diagnostics that tell which of the three explains an inconsistency. Bayesian formulations and
+Gaussian-process models of the model error are promising, but their use in industrial
+reconciliation is rare.
+
+## Learned constraints
+
+PCA constraints (@sec-reconciled), hierarchical aggregation rules (@sec-hierarchical) and
+physics-informed losses (@sec-hybrid) all bring constraints into machine learning. Which constraints
+learned from data can be trusted as if they were balances, how they should be validated, and how
+they change when the operating window moves, are open questions. A related question is the
+reconciliation of the *outputs* of several models that predict related quantities, such as the
+composition and the yield of the same reactor, with constraints that come from stoichiometry.
+
+## Causality, interpretability and stability
+
+Soft sensors built from correlations can fail when the control structure or the operating strategy
+changes, because the correlations change while the physics does not. Interpretable and causal machine
+learning for soft sensors is an active field [@cao2025]. Reconciliation offers a natural test bed:
+balances are causal statements, and a soft sensor that respects them on reconciled data is more likely
+to remain valid after a change than one that exploits accidental correlations.
+
+## Few labels, many plants
+
+Laboratory analyses are scarce; plants with similar processes are many. Transfer learning between
+plants, grades and analysers, semi-supervised learning with abundant unlabelled process data, and
+synthetic data from validated generators (@sec-fusion) all address data scarcity. Their common risk is
+negative transfer, and their common need is honest validation on the target plant.
+
+## Lifecycle at scale
+
+A plant with hundreds of soft sensors needs lifecycle management that scales: shared registries,
+automated but supervised retraining, policies tuned per sensor, and evidence that the maintenance
+rules do not create feedback loops between the soft sensor, the controller and the laboratory. How
+reconciliation statistics should be aggregated across many soft sensors that share inputs, and how
+instrument maintenance should be prioritised from them, has hardly been studied.
+
+## Language models in the engineering workflow
+
+Large language models can help engineers write flowsheet descriptions, check them for missing streams,
+draft model cards and explain monitoring results to operators. They cannot replace the balances or the
+statistics, and their output must be verified like any other engineering input. Prompts that ask for
+explicit assumptions and uncertainty make this verification easier.
+
+::: {.prompt title="Sample prompt: checking a flowsheet description"}
+"Here is the YAML description of the streams and units of our utility network [paste]. List every
+unit whose balance looks incomplete (for example a vessel without a drain or vent, a header without a
+condensate outlet). For each, say which stream might be missing and how certain you are. Do not invent
+plant data or references; mark every assumption explicitly."
+:::
+
+::: {.prompt title="Sample prompt: explaining an alarm to operators"}
+"Our soft sensor reports a balance violation rate of 60 % over the last 24 hours, with the propylene
+feed meter as the most suspect instrument, while the laboratory comparison is still normal. Write a
+three-sentence message to the shift team explaining what this means and what they should check. State
+what is known and what is only suspected; do not recommend changes to the control system."
+:::
+
+## Standards and trust
+
+VDI 2048 standardises reconciliation for acceptance tests and operation of power plants [@vdi2048];
+there is no comparable standard for soft sensors or for the use of reconciliation in machine learning
+pipelines. Agreed ways to document, validate and certify reconciled soft sensors would make them
+easier to accept in regulated industries. Open, tested reference implementations, such as the package
+of this book, are one ingredient; shared industrial benchmarks with real data are another, and the
+community still lacks them.
+
+::: {.summary}
+1. Separate measurement error, model error and process variability.
+2. Prefer constraints you can justify physically; validate learned constraints.
+3. Validate on held-out regimes and plants, not only forward in time.
+4. Scale the lifecycle with shared registries and supervised automation.
+5. Use language models to assist, never to replace, balances and statistics.
+:::
+
+::: {.selfcheck}
+1. Choose one open problem from this chapter and formulate a research question, a benchmark and a
+   success criterion for it.
+2. Which chapter of the book would you extend first for your own plant, and why?
+:::
+
+::: {.reading}
+@cao2025 on interpretable and stable soft sensors; @survey2024 on industrial machine learning;
+@vonstosch2014 on hybrid modelling; @hanzelik2026thesis on integrated methodologies for soft sensor
+enhancement.
+:::
+
+::: {.lab}
+The notebooks of the book are a starting point for your own experiments; the
+[repository](https://github.com/ComplexSystemsIntelligence/datareconciliation) welcomes new benchmarks
+and methods as pull requests.
+:::

@@ -1,0 +1,70 @@
+# Glossary {#sec-glossary}
+
+**Adjustment.** The difference between a measured value and its reconciled value.
+
+**Balance residual (imbalance).** The amount by which measured values violate a balance equation.
+
+**Bilinear constraint.** A constraint with products of two unknowns, such as flow times composition.
+
+**Concept drift.** A change of the relation between the inputs and the target of a model.
+
+**Conformal prediction.** A distribution-free method that turns any regression model into one with
+prediction intervals of guaranteed coverage under exchangeability.
+
+**CRISP-ML(Q).** A process model for machine learning applications with quality assurance in every
+phase.
+
+**Data reconciliation (DR), data validation and reconciliation (DVR).** Adjusting measurements so that
+they satisfy a process model, using their uncertainties as weights, together with the tests that
+validate the result.
+
+**Degrees of freedom (of a model).** The number of variables that must be specified to solve the model.
+
+**Edge computing.** Running computations close to the data source, in or near the plant network.
+
+**Errors-in-variables.** Estimation in which the inputs, not only the outputs, contain measurement
+errors.
+
+**Extended Kalman filter (EKF).** A recursive state estimator for nonlinear models based on
+linearisation at the current estimate.
+
+**Global test.** The chi-square test of all balance residuals together.
+
+**Generalised likelihood ratio (GLR) test.** A test of a specific fault hypothesis (bias, leak) with a
+known signature in the residuals.
+
+**Gross error.** A measurement error that is not random noise: a bias, a malfunction or a leak.
+
+**Hybrid model.** A model that combines first-principles knowledge with data-driven learning.
+
+**Measurement test.** The test of the standardised adjustment of a single measurement.
+
+**MLOps.** Engineering practices for operating machine learning models: versioning, automation,
+monitoring and controlled deployment.
+
+**Model card.** A short document that describes a model version: purpose, data, performance,
+limitations.
+
+**Observable variable.** An unmeasured variable whose value is fixed by the measurements and the model.
+
+**Pareto front.** The set of designs for which no other design is better in all objectives.
+
+**Redundant measurement.** A measurement that could also be computed from the other measurements and
+the model; only redundant measurements are adjusted and can be tested.
+
+**Serial elimination.** A strategy that removes the most suspect measurement and reconciles again until
+the global test is passed.
+
+**Shadow mode.** Running a new model version in parallel with the production version without using its
+predictions.
+
+**Smearing.** The spreading of a gross error over neighbouring measurements by least squares.
+
+**Soft sensor (inferential sensor, virtual sensor).** A model that estimates a hard-to-measure variable
+from routinely measured ones.
+
+**Standard uncertainty.** The standard deviation that characterises the knowledge of a measured value.
+
+**Steady state.** An operating condition in which the variables do not change systematically in time.
+
+**Unobservable variable.** An unmeasured variable that the measurements and the model cannot determine.

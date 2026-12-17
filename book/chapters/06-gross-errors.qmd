@@ -1,0 +1,246 @@
+# Gross errors and robust estimation {#sec-gross-errors}
+
+```{python}
+#| include: false
+import numpy as np, pandas as pd, matplotlib.pyplot as plt
+import datareconciliation as dr
+from datareconciliation.plotting import use_style, PALETTE
+from datareconciliation.benchmarks import utility_network, mixer_splitter, make_measurements
+use_style(); pd.set_option("display.precision", 2)
+net, x = utility_network()
+A = net.incidence(); names = net.stream_names
+sig = 0.02 * x.to_numpy()
+```
+
+::: {.outcomes}
+After this chapter you will be able to
+
+- test a reconciled data set for gross errors with the global, nodal and measurement tests and with
+  the generalised likelihood ratio;
+- identify one or several faulty meters or a leak by serial elimination;
+- estimate the power of the tests and the smallest detectable bias of a network;
+- reconcile data that contain outliers with robust M-estimators.
+:::
+
+Reconciliation assumes zero-mean errors with known covariance. A single biased meter breaks this
+assumption and, worse, contaminates its neighbours: the least-squares adjustment spreads the bias
+over every measurement connected to it. This chapter is about protecting reconciliation from such
+errors. We define the classical test statistics, combine them into a strategy that identifies the
+faulty instruments, quantify how large a bias must be to be found, and finally present robust
+estimators that down-weight outliers instead of testing for them.
+
+## Statistics of the residuals
+
+Everything is built on two random vectors defined in @sec-linear: the projected balance residual
+$r = G y$ with covariance $V = G \Sigma G^T$, and the adjustments $a = y - \hat x$ with covariance
+$W = \Sigma G^T V^{-1} G \Sigma$. Without gross errors both have zero mean. A bias $b$ in measurement
+$j$ shifts the residual by $b\,G e_j$; a leak of size $\ell$ from unit $k$ shifts it by
+$-\ell\,Q_2^T e_k$. These vectors are the **signatures** of the faults.
+
+::: {.concept title="The classical tests"}
+- **Global test** [@tamhane1985]: $\gamma = r^T V^{-1} r \sim \chi^2_\nu$, $\nu = \operatorname{rank} G$.
+  One number that says whether the data as a whole are consistent.
+- **Nodal (constraint) test**: $z_i = r_i / \sqrt{V_{ii}}$ for each constraint; points at balances
+  that do not close.
+- **Measurement test** [@mah1982]: $z_j = a_j / \sqrt{W_{jj}}$ for each redundant measurement;
+  points at instruments.
+- **Generalised likelihood ratio (GLR)** [@narasimhan1987glr]: for a fault signature $f$,
+  $T = (f^T V^{-1} r)^2 / (f^T V^{-1} f) \sim \chi^2_1$; the same framework tests biases and leaks and
+  estimates their size $\hat b = f^T V^{-1} r / f^T V^{-1} f$.
+:::
+
+For bias hypotheses the GLR statistic equals the square of the measurement test statistic when
+$\Sigma$ is diagonal, so the two identify the same instrument. Because many tests are performed at
+once, their individual level is reduced: the package uses the Šidák correction
+$\beta = 1 - (1-\alpha)^{1/m}$ so that the probability of at least one false alarm among $m$ tests
+is $\alpha$.
+
+::: {.case eset="A"}
+The let-down valve meter S6 reads 12 standard deviations (about 3.6 t/h) too high. Nothing in the raw
+data looks suspicious: the reading is within the normal operating range of the valve.
+:::
+
+```{python}
+y = make_measurements(x, sig, seed=11, bias={"S6": 12 * sig[5]}).iloc[0].to_numpy()
+res = dr.reconcile_linear(A, y, sig, names=names)
+gt = dr.global_test(res)
+mt = dr.measurement_test(res)
+mt.sort_values("z", key=abs, ascending=False).head(6)
+```
+
+The global test statistic is `{python} f"{gt['statistic']:.1f}"` against the critical value
+`{python} f"{gt['critical']:.1f}"`: something is wrong. The measurement test ranks S6 and S10 at the
+top with practically equal statistics. This is not a coincidence: the let-down valve V has exactly
+one inlet (S6) and one outlet (S10), so the two meters are in series and their bias signatures are
+identical. The balances can tell that one of them is wrong but not which one; S6 is ranked first
+only by the noise of this sample. The bias has also pulled the adjustments of the other meters
+around the headers. This is the *smearing* effect of least squares, and it is why identification
+needs a strategy, and sometimes additional instruments, rather than a single test.
+
+```{python}
+#| label: fig-smearing
+#| code-fold: true
+#| code-summary: \"Show the code\"
+#| fig-cap: "Smearing: the adjustments (reconciled minus measured, in units of σ) of all meters when only S6 is biased. Least squares distributes the bias over the meters around the HP and MP headers."
+fig, ax = plt.subplots(figsize=(7, 2.5))
+adj = (res.x_hat - y) / sig
+cols = [PALETTE["red"] if n == "S6" else PALETTE["blue"] for n in names]
+ax.bar(names, adj, color=cols); ax.axhline(0, color="k", lw=0.6)
+ax.set_ylabel("adjustment / σ")
+plt.show()
+```
+
+## Identification by serial elimination
+
+The classical strategy (@fig-gross-strategy) removes the most suspect measurement, treats it as
+unmeasured, reconciles again and repeats until the global test is passed [@rosenberg1987]. A
+measurement whose removal would make some variable unobservable is skipped, because the reconciled
+result would lose a variable instead of correcting it.
+
+![Serial elimination: test, identify, remove, reconcile again. The identified instrument is reported for maintenance; the reconciled values are computed without it.](../figures/gen/gross-error-strategy.svg){#fig-gross-strategy width=100%}
+
+```{python}
+y2 = make_measurements(x, sig, seed=21, bias={"S6": 10 * sig[5], "S14": -8 * sig[13]}).iloc[0].to_numpy()
+rep = dr.serial_elimination(A, y2, sig, names=names)
+rep.history
+```
+
+With two simultaneous biases (S6 high, S14 low) the strategy removes
+`{python} ", ".join(rep.suspects)` and then accepts the data. The reconciled values of the remaining
+meters are free of the biases, and the values of the removed meters are estimated from the balances,
+with the uncertainty of an unmeasured variable.
+
+### Leaks
+
+A leak is a gross error of the model, not of an instrument. With the GLR it is tested like a bias,
+using its own signature. In the mixer–heater–splitter network below, 10 kg/h leave the heater
+through a leaking flange.
+
+```{python}
+net2, x2 = mixer_splitter()
+A2 = net2.incidence()
+xt = x2.to_numpy().copy(); xt[3] -= 10            # the heater outlet is 10 kg/h short
+y3 = xt + np.random.default_rng(1).normal(0, 0.5, 6)
+res3 = dr.reconcile_linear(A2, y3, 0.5 * np.ones(6), names=net2.stream_names)
+dr.glr_test(res3, A=A2, leaks=True).head(5)
+```
+
+The GLR ranks a bias of the heater outlet meter F4 above the true leak from unit 2 (the heater):
+in this network the two signatures are almost parallel, and a single balance around the heater
+cannot reliably tell whether the meter or the pipe is wrong. The estimated magnitudes are
+nevertheless informative: both hypotheses explain the data with about 7–11 kg/h missing. Distinguishing them
+requires additional redundancy, for instance a second meter downstream, which is one of the design
+criteria of @sec-sensor-networks.
+
+## How large a bias can be found?
+
+The power of the tests depends on the bias in units of the measurement's standard deviation and on
+how strongly the meter is coupled to others. A Monte Carlo simulation gives the probability that
+the global test detects a bias and that the measurement test identifies the right meter.
+
+```{python}
+#| label: fig-power
+#| code-fold: true
+#| code-summary: \"Show the code\"
+#| fig-cap: "Detection power of the global test and correct identification rate of the measurement test as a function of the bias, for three meters of the utility network (400 simulations per point)."
+mags = [2, 4, 6, 8, 10, 14]
+fig, ax = plt.subplots(1, 2, figsize=(7, 2.8), sharey=True)
+for j, c in zip([2, 5, 0], [PALETTE["blue"], PALETTE["orange"], PALETTE["green"]]):
+    p = [dr.power_simulation(A, x.to_numpy(), sig, np.ones(16, bool), j, m * sig[j], n=400, seed=1)
+         for m in mags]
+    ax[0].plot(mags, [q["power_global"] for q in p], "o-", color=c, label=names[j])
+    ax[1].plot(mags, [q["correct_identification"] for q in p], "o-", color=c, label=names[j])
+ax[0].set_title("detection (global test)"); ax[1].set_title("correct identification")
+for a in ax: a.set_xlabel("bias / σ")
+ax[0].set_ylabel("probability"); ax[1].legend()
+plt.show()
+```
+
+The boiler steam meter S3 and the let-down meter S6 are well coupled; their biases are detected
+reliably above about 6–8 σ. S3 is then also identified correctly, but S6 remains confused with its
+series partner S10 in a part of the cases: detection and identification are different questions. The make-up water meter S1 is the weak spot: its balance at the boiler
+is dominated by the far larger flows S2 and S3, whose absolute uncertainty is ten times its own, so
+even a bias of 14 σ of S1 is rarely detected. The **smallest detectable bias** of each meter is a
+property of the network and the instrument precisions; it should be computed when the measurement
+system is designed.
+
+::: {.pitfall}
+Repeating the tests on every sample of a time series multiplies false alarms: at α = 5 % a correct
+network fails the global test once every twenty samples. Industrial systems therefore require
+persistence (a fault declared only after it appears in several consecutive windows) or monitor the
+test statistics with control charts, as in @sec-monitoring.
+:::
+
+## Robust reconciliation
+
+Testing and eliminating is a sequence of discrete decisions. Robust estimation replaces them with a
+smooth alternative: the quadratic penalty of the standardised adjustment $u_j = (y_j - x_j)/\sigma_j$
+is replaced by a function $\rho(u)$ that grows more slowly for large $|u|$, so that a gross error
+does not dominate the solution. Classical choices are Huber's function [@huber1964], quadratic near
+zero and linear in the tails, and redescending functions such as Cauchy's and Hampel's, whose
+influence vanishes for very large errors [@arora2001; @ozyurt2004]. The problem is solved by
+iteratively reweighted least squares: each iteration is a linear reconciliation with variances
+$\sigma_j^2 / w(u_j)$, where $w(u) = \rho'(u)/u$.
+
+```{python}
+y4 = make_measurements(x, sig, seed=2, bias={"S12": 15 * sig[11]}).iloc[0].to_numpy()
+out = {}
+for est in ["huber", "cauchy", "hampel"]:
+    r = dr.reconcile_robust(A, y4, sig, estimator=est, names=names)
+    out[est] = r.info["weights"]
+w = pd.DataFrame(out, index=names)
+ls = dr.reconcile_linear(A, y4, sig, names=names)
+err = pd.DataFrame({"least squares": np.abs(ls.x_hat - x.to_numpy()),
+                    "Cauchy": np.abs(dr.reconcile_robust(A, y4, sig, estimator="cauchy").x_hat - x.to_numpy())},
+                   index=names)
+w.round(2)
+```
+
+All three estimators give the faulty meter S12 the smallest weight. The redescending estimators
+reduce it almost to zero, which effectively removes the meter, while Huber's keeps a small influence.
+The largest error of the reconciled values falls from
+`{python} f"{err['least squares'].max():.2f}"` t/h (least squares) to
+`{python} f"{err['Cauchy'].max():.2f}"` t/h (Cauchy). Robust estimation is attractive for online
+applications because it never stops to make a decision; its weights are themselves a diagnostic
+signal. Its weaknesses are the loss of the clean $\chi^2$ statistics and possible convergence to a
+local solution with redescending functions, so a robust solution should be checked with the
+classical tests after the gross errors are down-weighted.
+
+::: {.summary}
+1. Reconcile and compute the global test; if it passes, report.
+2. If it fails, rank the redundant measurements with the measurement test or the GLR (including leak
+   hypotheses where leaks are possible).
+3. Remove the most suspect measurement unless it would make the network unobservable; reconcile again
+   and repeat.
+4. Report the identified instruments for maintenance and the reconciled values without them.
+5. Know the smallest detectable bias of every meter; online, use persistence or control charts, or
+   a robust estimator with the weights as diagnostics.
+:::
+
+::: {.selfcheck}
+1. Why do the adjustments of the meters around the HP header move when only S6 is biased?
+2. Two meters in series on the same pipe disagree. Can any test tell which one is wrong?
+3. Why is the make-up water meter S1 hard to check, and what would help?
+4. What is the advantage of a redescending estimator over Huber's estimator, and what is its risk?
+
+::: {.solution}
+1. Least squares spreads the imbalance over all measurements in the balances that contain S6. 2. Not
+with balances alone: their signatures are identical. A third meter or a model of the pipe is needed.
+3. Its balance is dominated by the absolute uncertainties of S2 and S3; more precise meters on S2 or
+S3, or a direct balance around the make-up line, would help. 4. It removes the influence of large
+gross errors completely; the objective is non-convex, so the solution may depend on the start.
+:::
+:::
+
+::: {.reading}
+@mah1982 and @tamhane1985 introduced the statistical tests; @narasimhan1987glr the GLR;
+@rosenberg1987 compared identification strategies; @serth1986 is the classical steam-metering
+benchmark study. Robust methods: @huber1964, @johnston1995, @arora2001, @ozyurt2004.
+@narasimhan1999 (chapters 7–8) is the standard text.
+:::
+
+::: {.lab}
+Notebook [06 Gross errors](https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/main/notebooks/06-gross-errors.ipynb):
+inject biases and leaks into the utility network, run serial elimination and the robust estimators,
+and compute the power curve of your favourite meter.
+:::

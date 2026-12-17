@@ -1,0 +1,262 @@
+# Why every measurement is wrong {#sec-errors}
+
+```{python}
+#| include: false
+import numpy as np, pandas as pd, matplotlib.pyplot as plt
+import datareconciliation as dr
+from datareconciliation.plotting import use_style, PALETTE
+from datareconciliation.benchmarks import mixer_splitter, utility_network, make_measurements
+use_style(); pd.set_option("display.precision", 3)
+```
+
+::: {.outcomes}
+After this chapter you will be able to
+
+- distinguish random errors, systematic errors, gross errors and model errors, and say which tool
+  deals with each;
+- express the quality of a measurement as a standard uncertainty and a covariance matrix;
+- explain why redundant measurements carry information that filtering of a single signal cannot
+  extract;
+- compute by hand how much a single balance improves three flow measurements.
+:::
+
+A plant historian stores millions of numbers a day, and almost none of them is exactly right. This
+chapter sets the vocabulary of the book. We first classify the errors that affect process
+measurements and the language of uncertainty used to describe them. Then we show, on the smallest
+possible example, why a balance equation is worth more than any amount of filtering: it adds
+information that the individual signals do not contain. The chapter ends with a map of the methods
+that the rest of the book develops.
+
+## Kinds of error
+
+A measured value $y$ of a process variable whose true value is $x$ can be written as
+
+$$
+y = x + \delta + \varepsilon ,
+$$ {#eq-meas-model}
+
+where $\varepsilon$ is a **random error** with zero mean and $\delta$ is a **systematic error**.
+The random error comes from the instrument noise, the turbulence of the flow, the quantisation of
+the converter and the sampling of a fluctuating quantity. It changes from sample to sample, and its
+spread is described by the standard deviation $\sigma$. The systematic error is the part that does
+not average out: a calibration offset, the drift of a sensor that ages, an orifice plate whose edge
+has worn, a flow computer that uses the wrong density. Its magnitude can be constant, it can drift
+slowly, or it can appear suddenly.
+
+::: {.concept title="Four kinds of error"}
+- **Random error**: zero-mean noise, reduced by averaging and by redundancy.
+- **Systematic error (bias)**: a persistent offset of one instrument; not reduced by averaging.
+- **Gross error**: a large systematic error or a malfunction (a stuck valve position, a frozen
+  signal, a leak in the process); it violates the assumptions of reconciliation and must be detected.
+- **Model error**: the balances themselves are wrong, because a stream is missing from the
+  flowsheet, the process is not at steady state, or a physical property is uncertain.
+:::
+
+The distinction matters because each kind of error needs a different tool. Random errors are what
+reconciliation is designed for: under the assumptions of @sec-linear it produces the minimum
+variance estimate of the true values. Gross errors must be detected and isolated
+(@sec-gross-errors), otherwise reconciliation spreads them over the neighbouring measurements.
+Model errors are the hardest, because they look like gross errors; separating the two requires
+engineering judgement as much as statistics.
+
+## The language of uncertainty
+
+The *Guide to the expression of uncertainty in measurement* [@gum2008] defines the **standard
+uncertainty** $u(y)$ of a measurement as the standard deviation of the probability distribution
+that describes our knowledge of the measurand. It has two kinds of sources. *Type A* evaluation
+uses statistics of repeated observations; *type B* evaluation uses everything else: the
+manufacturer's specification, calibration certificates, experience. In this book we write
+$\sigma_i$ for the standard uncertainty of measurement $i$ and collect the uncertainties of all
+measurements in a covariance matrix $\Sigma$, whose diagonal holds $\sigma_i^2$.
+
+Off-diagonal elements are not always zero. Two flow meters calibrated against the same reference,
+two thermocouples that share a cold junction, or a flow computed from a differential pressure and a
+density that is also used elsewhere have **correlated** errors. The German guideline VDI 2048
+[@vdi2048], which is the industrial reference for reconciliation of acceptance and operating
+measurements in power plants, gives worked examples of such covariances. Ignoring a strong
+correlation makes the reconciled values look more precise than they are.
+
+The **expanded uncertainty** $U = k\,\sigma$ with coverage factor $k = 1.96$ gives an interval that
+contains the true value with about 95 % probability when the error is normally distributed. Data
+sheets often quote accuracies as a percentage of the measured value or of the span; the conversion
+to a standard uncertainty depends on the assumed distribution. A tolerance of $\pm a$ with a uniform
+distribution corresponds to $\sigma = a/\sqrt{3}$, a 95 % interval of $\pm a$ to $\sigma = a/1.96$.
+
+::: {.pitfall}
+The most common reason for a reconciliation that "does not work" is wrong uncertainties. If the
+$\sigma_i$ are too small, every data set fails the statistical tests and good instruments are
+blamed. If they are too large, gross errors pass unnoticed. Estimating $\Sigma$ from the data is
+possible (@sec-gross-errors) and should be routine; copying the data sheet accuracy is only a start.
+:::
+
+## Redundancy is information
+
+Consider the simplest network: two feeds mixed into one product, $x_1 + x_2 = x_3$. All three flows
+are measured with the same standard deviation $\sigma$. Because of the noise the measured values do
+not satisfy the balance, and the **imbalance** (balance residual)
+
+$$
+r = y_1 + y_2 - y_3
+$$
+
+is a random variable with zero mean and variance $3\sigma^2$ when there are no systematic errors.
+How should the measurements be corrected? We look for the values $\hat x$ that are closest to the
+measurements, in the sense of the weighted squared distance, and satisfy the balance exactly. For
+one linear constraint $a^T x = 0$ the solution is
+
+$$
+\hat x = y - \frac{\Sigma a}{a^T \Sigma a}\, a^T y ,
+$$ {#eq-one-constraint}
+
+which in our example distributes the imbalance equally: each flow is moved by $r/3$, in the
+direction that closes the balance. The variance of every reconciled flow is $\tfrac{2}{3}\sigma^2$,
+a third smaller than that of the measurement. No filter applied to a single flow signal can achieve
+this, because the improvement comes from information that lies *between* the signals.
+
+```{python}
+#| label: fig-mixer-mc
+#| code-fold: true
+#| code-summary: \"Show the code\"
+#| fig-cap: "Monte Carlo check of the mixer example. Left: distribution of the measured and the reconciled value of the product flow. Right: the measured values do not close the balance; the reconciled ones do, exactly."
+rng = np.random.default_rng(1)
+x_true = np.array([60.0, 40.0, 100.0])
+A = np.array([[1.0, 1.0, -1.0]])
+sigma = np.array([1.0, 1.0, 1.0])
+Y = x_true + rng.normal(0, sigma, size=(5000, 3))
+t = dr.ReconcilingTransformer(A, sigma).fit(Y)
+X = t.transform(Y)
+fig, ax = plt.subplots(1, 2, figsize=(7, 2.8))
+ax[0].hist(Y[:, 2], 60, alpha=0.6, label="measured $y_3$", color=PALETTE["grey"])
+ax[0].hist(X[:, 2], 60, alpha=0.7, label="reconciled $\\hat x_3$", color=PALETTE["blue"])
+ax[0].legend(); ax[0].set_xlabel("product flow")
+ax[1].hist(Y @ A.T, 60, color=PALETTE["orange"], alpha=0.8, label="measured")
+ax[1].axvline(0, color=PALETTE["blue"], lw=2, label="reconciled")
+ax[1].legend(); ax[1].set_xlabel("imbalance $y_1+y_2-y_3$")
+plt.show()
+ratio = X[:, 2].var() / Y[:, 2].var()
+```
+
+The simulation confirms the formula: the variance of the reconciled product flow is
+`{python} f"{ratio:.3f}"` times that of the measurement, against the theoretical $2/3 \approx 0.667$.
+The improvement grows with the number of independent constraints a variable takes part in and with
+the precision of the other measurements involved. A precise meter helps its imprecise neighbours; an
+imprecise meter is corrected the most. This is the essence of the **weighting** by $\Sigma^{-1}$.
+
+::: {.example title="Unequal uncertainties"}
+Let the feed meters be four times as precise as the product meter: $\sigma_1 = \sigma_2 = 0.5$,
+$\sigma_3 = 2$. With @eq-one-constraint, $\Sigma a = (0.25, 0.25, -4)^T$ and $a^T\Sigma a = 4.5$, so
+the product flow receives $4/4.5 \approx 89\,\%$ of the correction and each feed only $5.6\,\%$. The
+reconciled product flow has the standard deviation
+$\sqrt{4 - 16/4.5} = 0.67$: it is now known three times better than its own meter could tell.
+:::
+
+```{python}
+res = dr.reconcile_linear(A, [61.0, 39.5, 104.0], [0.5, 0.5, 2.0], names=["F1", "F2", "F3"])
+res.to_frame()
+```
+
+The table produced by the package lists, for each variable, the measured value and its standard
+deviation, the reconciled value and its standard deviation, the adjustment and the relative
+reduction of the uncertainty. The status column anticipates @sec-linear: all three measurements are
+*redundant*, because each of them could be computed from the other two.
+
+## What reconciliation is not
+
+Reconciliation is sometimes confused with three neighbouring ideas.
+
+**Filtering** smooths one signal in time. It reduces high-frequency noise but cannot remove a bias
+and does not make the signals consistent with each other. In practice the two are combined:
+reconciliation is often applied to averages over a time window (@sec-dynamic).
+
+**Simulation** computes the unmeasured variables from as many measured ones as the model needs,
+the degrees of freedom of the model. A simulator takes the selected measurements as exact and
+ignores the rest; reconciliation uses *all* measurements and weighs them by their reliability.
+Farsang and co-workers showed on an industrial hydrogenation unit how the two can be developed
+together: the simulator becomes the constraint of the reconciliation, and the reconciled data are
+used to tune the simulator [@farsang2013cet; @farsang2013hjic].
+
+**Soft sensing** estimates a variable that is not measured online, typically a quality, from other
+variables. A soft sensor can be built from first principles, in which case it is an observability
+calculation in the language of reconciliation, or from data, in which case it is a regression
+model. Part III of the book is about soft sensors, and its main message is that the two views meet:
+reconciled inputs make data-driven soft sensors more reliable, and the statistics of reconciliation
+tell when a soft sensor can no longer be trusted.
+
+![What reconciliation takes and what it gives. The redundancy of the measurements with respect to the model is the source of every improvement.](../figures/gen/dr-concept.svg){#fig-dr-concept width=100%}
+
+## The value of consistent data
+
+Reconciled data have a direct economic value wherever the balances themselves are the product:
+yield accounting in refineries, custody transfer, the energy balance of a utility system, the
+material accounting required by emission reporting. Commercial reconciliation packages grew out of
+these applications, and the VDI 2048 guideline was written for acceptance tests of power plants,
+where a fraction of a percent of efficiency is worth a lot of money. The second source of value is
+less visible: every model built from plant data, from a simulator tuned to the plant to a neural
+network soft sensor, inherits the errors of its training data. Reconciliation removes a part of
+these errors and flags the rest.
+
+::: {.case eset="A"}
+The utility network of the book (@fig-utility-network) has 9 units and 16 streams; all streams are
+metered with a relative standard uncertainty of 2 %. With 9 balances and 16 measurements the
+redundancy is high, and the next chapters will show how much each meter gains, which meters cannot
+be checked at all if some meters are removed, and how a single faulty meter is found.
+:::
+
+```{python}
+#| label: fig-utility-network
+#| code-fold: true
+#| code-summary: \"Show the code\"
+#| fig-cap: "Running case A: the utility steam network with its true flows (t/h). B boiler house, HP/MP/LP pressure headers, T1–T3 turbines, V let-down valve, D deaerator. Small grey dots are the plant boundary."
+from datareconciliation.plotting import plot_network
+net, x = utility_network()
+fig, ax = plt.subplots(figsize=(7.2, 3.8))
+plot_network(net, x, ax=ax)
+plt.show()
+```
+
+```{python}
+y = make_measurements(x, 0.02, relative=True, seed=7).iloc[0]
+imb = pd.Series(net.imbalance(y.to_numpy()), index=net.unit_names)
+```
+
+One sample of measurements with 2 % noise gives imbalances between
+`{python} f"{imb.min():.1f}"` and `{python} f"{imb.max():.1f}"` t/h at the nine units: no
+balance closes, although no meter is faulty.
+
+::: {.summary}
+1. Write the measurement model $y = x + \delta + \varepsilon$ and decide which errors you expect:
+   random noise, biases, gross errors, model errors.
+2. Quantify the random error of each measurement as a standard uncertainty $\sigma_i$; add
+   covariances where errors are shared.
+3. Write the balances that the true values must satisfy.
+4. The imbalance of the measured values is the evidence; redundancy turns it into corrections and
+   into a test of the measurements.
+:::
+
+::: {.selfcheck}
+1. A flow meter has an accuracy of $\pm 1\,\%$ of reading, given as a 95 % interval. What is its
+   standard uncertainty at 80 t/h?
+2. Why does averaging 100 samples not reduce a calibration bias?
+3. In the mixer example with equal uncertainties, what is the standard deviation of the imbalance
+   of the *reconciled* values, and why?
+4. Two meters share a calibration reference. Will ignoring this correlation make the reconciled
+   values look more or less precise than they are?
+
+::: {.solution}
+1. $\sigma = 0.8/1.96 \approx 0.41$ t/h. 2. Averaging removes zero-mean fluctuations; the bias is
+the same in every sample. 3. Zero: the reconciled values satisfy the balance exactly. 4. More
+precise: positively correlated errors carry less independent information than the model assumes.
+:::
+:::
+
+::: {.reading}
+The classical monographs are @narasimhan1999 and @romagnoli2000; @bagajewicz2010 adds the
+economics of instrumentation and reconciliation. For uncertainty, read the GUM [@gum2008] and, for
+plant practice, VDI 2048 [@vdi2048]. A short and readable statistical view is @tamhane1985.
+:::
+
+::: {.lab}
+Notebook [01 Measurement errors](https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/main/notebooks/01-measurement-errors.ipynb):
+simulate the mixer, vary the uncertainties and the correlation of two meters, and compare the
+Monte Carlo variance of the reconciled flows with @eq-one-constraint.
+:::

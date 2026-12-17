@@ -1,0 +1,16 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\usetikzlibrary{shapes.geometric}
+\begin{document}
+\begin{tikzpicture}[node distance=6mm and 9mm, every node/.append style={font=\footnotesize}]
+  \node[doboz=30mm] (a) {reconcile with the current sensor set};
+  \node[diamond, draw=peKek, fill=white, line width=0.8pt, aspect=2.2, inner sep=1pt, text width=22mm, align=center, right=of a] (b) {global test passed?};
+  \node[zolddoboz=30mm, right=of b] (c) {accept: report reconciled values and uncertainties};
+  \node[doboz=30mm, below=10mm of b] (d) {measurement test or GLR: most suspect sensor or leak};
+  \node[kiemeltdoboz=30mm, left=of d] (e) {treat it as unmeasured (or estimate the bias) unless the network becomes unobservable};
+  \node[pirosdoboz=30mm, right=of d] (f) {maintenance notice for the identified instrument};
+  \draw[nyil] (a) -- (b); \draw[nyil] (b) -- node[above, font=\scriptsize]{yes} (c);
+  \draw[nyil] (b) -- node[right, font=\scriptsize]{no} (d); \draw[nyil] (d) -- (e); \draw[nyil] (e) -- (a);
+  \draw[nyilv, szaggatott] (d) -- (f);
+\end{tikzpicture}
+\end{document}

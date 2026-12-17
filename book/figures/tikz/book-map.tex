@@ -1,0 +1,21 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\footnotesize}]
+  \def\w{28mm}\hyphenpenalty=10000
+  \node[sotetdoboz=\w] (p1) at (0,0) {I. Foundations};
+  \node[sotetdoboz=\w] (p2) at (3.4,0) {II. Reconciliation};
+  \node[sotetdoboz=\w] (p3) at (6.8,0) {III. Soft sensors};
+  \node[sotetdoboz=\w] (p4) at (10.2,0) {IV. Operation};
+  \node[sotetdoboz=\w] (p5) at (13.6,0) {V. Applications};
+  \node[doboz=\w, below=3mm of p1, align=left] (c1) {1 Measurement errors\\2 Models as constraints};
+  \node[doboz=\w, below=3mm of p2, align=left] (c2) {3 Linear DR\\4 Nonlinear DR\\5 Dynamic DR\\6 Gross errors\\7 Sensor networks};
+  \node[doboz=\w, below=3mm of p3, align=left] (c3) {8 Data-driven\\9 Reconciled inputs\\10 Hybrid models\\11 Data fusion\\12 Hierarchies};
+  \node[doboz=\w, below=3mm of p4, align=left] (c4) {13 Monitoring\\14 Lifecycle (MLOps)\\15 Deployment};
+  \node[doboz=\w, below=3mm of p5, align=left] (c5) {16 Case studies\\17 Open problems};
+  \foreach \a/\b in {p1/p2,p2/p3,p3/p4,p4/p5} \draw[nyil] (\a) -- (\b);
+  \node[kiemeltdoboz=164mm, below=6mm of c3] (q) {the reconciliation statistics (balance residuals, adjustments, posterior uncertainty) accompany the soft sensor through its whole life};
+  \foreach \c in {c2,c3,c4} \draw[nyilv] (\c.south) -- (\c.south |- q.north);
+  \node[zolddoboz=164mm, below=3mm of q] {datareconciliation Python package \textbullet\ executable examples \textbullet\ Colab notebooks \textbullet\ benchmark simulators};
+\end{tikzpicture}
+\end{document}

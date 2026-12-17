@@ -1,0 +1,184 @@
+# Hybrid and semi-mechanistic soft sensors {#sec-hybrid}
+
+```{python}
+#| include: false
+import numpy as np, pandas as pd, matplotlib.pyplot as plt
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.linear_model import RidgeCV
+import datareconciliation as dr
+from datareconciliation.plotting import use_style, PALETTE
+from datareconciliation.benchmarks import simulate_polymer_grade
+use_style(); pd.set_option("display.precision", 3)
+```
+
+::: {.outcomes}
+After this chapter you will be able to
+
+- name the main structures that combine first-principles models with machine learning and choose
+  among them;
+- build a residual hybrid soft sensor and test it on an operating region not seen in training;
+- explain why hybrids extrapolate better than purely data-driven models, and where they fail.
+:::
+
+Purely data-driven soft sensors interpolate well and extrapolate poorly; first-principles models
+extrapolate but are rarely accurate enough on their own. Hybrid models combine the two. This chapter
+reviews the main hybrid structures, implements the two simplest ones with the package, and puts them
+to the test that matters in plants with product grades: predicting a grade that was not in the
+training data. We close with semi-mechanistic models, in which learning fills in the uncertain parts
+of a mechanistic model, and with physics-informed learning.
+
+## Structures
+
+Hybrid modelling in chemical engineering goes back to the early 1990s, when Psichogios and Ungar
+[@psichogios1992] embedded a neural network into a fermentation model and Thompson and Kramer
+[@thompson1994] combined prior knowledge with neural networks in serial and parallel arrangements.
+The review of von Stosch and co-workers [@vonstosch2014] and the comparison of Bikmukhametov and
+Jäschke [@bikmukhametov2020] organise the field. Three structures cover most soft sensor
+applications (@fig-hybrid-structures):
+
+- **residual (serial) hybrid**: the first-principles model predicts, and a learner corrects its
+  error, $\hat y = f(u;\theta) + g(u)$;
+- **physics as a feature**: the first-principles prediction is an additional input of the learner,
+  $\hat y = g(u, f(u;\theta))$;
+- **learned parameters (semi-mechanistic)**: the learner predicts the uncertain parameters or rate
+  terms of a mechanistic model, $\hat y = f(u; g(u))$; the model structure guarantees physically
+  consistent outputs.
+
+![Three ways to combine first principles and learning.](../figures/gen/hybrid-structures.svg){#fig-hybrid-structures width=100%}
+
+The structures differ in what they promise outside the training region. In the residual hybrid the
+learner only has to describe a correction; if the correction is small or varies slowly, the
+extrapolation inherits the behaviour of the first-principles part. In the feature structure the
+learner has the last word, so a tree ensemble, which predicts constants outside its training range,
+will flatten the output no matter how good the physical feature is. The semi-mechanistic structure
+is the most robust, because the balances hold by construction, but it needs a model of the
+mechanism.
+
+## Running case B: predicting an unseen grade
+
+::: {.case eset="B"}
+The plant produces three grades. The soft sensors are trained on the two low-MFI grades only and
+tested on the high-MFI grade, as happens when a new grade is introduced. The first-principles part is
+the classical log-linear law of polyolefin melt index with the hydrogen-to-monomer ratio,
+$\ln \mathrm{MFI} = a + b \ln(\mathrm{H_2}/\mathrm{C_3})$, with a literature-like exponent $b = 1.0$;
+the true process exponent is 1.1, and the temperature and catalyst effects are not in the law.
+:::
+
+```{python}
+df = simulate_polymer_grade(3000, seed=2)
+grade = np.repeat(np.random.default_rng(2).choice([0.9, 1.6, 2.4], size=3000 // 200 + 1), 200)[:3000]
+lab = np.log(df["MFI_lab"].dropna())
+X = pd.DataFrame({"C3": df.C3_meas, "H2": df.H2_meas, "T": df.T_meas, "catalyst": df.catalyst_meas}).loc[lab.index]
+g = pd.Series(grade, index=df.index).loc[lab.index]
+train, test = g < 2.0, g == 2.4
+physics = lambda Z: 9.0 + 1.0 * np.log(np.asarray(Z)[:, 1] / np.asarray(Z)[:, 0])
+rf = lambda: RandomForestRegressor(n_estimators=300, min_samples_leaf=3, random_state=0)
+models = {
+    "first principles only": None,
+    "ridge on raw inputs": RidgeCV(),
+    "random forest on raw inputs": rf(),
+    "hybrid: physics as a feature (RF)": dr.HybridRegressor(physics, rf(), mode="feature"),
+    "hybrid: residual (RF)": dr.HybridRegressor(physics, rf()),
+    "hybrid: residual (ridge)": dr.HybridRegressor(physics, RidgeCV()),
+}
+rows, pred = {}, {}
+for name, m in models.items():
+    if m is None:
+        p_tr, p_te = physics(X[train]), physics(X[test])
+    else:
+        m.fit(X[train], lab[train]); p_tr, p_te = m.predict(X[train]), m.predict(X[test])
+    pred[name] = p_te
+    rows[name] = {"train RMSE": dr.regression_report(lab[train], p_tr)["RMSE"],
+                  "unseen grade RMSE": dr.regression_report(lab[test], p_te)["RMSE"]}
+result = pd.DataFrame(rows).T
+result
+```
+
+```{python}
+#| label: fig-hybrid-extrapolation
+#| code-fold: true
+#| code-summary: \"Show the code\"
+#| fig-cap: "Predicted against laboratory MFI for the unseen high-MFI grade. The random forest cannot predict beyond the MFI values it was trained on; the residual hybrid inherits the slope of the physical law."
+fig, ax = plt.subplots(figsize=(5.2, 3.2))
+for name, c in [("random forest on raw inputs", PALETTE["grey"]), ("hybrid: residual (ridge)", PALETTE["blue"])]:
+    ax.scatter(np.exp(lab[test]), np.exp(pred[name]), s=10, color=c, alpha=0.7, label=name)
+lims = [np.exp(lab).min(), np.exp(lab).max()]
+ax.plot(lims, lims, color=PALETTE["orange"], lw=1)
+ax.axhline(np.exp(lab[train]).max(), color=PALETTE["grey"], ls=":", lw=1)
+ax.text(lims[0], np.exp(lab[train]).max() * 1.02, "largest MFI in training", fontsize=7.5, color=PALETTE["grey"])
+ax.set_xlabel("laboratory MFI"); ax.set_ylabel("predicted MFI"); ax.legend(fontsize=7.5)
+plt.show()
+```
+
+On the training grades the random forest is the most accurate model. On the unseen grade its error is
+`{python} f"{result.loc['random forest on raw inputs', 'unseen grade RMSE']:.2f}"` in ln MFI, more
+than four times that of the residual hybrid with a ridge correction
+(`{python} f"{result.loc['hybrid: residual (ridge)', 'unseen grade RMSE']:.2f}"`). The
+first-principles law alone is biased because its exponent and its missing temperature and catalyst
+terms are slightly wrong; the linear correction fixes most of this, and because the correction is
+smooth it remains valid in the new grade. The residual hybrid with a random forest correction is in
+between: its correction is constant outside the training range. Physics used only as a feature does
+not help a tree ensemble at all.
+
+::: {.pitfall}
+A hybrid model is not automatically better. If the first-principles part is wrong in a way that
+grows outside the training region (a wrong exponent, a missing mechanism that becomes important),
+the learner cannot know, and the hybrid extrapolates the error with confidence. Validate on
+operating regions held out from training, as above, not only on a random or time-ordered split.
+:::
+
+## Semi-mechanistic models and state estimators
+
+The third structure of @fig-hybrid-structures goes furthest. Feil and co-workers built a melt index
+soft sensor for an industrial polyethylene reactor as a nonlinear state estimator on a simplified
+kinetic model; the parts of the model that were not known well enough were represented by
+data-driven sub-models, and the estimate was corrected whenever a laboratory value arrived
+[@feil2004]. Balaskó, Németh, Nagy and Abonyi integrated the process model with the model of the
+control system of a polypropylene plant for the same purpose [@balasko2007]. In the language of
+@sec-dynamic, the learned parts are uncertain parameters of the state equation and the laboratory
+analyses are infrequent measurements; the extended Kalman filter of the CSTR example is the simplest
+member of this family.
+
+**Physics-informed neural networks** [@raissi2019] add the residual of the governing equations to the
+loss function of a neural network, so that the network is penalised for violating them. For soft
+sensors this is a soft version of the reconciliation constraint: the balances are enforced on the
+training data with a weight instead of exactly. When the balances are linear and known, the exact
+alternative of the previous chapter, reconciling the inputs and, if needed, projecting the outputs,
+is simpler and guarantees consistency; physics-informed training is attractive when the physics is
+a differential equation that is cheap to evaluate but hard to solve.
+
+::: {.summary}
+1. Write down the physical knowledge you trust: balances, a correlation, a kinetic law, even an
+   approximate one.
+2. Choose the structure: residual hybrid when the physics gives a reasonable prediction; learned
+   parameters when the mechanism is known but its rates are not; feature structure only with
+   learners that extrapolate (linear models, Gaussian processes with suitable kernels).
+3. Prefer smooth, low-capacity correction models when extrapolation matters.
+4. Validate on held-out operating regions (grades, loads, seasons), not only forward in time.
+:::
+
+::: {.selfcheck}
+1. Why can a random forest not predict an MFI larger than any MFI in its training data?
+2. In the residual hybrid, what would happen if the physical exponent were 0.7 instead of 1.0?
+3. How does a state estimator with learned parameters guarantee that its estimates respect the
+   balances?
+
+::: {.solution}
+1. Its prediction is an average of training targets in the leaves. 2. The correction would have to
+compensate a larger, input-dependent error; a linear correction could still learn it within the
+training range, but the extrapolation would be less reliable. 3. The balances are part of its state
+equation; learning only supplies parameters or rates inside them.
+:::
+:::
+
+::: {.reading}
+@psichogios1992 and @thompson1994 for the origins; @vonstosch2014 for a review;
+@bikmukhametov2020 for a systematic comparison; @feil2004 and @balasko2007 for industrial melt index
+estimators; @raissi2019 for physics-informed neural networks.
+:::
+
+::: {.lab}
+Notebook [10 Hybrid soft sensors](https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/main/notebooks/10-hybrid.ipynb):
+change the exponent of the physical law, hold out a different grade, and try a Gaussian process as
+the correction model.
+:::

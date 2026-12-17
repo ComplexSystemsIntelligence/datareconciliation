@@ -1,0 +1,331 @@
+"""Linear steady-state data reconciliation.
+
+The problem solved here is the classical weighted least-squares adjustment
+
+.. math::
+
+    \\min_{x_m, x_u} (y - x_m)^T \\Sigma^{-1} (y - x_m)
+    \\quad \\text{s.t.} \\quad A_m x_m + A_u x_u + b = 0,
+
+where ``y`` holds the measured values with covariance ``Sigma``, ``x_m`` the
+measured and ``x_u`` the unmeasured variables. Unmeasured variables are
+eliminated with the QR projection of Crowe, Garcia Campos and Hrymak (1983):
+the columns of ``Q2`` span the left null space of ``A_u``, so ``Q2^T A_m x_m +
+Q2^T b = 0`` contains only measured variables. The same decomposition tells
+which measurements are *redundant* (they appear in the projected constraints)
+and which unmeasured variables are *observable* (their value is fixed by the
+measurements).
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+import pandas as pd
+from scipy import linalg, stats
+
+__all__ = ["ReconciliationResult", "Projection", "project", "reconcile_linear", "reconcile", "estimate_variances"]
+
+_TOL = 1e-9
+
+
+@dataclass
+class Projection:
+    """Result of eliminating the unmeasured variables from ``A_m x_m + A_u x_u + b = 0``."""
+
+    G: np.ndarray            # projected constraint matrix over the measured variables
+    c: np.ndarray            # projected constant term
+    Au_pinv: np.ndarray      # pseudo-inverse used to recover the unmeasured variables
+    observable_u: np.ndarray  # boolean mask over the unmeasured variables
+    redundant_m: np.ndarray   # boolean mask over the measured variables
+
+
+def _null_basis_rows_zero(M: np.ndarray, tol: float) -> np.ndarray:
+    """True for every variable (column of ``M``) that has a zero component in all
+    null-space vectors of ``M``, i.e. whose value is fixed by ``M z = rhs``."""
+    if M.shape[1] == 0:
+        return np.zeros(0, dtype=bool)
+    N = linalg.null_space(M, rcond=tol) if M.size else np.eye(M.shape[1])
+    if N.size == 0:
+        return np.ones(M.shape[1], dtype=bool)
+    return np.all(np.abs(N) < 1e-7, axis=1)
+
+
+def project(A: np.ndarray, measured: np.ndarray, b: np.ndarray | None = None,
+            tol: float = _TOL) -> Projection:
+    """Crowe's projection: eliminate the unmeasured variables.
+
+    Parameters
+    ----------
+    A : (n_constraints, n_variables) constraint matrix.
+    measured : boolean mask over the variables.
+    b : optional constant vector of the constraints ``A x + b = 0``.
+    """
+    A = np.asarray(A, dtype=float)
+    measured = np.asarray(measured, dtype=bool)
+    b = np.zeros(A.shape[0]) if b is None else np.asarray(b, dtype=float)
+    Am, Au = A[:, measured], A[:, ~measured]
+    if Au.shape[1] == 0:
+        G, c = Am, b
+        Au_pinv = np.zeros((0, A.shape[0]))
+    else:
+        Q, R, _ = linalg.qr(Au, pivoting=True)
+        diag = np.abs(np.diag(R)) if R.size else np.zeros(0)
+        rank = int(np.sum(diag > tol * max(1.0, diag.max() if diag.size else 1.0)))
+        Q2 = Q[:, rank:]
+        G, c = Q2.T @ Am, Q2.T @ b
+        Au_pinv = linalg.pinv(Au)
+    # drop numerically empty rows
+    keep = np.linalg.norm(G, axis=1) > 1e-10 if G.size else np.zeros(0, dtype=bool)
+    G, c = G[keep], c[keep]
+    redundant = np.linalg.norm(G, axis=0) > 1e-10 if G.size else np.zeros(int(measured.sum()), dtype=bool)
+    observable = _null_basis_rows_zero(Au, tol)
+    return Projection(G=G, c=c, Au_pinv=Au_pinv, observable_u=observable, redundant_m=redundant)
+
+
+@dataclass
+class ReconciliationResult:
+    """Everything a reconciliation run produces.
+
+    All vectors are over the full variable list (``names``); entries of
+    unmeasured variables in ``y`` are ``nan``.
+    """
+
+    names: list[str]
+    measured: np.ndarray
+    y: np.ndarray
+    sigma: np.ndarray            # covariance of the measurements (measured x measured)
+    x_hat: np.ndarray            # reconciled / estimated values
+    cov_hat: np.ndarray          # covariance of x_hat (full size, nan where unobservable)
+    observable: np.ndarray       # every variable: measured or observable unmeasured
+    redundant: np.ndarray        # measured variables that the constraints can correct
+    G: np.ndarray
+    c: np.ndarray
+    residual: np.ndarray         # projected constraint residual G y + c
+    V: np.ndarray                # its covariance G Sigma G^T
+    objective: float = field(default=np.nan)
+    info: dict = field(default_factory=dict)
+
+    # ---------------------------------------------------------------- derived
+    @property
+    def dof(self) -> int:
+        """Degrees of freedom of the global test (rank of the projected constraints)."""
+        if self.G.size == 0:
+            return 0
+        return int(np.linalg.matrix_rank(self.G))
+
+    @property
+    def adjustment(self) -> np.ndarray:
+        """Measurement adjustments ``y - x_hat`` (zero for unmeasured variables)."""
+        a = np.zeros(len(self.names))
+        a[self.measured] = self.y[self.measured] - self.x_hat[self.measured]
+        return a
+
+    @property
+    def adjustment_cov(self) -> np.ndarray:
+        """Covariance of the adjustments of the measured variables, ``W``."""
+        if self.G.size == 0:
+            return np.zeros_like(self.sigma)
+        S, G = self.sigma, self.G
+        Vi = linalg.pinv(self.V)
+        return S @ G.T @ Vi @ G @ S
+
+    @property
+    def std_hat(self) -> np.ndarray:
+        return np.sqrt(np.clip(np.diag(self.cov_hat), 0, None))
+
+    @property
+    def std_meas(self) -> np.ndarray:
+        s = np.full(len(self.names), np.nan)
+        s[self.measured] = np.sqrt(np.diag(self.sigma))
+        return s
+
+    def global_test(self, alpha: float = 0.05):
+        """Global (chi-square) test of the balance residuals.
+
+        Returns ``(statistic, critical value, gross error suspected)``.
+        """
+        if self.dof == 0:
+            return 0.0, np.nan, False
+        gamma = float(self.residual @ linalg.pinv(self.V) @ self.residual)
+        crit = float(stats.chi2.ppf(1 - alpha, self.dof))
+        return gamma, crit, gamma > crit
+
+    def to_frame(self) -> pd.DataFrame:
+        """Tabular summary: measured and reconciled values with their uncertainties."""
+        sd_m = self.std_meas
+        sd_h = self.std_hat
+        with np.errstate(invalid="ignore", divide="ignore"):
+            red = np.where(self.measured, 100 * (1 - sd_h / sd_m), np.nan)
+        status = np.where(self.measured, np.where(self.redundant_full, "redundant", "just measured"),
+                          np.where(self.observable, "observable", "unobservable"))
+        return pd.DataFrame({
+            "measured": self.y,
+            "sigma": sd_m,
+            "reconciled": np.where(self.observable, self.x_hat, np.nan),
+            "sigma_hat": np.where(self.observable, sd_h, np.nan),
+            "adjustment": np.where(self.measured, self.adjustment, np.nan),
+            "uncertainty_reduction_%": red,
+            "status": status,
+        }, index=pd.Index(self.names, name="variable"))
+
+    @property
+    def redundant_full(self) -> np.ndarray:
+        r = np.zeros(len(self.names), dtype=bool)
+        r[self.measured] = self.redundant
+        return r
+
+    def __repr__(self) -> str:  # pragma: no cover - cosmetic
+        g, c, flag = self.global_test()
+        return (f"ReconciliationResult({len(self.names)} variables, {int(self.measured.sum())} measured, "
+                f"global test {g:.2f} vs {c:.2f}{' -> gross error suspected' if flag else ''})")
+
+
+def _as_cov(sigma, n: int) -> np.ndarray:
+    s = np.asarray(sigma, dtype=float)
+    if s.ndim == 0:
+        return np.eye(n) * float(s) ** 2
+    if s.ndim == 1:
+        return np.diag(s ** 2)
+    return s
+
+
+def reconcile_linear(A, y, sigma, measured=None, b=None, names=None) -> ReconciliationResult:
+    """Reconcile measurements against linear constraints ``A x + b = 0``.
+
+    Parameters
+    ----------
+    A : (n_constraints, n_variables) array.
+    y : measured values. Either a vector over *all* variables (entries of
+        unmeasured variables are ignored, ``nan`` is fine) or over the measured
+        ones only.
+    sigma : standard deviations (vector) or covariance matrix of the measured
+        variables. A vector over all variables is also accepted.
+    measured : boolean mask (or index list) of measured variables; default all
+        variables whose ``y`` is finite.
+    b : constant term of the constraints (default zero).
+    names : variable names.
+    """
+    A = np.asarray(A, dtype=float)
+    n = A.shape[1]
+    y = np.asarray(y, dtype=float).ravel()
+    if measured is None:
+        measured = np.isfinite(y) if y.size == n else np.ones(n, dtype=bool)
+    measured = np.asarray(measured)
+    if measured.dtype != bool:
+        m = np.zeros(n, dtype=bool)
+        m[measured] = True
+        measured = m
+    nm = int(measured.sum())
+    y_full = np.full(n, np.nan)
+    if y.size == n:
+        y_full[measured] = y[measured]
+    elif y.size == nm:
+        y_full[measured] = y
+    else:
+        raise ValueError("y must have one entry per variable or per measured variable")
+    s = np.asarray(sigma, dtype=float)
+    if s.ndim == 1 and s.size == n:
+        s = s[measured]
+    S = _as_cov(s, nm)
+    if S.shape != (nm, nm):
+        raise ValueError("sigma does not match the number of measured variables")
+    b = np.zeros(A.shape[0]) if b is None else np.asarray(b, dtype=float)
+    names = list(names) if names is not None else [f"x{j + 1}" for j in range(n)]
+
+    P = project(A, measured, b)
+    ym = y_full[measured]
+    G, c = P.G, P.c
+    if G.size:
+        r = G @ ym + c
+        V = G @ S @ G.T
+        Vi = linalg.pinv(V)
+        K = S @ G.T @ Vi
+        xm = ym - K @ r
+        cov_m = S - K @ G @ S
+        obj = float(r @ Vi @ r)
+    else:
+        r = np.zeros(0)
+        V = np.zeros((0, 0))
+        xm = ym.copy()
+        cov_m = S.copy()
+        obj = 0.0
+
+    x_hat = np.full(n, np.nan)
+    x_hat[measured] = xm
+    cov = np.full((n, n), np.nan)
+    im = np.flatnonzero(measured)
+    cov[np.ix_(im, im)] = cov_m
+    observable = measured.copy()
+    if (~measured).any():
+        iu = np.flatnonzero(~measured)
+        Am = A[:, measured]
+        xu = -P.Au_pinv @ (Am @ xm + b)
+        M = -P.Au_pinv @ Am
+        cov_u = M @ cov_m @ M.T
+        cov_um = M @ cov_m
+        obs = P.observable_u
+        x_hat[iu] = np.where(obs, xu, np.nan)
+        observable[iu] = obs
+        for a, ia in enumerate(iu):
+            if not obs[a]:
+                continue
+            for bb, ib in enumerate(iu):
+                if obs[bb]:
+                    cov[ia, ib] = cov_u[a, bb]
+            cov[ia, im] = cov_um[a]
+            cov[im, ia] = cov_um[a]
+
+    return ReconciliationResult(names=names, measured=measured, y=y_full, sigma=S, x_hat=x_hat,
+                                cov_hat=cov, observable=observable, redundant=P.redundant_m,
+                                G=G, c=c, residual=r, V=V, objective=obj)
+
+
+def reconcile(network, y, sigma, measured=None) -> ReconciliationResult:
+    """Convenience wrapper: reconcile flow measurements on a :class:`FlowNetwork`.
+
+    ``y`` and ``sigma`` may be dictionaries keyed by stream name; streams not
+    present in ``y`` are treated as unmeasured.
+    """
+    names = network.stream_names
+    if isinstance(y, dict):
+        yy = np.array([y.get(s, np.nan) for s in names], dtype=float)
+        if isinstance(sigma, dict):
+            sg = np.array([sigma.get(s, np.nan) for s in names], dtype=float)
+        else:
+            sg = np.asarray(sigma, dtype=float)
+            if sg.ndim == 0:
+                sg = np.full(len(names), float(sg))
+        measured = np.isfinite(yy) if measured is None else network.mask(measured)
+        return reconcile_linear(network.incidence(), yy, sg, measured, names=names)
+    if measured is not None and not isinstance(measured, np.ndarray):
+        measured = network.mask(measured)
+    return reconcile_linear(network.incidence(), y, sigma, measured, names=names)
+
+
+def estimate_variances(A, Y, nonnegative: bool = True) -> np.ndarray:
+    """Indirect estimate of measurement error variances from balance residuals.
+
+    For fully measured linear constraints the residuals ``r = A y`` of steady
+    samples have covariance ``A Sigma A^T``. With a diagonal ``Sigma`` this is
+    linear in the unknown variances, so they can be fitted by least squares to
+    the sample covariance of the residuals (the indirect method of Almasy and
+    Mah, 1984). Unlike the direct method (the variance of each signal), the
+    result is not inflated by true process variations, because the true values
+    satisfy the balances and cancel from ``r``.
+    """
+    from scipy.optimize import nnls
+
+    A = np.asarray(A, float)
+    R = np.asarray(Y, float) @ A.T
+    C = np.cov(R, rowvar=False)
+    m, n = A.shape
+    iu = np.triu_indices(m)
+    # vec(C)_ij = sum_k A_ik A_jk s_k
+    M = np.array([A[i] * A[j] for i, j in zip(*iu)])
+    c = np.atleast_2d(C)[iu]
+    if nonnegative:
+        s, _ = nnls(M, c)
+    else:
+        s = np.linalg.lstsq(M, c, rcond=None)[0]
+    return s

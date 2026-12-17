@@ -1,0 +1,31 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[every node/.append style={font=\footnotesize}]
+  % (a) residual hybrid
+  \node[panelcim] at (0,1.45) {(a) residual (serial) hybrid};
+  \node[szurkedoboz=10mm] (u1) at (0.6,0) {$u$};
+  \node[doboz=24mm] (p1) at (3.2,0.55) {first principles $f(u;\theta)$};
+  \node[liladoboz=24mm] (m1) at (3.2,-0.75) {learner $g(u)$ fitted to $y-f$};
+  \node[circle, draw=peSotet, line width=0.8pt, inner sep=1.5pt] (s1) at (5.6,0) {$+$};
+  \node[zolddoboz=9mm] (y1) at (6.6,0) {$\hat y$};
+  \draw[nyil] (u1.east) -- ++(2mm,0) |- (p1.west); \draw[nyil] (u1.east) -- ++(2mm,0) |- (m1.west);
+  \draw[nyil] (p1.east) -| (s1.north); \draw[nyil] (m1.east) -| (s1.south); \draw[nyil] (s1)--(y1);
+  % (b) physics as feature
+  \node[panelcim] at (7.8,1.45) {(b) physics as a feature};
+  \node[szurkedoboz=10mm] (u2) at (8.4,0) {$u$};
+  \node[doboz=24mm] (p2) at (11.0,0.55) {first principles $f(u;\theta)$};
+  \node[liladoboz=24mm] (m2) at (11.0,-0.75) {learner $g(u, f)$};
+  \node[zolddoboz=9mm] (y2) at (13.6,-0.75) {$\hat y$};
+  \draw[nyil] (u2.east) -- ++(2mm,0) |- (p2.west); \draw[nyil] (u2.east) -- ++(2mm,0) |- (m2.west);
+  \draw[nyil] (p2.south) -- (m2.north); \draw[nyil] (m2)--(y2);
+  % (c) semi-mechanistic
+  \node[panelcim] at (0,-1.9) {(c) learned parameters (semi-mechanistic model)};
+  \node[szurkedoboz=10mm] (u3) at (0.6,-3.0) {$u$};
+  \node[liladoboz=24mm] (m3) at (3.2,-3.0) {learner $\theta = g(u)$};
+  \node[doboz=30mm] (p3) at (7.0,-3.0) {balances or state estimator $f(u;\theta)$};
+  \node[zolddoboz=9mm] (y3) at (10.0,-3.0) {$\hat y$};
+  \draw[nyil] (u3)--(m3); \draw[nyil] (m3)--(p3); \draw[nyil] (p3)--(y3);
+  \draw[nyilv] (u3.south) -- ++(0,-0.6) -| (p3.south);
+\end{tikzpicture}
+\end{document}
