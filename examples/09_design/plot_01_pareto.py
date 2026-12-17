@@ -43,8 +43,15 @@ print(front[cols].round(3).to_string(index=False))
 fig, ax = plt.subplots(figsize=(6.0, 3.0))
 ax.scatter(sets["cost"], sets["max_sd_key"], s=12, color=PALETTE["gray"], alpha=0.6, label="all observable sets")
 ax.plot(front["cost"], front["max_sd_key"], "-o", color=PALETTE["blue"], ms=5, label="Pareto front")
-for _, r in front.iterrows():
-    ax.annotate(r["meters"], (r["cost"], r["max_sd_key"]), xytext=(4, 3), textcoords="offset points", fontsize=6.5)
+labels = "ABCDEFGH"
+for k, (_, r) in enumerate(front.iterrows()):
+    ax.annotate(labels[k], (r["cost"], r["max_sd_key"]), xytext=(0, 6), textcoords="offset points",
+                fontsize=8, ha="center", color=PALETTE["blue"], fontweight="bold")
+key_text = "\n".join(f"{labels[k]}: {m}" for k, m in enumerate(front["meters"]))
+ax.text(0.99, 0.98, key_text, transform=ax.transAxes, ha="right", va="top", fontsize=7, family="monospace",
+        multialignment="left",
+        bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#D1D5DB"))
 ax.set_xlabel("cost of the meters")
 ax.set_ylabel("worst σ of F4 and F7 (kg/h)")
-ax.legend(loc="upper right")
+ax.legend(loc="upper left")
+ax.set_ylim(0.7, 4.7)

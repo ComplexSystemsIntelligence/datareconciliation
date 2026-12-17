@@ -50,7 +50,7 @@ The uncertainty propagated from the inputs is only part of the error of a predic
 
 \pysnippet{examples/15_beside/plot_01_uncertainty.py}{conformal}
 
-The 90 percent intervals of the purity model are $\pm0.361$ points with raw flows and $\pm0.307$ with reconciled ones, and both cover the new data as promised (93 and 94 percent). The narrower interval is the input uncertainty removed by reconciliation, seen in the total. Exchangeability is the weak point of conformal intervals in process applications: drift breaks it, and the coverage falls. That is not a defect but a signal, used in \cref{ch:adaptation,ch:deployment} as an alarm.
+The 90 percent intervals of the purity model are $\pm0.354$ points with raw flows and $\pm0.305$ with reconciled ones, and both cover the new data as promised (93 and 94 percent). The difference is an empirical result: it is consistent with the input uncertainty removed by reconciliation, but by itself it does not isolate it, because the two models were also fitted to differently noisy training inputs. Exchangeability is the weak point of conformal intervals in process applications: drift breaks it, and the coverage falls. That is not a defect but a signal, used in \cref{ch:adaptation,ch:deployment} as an alarm.
 
 \section{A failing meter: dilute, identify, eliminate}\label{sec:beside:gross}
 

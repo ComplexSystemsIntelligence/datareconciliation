@@ -42,7 +42,7 @@ The debutanizer column of a refinery in Syracuse, Italy, separates propane and b
 
 \pysnippet{examples/14_datadriven/plot_01_debutanizer.py}{data}
 
-The record is split in time: the first half for training, the second half, after a gap of twelve samples, for testing. \Cref{fig:14_datadriven/plot_01_debutanizer_1} shows why this matters: the test half covers a wider range of butane contents than the training half (standard deviation 0.174 against 0.142), so any model is asked to predict values it has rarely seen.
+The record is split in time before anything else is done: the first half for training, the second half, after a gap of twelve samples, for testing. Every later choice --- delays, regressors, model structure, hyperparameters --- is made on the training half only, so that the test half stays untouched. \Cref{fig:14_datadriven/plot_01_debutanizer_1} shows why the split matters: the test half varies more than the training half (standard deviation 0.174 against 0.142), and, as \cref{sec:dd:models} will show, its inputs move in combinations the training half rarely saw.
 
 \exf{14_datadriven/plot_01_debutanizer_1}[The debutanizer record]{The debutanizer record: the butane content of the bottom product (top) and two of the seven inputs (bottom). The first half trains the models, the shaded second half tests them.}
 
@@ -52,13 +52,13 @@ A quality responds to its inputs with transport delays and with the dynamics of 
 \begin{equation}\label{eq:dd:arx}
 \hat y[t] \;=\; \sum_{j}\sum_{k\in K_j} b_{jk}\,u_j[t-k] \;+\; \sum_{k\ge d} a_k\,y[t-k] \;+\; b_0,
 \end{equation}
-and, when the analyser values are available with a delay $d$, the delayed analyser values join the regressors as autoregressive terms; the result is an ARX model \cite{fortuna2007}. The delays $K_j$ can be chosen from the cross-correlation of each input with the target. Differencing both series first removes the slow common trends that make every pair of process variables look correlated:
+and, when the analyser values are available with a delay $d$, the delayed analyser values join the regressors as autoregressive terms; the result is an ARX model \cite{fortuna2007}. The delays $K_j$ can be chosen from the cross-correlation of each input with the target, computed on the training half only. Differencing both series first removes the slow common trends that make every pair of process variables look correlated:
 
 \pysnippet{examples/14_datadriven/plot_01_debutanizer.py}{delays}
 
-\exf{14_datadriven/plot_01_debutanizer_2}[Cross-correlations with the target]{Cross-correlation of the differenced inputs with the differenced butane content as a function of the lag. The tray temperature $u_5$, the top temperature $u_1$ and the bottom temperatures respond with lags of 12 to 13 samples (three hours).}
+\exf{14_datadriven/plot_01_debutanizer_2}[Cross-correlations with the target]{Cross-correlation of the differenced inputs with the differenced butane content on the training half, as a function of the lag. The tray temperature $u_5$, the top temperature $u_1$ and the bottom temperatures respond with lags of 11 to 13 samples (about three hours).}
 
-The tray temperature $u_5$ ($r=-0.43$) and the top temperature $u_1$ ($r=-0.32$) carry most of the information, with lags of 12 and 13 samples; the reflux flow $u_3$ acts faster, at lag 7 (\cref{fig:14_datadriven/plot_01_debutanizer_2}). The regressors of the following sections therefore contain each input at lags 0 to 14 and the analyser values $y[t-8]$ to $y[t-11]$, built in one call:
+The tray temperature $u_5$ ($r=-0.37$, lag 11) and the top temperature $u_1$ ($r=-0.20$, lag 13) carry most of the information; the reflux flow $u_3$ acts faster, at lag 9 (\cref{fig:14_datadriven/plot_01_debutanizer_2}). The regressors of the following sections therefore contain each input at lags 0 to 14 and the analyser values $y[t-8]$ to $y[t-11]$, built in one call:
 
 \pysnippet{examples/14_datadriven/plot_02_validation.py}{regressors}
 
@@ -106,7 +106,7 @@ The example applies the three schemes to the training half of the debutanizer re
 
 \exf{14_datadriven/plot_02_validation_1}[Cross-validation and the error on future data]{Root-mean-square error of two soft sensors of the debutanizer as estimated by three cross-validation schemes on the training half, and as measured on the test half. Random folds rank the models the wrong way round.}
 
-Random folds rate the boosted trees best, with an error of 0.024 against 0.036 for the linear model (\cref{fig:14_datadriven/plot_02_validation_1}). On the test half the order is reversed and the gap is wide: 0.176 for the trees, 0.043 for the linear model. Blocked folds (0.076 and 0.041) and forward chaining (0.089 and 0.049) rank the models correctly; forward chaining is the most pessimistic for the trees and the closest to the truth. The gap between the blocked estimate and the test error of the trees has a second cause besides leakage, which the next section shows: the test half asks for values outside the training range, and trees cannot extrapolate.
+Random folds rate the boosted trees best, with an error of 0.024 against 0.036 for the linear model (\cref{fig:14_datadriven/plot_02_validation_1}). On the test half the order is reversed and the gap is wide: 0.176 for the trees, 0.043 for the linear model. Blocked folds (0.076 and 0.041) and forward chaining (0.089 and 0.049) rank the models correctly. Neither estimate is uniformly the closer one: for the linear model the blocked estimate is (0.041 against a test error of 0.043), for the trees forward chaining is (0.089 against 0.176). Even the honest schemes underestimate the error of the trees by a factor of two; the gap has a second cause besides leakage, which the next section shows: the inputs of the test half move into a region the training half rarely visited.
 
 \begin{hintbox}{Rules for validating a soft sensor}
 \begin{itemize}[leftmargin=1.2em]
@@ -142,7 +142,7 @@ ARX, boosted trees & 0.176 & $-0.04$ & 0.68 \\
 
 \exf{14_datadriven/plot_03_models_1}[A soft sensor that anticipates the analyser]{Three and a half days of the test period: the analyser value shifted to process time (black), the analyser hold that is available in operation (dashed), and the linear and tree-based ARX soft sensors.}
 
-The boosted trees, fitted to the same regressors, overshoot every peak of the test period. A tree predicts a constant in each leaf; its predictions are confined to the range of the training targets and its response to an input outside the training range is flat. The linear model extrapolates the trend. In the debutanizer data the test half reaches higher butane contents than the training half, and the trees fail exactly there. This is not an argument against flexible models but against using them where the data do not support them; \cref{ch:monitoring} shows how to detect such regions online.
+The boosted trees, fitted to the same regressors, overshoot many peaks of the test period. The reason is not the range of the target: 96 percent of the test values lie within the range of the training values, and the trees are wrong mainly there (an error of 0.180 inside the range against 0.072 outside). The reason is the inputs. A PCA model of the seven training inputs (\cref{sec:mon:domain}) finds 53 percent of the test samples outside the region of the training data, against 5 percent of the training samples. In that region a tree ensemble responds with the piecewise-constant, local structure it learned elsewhere, while the linear model carries over a smooth relation. (Boosting adds trees and could in principle leave the range of the training targets; here its predictions stay within it, 0.06 to 1.00.) This is not an argument against flexible models but against using them where the data do not support them; \cref{ch:monitoring} shows how to detect such regions online.
 
 \exf[0.8\textwidth]{14_datadriven/plot_03_models_2}[Where the information lies]{Standardised coefficients of the input terms of the linear ARX model, by input and lag. The delayed analyser values carry most of the weight (0.46 for $y[t-8]$); the input terms correct it; the tray temperature $u_5$ has the largest coefficients, spread over many lags.}
 

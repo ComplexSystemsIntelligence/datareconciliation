@@ -29,7 +29,7 @@ and Tennessee Eastman benchmarks.
 ## Install
 
 ```bash
-pip install "datareconciliation @ git+https://github.com/ComplexSystemsIntelligence/datareconciliation"
+pip install "datareconciliation @ git+https://github.com/ComplexSystemsIntelligence/datareconciliation@v0.3.1"
 ```
 
 ## A first session

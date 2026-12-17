@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797522177.23877 "cover.tex" "cover.pdf" "cover" 1797522178.0445 0
+["pdflatex"] 1797544170.95719 "cover.tex" "cover.pdf" "cover" 1797544173.99602 0
   "/etc/texmf/tex/latex/sandbox/graphics.cfg" 1796278798 976 b9c872088b0e8d55cdc2b8771cca88d5 ""
   "/etc/texmf/web2c/texmf.cnf" 1796278798 1229 7706eb4027717dda55cce69422de04e0 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinus-type1/lbts_75t36g.enc" 1667852677 3022 13dbae1db4ca7b6d6a3611a22a194cb8 ""
@@ -146,8 +146,8 @@
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1797520813.9529 5111192 2973dcfb70076e587f99b3abb0e13e9c ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1797520859 6782219 3561f03e4ed06de657c94c5b76060644 ""
   "brand.tex" 1797521325.1503 3375 51898aced3654137bf342a9fb93008f9 ""
-  "cover.aux" 1797522177.93695 192 e25b95cba16f47562ff3dd71e628f7c4 "pdflatex"
-  "cover.tex" 1797522175.60707 4324 abf32cf47c42b091264c0968bb0cb772 ""
+  "cover.aux" 1797544173.0466 192 e25b95cba16f47562ff3dd71e628f7c4 "pdflatex"
+  "cover.tex" 1797543691.56768 4581 8611860a4b28bb40f91da303bf93f6fa ""
   "cover_art.png" 1797522175.21695 220794 e94f5f398a641c6e110fa9e082f41932 ""
   (generated)
   "cover.aux"

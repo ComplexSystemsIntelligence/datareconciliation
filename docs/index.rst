@@ -48,7 +48,7 @@ reproduces every computed figure of the :doc:`book <book>`.
       :link: installation
       :link-type: doc
 
-      ``pip install datareconciliation``
+      ``pip install "datareconciliation @ git+https://github.com/ComplexSystemsIntelligence/datareconciliation@v0.3.1"``
 
    .. grid-item-card:: Example gallery
       :link: auto_examples/index

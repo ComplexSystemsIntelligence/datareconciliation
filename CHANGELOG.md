@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.3.1 (December 2026)
+
+Corrections after an external review of 0.3.0.
+
+* Linear solver: invalid covariances (non-finite, asymmetric, negative variances, not
+  positive semidefinite) and contradictory constraints raise `ReconciliationError`;
+  measurements that zero-variance meters cannot accommodate are rejected; a failed or
+  infeasible bounded solve raises instead of returning an estimate; `bounds` with
+  `model_cov`, and `model_cov` with unmeasured variables, raise `NotImplementedError`
+  until they are solved jointly; the degrees of freedom of the global test are the
+  rank of `V`, computed with the tolerance of its pseudo-inverse; `info["max_violation"]`.
+* `estimate_variances` warns when the variances are not identifiable and can return
+  the rank of the system.
+* `ReconcilingTransformer` selects columns by name and rejects a changed column set.
+* `ConformalRegressor` uses the k-th order statistic, k = ceil((n+1)(1-alpha)), and an
+  infinite interval when the calibration set is too small.
+* `Decision.codes`: stable event codes besides the reasons in words.
+* `SoftSensorService.attach_lab` and `SoftSensorRuntime`: late laboratory results are
+  attached once to the original prediction and model version.
+* `ShadowDeployment.verdict` with an empty log; `opcua_write` writes typed values and
+  reports the status of every node.
+* Benchmark loaders check a digest of the loaded values of every data set.
+* Book: corrected statements on the measurement test, the adjustment variance, the
+  degrees of freedom, correlated errors, the Šidák correction and the sign of an
+  equivalent bias (chapters 3, 4, 6); delays of the debutanizer chosen on the training
+  half and a corrected explanation of the tree ensembles (chapter 14); validation error
+  from a separate sample and stable codes in the complete case (chapter 19); smaller
+  corrections in chapters 1, 2, 7, 8, 9, 12, 15, 17 and 18; installation from a tagged
+  version on GitHub; Part IV on the back cover. 0 review tests in `tests/test_review.py`.
+
 ## 0.3.0 (December 2026)
 
 Part IV of the book, *Soft sensors built on reconciled data*, with six new chapters

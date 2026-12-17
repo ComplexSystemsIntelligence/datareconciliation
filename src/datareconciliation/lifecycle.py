@@ -125,9 +125,15 @@ class ModelRegistry:
 
 @dataclass
 class Decision:
+    """Outcome of a review. ``codes`` are stable identifiers of the reasons
+    (``BALANCE_VIOLATIONS``, ``LAB_BIAS``, ``INPUT_DRIFT``, ``OUT_OF_RANGE``,
+    ``LOW_COVERAGE``, ``RETRAIN_POSTPONED``) for programs; ``reasons`` are the
+    same in words for people."""
+
     action: str            # "none", "check_instruments" or "retrain"
     reasons: list[str]
     indicators: dict
+    codes: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -160,11 +166,12 @@ class RetrainPolicy:
     def evaluate(self, violation_rate: float, lab_error: np.ndarray, rmse_validation: float,
                  psi: dict | None = None, coverage: float | None = None,
                  out_of_range: float | None = None) -> Decision:
-        reasons, ind = [], {"violation_rate": violation_rate}
+        reasons, codes, ind = [], [], {"violation_rate": violation_rate}
         instruments = retrain = False
         if violation_rate > self.max_violation_rate:
             instruments = True
             reasons.append(f"balance violations in {violation_rate:.0%} of recent samples")
+            codes.append("BALANCE_VIOLATIONS")
         lab_error = np.asarray(lab_error, float)
         lab_error = lab_error[np.isfinite(lab_error)]
         if len(lab_error) >= self.min_lab_samples:
@@ -173,30 +180,35 @@ class RetrainPolicy:
             if abs(bias) > self.max_lab_bias:
                 retrain = True
                 reasons.append(f"laboratory bias of {bias:+.2f} validation RMSE")
+                codes.append("LAB_BIAS")
         if psi:
             worst = max(psi, key=psi.get)
             ind["max_psi"] = (worst, psi[worst])
             if self.max_psi is not None and psi[worst] > self.max_psi:
                 retrain = True
                 reasons.append(f"input drift in {worst} (PSI {psi[worst]:.2f})")
+                codes.append("INPUT_DRIFT")
         if out_of_range is not None:
             ind["out_of_range"] = out_of_range
             if out_of_range > self.max_out_of_range:
                 retrain = True
                 reasons.append(f"{out_of_range:.0%} of recent inputs outside the training range")
+                codes.append("OUT_OF_RANGE")
         if coverage is not None:
             ind["coverage"] = coverage
             if coverage < self.min_coverage:
                 retrain = True
                 reasons.append(f"interval coverage fell to {coverage:.0%}")
+                codes.append("LOW_COVERAGE")
         if instruments and retrain:
             # inputs that violate the balances cannot be trusted as training data:
             # the instruments come first, retraining is postponed
             reasons.append("retraining postponed until the instruments are checked")
+            codes.append("RETRAIN_POSTPONED")
             retrain = False
         action = {(False, False): "none", (True, False): "check_instruments",
                   (False, True): "retrain"}[(instruments, retrain)]
-        return Decision(action, reasons, ind)
+        return Decision(action, reasons, ind, codes)
 
 
 @dataclass
@@ -217,6 +229,7 @@ class SoftSensorService:
     policy: RetrainPolicy = field(default_factory=RetrainPolicy)
     reconciler: Any = None
     balance_check: Callable | None = None
+    model_version: str | None = None
     log: list = field(default_factory=list, repr=False)
 
     def step(self, x: pd.Series, lab: float | None = None) -> dict:
@@ -231,9 +244,28 @@ class SoftSensorService:
             p = float(np.ravel(self.model.predict(Xr))[0])
             lo = hi = np.nan
         rec = {"time": x.name, "prediction": p, "lower": lo, "upper": hi, "violation": violation,
-               "lab": np.nan if lab is None else float(lab)}
+               "lab": np.nan if lab is None else float(lab), "lab_arrived": x.name if lab is not None else None,
+               "model_version": self.model_version}
         self.log.append(rec)
         return rec
+
+    def attach_lab(self, time, value: float, arrived=None) -> bool:
+        """Attach a laboratory value that arrives after its sample was predicted.
+
+        The value is matched to the prediction made for the sampling ``time``;
+        the original prediction and model version are kept, and ``arrived``
+        (the time the result became available) is recorded. Returns ``False``
+        if no prediction exists for that time or a value is already attached,
+        so a repeated event is not counted twice.
+        """
+        for rec in reversed(self.log):
+            if rec["time"] == time:
+                if np.isfinite(rec["lab"]):
+                    return False
+                rec["lab"] = float(value)
+                rec["lab_arrived"] = arrived
+                return True
+        return False
 
     def frame(self) -> pd.DataFrame:
         return pd.DataFrame(self.log).set_index("time")

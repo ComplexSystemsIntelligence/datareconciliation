@@ -2,8 +2,10 @@
 
 The data are not redistributed with the package: they are downloaded on first
 use from public copies and cached (in ``$DATARECONCILIATION_DATA`` or
-``~/.cache/datareconciliation``). Each file is checked against its SHA-256
-digest when one is recorded.
+``~/.cache/datareconciliation``). Every loaded array is checked against a
+recorded digest of its values (rounded to eight decimals), which does not
+depend on the white space or line endings of a particular copy; a mismatch
+raises an error naming the cached file to delete.
 
 * :func:`load_debutanizer` -- debutanizer column of an ERG refinery in
   Syracuse, Italy: seven online variables and the butane (C4) content of the
@@ -37,7 +39,7 @@ _SOURCES = {
     "debutanizer_data.txt": {
         "urls": [f"{_RAW}/ML-PSE/Machine_Learning_for_PSE/master/Chapter_ANN/debutanizer_data.txt",
                  f"{_RAW}/aysunrhn/Adaptive-Soft-Sensor-Design/master/Code/debutanizer_data.txt"],
-        "sha256": None,  # the public copies differ in white space only
+        "sha256": None,  # the public copies differ in white space only: the array digest is checked
     },
     "SRU_data.txt": {
         "urls": [f"{_RAW}/JustusvLiebig/Soft_Sensor_Experiments/master/SIAE/SRU_data.txt"],
@@ -45,6 +47,56 @@ _SOURCES = {
     },
 }
 _TEP = f"{_RAW}/camaramm/tennessee-eastman-profBraatz/master"
+
+# SHA-256 (first 16 hex digits) of np.round(array, 8) as float64 bytes, per data set
+_ARRAY_DIGEST = {
+    "debutanizer": "186eb4e9b1e022e8",
+    "sru": "c9ff390707c69d4f",
+    "d00.dat": "90f5cf718cd5c9cc",
+    "d00_te.dat": "cf39667c1233d9c9",
+    "d01.dat": "89123c2f533d9767",
+    "d01_te.dat": "c858ee6c67d95883",
+    "d02.dat": "78e3e3285d7653f0",
+    "d02_te.dat": "4a29127300e4e0b6",
+    "d03.dat": "8acd64c20fac3103",
+    "d03_te.dat": "b79307f720e78b1b",
+    "d04.dat": "748429e64a4dbdc6",
+    "d04_te.dat": "0e47377a6222eaf6",
+    "d05.dat": "251431508811f85e",
+    "d05_te.dat": "09d7ae488ac67b4a",
+    "d06.dat": "907ece45d63ccd33",
+    "d06_te.dat": "ed7fa9f949ac60f3",
+    "d07.dat": "689911b7b6b0bb85",
+    "d07_te.dat": "fcdd23337dd3cb85",
+    "d08.dat": "4e8245de3c934418",
+    "d08_te.dat": "1380012088dea50f",
+    "d09.dat": "bec267b1dd735839",
+    "d09_te.dat": "577f07f22984561f",
+    "d10.dat": "68a054118097883b",
+    "d10_te.dat": "a01f5d8ae0e06fff",
+    "d11.dat": "5efe8782e750a6db",
+    "d11_te.dat": "541cad21f2702d93",
+    "d12.dat": "b3b4e2e8ac079390",
+    "d12_te.dat": "1327031b952c1be1",
+    "d13.dat": "d7dd6f5046872409",
+    "d13_te.dat": "5a901da5668db5e4",
+    "d14.dat": "36812232097d4e27",
+    "d14_te.dat": "ab17d08bb7d2cb7f",
+    "d15.dat": "fbe6a1cc23239c24",
+    "d15_te.dat": "12c0a79fc79d0338",
+    "d16.dat": "17040a16ccccd38c",
+    "d16_te.dat": "38a2d27a1a74741e",
+    "d17.dat": "5dbc21ea825707c2",
+    "d17_te.dat": "3453f1877f139967",
+    "d18.dat": "464982497dcf394b",
+    "d18_te.dat": "e332117488d27344",
+    "d19.dat": "e03b09608fe6604c",
+    "d19_te.dat": "e09de3d56fbc16ad",
+    "d20.dat": "12edb20b1949e265",
+    "d20_te.dat": "35b66e32ca580422",
+    "d21.dat": "f91e86ede6767b79",
+    "d21_te.dat": "e1fd725a5f283d61",
+}
 
 TEP_VARIABLES = (
     [f"XMEAS({i})" for i in range(1, 42)] + [f"XMV({i})" for i in range(1, 12)]
@@ -100,6 +152,14 @@ def _fetch(name: str, urls: list[str], sha256: str | None = None) -> Path:
     raise OSError(f"could not download {name}; place the file in {data_home()} by hand.\n" + "\n".join(errors))
 
 
+def _check_digest(a: np.ndarray, key: str, path: Path) -> np.ndarray:
+    d = hashlib.sha256(np.ascontiguousarray(np.round(np.asarray(a, float), 8)).tobytes()).hexdigest()[:16]
+    if key in _ARRAY_DIGEST and d != _ARRAY_DIGEST[key]:
+        raise OSError(f"{path.name}: the values differ from the reference copy (digest {d}, expected "
+                      f"{_ARRAY_DIGEST[key]}); delete {path} and load again")
+    return a
+
+
 def _numeric_rows(path: Path) -> np.ndarray:
     rows = []
     for line in path.read_text().splitlines():
@@ -126,7 +186,8 @@ def load_debutanizer() -> tuple[pd.DataFrame, pd.Series]:
     the analyser delay. Sampling: 15 min (normalised data).
     """
     src = _SOURCES["debutanizer_data.txt"]
-    a = _numeric_rows(_fetch("debutanizer_data.txt", src["urls"], src["sha256"]))
+    path = _fetch("debutanizer_data.txt", src["urls"], src["sha256"])
+    a = _check_digest(_numeric_rows(path), "debutanizer", path)
     t = pd.RangeIndex(len(a), name="sample")
     X = pd.DataFrame(a[:, :7], index=t, columns=[f"u{i}" for i in range(1, 8)])
     return X, pd.Series(a[:, 7], index=t, name="y")
@@ -141,7 +202,8 @@ def load_sru() -> tuple[pd.DataFrame, pd.DataFrame]:
     tail gas. Sampling: 1 min (normalised data).
     """
     src = _SOURCES["SRU_data.txt"]
-    a = _numeric_rows(_fetch("SRU_data.txt", src["urls"], src["sha256"]))
+    path = _fetch("SRU_data.txt", src["urls"], src["sha256"])
+    a = _check_digest(_numeric_rows(path), "sru", path)
     t = pd.RangeIndex(len(a), name="sample")
     X = pd.DataFrame(a[:, :5], index=t, columns=[f"u{i}" for i in range(1, 6)])
     return X, pd.DataFrame(a[:, 5:7], index=t, columns=["H2S", "SO2"])
@@ -160,9 +222,11 @@ def load_tep(fault: int = 0, part: str = "train") -> pd.DataFrame:
         raise ValueError("fault must be between 0 and 21")
     suffix = "_te" if part == "test" else ""
     name = f"d{fault:02d}{suffix}.dat"
-    a = np.loadtxt(_fetch(f"tep_{name}", [f"{_TEP}/{name}"]))
+    path = _fetch(f"tep_{name}", [f"{_TEP}/{name}"])
+    a = np.loadtxt(path)
     if a.shape[0] == 52 and a.shape[1] != 52:  # d00.dat is stored transposed
         a = a.T
+    _check_digest(a, name, path)
     df = pd.DataFrame(a, columns=TEP_VARIABLES)
     df.index = pd.RangeIndex(len(df), name="sample")
     df.attrs["fault"] = fault

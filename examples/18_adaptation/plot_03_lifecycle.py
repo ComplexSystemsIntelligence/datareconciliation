@@ -70,7 +70,7 @@ def train(d0, d1, base=None):
 model, card, rmse_val = train(0, 15)
 registry.promote("melt-index", card.version, "production", "initial version")
 events, shadow, shadow_end, records = [], None, None, []
-cand_card = cand_rmse = None
+cand_card = None
 for d in range(16, 60):
     recent = labelled[(day[labelled] >= d - 2) & (day[labelled] < d)]
     for i in labelled[(day[labelled] >= d - 1) & (day[labelled] < d)]:      # the last day's results
@@ -79,18 +79,17 @@ for d in range(16, 60):
         idx = labelled[(day[labelled] >= shadow_end - 2) & (day[labelled] < shadow_end)]
         shadow.predict(F[idx], lab[idx])
         v = shadow.verdict()
-        if v["promote"]:
-            cand_rmse = rmse_val                          # keep the validated error scale
+        if v["promote"]:                                  # the policy keeps the error scale of v1;
             registry.promote("melt-index", cand_card.version, "production",
                              f"shadow: RMSE {v['rmse_challenger']:.3f} vs {v['rmse_champion']:.3f}, p={v['p']:.3g}")
-            model, card, rmse_val = shadow.challenger, cand_card, cand_rmse
+            model, card = shadow.challenger, cand_card    # the new error stays on its card
         events.append((d, f"v{cand_card.version} {'promoted' if v['promote'] else 'rejected'}"))
         shadow = None
         continue
     if shadow is None:
         decision = policy.evaluate(0.0, lab[recent] - model.predict(F[recent]), rmse_val)
         if decision.action == "retrain":
-            cand, cand_card, cand_rmse = train(d - 1, d, base=model)
+            cand, cand_card, _ = train(d - 1, d, base=model)
             registry.promote("melt-index", cand_card.version, "shadow", "; ".join(decision.reasons))
             shadow, shadow_end = ShadowDeployment(model, cand), d + 2
             events.append((d, f"retrain: v{cand_card.version} in shadow"))

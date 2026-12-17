@@ -27,7 +27,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from datareconciliation.plotting import PALETTE, use_style
-from datareconciliation.softsensors import chronological_split, lagged, load_debutanizer, regression_metrics
+from datareconciliation.softsensors import (ApplicabilityDomain, chronological_split, lagged, load_debutanizer,
+                                            regression_metrics)
 
 use_style()
 
@@ -52,6 +53,17 @@ for name, (c, m) in models.items():
     pred[name] = m.predict(L[cols[c]].to_numpy()[test])
 scores = pd.DataFrame({k: regression_metrics(target[test], p) for k, p in pred.items()}).T
 print(scores.round(3))
+inside = (target[test] >= target[train].min()) & (target[test] <= target[train].max())
+print(f"{inside.mean():.0%} of the test targets lie inside the training range;")
+for k in ("ARX, linear", "ARX, boosted trees"):
+    e = pred[k] - target[test]
+    print(f"  {k}: RMSE {np.sqrt(np.mean(e[inside] ** 2)):.3f} inside, {np.sqrt(np.mean(e[~inside] ** 2)):.3f} outside; "
+          f"predictions span {pred[k].min():.2f}-{pred[k].max():.2f} "
+          f"(training targets {target[train].min():.2f}-{target[train].max():.2f})")
+U = X.loc[t].to_numpy()                       # the seven current inputs
+domain = ApplicabilityDomain(n_components=5, alpha=0.01).fit(U[train])
+print(f"inputs outside the training domain: {1 - domain.coverage(U[train]):.0%} of training, "
+      f"{1 - domain.coverage(U[test]):.0%} of test samples")
 # [/snippet:models]
 
 # %%

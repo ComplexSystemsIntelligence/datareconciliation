@@ -30,15 +30,25 @@ use_style()
 normal = load_tep(0)                                   # 500 x 52
 monitor = PCAMonitor(n_components=9, alpha=0.01).fit(normal.to_numpy())
 s0 = monitor.statistics(load_tep(0, "test").to_numpy())
+a0 = s0.alarm.to_numpy()
+episodes = int(np.sum(a0[1:] & ~a0[:-1]) + a0[0])
 print(f"normal test record: false alarms T2 {np.mean(s0.T2 > s0.T2_limit):.1%}, "
-      f"Q {np.mean(s0.Q > s0.Q_limit):.1%}")
+      f"Q {np.mean(s0.Q > s0.Q_limit):.1%}, either {a0.mean():.1%} in {episodes} episodes")
+
+
+def detection_delay(alarm, onset=160, run=3):
+    """Minutes from the onset to the first of ``run`` consecutive alarms (3-min samples)."""
+    for k in range(onset, len(alarm) - run + 1):
+        if alarm[k:k + run].all():
+            return 3 * (k - onset)
+    return np.nan
 rows = {}
 for f in range(1, 22):
     s = monitor.statistics(load_tep(f, "test").to_numpy())
     after = np.arange(len(s)) >= 160
     t2, q, alarm = (s.T2 > s.T2_limit).to_numpy(), (s.Q > s.Q_limit).to_numpy(), s.alarm.to_numpy()
     rows[f] = {"T2": t2[after].mean(), "Q": q[after].mean(), "either": alarm[after].mean(),
-               "false alarms": alarm[~after].mean()}
+               "false alarms": alarm[~after].mean(), "delay (min)": detection_delay(alarm)}
 detection = pd.DataFrame(rows).T
 print(detection.round(2))
 # [/snippet:monitor]

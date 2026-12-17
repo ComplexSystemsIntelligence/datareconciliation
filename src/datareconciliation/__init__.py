@@ -12,7 +12,8 @@ University of Pannonia). The main entry points:
 True
 """
 from .network import ENV, FlowNetwork
-from .linear import ReconciliationResult, estimate_variances, project, reconcile, reconcile_linear
+from .linear import (ReconciliationError, ReconciliationResult, check_consistency, check_covariance, estimate_variances,
+                     project, reconcile, reconcile_linear)
 from .nonlinear import numerical_jacobian, reconcile_nonlinear, successive_linearization
 from .robust import reconcile_robust
 from .gross import (global_test, glr_test, measurement_test, nodal_test, power_simulation,
@@ -28,4 +29,4 @@ from .bayes import gaussian_posterior, sample_bounded_posterior
 from .hierarchical import Hierarchy, error_weights, reconcile_hierarchy
 from .report import report_markdown, uncertainty_report
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"

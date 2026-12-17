@@ -23,11 +23,14 @@ The public objects of the package, module by module, with their call signatures 
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
 \toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
 \code{ReconciliationResult} {\footnotesize\color{fcgray}class} & Everything a reconciliation run produces. \\[2pt]
+\code{ReconciliationError} {\footnotesize\color{fcgray}class} & The reconciliation problem has no valid solution (inconsistent constraints, an invalid covariance, or a failed bounded solve). \\[2pt]
 \code{Projection} {\footnotesize\color{fcgray}class} & Result of eliminating the unmeasured variables from A\_m x\_m + A\_u x\_u + b = 0. \\[2pt]
 \code{project} {\footnotesize\color{fcgray}function} & Crowe's projection: eliminate the unmeasured variables. \\[2pt]
 \code{reconcile\_linear} {\footnotesize\color{fcgray}function} & Reconcile measurements against linear constraints A x = c (or A x + b = 0). \\[2pt]
 \code{reconcile} {\footnotesize\color{fcgray}function} & Convenience wrapper: reconcile flow measurements on a FlowNetwork. \\[2pt]
 \code{estimate\_variances} {\footnotesize\color{fcgray}function} & Indirect estimate of measurement error variances from balance residuals. \\[2pt]
+\code{check\_covariance} {\footnotesize\color{fcgray}function} & Validate a covariance matrix: finite, square, symmetric, positive semidefinite. \\[2pt]
+\code{check\_consistency} {\footnotesize\color{fcgray}function} & Largest violation of A x + b = 0 at its least-squares solution, relative to the scale of b; raises ReconciliationError when the constraints contradict each other (no x satisfies them all). \\[2pt]
 \end{longtable}}
 
 \section{Nonlinear reconciliation: \code{datareconciliation.nonlinear}}
@@ -148,7 +151,7 @@ The public objects of the package, module by module, with their call signatures 
 \code{ModelCard} {\footnotesize\color{fcgray}class} & What anyone needs to know before trusting a soft sensor version. \\[2pt]
 \code{ModelRegistry} {\footnotesize\color{fcgray}class} & A minimal file-based model registry (one folder per model name). \\[2pt]
 \code{RetrainPolicy} {\footnotesize\color{fcgray}class} & Rules that turn monitoring indicators into maintenance actions. \\[2pt]
-\code{Decision} {\footnotesize\color{fcgray}class} & Decision(action: 'str', reasons: 'list[str]', indicators: 'dict') \\[2pt]
+\code{Decision} {\footnotesize\color{fcgray}class} & Outcome of a review. \\[2pt]
 \code{SoftSensorService} {\footnotesize\color{fcgray}class} & Online operation of a soft sensor: reconcile, predict, monitor, decide. \\[2pt]
 \code{log\_to\_mlflow} {\footnotesize\color{fcgray}function} & Log a model version to MLflow if MLflow is installed; returns the run id. \\[2pt]
 \code{STAGES} {\footnotesize\color{fcgray}constant} &  \\[2pt]
@@ -185,7 +188,7 @@ The public objects of the package, module by module, with their call signatures 
 \code{Historian} {\footnotesize\color{fcgray}class} & Time-stamped values of named tags, kept in memory. \\[2pt]
 \code{SoftSensorRuntime} {\footnotesize\color{fcgray}class} & Connect a datareconciliation.lifecycle.SoftSensorService to a Historian. \\[2pt]
 \code{ShadowDeployment} {\footnotesize\color{fcgray}class} & Champion and challenger on the same inputs; only the champion's prediction is used. \\[2pt]
-\code{opcua\_write} {\footnotesize\color{fcgray}function} & Write \{node\_id: value\} to an OPC UA server, e.g. \\[2pt]
+\code{opcua\_write} {\footnotesize\color{fcgray}function} & Write \{node\_id: value\} to an OPC UA server and report each write, e.g. \\[2pt]
 \end{longtable}}
 
 \section{Figures: \code{datareconciliation.plotting}}

@@ -132,7 +132,11 @@ class ReconcilingTransformer(BaseEstimator, TransformerMixin):
     sigma : measurement standard deviations of those variables.
     columns : indices (or names, for DataFrames) of the columns of ``X`` that
         are the variables of ``A``, in the same order. Other columns pass
-        through unchanged.
+        through unchanged. A transformer fitted on a DataFrame selects columns
+        by name: later frames may order their columns differently (the output
+        follows the order seen in fitting), but a missing or extra column raises
+        ``ValueError``. A transformer fitted on an array requires arrays with
+        the same number of columns.
     add_statistics : append the global test statistic and the standardised
         adjustments as extra features.
     """
@@ -157,14 +161,31 @@ class ReconcilingTransformer(BaseEstimator, TransformerMixin):
         W = self.K_ @ G @ S
         self.sd_adj_ = np.sqrt(np.clip(np.diag(W), 1e-300, None))
         if isinstance(X, pd.DataFrame):
+            if X.columns.has_duplicates:
+                raise ValueError("duplicate column names")
             cols = self.columns if self.columns is not None else list(X.columns[:n])
             self.col_idx_ = [X.columns.get_loc(c) for c in cols]
             self.feature_names_in_ = np.asarray(X.columns)
         else:
             self.col_idx_ = list(range(n)) if self.columns is None else list(self.columns)
+        self.n_features_in_ = np.asarray(X).shape[1]
         return self
 
+    def _aligned(self, X):
+        if isinstance(X, pd.DataFrame) and hasattr(self, "feature_names_in_"):
+            names = list(self.feature_names_in_)
+            if X.columns.has_duplicates or set(X.columns) != set(names):
+                missing = sorted(set(names) - set(X.columns))
+                extra = sorted(set(X.columns) - set(names))
+                raise ValueError(f"column set differs from fitting: missing {missing}, unexpected {extra}")
+            return X[names]
+        Xa = np.asarray(X)
+        if Xa.ndim != 2 or Xa.shape[1] != self.n_features_in_:
+            raise ValueError(f"expected {self.n_features_in_} columns, got shape {Xa.shape}")
+        return X
+
     def transform(self, X):
+        X = self._aligned(X)
         is_df = isinstance(X, pd.DataFrame)
         Xa = np.asarray(X, float).copy()
         Z = Xa[:, self.col_idx_]
@@ -184,8 +205,10 @@ class ConformalRegressor(BaseEstimator, RegressorMixin):
     """Split conformal prediction intervals around any regressor.
 
     A fraction of the training data is held out for calibration; the interval
-    half-width is the ``ceil((n+1)(1-alpha))/n`` quantile of the absolute
-    calibration residuals. Under exchangeability the coverage is at least
+    half-width is the ``k``-th smallest absolute calibration residual with
+    ``k = ceil((n+1)(1-alpha))`` (Lei et al., 2018). When ``k > n`` the
+    calibration set is too small for the requested level and the interval is
+    infinite (``q_ = inf``) rather than silently narrower. Under exchangeability the coverage is at least
     ``1 - alpha``; drift breaks exchangeability, so falling coverage is itself
     a useful alarm.
     """
@@ -208,9 +231,10 @@ class ConformalRegressor(BaseEstimator, RegressorMixin):
         tr, cal = idx[: n - ncal], idx[n - ncal:]
         self.estimator_ = clone(self.estimator) if self.estimator is not None else Ridge()
         self.estimator_.fit(Xa[tr], ya[tr])
-        res = np.abs(ya[cal] - self.estimator_.predict(Xa[cal]))
-        q = min(1.0, np.ceil((ncal + 1) * (1 - self.alpha)) / ncal)
-        self.q_ = float(np.quantile(res, q, method="higher"))
+        res = np.sort(np.abs(ya[cal] - np.ravel(self.estimator_.predict(Xa[cal]))))
+        k = int(np.ceil((ncal + 1) * (1 - self.alpha) - 1e-12))
+        self.n_calibration_ = ncal
+        self.q_ = float(res[k - 1]) if k <= ncal else float("inf")
         return self
 
     def predict(self, X):

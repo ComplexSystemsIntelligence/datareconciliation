@@ -38,16 +38,16 @@ Three requirements follow from the architecture. The service must be \emph{robus
 
 \section{Reading, predicting, writing}\label{sec:deploy:runtime}
 
-The package does not replace a historian, a DCS or an MLOps platform. It provides the few pieces that connect a validated model to them, in a form that can be tested offline: \code{Historian}, a minimal in-memory stand-in for a process historian that replays recorded data as if they were arriving online, and \code{SoftSensorRuntime}, which polls new input values, passes them through a \code{SoftSensorService} (\cref{sec:op:policy}) and writes \code{name}, \code{name.lo}, \code{name.hi} and \code{name.valid} back as tags. Against a real server only the reading and writing change; with OPC UA they are a few lines:
+The package does not replace a historian, a DCS or an MLOps platform. It provides the few pieces that connect a validated model to them, in a form that can be tested offline: \code{Historian}, a minimal in-memory stand-in for a process historian that replays recorded data as if they were arriving online, and \code{SoftSensorRuntime}, which polls new input values, passes them through a \code{SoftSensorService} (\cref{sec:op:policy}) and writes \code{name}, \code{name.lo}, \code{name.hi} and \code{name.valid} back as tags. Laboratory results arrive hours after their samples were taken; when one appears in the historian for a sample already processed, the runtime attaches it to the original prediction and its model version, once, and records when it arrived, so that the comparison is made with the prediction that was actually used. Against a real server only the reading and writing change; with OPC UA they are a few lines:
 \begin{lstlisting}
 from datareconciliation.softsensors import opcua_write
-opcua_write("opc.tcp://historian:4840",
-            {"ns=2;s=QI101.PV": prediction,
-             "ns=2;s=QI101.HI": upper,
-             "ns=2;s=QI101.LO": lower,
-             "ns=2;s=QI101.VALID": float(valid)})
+status = opcua_write("opc.tcp://historian:4840",
+                     {"ns=2;s=QI101.PV": prediction,   # Double
+                      "ns=2;s=QI101.HI": upper,        # Double
+                      "ns=2;s=QI101.LO": lower,        # Double
+                      "ns=2;s=QI101.VALID": valid})    # Boolean
 \end{lstlisting}
-Authentication, certificates and the write permissions of the nodes are configured on the server; in production they are not optional.
+The OPC UA type follows the Python type and must match the data type of each node; every node is written separately and the returned status shows a partly failed write. These details, and the handling of a failed write, are to be checked on a test server before the first write to a live one. Authentication, certificates and the write permissions of the nodes are configured on the server; in production they are not optional.
 
 \section{A complete case}\label{sec:deploy:case}
 
@@ -73,13 +73,15 @@ The case collects the methods of the book on the teaching plant (\cref{fig:deplo
 
 \pysnippet{examples/19_deployment/plot_01_runtime.py}{build}
 
+The validation error that sets the scale of the laboratory bias is measured on a separate validation sample, not derived from the conformal interval, which would assume normally distributed errors. Every decision of the review carries stable codes (\code{LAB\_BIAS}, \code{BALANCE\_VIOLATIONS}, \code{OUT\_OF\_RANGE}, \ldots) besides its reasons in words; programs act on the codes, people read the words.
+
 The service is then run for thirty days on a recorded historian. Three events are built into the record: on days 8 to 12 the recycle meter reads 8\unit{kg/h} too high; on day 18 a new catalyst lowers the purity by 0.6 percentage points at the same recycle ratio; and from day 24 the plant runs at recycle ratios around 1.4, above the training range of 0.5 to 1.1. Every day the runtime processes the new hours, and the review decides on the last two days. A decision to retrain on the evidence of a laboratory bias is answered by a recalibrated version, whose offset is re-estimated from the laboratory values of the last two days; a decision caused by inputs outside the training range is reported but not acted on, because no recalibration repairs an extrapolation.
 
 \pysnippet{examples/19_deployment/plot_01_runtime.py}{replay}
 
 \exf{19_deployment/plot_01_runtime_1}[A month of a soft sensor in operation]{Thirty days of the purity soft sensor in operation. Top: true purity, laboratory values, prediction with its 90 percent interval, and predictions flagged as outside the applicability domain. Bottom: share of hourly samples failing the global balance test. Dotted lines: decisions of the daily review (red: check instruments; green: recalibrate; orange: inputs outside the training range).}
 
-The decisions follow the events (\cref{fig:19_deployment/plot_01_runtime_1}). From day 9 to day 12 the review reports balance violations in 48 to 92 percent of the hours and asks for the instruments to be checked; it postpones retraining even though the interval coverage falls, because the inputs cannot be trusted. Reconciliation keeps the prediction close to the truth meanwhile. After the catalyst change the laboratory disagrees with the prediction while the balances are clean. On day 19 the interval coverage has already fallen and the review asks for retraining, without a measured bias yet; on day 21, when enough laboratory values have accumulated, the review finds a bias of 3.5 validation errors and the recalibrated version brings the prediction back. From day 25 most inputs lie outside the training range: the predictions are flagged, the review asks for a new model, and the prediction indeed drifts away from the truth, by up to half a percentage point, because the model extrapolates. Nothing in the review needed a human to look at a plot; every decision was made from the three signals of \cref{tab:adapt:signals} and written to the decision log with its reasons.
+The decisions follow the events (\cref{fig:19_deployment/plot_01_runtime_1}). From day 9 to day 12 the review reports balance violations in 54 to 96 percent of the hours and asks for the instruments to be checked; it postpones retraining even though the interval coverage falls, because the inputs cannot be trusted. Reconciliation keeps the prediction close to the truth meanwhile. After the catalyst change the laboratory disagrees with the prediction while the balances are clean. On day 19 the interval coverage has already fallen and the review asks for retraining, without a measured bias yet; on day 21, when enough laboratory values have accumulated, the review finds a bias of 4.4 validation errors and the recalibrated version brings the prediction back. From day 25 most inputs lie outside the training range: the predictions are flagged, the review asks for a new model, and the prediction indeed drifts away from the truth, by up to half a percentage point, because the model extrapolates. Nothing in the review needed a human to look at a plot; every decision was made from the three signals of \cref{tab:adapt:signals} and written to the decision log with its reasons.
 
 \begin{hintbox}{Before a soft sensor goes live}
 \begin{itemize}[leftmargin=1.2em]

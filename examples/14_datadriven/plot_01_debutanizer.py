@@ -9,8 +9,9 @@ chromatograph that reports with a delay. The providers shifted the analyser
 values by eight samples so that ``y[t]`` belongs to the process at time ``t``;
 at time ``t`` the newest available analyser value is therefore ``y[t-8]``.
 
-The example shows the record, splits it in time, and estimates how strongly
-and with which delay every input is related to the target. Cross-correlations
+The example shows the record, splits it in time, and estimates on the
+training half how strongly and with which delay every input is related to the
+target. Cross-correlations
 are computed on differenced series, which removes the slow common trends that
 make every pair of process variables look correlated.
 """
@@ -33,9 +34,9 @@ print(f"target: mean {y.iloc[train].mean():.3f} / {y.iloc[test].mean():.3f}, "
 # [/snippet:data]
 
 # [snippet:delays]
-delays = {}
+delays = {}                                   # chosen on the training half only: the test half stays untouched
 for c in X:
-    k, r = cross_correlation_delay(np.diff(X[c]), np.diff(y), max_lag=20)
+    k, r = cross_correlation_delay(np.diff(X[c].iloc[train]), np.diff(y.iloc[train]), max_lag=20)
     delays[c] = (k, r)
     print(f"{c}: strongest correlation {r[k]:+.2f} at lag {k}")
 # [/snippet:delays]

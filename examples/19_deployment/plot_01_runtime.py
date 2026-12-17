@@ -64,7 +64,10 @@ Xr = reconciler.transform(hist.to_numpy())
 model = ConformalRegressor(make_pipeline(FunctionTransformer(lambda X: (X[:, 5] / X[:, 0])[:, None]),
                                          PolynomialFeatures(3), Ridge(1e-6)), alpha=0.1).fit(Xr, lab_hist)
 domain = ApplicabilityDomain(n_components=2, alpha=0.01).fit(Xr)
-rmse_val = model.q_ / 1.645                                   # interval half-width in RMSE units
+feed_v, ratio_v = 100 + 6 * rng.standard_normal(300), rng.uniform(0.5, 1.1, 300)   # a separate validation set
+Yv = flows(feed_v, ratio_v) + rng.normal(0, sigma, (300, 7))
+rmse_val = float(np.sqrt(np.mean((model.predict(reconciler.transform(Yv)) - purity(ratio_v)
+                                  - rng.normal(0, 0.1, 300)) ** 2)))
 service = SoftSensorService(model, hist, rmse_val, policy=RetrainPolicy(max_lab_bias=2.0, min_lab_samples=5),
                             reconciler=reconciler,
                             balance_check=lambda y: global_test(reconcile_linear(A, y, sigma))["gross_error"])
@@ -111,7 +114,7 @@ for day in range(1, 31):
     if d.action == "none":
         continue
     decisions.append((day, d.action, "; ".join(d.reasons)))
-    if d.action == "retrain" and "laboratory bias" in decisions[-1][2]:
+    if d.action == "retrain" and "LAB_BIAS" in d.codes:       # a stable code, not the wording
         f = service.frame().iloc[-48:]
         service.model = Recalibrated(service.model, float((f["lab"] - f["prediction"]).mean()))
         decisions[-1] = (day, "recalibrate", decisions[-1][2])

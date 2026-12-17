@@ -24,9 +24,67 @@ import numpy as np
 import pandas as pd
 from scipy import linalg, stats
 
-__all__ = ["ReconciliationResult", "Projection", "project", "reconcile_linear", "reconcile", "estimate_variances"]
+__all__ = ["ReconciliationResult", "ReconciliationError", "Projection", "project", "reconcile_linear", "reconcile",
+           "estimate_variances", "check_covariance", "check_consistency"]
 
 _TOL = 1e-9
+
+
+class ReconciliationError(ValueError):
+    """The reconciliation problem has no valid solution (inconsistent constraints,
+    an invalid covariance, or a failed bounded solve). The message says why."""
+
+
+def _pinv_rank(M: np.ndarray, rtol: float | None = None):
+    """Pseudo-inverse and rank of a symmetric matrix with one shared tolerance,
+    relative to its largest singular value (scale-invariant)."""
+    if M.size == 0:
+        return np.zeros_like(M), 0
+    rtol = max(M.shape) * np.finfo(float).eps * 10 if rtol is None else rtol
+    U, sv, Vt = np.linalg.svd(M)
+    keep = sv > rtol * (sv[0] if sv.size else 0.0)
+    Mi = (Vt[keep].T / sv[keep]) @ U[:, keep].T
+    return Mi, int(keep.sum())
+
+
+def check_covariance(S, name: str = "sigma") -> np.ndarray:
+    """Validate a covariance matrix: finite, square, symmetric, positive semidefinite.
+
+    Zero variances are allowed (a value known exactly); negative variances and
+    negative eigenvalues are not. Returns the symmetrised matrix.
+    """
+    S = np.asarray(S, float)
+    if S.ndim != 2 or S.shape[0] != S.shape[1]:
+        raise ReconciliationError(f"{name}: a covariance must be a square matrix, got shape {S.shape}")
+    if not np.all(np.isfinite(S)):
+        raise ReconciliationError(f"{name}: covariance contains non-finite values")
+    scale = max(float(np.max(np.abs(S))), 1e-300)
+    if np.max(np.abs(S - S.T)) > 1e-10 * scale:
+        raise ReconciliationError(f"{name}: covariance is not symmetric")
+    S = 0.5 * (S + S.T)
+    if np.any(np.diag(S) < 0):
+        raise ReconciliationError(f"{name}: negative variance on the diagonal")
+    if S.size and np.min(np.linalg.eigvalsh(S)) < -1e-10 * scale:
+        raise ReconciliationError(f"{name}: covariance is not positive semidefinite "
+                                  f"(smallest eigenvalue {np.min(np.linalg.eigvalsh(S)):.3g})")
+    return S
+
+
+def check_consistency(A, b, tol: float = 1e-8) -> float:
+    """Largest violation of ``A x + b = 0`` at its least-squares solution, relative
+    to the scale of ``b``; raises :class:`ReconciliationError` when the constraints
+    contradict each other (no ``x`` satisfies them all). Repeated consistent
+    equations are allowed."""
+    A, b = np.asarray(A, float), np.asarray(b, float)
+    if A.size == 0 or not np.any(b):
+        return 0.0
+    x = np.linalg.lstsq(A, -b, rcond=None)[0]
+    viol = float(np.max(np.abs(A @ x + b)))
+    scale = max(float(np.max(np.abs(b))), float(np.max(np.abs(A))) * max(float(np.max(np.abs(x))), 1.0), 1e-300)
+    if viol > tol * scale:
+        raise ReconciliationError(f"the constraints are inconsistent: no x satisfies A x + b = 0 "
+                                  f"(least violation {viol:.3g})")
+    return viol
 
 
 @dataclass
@@ -112,10 +170,13 @@ class ReconciliationResult:
     # ---------------------------------------------------------------- derived
     @property
     def dof(self) -> int:
-        """Degrees of freedom of the global test (rank of the projected constraints)."""
+        """Degrees of freedom of the global test: the rank of the residual
+        covariance ``V``, computed with the tolerance of its pseudo-inverse. With
+        exact constraints and a regular measurement covariance this equals the
+        rank of ``G``; with constraint errors (``model_cov``) it can be larger."""
         if self.G.size == 0:
             return 0
-        return int(np.linalg.matrix_rank(self.G))
+        return _pinv_rank(self.V)[1]
 
     @property
     def adjustment(self) -> np.ndarray:
@@ -130,7 +191,7 @@ class ReconciliationResult:
         if self.G.size == 0:
             return np.zeros_like(self.sigma)
         S, G = self.sigma, self.G
-        Vi = linalg.pinv(self.V)
+        Vi = _pinv_rank(self.V)[0]
         return S @ G.T @ Vi @ G @ S
 
     @property
@@ -150,7 +211,7 @@ class ReconciliationResult:
         """
         if self.dof == 0:
             return 0.0, np.nan, False
-        gamma = float(self.residual @ linalg.pinv(self.V) @ self.residual)
+        gamma = float(self.residual @ _pinv_rank(self.V)[0] @ self.residual)
         crit = float(stats.chi2.ppf(1 - alpha, self.dof))
         return gamma, crit, gamma > crit
 
@@ -184,13 +245,15 @@ class ReconciliationResult:
                 f"global test {g:.2f} vs {c:.2f}{' -> gross error suspected' if flag else ''})")
 
 
-def _as_cov(sigma, n: int) -> np.ndarray:
+def _as_cov(sigma, n: int, name: str = "sigma") -> np.ndarray:
     s = np.asarray(sigma, dtype=float)
-    if s.ndim == 0:
-        return np.eye(n) * float(s) ** 2
-    if s.ndim == 1:
-        return np.diag(s ** 2)
-    return s
+    if s.ndim <= 1:
+        if not np.all(np.isfinite(s)):
+            raise ReconciliationError(f"{name}: standard deviations must be finite")
+        if np.any(s < 0):
+            raise ReconciliationError(f"{name}: standard deviations must not be negative")
+        return np.eye(n) * float(s) ** 2 if s.ndim == 0 else np.diag(s ** 2)
+    return check_covariance(s, name)
 
 
 def reconcile_linear(A, y, sigma, measured=None, b=None, names=None, c=None, bounds=None,
@@ -221,7 +284,19 @@ def reconcile_linear(A, y, sigma, measured=None, b=None, names=None, c=None, bou
           then not exact: the constraint errors compete with the measurement
           errors, the reconciled values satisfy the constraints only up to the
           estimated ``delta``, and the residual covariance becomes
-          ``V = G Sigma G^T + P Sigma_delta P^T``.
+          ``V = G Sigma G^T + P Sigma_delta P^T``. Supported only when all
+          variables are measured and no bounds are given (version 0.3); the
+          other combinations raise ``NotImplementedError``.
+
+    Raises
+    ------
+    ReconciliationError
+        For an invalid covariance (non-finite, asymmetric, negative variance,
+        not positive semidefinite), for constraints that contradict each other,
+        for measurements that the constraints cannot accommodate because some
+        variances are zero, and when the bounded problem cannot be solved. A
+        result is returned only when it is valid; ``info["max_violation"]``
+        reports the largest constraint violation of the returned estimate.
     """
     A = np.asarray(A, dtype=float)
     n = A.shape[1]
@@ -253,6 +328,16 @@ def reconcile_linear(A, y, sigma, measured=None, b=None, names=None, c=None, bou
         b = -np.asarray(c, dtype=float)
     b = np.zeros(A.shape[0]) if b is None else np.asarray(b, dtype=float)
     names = list(names) if names is not None else [f"x{j + 1}" for j in range(n)]
+    if not np.all(np.isfinite(y_full[measured])):
+        raise ReconciliationError("measured values must be finite")
+    if model_cov is not None and (~measured).any():
+        raise NotImplementedError("model_cov with unmeasured variables is not supported yet: the uncertainty "
+                                  "of the unmeasured variables would ignore the constraint errors")
+    if model_cov is not None and bounds is not None:
+        raise NotImplementedError("model_cov together with bounds is not supported yet: the bounded solver "
+                                  "would enforce the uncertain constraints exactly")
+    if model_cov is None:
+        check_consistency(A, b)
 
     P = project(A, measured, b)
     ym = y_full[measured]
@@ -261,10 +346,14 @@ def reconcile_linear(A, y, sigma, measured=None, b=None, names=None, c=None, bou
         r = G @ ym + c
         V = G @ S @ G.T
         if model_cov is not None:
-            Sd = np.asarray(model_cov, float)
-            Sd = np.diag(Sd ** 2) if Sd.ndim == 1 else Sd
+            Sd = _as_cov(model_cov, A.shape[0], "model_cov")
+            if Sd.shape != (A.shape[0], A.shape[0]):
+                raise ReconciliationError("model_cov must have one entry per constraint")
             V = V + P.P @ Sd @ P.P.T
-        Vi = linalg.pinv(V)
+        Vi, _ = _pinv_rank(V)
+        if np.linalg.norm(r - V @ Vi @ r) > 1e-8 * max(np.linalg.norm(r), 1e-300) and np.linalg.norm(r) > 1e-12:
+            raise ReconciliationError("the measurements violate constraints that no measurement error can "
+                                      "explain (zero variances or deterministic directions); check sigma")
         K = S @ G.T @ Vi
         xm = ym - K @ r
         cov_m = S - K @ G @ S
@@ -307,7 +396,7 @@ def reconcile_linear(A, y, sigma, measured=None, b=None, names=None, c=None, bou
         xt = np.where(np.isfinite(x_hat), x_hat, 0.0)
         if np.any(xt < lo - 1e-9) or np.any(xt > hi + 1e-9):
             from scipy.optimize import minimize
-            Si = linalg.inv(S)
+            Si = linalg.pinv(S)
 
             def obj_fn(z):
                 d = ym - z[measured]
@@ -324,6 +413,11 @@ def reconcile_linear(A, y, sigma, measured=None, b=None, names=None, c=None, bou
             sol = minimize(obj_fn, z0, jac=grad_fn, constraints=cons, bounds=bnds, method="SLSQP",
                            options={"maxiter": 500, "ftol": 1e-12})
             z = sol.x
+            viol = max(float(np.max(np.abs(A @ z + b))) if A.size else 0.0,
+                       float(np.max(np.clip(lo - z, 0, None))), float(np.max(np.clip(z - hi, 0, None))))
+            if not sol.success or viol > 1e-6 * max(1.0, float(np.max(np.abs(z)))):
+                raise ReconciliationError(f"the bounded reconciliation failed: {sol.message} "
+                                          f"(largest violation of constraints or bounds {viol:.3g})")
             x_hat = np.where(observable, z, np.nan)
             obj = float(sol.fun)
             info["active"] = [names[j] for j in range(n) if (np.isfinite(lo[j]) and abs(z[j] - lo[j]) < 1e-6)
@@ -331,6 +425,9 @@ def reconcile_linear(A, y, sigma, measured=None, b=None, names=None, c=None, bou
             info["qp_success"] = bool(sol.success)
         else:
             info["active"] = []
+    xv = np.where(np.isfinite(x_hat), x_hat, 0.0)
+    info["max_violation"] = float(np.max(np.abs(A @ xv + b))) if (A.size and observable.all()
+                                                                  and model_cov is None) else np.nan
     return ReconciliationResult(names=names, measured=measured, y=y_full, sigma=S, x_hat=x_hat,
                                 cov_hat=cov, observable=observable, redundant=P.redundant_m,
                                 G=G, c=c, residual=r, V=V, objective=obj, info=info)
@@ -358,7 +455,7 @@ def reconcile(network, y, sigma, measured=None, bounds=None) -> ReconciliationRe
     return reconcile_linear(network.incidence(), y, sigma, measured, names=names, bounds=bounds)
 
 
-def estimate_variances(A, Y, nonnegative: bool = True) -> np.ndarray:
+def estimate_variances(A, Y, nonnegative: bool = True, return_rank: bool = False):
     """Indirect estimate of measurement error variances from balance residuals.
 
     For fully measured linear constraints the residuals ``r = A y`` of steady
@@ -368,7 +465,14 @@ def estimate_variances(A, Y, nonnegative: bool = True) -> np.ndarray:
     Mah, 1984). Unlike the direct method (the variance of each signal), the
     result is not inflated by true process variations, because the true values
     satisfy the balances and cancel from ``r``.
+
+    Only as many variances (or combinations of them) can be identified as the
+    rank of the linear system that links them to the residual covariance; a
+    single balance identifies only the sum of its variances. When the rank is
+    smaller than the number of variances a ``UserWarning`` is issued, and with
+    ``return_rank=True`` the rank is returned as well.
     """
+    import warnings
     from scipy.optimize import nnls
 
     A = np.asarray(A, float)
@@ -379,8 +483,12 @@ def estimate_variances(A, Y, nonnegative: bool = True) -> np.ndarray:
     # vec(C)_ij = sum_k A_ik A_jk s_k
     M = np.array([A[i] * A[j] for i, j in zip(*iu)])
     c = np.atleast_2d(C)[iu]
+    rank = int(np.linalg.matrix_rank(M))
+    if rank < n:
+        warnings.warn(f"only {rank} of {n} variances are identifiable from these balances; "
+                      "the estimates are one of many solutions", UserWarning, stacklevel=2)
     if nonnegative:
         s, _ = nnls(M, c)
     else:
         s = np.linalg.lstsq(M, c, rcond=None)[0]
-    return s
+    return (s, rank) if return_rank else s

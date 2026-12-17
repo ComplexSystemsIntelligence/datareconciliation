@@ -91,7 +91,7 @@ An unmeasured variable $u_j$ is \emph{observable} if its value is uniquely deter
 A measured variable $x_j$ is \emph{redundant} if it would remain observable when its own measurement were removed; otherwise it is \emph{nonredundant} (or just measured).
 \end{definition}
 
-A redundant measurement can be checked against the others and corrected by reconciliation; a nonredundant one cannot be corrected, because nothing else carries information about it, and its reconciled value equals its measured value. An unobservable variable cannot be estimated at all, however precise the measurements. The classes depend on which streams are measured, and they are the first thing to establish in any reconciliation project: a reconciliation that adjusts no measurement and computes no unmeasured flow is not worth running.
+A redundant measurement can be checked against the others and corrected by reconciliation; a nonredundant one cannot be corrected, because nothing else carries information about it, and its reconciled value equals its measured value. This holds for independent measurement errors; when the error of a nonredundant meter is correlated with that of a redundant one, the adjustment of the latter carries information about it and it moves as well (\cref{sec:linear:all}). An unobservable variable cannot be estimated at all, however precise the measurements. The classes depend on which streams are measured, and they are the first thing to establish in any reconciliation project: a reconciliation that adjusts no measurement and computes no unmeasured flow is not worth running.
 
 \section{Classification by graph rules}\label{sec:models:rules}
 
