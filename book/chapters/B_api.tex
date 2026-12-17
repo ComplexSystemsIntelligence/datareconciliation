@@ -1,1 +1,183 @@
 \chapter{API reference}\label{app:api}
+\begin{roadmap}
+The public objects of the package, module by module, with their call signatures and the first sentence of their documentation. The complete reference with all parameters, attributes and examples is part of the online documentation.
+\end{roadmap}
+
+\section{Process networks: \code{datareconciliation.network}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{ENV} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{FlowNetwork} {\footnotesize\color{fcgray}class} & A flowsheet given by its streams. \\[2pt]
+\end{longtable}}
+
+\section{Observability and redundancy: \code{datareconciliation.classify}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{Classification} {\footnotesize\color{fcgray}class} & Class of every variable: redundant, nonredundant (measured), observable, unobservable (unmeasured). \\[2pt]
+\code{classify} {\footnotesize\color{fcgray}function} & Algebraic classification of the variables of A x = c. \\[2pt]
+\code{classify\_graph} {\footnotesize\color{fcgray}function} & Graph-based classification of the streams of a FlowNetwork. \\[2pt]
+\code{equivalent\_sets} {\footnotesize\color{fcgray}function} & Groups of redundant measured variables that gross-error tests cannot tell apart. \\[2pt]
+\end{longtable}}
+
+\section{Linear reconciliation: \code{datareconciliation.linear}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{ReconciliationResult} {\footnotesize\color{fcgray}class} & Everything a reconciliation run produces. \\[2pt]
+\code{Projection} {\footnotesize\color{fcgray}class} & Result of eliminating the unmeasured variables from A\_m x\_m + A\_u x\_u + b = 0. \\[2pt]
+\code{project} {\footnotesize\color{fcgray}function} & Crowe's projection: eliminate the unmeasured variables. \\[2pt]
+\code{reconcile\_linear} {\footnotesize\color{fcgray}function} & Reconcile measurements against linear constraints A x = c (or A x + b = 0). \\[2pt]
+\code{reconcile} {\footnotesize\color{fcgray}function} & Convenience wrapper: reconcile flow measurements on a FlowNetwork. \\[2pt]
+\code{estimate\_variances} {\footnotesize\color{fcgray}function} & Indirect estimate of measurement error variances from balance residuals. \\[2pt]
+\end{longtable}}
+
+\section{Nonlinear reconciliation: \code{datareconciliation.nonlinear}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{numerical\_jacobian} {\footnotesize\color{fcgray}function} &  \\[2pt]
+\code{reconcile\_nonlinear} {\footnotesize\color{fcgray}function} & Reconcile measurements against nonlinear equality constraints f(x) = 0. \\[2pt]
+\code{successive\_linearization} {\footnotesize\color{fcgray}function} & Successive linearisation (Knepper and Gorman, 1980). \\[2pt]
+\end{longtable}}
+
+\section{Thermodynamic relations: \code{datareconciliation.thermo}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{ANTOINE} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{antoine} {\footnotesize\color{fcgray}function} & Vapour pressure in mmHg at temperature T in degrees Celsius. \\[2pt]
+\code{raoult\_k} {\footnotesize\color{fcgray}function} & Equilibrium ratio K = y/x of an ideal mixture (Raoult's law). \\[2pt]
+\code{bubble\_composition} {\footnotesize\color{fcgray}function} & Liquid and vapour mole fractions of the light component of an ideal binary at T, P. \\[2pt]
+\code{enthalpy\_poly} {\footnotesize\color{fcgray}function} & Sensible enthalpy (kJ/kg) for cp = cp0 + cp1 T (kJ/kg/K), relative to Tref (degC). \\[2pt]
+\end{longtable}}
+
+\section{Gross-error detection: \code{datareconciliation.gross}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{sidak} {\footnotesize\color{fcgray}function} & Sidak-corrected level for m simultaneous tests (overall level alpha). \\[2pt]
+\code{global\_test} {\footnotesize\color{fcgray}function} &  \\[2pt]
+\code{nodal\_test} {\footnotesize\color{fcgray}function} & Standardised projected constraint residuals r\_i / sqrt(V\_ii). \\[2pt]
+\code{measurement\_test} {\footnotesize\color{fcgray}function} & Measurement test of Mah and Tamhane: standardised adjustments. \\[2pt]
+\code{glr\_test} {\footnotesize\color{fcgray}function} & Generalised likelihood ratio test for biases (and optionally leaks). \\[2pt]
+\code{serial\_elimination} {\footnotesize\color{fcgray}function} & Serial elimination with the global test as stopping rule. \\[2pt]
+\code{GrossErrorReport} {\footnotesize\color{fcgray}class} & GrossErrorReport(suspects: 'list[str]', result: 'ReconciliationResult', history: 'pd.DataFrame') \\[2pt]
+\code{power\_simulation} {\footnotesize\color{fcgray}function} & Monte Carlo estimate of the detection power and of the correct identification rate of the measurement test for one bias. \\[2pt]
+\end{longtable}}
+
+\section{Robust reconciliation: \code{datareconciliation.robust}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{WEIGHTS} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{reconcile\_robust} {\footnotesize\color{fcgray}function} & Robust linear reconciliation by IRLS. \\[2pt]
+\end{longtable}}
+
+\section{Dynamic reconciliation: \code{datareconciliation.dynamic}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{KalmanFilter} {\footnotesize\color{fcgray}class} & Discrete linear Kalman filter x+ = F x + B u + w, y = H x + v. \\[2pt]
+\code{ExtendedKalmanFilter} {\footnotesize\color{fcgray}class} & Discrete extended Kalman filter for x+ = f(x, u) and y = h(x). \\[2pt]
+\code{MovingHorizonEstimator} {\footnotesize\color{fcgray}class} & Moving-horizon estimation (MHE) for x+ = f(x, u) + w, y = h(x) + v. \\[2pt]
+\code{augment\_input\_model} {\footnotesize\color{fcgray}function} & Augment a state-space model with random-walk input states. \\[2pt]
+\code{moving\_window\_reconciliation} {\footnotesize\color{fcgray}function} & Reconcile window averages of a time series (pseudo steady state). \\[2pt]
+\code{exponential\_filter} {\footnotesize\color{fcgray}function} & First-order exponential filter, column by column. \\[2pt]
+\end{longtable}}
+
+\section{Steady-state detection: \code{datareconciliation.steady}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{r\_statistic} {\footnotesize\color{fcgray}function} & Cao--Rhinehart R statistic of a single series (same length as x). \\[2pt]
+\code{steady\_state\_mask} {\footnotesize\color{fcgray}function} & True where *all* columns have an R statistic below r\_crit. \\[2pt]
+\code{steady\_segments} {\footnotesize\color{fcgray}function} & Start and end indices of the runs of True in a boolean mask. \\[2pt]
+\end{longtable}}
+
+\section{Hierarchical reconciliation: \code{datareconciliation.hierarchical}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{Hierarchy} {\footnotesize\color{fcgray}class} & A tree given as \{parent: [children]\}; leaves are the bottom series. \\[2pt]
+\code{reconcile\_hierarchy} {\footnotesize\color{fcgray}function} & Reconcile one or many rows of base predictions Y\_hat (series in h.series order). \\[2pt]
+\code{error\_weights} {\footnotesize\color{fcgray}function} & Weight (covariance) matrix from validation errors, one column per series. \\[2pt]
+\end{longtable}}
+
+\section{Measurement network design: \code{datareconciliation.design}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{evaluate\_sensor\_set} {\footnotesize\color{fcgray}function} & Score one sensor set. \\[2pt]
+\code{enumerate\_sensor\_sets} {\footnotesize\color{fcgray}function} & Exhaustive evaluation of all sensor sets of the given sizes (small networks only). \\[2pt]
+\code{pareto\_front} {\footnotesize\color{fcgray}function} & Non-dominated sensor sets: no other set is both cheaper and more precise. \\[2pt]
+\code{greedy\_placement} {\footnotesize\color{fcgray}function} & Add sensors one by one, each time the one with the best precision gain per cost. \\[2pt]
+\code{backward\_elimination} {\footnotesize\color{fcgray}function} & Start from all meters and remove, one at a time, the one whose removal hurts least. \\[2pt]
+\end{longtable}}
+
+\section{Parameter estimation: \code{datareconciliation.identification}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{EIVResult} {\footnotesize\color{fcgray}class} & EIVResult(theta: 'np.ndarray', theta\_sd: 'np.ndarray', X: 'np.ndarray', objective: 'float', info: 'dict' = <factory>) \\[2pt]
+\code{errors\_in\_variables} {\footnotesize\color{fcgray}function} & Errors-in-variables estimation of theta in f(x, theta) = 0. \\[2pt]
+\code{profile\_objective} {\footnotesize\color{fcgray}function} & Sum of the reconciliation objectives of all samples for fixed parameters. \\[2pt]
+\end{longtable}}
+
+\section{Learning: \code{datareconciliation.learning}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{PCAConstraints} {\footnotesize\color{fcgray}class} & Linear constraints and error variances learned from data (iterative PCA). \\[2pt]
+\code{ReconcilingTransformer} {\footnotesize\color{fcgray}class} & Reconcile the measured columns of X against A x + b = 0. \\[2pt]
+\code{ConstraintProjector} {\footnotesize\color{fcgray}class} & Make the predictions of a multi-output regressor satisfy A y = c. \\[2pt]
+\code{ConformalRegressor} {\footnotesize\color{fcgray}class} & Split conformal prediction intervals around any regressor. \\[2pt]
+\end{longtable}}
+
+\section{Bayesian reconciliation: \code{datareconciliation.bayes}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{gaussian\_posterior} {\footnotesize\color{fcgray}function} & Posterior mean and covariance of all variables of A x = c. \\[2pt]
+\code{sample\_bounded\_posterior} {\footnotesize\color{fcgray}function} & Gibbs samples of a Gaussian posterior on A x = c truncated to bounds. \\[2pt]
+\end{longtable}}
+
+\section{Monitoring: \code{datareconciliation.monitor}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{PCAMonitor} {\footnotesize\color{fcgray}class} & PCA-based monitoring with T\textasciicircum{}2 and Q statistics. \\[2pt]
+\code{ewma} {\footnotesize\color{fcgray}function} & EWMA chart with time-varying limits. \\[2pt]
+\code{cusum} {\footnotesize\color{fcgray}function} & Tabular two-sided CUSUM (k and h in units of sigma). \\[2pt]
+\code{PageHinkley} {\footnotesize\color{fcgray}class} & Page--Hinkley test for an increase of the mean (concept drift detector). \\[2pt]
+\code{population\_stability\_index} {\footnotesize\color{fcgray}function} & PSI between two samples of one variable (quantile bins of the reference). \\[2pt]
+\code{BalanceMonitor} {\footnotesize\color{fcgray}class} & Reconcile every incoming sample and keep the balance statistics. \\[2pt]
+\code{signal\_quality} {\footnotesize\color{fcgray}function} & Basic validity checks of one raw signal before it reaches reconciliation. \\[2pt]
+\end{longtable}}
+
+\section{Lifecycle: \code{datareconciliation.lifecycle}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{data\_fingerprint} {\footnotesize\color{fcgray}function} & Short SHA-256 fingerprint of a data set (values, index and column names). \\[2pt]
+\code{ModelCard} {\footnotesize\color{fcgray}class} & What anyone needs to know before trusting a soft sensor version. \\[2pt]
+\code{ModelRegistry} {\footnotesize\color{fcgray}class} & A minimal file-based model registry (one folder per model name). \\[2pt]
+\code{RetrainPolicy} {\footnotesize\color{fcgray}class} & Rules that turn monitoring indicators into maintenance actions. \\[2pt]
+\code{Decision} {\footnotesize\color{fcgray}class} & Decision(action: 'str', reasons: 'list[str]', indicators: 'dict') \\[2pt]
+\code{SoftSensorService} {\footnotesize\color{fcgray}class} & Online operation of a soft sensor: reconcile, predict, monitor, decide. \\[2pt]
+\code{log\_to\_mlflow} {\footnotesize\color{fcgray}function} & Log a model version to MLflow if MLflow is installed; returns the run id. \\[2pt]
+\code{STAGES} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\end{longtable}}
+
+\section{Figures: \code{datareconciliation.plotting}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{BRAND} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{PALETTE} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{CYCLE} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{CLASS\_COLORS} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{use\_style} {\footnotesize\color{fcgray}function} & Matplotlib defaults used for every figure of the book and the gallery. \\[2pt]
+\code{plot\_network} {\footnotesize\color{fcgray}function} & Draw a datareconciliation.network.FlowNetwork as a flowsheet. \\[2pt]
+\code{plot\_reconciliation} {\footnotesize\color{fcgray}function} & Measured and reconciled values with one-sigma bars for every variable. \\[2pt]
+\code{plot\_ellipse} {\footnotesize\color{fcgray}function} & Draw the k-sigma ellipse of a two-dimensional Gaussian. \\[2pt]
+\end{longtable}}
+
+\section{Benchmarks: \code{datareconciliation.benchmarks}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{CSTR} {\footnotesize\color{fcgray}class} & CSTR(q: 'float' = 100.0, V: 'float' = 100.0, rho: 'float' = 1000.0, Cp: 'float' = 0.239, dH: 'float' = -50000.0, E\_R: 'float' = 8750.0, k0: 'float' = 72000000000.0, UA: 'float' = 50000.0) \\[2pt]
+\code{simulate\_cstr} {\footnotesize\color{fcgray}function} & Simulate the CSTR with piecewise-constant inputs sampled every dt. \\[2pt]
+\code{teaching\_plant} {\footnotesize\color{fcgray}function} & The running example of the book: a reactor--separator loop with recycle and purge. \\[2pt]
+\code{recycle\_plant} {\footnotesize\color{fcgray}function} & Alias of teaching\_plant kept for backward compatibility. \\[2pt]
+\code{steam\_network} {\footnotesize\color{fcgray}function} & A steam and condensate network: 9 units and 16 streams. \\[2pt]
+\code{utility\_network} {\footnotesize\color{fcgray}function} & Alias of steam\_network kept for backward compatibility. \\[2pt]
+\code{consistent\_flows} {\footnotesize\color{fcgray}function} & Project an arbitrary flow vector onto the balance subspace (least change). \\[2pt]
+\code{make\_measurements} {\footnotesize\color{fcgray}function} & Noisy measurements of the true values, with optional constant biases. \\[2pt]
+\code{simulate\_blending} {\footnotesize\color{fcgray}function} & Tank with feeds F1 (concentration c1) and F2 (c2) and gravity outflow. \\[2pt]
+\code{simulate\_positioning} {\footnotesize\color{fcgray}function} & Two tags on a forklift moving along a track, measured with noise. \\[2pt]
+\end{longtable}}

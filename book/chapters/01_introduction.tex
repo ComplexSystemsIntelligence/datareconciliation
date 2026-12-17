@@ -1,1 +1,114 @@
 \chapter{Where models meet measurements}\label{ch:introduction}
+\begin{roadmap}
+Instruments disagree with each other and with the laws they are supposed to obey, and the disagreement is information. This chapter shows, on one small example, what data reconciliation does with it; places the method in the many fields where a model and redundant data meet; says what reconciliation is not; and introduces the book, the Python package and the examples that run through both.
+\end{roadmap}
+
+\section{Disagreement is information}\label{sec:intro:disagreement}
+
+Two instruments never agree. A flow meter on the inlet of a reactor and another on its outlet show different numbers, although nothing accumulates in between. The sub-meters of a factory add up to more than its electricity bill. A positioning system places a forklift half a metre inside a rack. An energy balance around a heat exchanger leaves a few kilowatts unaccounted for. Each of these disagreements is a small proof that something is wrong --- and, read carefully, a measure of how wrong.
+
+The reason is simple. Every measurement has an error, and the true values obey laws that are known exactly or nearly so: mass is conserved, parts add up to the whole, a vehicle stays in the aisle. When more is measured than the laws strictly need, the measurements over-determine the truth, and their disagreement with the laws carries information about their errors. \emph{Data reconciliation} uses this information. It adjusts the measurements so that they obey the model, by as little as their uncertainty allows; it computes the quantities that are not measured; it tells how precise all results are; and it points at the measurements, and the parts of the model, that cannot be trusted.
+
+\section{The idea in one example}\label{sec:intro:example}
+
+Two feeds are mixed, and three flow meters measure the two feeds and the mixed stream (\cref{fig:intro:mixer}). The meters read 61.2, 39.1 and 103.0\unit{kg/h}: taken at face value, the mixer creates 2.7\unit{kg/h} out of nothing. The balance $F_1+F_2=F_3$ is certainly true, and the meters certainly have errors, with standard deviations of 1.0, 1.0 and 1.5\unit{kg/h}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+  \node[junction] (M) at (0,0) {M};
+  \draw[stream] (-3.2,0.9) -- coordinate[pos=0.45] (m1) (-1.0,0.9) |- (M.west);
+  \draw[stream] (-3.2,-0.9) -- coordinate[pos=0.45] (m2) (-1.0,-0.9) |- (M.west);
+  \draw[stream] (M.east) -- coordinate[pos=0.5] (m3) (3.0,0);
+  \meter{m1}{FI}\meter{m3}{FI}
+  \draw[tap] (m2) -- ++(0,-0.5); \node[meter, anchor=north] at ($(m2)+(0,-0.5)$) {FI};
+  \node[slabel, below] at (m1) {F1: 61.2 $\pm$ 1.0};
+  \node[slabel, above] at (m2) {F2: 39.1 $\pm$ 1.0};
+  \node[slabel, below] at (m3) {F3: 103.0 $\pm$ 1.5};
+  \node[note, anchor=west] at (3.2,0) {$F_1+F_2-F_3=-2.7$};
+\end{tikzpicture}
+\caption[Three meters around a mixer]{Three flow meters around a mixer (kg/h, with the standard deviations of the meters). The readings violate the mass balance by 2.7\unit{kg/h}.}\label{fig:intro:mixer}
+\end{figure}
+
+Reconciliation looks for the flows that satisfy the balance and are closest to the readings, distance being measured in units of the meters' uncertainty. For a single linear balance the answer can be written down: the imbalance $r=y_1+y_2-y_3=-2.7$ is distributed over the meters in proportion to their variances,
+\begin{equation}
+\hat x_j=y_j-\frac{\sigma_j^2\,a_j}{\sum_k a_k^2\sigma_k^2}\,r,\qquad a=(1,1,-1),
+\end{equation}
+which gives 61.8, 39.7 and 101.6\unit{kg/h}. The reconciled flows close the balance exactly; the least precise meter, F3, is corrected most. With the package the same takes a few lines:
+
+\pysnippet{examples/01_introduction/plot_01_first_session.py}{session}
+
+The output contains more than the corrected values. Each reconciled flow is more precise than its meter: the standard deviations drop from 1.0 to 0.87\unit{kg/h} for the feeds and from 1.5 to 1.03\unit{kg/h} for the mixed stream, because each flow is now known twice, from its own meter and from the two others through the balance (\cref{fig:01_introduction/plot_01_first_session_1}). And the size of the imbalance can be judged: its standard deviation is $\sqrt{1.0^2+1.0^2+1.5^2}=2.06$\unit{kg/h}, so an imbalance of 2.7\unit{kg/h} is 1.3 standard deviations, well within what random errors explain. Had the meters disagreed by 8\unit{kg/h}, the same test would have declared that one of them, or the balance, is wrong.
+
+\exf[0.62\textwidth]{01_introduction/plot_01_first_session_1}[A first reconciliation]{Measured (grey) and reconciled (blue) flows of the mixer with their standard deviations. The reconciled values close the balance and are more precise than the meters.}
+
+The rest of the book generalises this example in every direction: to networks with hundreds of streams and unmeasured flows, to nonlinear models, to moving systems, to biased meters and wrong models, to the choice of the meters, and to the models that are built from the reconciled data.
+
+\section{Where models meet measurements}\label{sec:intro:fields}
+
+The mixer is a process-engineering example, and process engineering is where reconciliation was developed: Kuehn and Davidson reconciled the material balance of a refinery in 1961 \cite{kuehn1961}, and the monographs of the field were written for chemical plants \cite{narasimhan1999,romagnoli2000,veverka1997,bagajewicz2010}. But the problem --- a model, redundant measurements, uncertainty --- appears wherever models and data meet, often under another name (\cref{tab:intro:fields}).
+
+\begin{table}[htbp]\centering\small
+\caption[Fields where models meet measurements]{Fields where a model and redundant measurements meet, and what plays the role of the constraints.}\label{tab:intro:fields}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+\toprule
+Field & Constraints & Name, reference\\
+\midrule
+Process plants & mass, component and energy balances; equilibria & data reconciliation \cite{narasimhan1999}\\\addlinespace[2pt]
+Acceptance tests of power plants & balances of the test boundary & VDI 2048 \cite{vdi2048}\\\addlinespace[2pt]
+Mineral processing, material flow analysis & mass balances of circuits and economies & mass balancing, MFA \cite{cencic2016}\\\addlinespace[2pt]
+Power grids & Kirchhoff laws, network equations & state estimation \cite{schweppe1970,abur2004}\\\addlinespace[2pt]
+Positioning and navigation & geometry, kinematics, layout & sensor fusion \cite{racz2024}\\\addlinespace[2pt]
+National accounts, energy statistics & accounting identities & balancing \cite{stone1942}\\\addlinespace[2pt]
+Forecasts on several levels & aggregation, hierarchies & forecast reconciliation \cite{hyndman2011,athanasopoulos2024}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The book uses one language for all of them: \emph{measurements}, with an error model; \emph{constraints}, which the true values obey; and \emph{uncertainty}, which weighs the two. Process plants supply the running examples, because their balances are the clearest instance and because a process engineer should find the plant at once. But every chapter states its method in the general form first, and several examples come from elsewhere: the positioning system of a warehouse (\cref{sec:nonlinear:positioning}), the metering hierarchy of a site (\cref{ch:hierarchical}), and the reconciliation of the predictions of models (\cref{sec:hier:predictions}).
+
+\section{What reconciliation is not}\label{sec:intro:not}
+
+Three neighbouring techniques are easily confused with reconciliation. \emph{Filtering} smooths one signal using its own past; it reduces noise but cannot detect a bias, because a biased signal is perfectly smooth. Reconciliation compares different signals through a model and finds exactly what filtering cannot. \emph{Rule-based data cleaning} removes values outside limits or frozen signals; it is a necessary first step (\cref{sec:op:service}), but it cannot tell which of two plausible meters is wrong. \emph{Model fitting} adjusts a model to the data; reconciliation adjusts the data to the model. The two meet when the model has parameters (\cref{ch:identification}) or is learned from the data (\cref{ch:learning}), and the book treats these meetings explicitly.
+
+Reconciliation also has hard limits, set by the structure of the problem. It cannot correct a measurement that nothing else checks, it cannot compute a quantity that the measurements do not determine, and it cannot tell apart two errors that change the balances in the same way. These limits are known before any data are collected (\cref{ch:models}), which is what makes the design of measurement networks possible (\cref{ch:design}).
+
+\section{The book and the package}\label{sec:intro:book}
+
+\Cref{fig:intro:map} shows the structure of the book. \emph{Part I} lays the foundations: how measurements go wrong and what reconciliation assumes about it (\cref{ch:errors}), and how a flowsheet becomes a set of equations whose structure decides what can be computed and checked (\cref{ch:models}). \emph{Part II} develops reconciliation itself: linear (\cref{ch:linear}), nonlinear (\cref{ch:nonlinear}) and dynamic (\cref{ch:dynamic}), the treatment of gross errors, non-Gaussian errors and model errors (\cref{ch:gross}), hierarchies across structure and time (\cref{ch:hierarchical}), and the design of measurement networks (\cref{ch:design}). \emph{Part III} connects reconciliation with modelling: parameter estimation (\cref{ch:identification}), learning models and constraints from reconciled data (\cref{ch:learning}), Bayesian and learning-based variants (\cref{ch:modern}), and operation over the long run (\cref{ch:operation}).
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small, node distance=2.5mm]
+  \tikzset{ch/.style={block, text width=30mm, minimum height=7mm, font=\footnotesize, inner sep=2pt},
+           ptitle/.style={font=\small\fcbold, text=fcbrand}}
+  \node[ptitle] (p1) at (0,0) {I Foundations};
+  \node[ch, below=of p1] (c1) {1 Models meet measurements};
+  \node[ch, below=of c1] (c2) {2 Errors and assumptions};
+  \node[ch, below=of c2] (c3) {3 Flowsheet to equations};
+  \node[ptitle] (p2) at (4.2,0) {II Reconciliation};
+  \node[ch, below=of p2] (c4) {4 Linear};
+  \node[ch, below=of c4] (c5) {5 Nonlinear};
+  \node[ch, below=of c5] (c6) {6 Gross and model errors};
+  \node[ch, below=of c6] (c7) {7 Dynamic};
+  \node[ch, below=of c7] (c8) {8 Hierarchical};
+  \node[ch, below=of c8] (c9) {9 Network design};
+  \node[ptitle] (p3) at (8.4,0) {III Modelling};
+  \node[ch, below=of p3] (c10) {10 Parameter estimation};
+  \node[ch, below=of c10] (c11) {11 Learning};
+  \node[ch, below=of c11] (c12) {12 Bayesian, learning-based};
+  \node[ch, below=of c12] (c13) {13 Operation};
+  \draw[arrow] (c3.east) -- ++(2.5mm,0) |- (c4.west);
+  \draw[arrow] (c9.east) -- ++(2.5mm,0) |- (c10.west);
+  \begin{scope}[on background layer]
+    \node[fill=fcpaper, rounded corners=3pt, fit=(p1)(c3), inner sep=2mm] {};
+    \node[fill=fcpaper, rounded corners=3pt, fit=(p2)(c9), inner sep=2mm] {};
+    \node[fill=fcpaper, rounded corners=3pt, fit=(p3)(c13), inner sep=2mm] {};
+  \end{scope}
+\end{tikzpicture}
+\caption[The structure of the book]{The structure of the book: foundations, reconciliation, and its connection with modelling.}\label{fig:intro:map}
+\end{figure}
+
+Every method of the book is implemented in the Python package \code{datareconciliation}, released under the MIT license and installed with \code{pip install datareconciliation}. The package builds on NumPy, SciPy, pandas, scikit-learn and NetworkX; its estimators that learn from data follow the scikit-learn conventions, so they compose with the rest of the Python ecosystem. Every figure of the book that shows a computed result is produced by an example script of the package, and every code listing is an excerpt of such a script, marked with links to its page in the online gallery and to a notebook that runs in Google Colab. The examples use a small set of benchmarks that run through the book: the teaching plant introduced in \cref{ch:models}, a steam network of the size of the classical gross-error studies, a heat exchanger, a flash drum, an exothermic reactor, a warehouse positioning system and a metering hierarchy. All are simulated with known true values, so every number in the book can be checked against the truth.
+
+\section*{Further reading}
+
+The monographs of Narasimhan and Jordache \cite{narasimhan1999}, Romagnoli and Sánchez \cite{romagnoli2000}, Veverka and Madron \cite{veverka1997} and Bagajewicz \cite{bagajewicz2010} cover the process-engineering tradition in depth; VDI~2048 states it as an engineering guideline \cite{vdi2048}. For state estimation in power systems see Abur and Expósito \cite{abur2004}, for forecast reconciliation the review of Athanasopoulos et al.\ \cite{athanasopoulos2024}.

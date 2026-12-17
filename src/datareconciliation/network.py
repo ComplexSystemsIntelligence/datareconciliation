@@ -13,6 +13,8 @@ from typing import Iterable, Mapping, Sequence
 
 import numpy as np
 
+__all__ = ["ENV", "FlowNetwork"]
+
 ENV = "ENV"
 
 

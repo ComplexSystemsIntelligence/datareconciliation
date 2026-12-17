@@ -1,7 +1,7 @@
 """Generate the appendices of the book: the API reference and the example index.
 
-``chapters/A_api.tex``: every public object of every module, with its call
-signature and the first sentence of its docstring. ``chapters/B_examples.tex``:
+``chapters/B_api.tex``: every public object of every module, with its call
+signature and the first sentence of its docstring. ``chapters/C_examples.tex``:
 every gallery script with its title and the first book figure it produced.
 Run after changing the API or the examples:  ``python book/build_appendices.py``.
 """
@@ -19,40 +19,43 @@ EXAMPLES = ROOT / "examples"
 CHAPTERS = ROOT / "book" / "chapters"
 
 MODULES = [
-    ("alarmkit.log", "Alarm logs and episodes"),
-    ("alarmkit.config", "Master alarm database and plant hierarchy"),
-    ("alarmkit.datasets", "Benchmark data"),
-    ("alarmkit.kpi", "Performance metrics"),
-    ("alarmkit.preprocessing", "Cleaning and features"),
-    ("alarmkit.design", "Alarm design"),
-    ("alarmkit.correlation", "Correlated alarms"),
-    ("alarmkit.causality", "Causality and propagation"),
-    ("alarmkit.patterns", "Temporal patterns and suppression"),
-    ("alarmkit.floods", "Alarm floods"),
-    ("alarmkit.prediction", "Prediction"),
-    ("alarmkit.diagnosis", "Fault diagnosis"),
-    ("alarmkit.operator", "Operator support"),
-    ("alarmkit.hmi", "Operator displays"),
-    ("alarmkit.rationalization", "Rationalisation"),
-    ("alarmkit.mlops", "Operation and MLOps"),
-    ("alarmkit.llm", "Language support"),
-    ("alarmkit.viz", "Figures"),
+    ("datareconciliation.network", "Process networks"),
+    ("datareconciliation.classify", "Observability and redundancy"),
+    ("datareconciliation.linear", "Linear reconciliation"),
+    ("datareconciliation.nonlinear", "Nonlinear reconciliation"),
+    ("datareconciliation.thermo", "Thermodynamic relations"),
+    ("datareconciliation.gross", "Gross-error detection"),
+    ("datareconciliation.robust", "Robust reconciliation"),
+    ("datareconciliation.dynamic", "Dynamic reconciliation"),
+    ("datareconciliation.steady", "Steady-state detection"),
+    ("datareconciliation.hierarchical", "Hierarchical reconciliation"),
+    ("datareconciliation.design", "Measurement network design"),
+    ("datareconciliation.identification", "Parameter estimation"),
+    ("datareconciliation.learning", "Learning"),
+    ("datareconciliation.bayes", "Bayesian reconciliation"),
+    ("datareconciliation.monitor", "Monitoring"),
+    ("datareconciliation.lifecycle", "Lifecycle"),
+    ("datareconciliation.plotting", "Figures"),
+    ("datareconciliation.benchmarks", "Benchmarks"),
 ]
 
 SECTIONS = {
-    "01_data": ("Alarm data", "ch:data"),
-    "02_kpi": ("Measuring alarm-system performance", "ch:kpi"),
-    "03_nuisance": ("Nuisance alarms", "ch:nuisance"),
-    "04_design": ("Designing informative alarms", "ch:design"),
-    "05_correlation": ("Correlation, causality and propagation", "ch:corr"),
-    "06_patterns": ("Temporal patterns and suppression", "ch:patterns"),
-    "07_floods": ("Alarm floods", "ch:floods"),
-    "08_prediction": ("Predicting alarms", "ch:pred"),
-    "09_operator": ("Diagnosis and the operator", "ch:operator"),
-    "10_operation": ("From analysis to operation", "ch:operation"),
+    "01_introduction": ("Where models meet measurements", "ch:introduction"),
+    "02_errors": ("Measurements, errors and assumptions", "ch:errors"),
+    "03_models": ("From flowsheet to equations", "ch:models"),
+    "04_linear": ("Linear reconciliation", "ch:linear"),
+    "05_nonlinear": ("Nonlinear reconciliation", "ch:nonlinear"),
+    "06_gross": ("Gross errors, non-Gaussian errors and model errors", "ch:gross"),
+    "07_dynamic": ("Dynamic reconciliation", "ch:dynamic"),
+    "08_hierarchical": ("Hierarchical and multi-scale reconciliation", "ch:hierarchical"),
+    "09_design": ("Designing measurement networks", "ch:design"),
+    "10_identification": ("Reconciliation and parameter estimation", "ch:identification"),
+    "11_learning": ("Learning from reconciled data", "ch:learning"),
+    "12_modern": ("Bayesian and learning-based reconciliation", "ch:modern"),
+    "13_operation": ("Reconciliation in operation", "ch:operation"),
 }
 
-UNI = {"–": "--", "—": "---", "×": r"$\times$", "≥": r"$\geq$", "≤": r"$\leq$", "²": r"$^2$", "−": "$-$",
+UNI = {"σ": r"$\sigma$", "Σ": r"$\Sigma$", "θ": r"$\theta$", "ξ": r"$\xi$", "–": "--", "—": "---", "×": r"$\times$", "≥": r"$\geq$", "≤": r"$\leq$", "²": r"$^2$", "−": "$-$",
        "→": r"$\rightarrow$", "…": r"\ldots{}", "ψ": r"$\psi$", "τ": r"$\tau$", "ρ": r"$\rho$", "δ": r"$\delta$"}
 
 
@@ -135,6 +138,6 @@ def examples() -> str:
 
 
 if __name__ == "__main__":
-    (CHAPTERS / "A_api.tex").write_text(api(), encoding="utf-8")
-    (CHAPTERS / "B_examples.tex").write_text(examples(), encoding="utf-8")
-    print("wrote A_api.tex and B_examples.tex")
+    (CHAPTERS / "B_api.tex").write_text(api(), encoding="utf-8")
+    (CHAPTERS / "C_examples.tex").write_text(examples(), encoding="utf-8")
+    print("wrote B_api.tex and C_examples.tex")

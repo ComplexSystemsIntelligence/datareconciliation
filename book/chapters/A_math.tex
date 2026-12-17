@@ -1,1 +1,50 @@
 \chapter{Mathematical background}\label{app:math}
+\begin{roadmap}
+The few results of linear algebra and statistics that the book uses repeatedly, in one place and in the notation of the book.
+\end{roadmap}
+
+\section{Weighted least squares with linear constraints}\label{app:math:wls}
+
+For a positive definite $\Sig$, the problem
+\begin{equation}
+\min_{\vx}\;(\vy-\vx)\T\Sig\inv(\vy-\vx)\quad\text{subject to}\quad\mA\vx=\vc
+\end{equation}
+with $\mA$ of full row rank has the unique solution
+\begin{equation}
+\xh=\vy-\Sig\mA\T(\mA\Sig\mA\T)\inv(\mA\vy-\vc).
+\end{equation}
+The optimality (Karush--Kuhn--Tucker) conditions are $-2\Sig\inv(\vy-\vx)+2\mA\T\vlam=\mathbf{0}$ and $\mA\vx=\vc$; eliminating $\vx=\vy-\Sig\mA\T\vlam$ gives $\vlam=(\mA\Sig\mA\T)\inv(\mA\vy-\vc)$. If $\mA$ is rank deficient, the inverse is replaced by the pseudo-inverse. The map $\vy\mapsto\xh$ is affine with the matrix $\mI-\Sig\mA\T(\mA\Sig\mA\T)\inv\mA$, which is idempotent and self-adjoint in the inner product $\langle\mathbf{a},\mathbf{b}\rangle=\mathbf{a}\T\Sig\inv\mathbf{b}$: reconciliation is the orthogonal projection onto the affine set $\{\vx:\mA\vx=\vc\}$ in this inner product.
+
+\section{Covariance of linear transformations}\label{app:math:cov}
+
+If $\vy$ has covariance $\Sig$, then $\mM\vy+\mathbf{b}$ has covariance $\mM\Sig\mM\T$. Applied to the reconciliation map, with $\mK=\Sig\mA\T\mV\inv$ and $\mV=\mA\Sig\mA\T$,
+\begin{align}
+\cov(\xh)&=(\mI-\mK\mA)\Sig(\mI-\mK\mA)\T=\Sig-\Sig\mA\T\mV\inv\mA\Sig,\\
+\cov(\vy-\xh)&=\mK\mA\Sig\mA\T\mK\T=\Sig\mA\T\mV\inv\mA\Sig,\\
+\cov(\mA\vy-\vc)&=\mV .
+\end{align}
+The reconciled values and the adjustments are uncorrelated, and their covariances add up to $\Sig$.
+
+\section{Projection onto the left null space}\label{app:math:projection}
+
+For a matrix $\mAu\in\R^{m\times q}$ of rank $\rho$, the QR decomposition with column pivoting $\mAu\Pi=\mQ\mR$, $\mQ=[\mQ_1\;\mQ_2]$ orthogonal, gives in $\mQ_2\in\R^{m\times(m-\rho)}$ an orthonormal basis of the left null space: $\mQ_2\T\mAu=\mathbf{0}$. Any matrix $\mP$ with this property and the same row space yields the same reconciled values, because the projected constraints $\mP\mAx\vx=\mP\vc$ define the same affine set of $\vx$. The null space of $\mAu$ itself, spanned by the columns of $\mN$ with $\mAu\mN=\mathbf{0}$, decides observability: the unmeasured variable $u_j$ is determined by the constraints if and only if the $j$-th row of $\mN$ is zero.
+
+\section{The chi-square distribution and the global test}\label{app:math:chi2}
+
+If $\vr\sim\N(\mathbf{0},\mV)$ with $\mV$ of rank $\nu$, then $\vr\T\mV^{+}\vr\sim\chi^2_\nu$. Its mean is $\nu$ and its variance $2\nu$. Under a gross error that shifts $\vr$ by $\boldsymbol{\delta}$, the statistic has a noncentral $\chi^2_\nu$ distribution with noncentrality $\boldsymbol{\delta}\T\mV^{+}\boldsymbol{\delta}$, which determines the power of the global test. For $p$ simultaneous tests at overall level $\alpha$, the Šidák correction uses $1-(1-\alpha)^{1/p}$ for each test.
+
+\section{Linearisation}\label{app:math:linearisation}
+
+For a nonlinear constraint $\vf(\vz)=\mathbf{0}$, the first-order expansion at $\vz_0$,
+\begin{equation}
+\vf(\vz)\approx\vf(\vz_0)+\mJ(\vz-\vz_0),\qquad \mJ=\partial\vf/\partial\vz\,|_{\vz_0},
+\end{equation}
+is a linear constraint $\mJ\vz=\mJ\vz_0-\vf(\vz_0)$. Successive linearisation solves the reconciliation problem with this constraint and repeats at the new point; at convergence the covariance, residuals and classification of the linearised problem are used as approximations for the nonlinear one. Their accuracy depends on the curvature of $\vf$ over the range of the measurement errors.
+
+\section{The Kalman filter as recursive reconciliation}\label{app:math:kalman}
+
+For $\vx_{k}=\mF\vx_{k-1}+\vw_k$, $\vy_k=\mH\vx_k+\vv_k$ with $\vw_k\sim\N(\mathbf{0},\mQ)$, $\vv_k\sim\N(\mathbf{0},\mR)$, the prediction $\hat\vx_{k|k-1}=\mF\hat\vx_{k-1}$, $\mP_{k|k-1}=\mF\mP_{k-1}\mF\T+\mQ$ is a measurement of $\vx_k$ with covariance $\mP_{k|k-1}$. Reconciling it with $\vy_k$ under the model $\vy_k=\mH\vx_k$ gives the update
+\begin{equation}
+\hat\vx_k=\hat\vx_{k|k-1}+\mK_k(\vy_k-\mH\hat\vx_{k|k-1}),\quad \mK_k=\mP_{k|k-1}\mH\T(\mH\mP_{k|k-1}\mH\T+\mR)\inv,\quad \mP_k=(\mI-\mK_k\mH)\mP_{k|k-1},
+\end{equation}
+the Kalman filter.
