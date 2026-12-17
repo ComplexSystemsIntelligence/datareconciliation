@@ -324,6 +324,7 @@ from an example script that runs as a Jupyter notebook.</p>
                     ignore=shutil.ignore_patterns("*.pdf", "*.bb", "*.xbb"))
     css = (STAGE / "main_web.css").read_text()
     css = css.replace("body{ margin:1em auto; max-width:80ch; padding:0 .62em; }", "")
+    css = re.sub(r"@media \(prefers-color-scheme: dark\)\s*\{[^{}]*\{[^{}]*\}\s*\}", "", css)  # page is always light
     (SITE / "main_web.css").write_text(css)
     shutil.copy(STAGE / "cover.png", SITE)
     shutil.copy(HERE / "web.css", SITE)
