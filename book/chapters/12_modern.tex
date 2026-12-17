@@ -1,1 +1,84 @@
 \chapter{Bayesian and learning-based reconciliation}\label{ch:modern}
+\begin{roadmap}
+The classical estimator of the previous chapters answers one question, the most probable true values, under a flat prior and Gaussian errors. Modern reconciliation asks more: what does the plant's history add to today's measurements, how uncertain is a flow that sits near its bound, and how can learned models and constraints enter the problem. This chapter recasts reconciliation as Bayesian inference, shows what priors and full posteriors add, reviews the learning-based variants that have appeared in the last decade, and closes with a guide for choosing among the methods of the book.
+\end{roadmap}
+
+\taskcard{What does a probabilistic view add to reconciliation, and where do learned models fit in?}
+{Measurements; constraints; prior knowledge from history or from experts; possibly data-driven models}
+{The prior and the error model are honest descriptions of what is known}
+{Posterior distributions of all variables, credible intervals, estimates of variables that are unobservable from today's measurements}
+{\code{gaussian\_posterior}, \code{sample\_bounded\_posterior}, \code{PCAConstraints}, \code{ConstraintProjector}}
+
+\section{Reconciliation as Bayesian inference}\label{sec:modern:bayes}
+
+Bayes' rule combines what is known before the measurements, the prior $p(\vx)$, with what the measurements say, the likelihood $p(\vy\mid\vx)$, into the posterior
+\begin{equation}
+p(\vx\mid\vy)\;\propto\;p(\vy\mid\vx)\,p(\vx),\qquad \vx\in\{\vx:\ \mA\vx=\vc\},
+\end{equation}
+restricted to the values that satisfy the constraints. With Gaussian errors and a flat prior the posterior is a Gaussian on the constraint subspace whose mode and mean are the classical estimate~\eqref{eq:linear:solution} and whose covariance is~\eqref{eq:linear:cov}: weighted least-squares reconciliation \emph{is} Bayesian inference with an uninformative prior. The Bayesian view adds three things. It makes the prior explicit, so that knowledge beyond today's measurements can be used. It returns a distribution rather than a point, which matters when the distribution is not Gaussian, for instance near a bound. And it gives a common language for all sources of information --- meters, models, history, expert judgement --- weighted by their uncertainty.
+
+Bakshi and co-workers developed Bayesian rectification for process data with priors estimated from historical data \cite{bakshi2001}. In mineral processing, the BayesMassBal software reconciles separation circuits by Markov chain Monte Carlo and compares error models by Bayes factors \cite{koermer2022}. In material flow analysis, where the balances of whole economies are reconciled from scarce and heterogeneous data, Lupton and Allwood showed how Bayesian inference updates a flow account incrementally as new data arrive \cite{lupton2018}.
+
+\section{Priors from the history of the plant}\label{sec:modern:prior}
+
+With a Gaussian prior $\N(\vmu_0,\mP_0)$ on all variables, Gaussian measurement errors and exact linear constraints, the posterior is Gaussian and available in closed form: a Kalman update with the measurements followed by the projection onto the constraints, the same two operations as in \cref{ch:dynamic}. The interesting case is a variable that the measurements do not determine. Classical reconciliation calls it unobservable and gives no estimate. The Bayesian posterior of such a variable is its prior, updated by whatever the measurements and the constraints say about it.
+
+\pysnippet{examples/12_modern/plot_01_prior.py}{prior}
+
+The example returns to meter set (a) of \cref{fig:models:sequence}: only the fresh feed and the product are measured, and the four flows of the recycle loop are unobservable. The prior comes from a past measurement campaign in which all seven flows were metered and reconciled: the recycle varied around 80\unit{kg/h} with a standard deviation of 5\unit{kg/h}, and the purge was always 8 percent of the feed. \Cref{fig:12_modern/plot_01_prior_1} compares prior and posterior standard deviations. The loop flows stay uncertain --- 5.1\unit{kg/h} for the recycle, essentially the prior --- because today's measurements say almost nothing about them; the reactor flows become a little sharper because their feed share is now measured. The measured flows are sharper than their meters, 0.98 instead of 1.5\unit{kg/h} for the feed: the prior carries the knowledge that the purge is a fixed fraction of the feed, which turns the overall balance into a second, independent piece of information. This is the strength of priors and their risk. A prior that encodes a relation that no longer holds --- a new purge policy --- would pull today's estimates towards an outdated plant; priors need the same validation as models.
+
+\exf{12_modern/plot_01_prior_1}[Prior and posterior uncertainty]{Standard deviations of the seven flows of the teaching plant: prior from a past campaign (grey) and posterior after measuring only the feed and the product (blue). The loop flows, unobservable from the two meters, keep their prior uncertainty.}
+
+\section{Posteriors near bounds}\label{sec:modern:bounds}
+
+\Cref{sec:linear:optimisation} reconciled a purge of 0.8\unit{kg/h} that the closed form estimates negative in a third of the samples, and put those estimates on the bound zero. The bounded estimate is physically meaningful, but it carries no information about its own uncertainty, and the covariance of the unbounded problem no longer applies. The Bayesian answer is the posterior truncated to the feasible region. It has no closed form, but it is easy to sample: the Gaussian posterior lives on the affine subspace of the constraints, which the package parametrises by a basis of its null space; the bounds become linear inequalities on the coordinates, and a Gibbs sampler draws one coordinate at a time from a one-dimensional truncated normal distribution.
+
+\pysnippet{examples/12_modern/plot_02_bounded_posterior.py}{posterior}
+
+\exf{12_modern/plot_02_bounded_posterior_1}[A posterior near a bound]{Posterior distribution of a small purge flow, truncated to non-negative values, for one set of measurements, with the closed-form and the bounded least-squares estimates and the true value.}
+
+For the set of measurements in \cref{fig:12_modern/plot_02_bounded_posterior_1} the closed form and the bounded estimate both give 0.08\unit{kg/h}; the posterior says that the purge lies between 0.12 and 3.45\unit{kg/h} with 90 percent probability, and the true 0.8 is inside. Over 100 sets of measurements, the 90-percent intervals contain the true value 89 times: the uncertainty statement is calibrated. As a point estimate, however, the posterior mean is not better: with a flat prior the truncation pushes it upwards, to 2.0\unit{kg/h} on average, and its root-mean-square error (1.54) lies between those of the closed form (1.64) and of the bounded least-squares estimate (1.38). The lesson is a precise one. Near a bound a point estimate cannot be both unbiased and physical; the posterior does not resolve this, it makes it visible. When the decision needs a number, the bounded estimate is the better number; when it needs to know how far to trust the number, the posterior is the answer.
+
+\section{Learning-based reconciliation}\label{sec:modern:learning}
+
+Machine learning enters reconciliation in three roles, all of which appeared in earlier chapters.
+
+\paragraph{Learned constraints.} When first-principles balances are missing, incomplete or uncertain, constraints are learned from data: by iterative PCA for linear relations (\cref{sec:learn:ipca}), and by nonlinear generalisations for curved manifolds. The learned constraints are then used exactly like balances, with the caveat that they hold only within the range of the training data.
+
+\paragraph{Constrained learning.} Data-driven models are made to respect the balances, either softly, by adding the constraint violation to the training loss as in physics-informed neural networks \cite{raissi2019}, or exactly, by a projection layer that is the reconciliation formula itself \cite{chen2024hpinn} (\cref{sec:learn:project}). The exact projection has the advantage that its effect on the error can be bounded.
+
+\paragraph{Learned components of the estimator.} Data-driven models supply the parts of the reconciliation problem that are hardest to specify: the error covariance (\cref{sec:learn:ipca}), the prior (\cref{sec:modern:prior}), the dynamic model of a moving-horizon estimator, or predictions that enter the problem as additional uncertain measurements (\cref{sec:hier:predictions}). Hybrid formulations of this kind, in which a learned model and a balance model are reconciled with each other, are an active research area, and their evaluation needs the same care as any reconciliation: calibrated uncertainty, tests on the residuals, and validation on data that the learning step has not seen.
+
+\section{Choosing a method}\label{sec:modern:choose}
+
+\Cref{tab:modern:choose} summarises the methods of the book by the situation in which each is the natural choice.
+
+\begin{table}[htbp]\centering\small
+\caption[Choosing a reconciliation method]{Which reconciliation method for which situation.}\label{tab:modern:choose}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+Situation & Method & Chapter\\
+\midrule
+Linear balances, steady state, Gaussian errors & closed-form weighted least squares, projection for unmeasured variables & \ref{ch:linear}\\\addlinespace[2pt]
+Variables near bounds & bounded quadratic program; posterior sampling for uncertainty & \ref{ch:linear}, \ref{ch:modern}\\\addlinespace[2pt]
+Component, energy, equilibrium, geometric constraints & nonlinear program (SQP, interior point) & \ref{ch:nonlinear}\\\addlinespace[2pt]
+Suspected biases or leaks & global, measurement and GLR tests; serial elimination & \ref{ch:gross}\\\addlinespace[2pt]
+Frequent outliers & robust M-estimators (Huber, Cauchy) & \ref{ch:gross}\\\addlinespace[2pt]
+Approximate model & model-error covariance; added unmeasured streams & \ref{ch:gross}\\\addlinespace[2pt]
+Moving plant & steady-state detection; Kalman filter; moving-horizon estimation & \ref{ch:dynamic}\\\addlinespace[2pt]
+Aggregated data or predictions & hierarchical (WLS, MinT) reconciliation & \ref{ch:hierarchical}\\\addlinespace[2pt]
+Unknown parameters & simultaneous reconciliation and estimation; errors in variables & \ref{ch:identification}\\\addlinespace[2pt]
+Unknown balances or variances & iterative PCA & \ref{ch:learning}\\\addlinespace[2pt]
+Useful history, unobservable variables & Bayesian reconciliation with an informative prior & \ref{ch:modern}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{summarybox}{Bayesian and learning-based reconciliation}
+\begin{enumerate}[leftmargin=1.4em]
+\item Classical reconciliation is Bayesian inference with a flat prior; state the prior explicitly when there is knowledge to put in it.
+\item Gaussian prior, linear constraints: the posterior is a Kalman update followed by the projection onto the constraints; unobservable variables keep (and update) their prior.
+\item Near bounds, sample the truncated posterior for calibrated intervals; use the bounded estimate as the point value.
+\item Learned constraints, constrained learning and learned components of the estimator all reduce to the same problem: information with uncertainty, reconciled.
+\end{enumerate}
+\end{summarybox}

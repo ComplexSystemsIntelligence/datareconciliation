@@ -24,6 +24,7 @@ from .monitor import BalanceMonitor, PageHinkley, PCAMonitor, cusum, ewma, popul
 from .classify import Classification, classify, classify_graph, equivalent_sets
 from .learning import ConformalRegressor, ConstraintProjector, PCAConstraints, ReconcilingTransformer
 from .identification import EIVResult, errors_in_variables, profile_objective
+from .bayes import gaussian_posterior, sample_bounded_posterior
 from .hierarchical import Hierarchy, error_weights, reconcile_hierarchy
 from .report import report_markdown, uncertainty_report
 
