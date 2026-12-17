@@ -190,8 +190,8 @@ def _as_cov(sigma, n: int) -> np.ndarray:
     return s
 
 
-def reconcile_linear(A, y, sigma, measured=None, b=None, names=None) -> ReconciliationResult:
-    """Reconcile measurements against linear constraints ``A x + b = 0``.
+def reconcile_linear(A, y, sigma, measured=None, b=None, names=None, c=None) -> ReconciliationResult:
+    """Reconcile measurements against linear constraints ``A x = c`` (or ``A x + b = 0``).
 
     Parameters
     ----------
@@ -203,8 +203,10 @@ def reconcile_linear(A, y, sigma, measured=None, b=None, names=None) -> Reconcil
         variables. A vector over all variables is also accepted.
     measured : boolean mask (or index list) of measured variables; default all
         variables whose ``y`` is finite.
-    b : constant term of the constraints (default zero).
+    b : constant term of the constraints ``A x + b = 0`` (default zero).
     names : variable names.
+    c : right-hand side of the constraints ``A x = c``; the notation of the book.
+          Give ``b`` or ``c``, not both.
     """
     A = np.asarray(A, dtype=float)
     n = A.shape[1]
@@ -230,6 +232,10 @@ def reconcile_linear(A, y, sigma, measured=None, b=None, names=None) -> Reconcil
     S = _as_cov(s, nm)
     if S.shape != (nm, nm):
         raise ValueError("sigma does not match the number of measured variables")
+    if c is not None:
+        if b is not None:
+            raise ValueError("give b or c, not both")
+        b = -np.asarray(c, dtype=float)
     b = np.zeros(A.shape[0]) if b is None else np.asarray(b, dtype=float)
     names = list(names) if names is not None else [f"x{j + 1}" for j in range(n)]
 

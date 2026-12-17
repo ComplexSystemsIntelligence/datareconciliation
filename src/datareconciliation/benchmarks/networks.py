@@ -11,48 +11,49 @@ import pandas as pd
 
 from ..network import ENV, FlowNetwork
 
-__all__ = ["mixer_splitter", "recycle_plant", "utility_network", "consistent_flows", "make_measurements"]
+__all__ = ["teaching_plant", "recycle_plant", "steam_network", "utility_network", "consistent_flows", "make_measurements"]
 
 
-def mixer_splitter():
-    """Two feeds are mixed, heated and split into two products.
+def teaching_plant():
+    """The running example of the book: a reactor--separator loop with recycle and purge.
 
-    Units: mixer M, heater H, splitter S. Streams F1, F2 (feeds), F3 (mixed),
-    F4 (heated), F5, F6 (products).
+    Units: mixer M1, reactor R1, separator S1, splitter SP1. Streams: F1 fresh
+    feed, F2 reactor feed, F3 reactor effluent, F4 overhead product, F5
+    bottoms, F6 recycle, F7 purge. The true flows (kg/h) close every balance.
+    The layout reproduces the P&I figure of chapter 3.
     """
-    net = FlowNetwork({"F1": (ENV, "M"), "F2": (ENV, "M"), "F3": ("M", "H"),
-                       "F4": ("H", "S"), "F5": ("S", ENV), "F6": ("S", ENV)})
-    x = pd.Series({"F1": 60.0, "F2": 40.0, "F3": 100.0, "F4": 100.0, "F5": 70.0, "F6": 30.0}, name="true")
+    streams = {"F1": (ENV, "M1"), "F2": ("M1", "R1"), "F3": ("R1", "S1"), "F4": ("S1", ENV),
+               "F5": ("S1", "SP1"), "F6": ("SP1", "M1"), "F7": ("SP1", ENV)}
+    layout = {"M1": (1.5, 0.0), "R1": (3.5, 0.0), "S1": (5.5, 0.0), "SP1": (5.5, -1.8)}
+    routes = {"F1": [(0.0, 0.0), (1.5, 0.0)],
+              "F4": [(5.5, 0.0), (5.5, 1.1), (7.3, 1.1)],
+              "F6": [(5.5, -1.8), (1.5, -1.8), (1.5, 0.0)],
+              "F7": [(5.5, -1.8), (7.3, -1.8)]}
+    net = FlowNetwork(streams, units=["M1", "R1", "S1", "SP1"], layout=layout, routes=routes)
+    x = pd.Series({"F1": 100.0, "F2": 180.0, "F3": 180.0, "F4": 92.0, "F5": 88.0, "F6": 80.0, "F7": 8.0},
+                  name="true")
+    assert net.is_consistent(x.to_numpy())
     return net, x
 
 
 def recycle_plant():
-    """A reactor--separator loop with purge.
-
-    Units: mixer M, reactor R, separator S, splitter P (purge/recycle).
-    Streams: F1 fresh feed, F2 reactor feed, F3 reactor outlet, F4 product,
-    F5 separator overhead, F6 recycle, F7 purge.
-    """
-    net = FlowNetwork({"F1": (ENV, "M"), "F2": ("M", "R"), "F3": ("R", "S"), "F4": ("S", ENV),
-                       "F5": ("S", "P"), "F6": ("P", "M"), "F7": ("P", ENV)})
-    x = pd.Series({"F1": 100.0, "F2": 180.0, "F3": 180.0, "F4": 92.0, "F5": 88.0, "F6": 80.0, "F7": 8.0},
-                  name="true")
-    return net, x
+    """Alias of :func:`teaching_plant` kept for backward compatibility."""
+    return teaching_plant()
 
 
-def utility_network():
-    """A steam-distribution-like network: 8 headers and users, 16 streams.
+def steam_network():
+    """A steam and condensate network: 9 units and 16 streams.
 
-    Built for this book (it is not a reproduction of a published plant): a
-    boiler house B feeds a high-pressure header HP; turbines T1 and T2 let down
-    to the medium-pressure header MP; a let-down valve V connects HP and MP
-    directly; MP feeds the low-pressure header LP through turbine T3; process
-    users take steam from every header and condensate returns to the
+    Built for this book (it is not a reproduction of a published plant) in the
+    size of the classical gross-error studies: a boiler B feeds the
+    high-pressure header HP; turbines T1 and T2 and the let-down valve V supply
+    the medium-pressure header MP; turbine T3 supplies the low-pressure header
+    LP; process users take steam from every header and condensate returns to the
     deaerator D.
     """
     s = {
-        "S1": (ENV, "B"),      # boiler feed water make-up
-        "S2": ("D", "B"),      # deaerated water to boiler
+        "S1": (ENV, "B"),      # boiler feed-water make-up
+        "S2": ("D", "B"),      # deaerated water to the boiler
         "S3": ("B", "HP"),     # boiler steam
         "S4": ("HP", "T1"),
         "S5": ("HP", "T2"),
@@ -65,12 +66,24 @@ def utility_network():
         "S12": ("MP", ENV),    # MP process user
         "S13": ("T3", "LP"),
         "S14": ("LP", ENV),    # LP process user
-        "S15": ("LP", "D"),    # LP steam to deaerator
+        "S15": ("LP", "D"),    # LP steam to the deaerator
         "S16": (ENV, "D"),     # condensate return
     }
-    net = FlowNetwork(s, units=["B", "HP", "T1", "T2", "V", "MP", "T3", "LP", "D"])
+    layout = {"B": (1.0, 0.0), "HP": (3.0, 0.0), "T1": (5.0, 1.3), "T2": (5.0, 0.0), "V": (5.0, -1.3),
+              "MP": (7.0, 0.0), "T3": (9.0, 0.0), "LP": (11.0, 0.0), "D": (6.0, -3.0)}
+    routes = {"S1": [(-0.6, 0.0), (1.0, 0.0)],
+              "S2": [(6.0, -3.0), (1.0, -3.0), (1.0, 0.0)],
+              "S4": [(3.0, 0.0), (3.6, 0.0), (3.6, 1.3), (5.0, 1.3)],
+              "S6": [(3.0, 0.0), (3.6, 0.0), (3.6, -1.3), (5.0, -1.3)],
+              "S7": [(3.0, 0.0), (3.0, 2.4)],
+              "S8": [(5.0, 1.3), (6.4, 1.3), (6.4, 0.0), (7.0, 0.0)],
+              "S10": [(5.0, -1.3), (6.4, -1.3), (6.4, 0.0), (7.0, 0.0)],
+              "S12": [(7.0, 0.0), (7.0, 2.4)],
+              "S14": [(11.0, 0.0), (12.6, 0.0)],
+              "S15": [(11.0, 0.0), (11.0, -3.0), (6.0, -3.0)],
+              "S16": [(6.0, -4.5), (6.0, -3.0)]}
+    net = FlowNetwork(s, units=["B", "HP", "T1", "T2", "V", "MP", "T3", "LP", "D"], layout=layout, routes=routes)
     free = {"S1": 15.0, "S7": 35.0, "S4": 60.0, "S5": 45.0, "S12": 50.0, "S14": 55.0, "S16": 120.0}
-    # D: S15 + S16 = S2 ; B: S1 + S2 = S3 ; choose S3 so that everything closes
     S15 = 20.0
     S2 = S15 + free["S16"]
     S3 = free["S1"] + S2
@@ -82,8 +95,13 @@ def utility_network():
     x = pd.Series({"S1": free["S1"], "S2": S2, "S3": S3, "S4": free["S4"], "S5": free["S5"], "S6": S6,
                    "S7": free["S7"], "S8": S8, "S9": S9, "S10": S10, "S11": S11, "S12": free["S12"],
                    "S13": S13, "S14": S14, "S15": S15, "S16": free["S16"]}, name="true")
-    assert net.is_consistent(x.to_numpy()), "utility network true values do not close"
+    assert net.is_consistent(x.to_numpy()), "steam network true values do not close"
     return net, x
+
+
+def utility_network():
+    """Alias of :func:`steam_network` kept for backward compatibility."""
+    return steam_network()
 
 
 def consistent_flows(net: FlowNetwork, guess) -> pd.Series:

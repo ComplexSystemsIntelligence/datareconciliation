@@ -1,0 +1,47 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Preface}{iii}{chapter*.1}%
+\contentsline {part}{I\hspace {1em}Foundations}{1}{part.1}%
+\contentsline {chapter}{\numberline {1}Where models meet measurements}{3}{chapter.1}%
+\contentsline {chapter}{\numberline {2}Measurements, errors and the assumptions behind reconciliation}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}What a measurement says}{6}{section.2.1}%
+\contentsline {section}{\numberline {2.2}The components of an error}{6}{section.2.2}%
+\contentsline {section}{\numberline {2.3}The statistical model of reconciliation}{7}{section.2.3}%
+\contentsline {section}{\numberline {2.4}The assumptions and what happens when they fail}{9}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Where the variances come from}{10}{section.2.5}%
+\contentsline {paragraph}{Instrument specifications.}{10}{paragraph*.8}%
+\contentsline {paragraph}{The direct method.}{10}{paragraph*.9}%
+\contentsline {paragraph}{The indirect method.}{10}{paragraph*.10}%
+\contentsline {section}{\numberline {2.6}Redundancy is information}{12}{section.2.6}%
+\contentsline {chapter}{\numberline {3}From flowsheet to equations: process models as graphs}{13}{chapter.3}%
+\contentsline {section}{\numberline {3.1}The teaching plant}{14}{section.3.1}%
+\contentsline {section}{\numberline {3.2}From flowsheet to graph}{14}{section.3.2}%
+\contentsline {section}{\numberline {3.3}From graph to equations}{15}{section.3.3}%
+\contentsline {paragraph}{Beyond the total mass.}{16}{paragraph*.15}%
+\contentsline {section}{\numberline {3.4}Measured and unmeasured variables}{16}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Classification by graph rules}{17}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Meter by meter}{18}{section.3.6}%
+\contentsline {paragraph}{(a) Feed and product.}{18}{paragraph*.18}%
+\contentsline {paragraph}{(b) A recycle meter.}{18}{paragraph*.19}%
+\contentsline {paragraph}{(c) A meter on the reactor feed.}{18}{paragraph*.20}%
+\contentsline {paragraph}{(d) A meter on the reactor effluent.}{19}{paragraph*.21}%
+\contentsline {section}{\numberline {3.7}A larger network}{20}{section.3.7}%
+\contentsline {part}{II\hspace {1em}Reconciliation}{23}{part.2}%
+\contentsline {chapter}{\numberline {4}Linear reconciliation}{25}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Projection}{25}{section.4.1}%
+\contentsline {chapter}{\numberline {5}Nonlinear reconciliation}{27}{chapter.5}%
+\contentsline {chapter}{\numberline {6}When the assumptions fail}{29}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Model}{29}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Robust}{29}{section.6.2}%
+\contentsline {chapter}{\numberline {7}Dynamic reconciliation}{31}{chapter.7}%
+\contentsline {chapter}{\numberline {8}Hierarchical reconciliation}{33}{chapter.8}%
+\contentsline {chapter}{\numberline {9}Designing measurement networks}{35}{chapter.9}%
+\contentsline {part}{III\hspace {1em}Reconciliation and modelling}{37}{part.3}%
+\contentsline {chapter}{\numberline {10}Reconciliation and parameter estimation}{39}{chapter.10}%
+\contentsline {chapter}{\numberline {11}Learning from reconciled data}{41}{chapter.11}%
+\contentsline {chapter}{\numberline {12}Bayesian and learning-based reconciliation}{43}{chapter.12}%
+\contentsline {chapter}{\numberline {13}Reconciliation in operation}{45}{chapter.13}%
+\contentsline {chapter}{\numberline {A}Mathematical background}{47}{appendix.A}%
+\contentsline {chapter}{\numberline {B}API reference}{49}{appendix.B}%
+\contentsline {chapter}{\numberline {C}Example scripts}{51}{appendix.C}%
+\contentsline {chapter}{Bibliography}{53}{appendix*.24}%
+\contentsfinish 

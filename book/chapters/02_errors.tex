@@ -1,0 +1,131 @@
+\chapter{Measurements, errors and the assumptions behind reconciliation}\label{ch:errors}
+\begin{roadmap}
+Reconciliation corrects measurements, so it needs a model of how measurements go wrong. This chapter separates the components of a measurement error by their cause, states the statistical model that reconciliation assumes, lists every assumption of that model together with the chapter that deals with its failure, and shows how the error variances, the weights of the whole method, are obtained from instrument data and from the plant data themselves.
+\end{roadmap}
+
+\taskcard{What does a measured value tell us about the true value, and how much should it be trusted?}
+{Instrument specifications, calibration records, historical data of the plant}
+{---}
+{An error model $\vy=\vx+\veps$ with a covariance matrix $\Sig$; a list of the assumptions that the later chapters rely on}
+{\code{estimate\_variances}, \code{benchmarks.make\_measurements}}
+
+\section{What a measurement says}\label{sec:errors:what}
+
+A flow meter on the fresh feed of a plant shows 103.4\unit{kg/h}. The number is the result of a chain: a primary element (an orifice plate, a vortex shedder, a Coriolis tube) responds to the flow, a transmitter converts the response into a signal, the control system converts the signal into engineering units, and the historian stores the result with some resolution and some delay. Each link adds an error. The value that the meter is meant to show, the true flow $x$, is never known; what is known is the measured value $y$ and some knowledge about the error $\varepsilon=y-x$.
+
+The Guide to the Expression of Uncertainty in Measurement (GUM) gives the vocabulary used throughout this book \cite{gum2008}. The \emph{standard uncertainty} of a measurement is the standard deviation $\sigma$ of the probability distribution that describes what we know about its error. An \emph{expanded uncertainty} $U=k\sigma$ with a coverage factor $k$, usually 2, defines an interval that contains the true value with high probability (about 95 percent for a normal distribution). Instrument data sheets state accuracy in many ways: as a percentage of the reading, as a percentage of the span, as a maximum permissible error. These have to be converted into standard uncertainties before they can be used as weights; a maximum permissible error $\pm e$ with no further information, for example, is read as a uniform distribution, whose standard deviation is $e/\sqrt{3}$ \cite{gum2008}. The German guideline VDI~2048, which prescribes data reconciliation for acceptance tests of power plants, works with the same quantities \cite{vdi2048}.
+
+\section{The components of an error}\label{sec:errors:components}
+
+Errors differ in their cause, and the cause decides the remedy. \Cref{fig:errors-anatomy} shows the classification used in this book.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+  \node[data, minimum width=26mm] (x) at (0,0) {true value $x$};
+  \node[block, minimum width=34mm] (inst) at (4.6,0) {primary element,\\transmitter, DCS};
+  \node[result, minimum width=26mm] (y) at (9.2,0) {measured value $y$};
+  \draw[arrow] (x) -- (inst);
+  \draw[arrow] (inst) -- (y);
+  \node[block, fill=fcgreen!8, draw=fcgreen!70!black, text width=33mm, anchor=north] (rnd) at (0.6,-1.6) {\textbf{random error}\\noise of sensor and transmitter, quantisation\\[2pt]{\footnotesize\itshape\color{fcgray} reconciliation, ch.~\ref{ch:linear}--\ref{ch:dynamic}}};
+  \node[block, fill=fcorange!10, draw=fcorange!80!black, text width=33mm, anchor=north] (sys) at (4.6,-1.6) {\textbf{systematic error}\\calibration bias, drift, installation effects\\[2pt]{\footnotesize\itshape\color{fcgray} calibration; tests, ch.~\ref{ch:gross}}};
+  \node[block, fill=fcverm!8, draw=fcverm!70!black, text width=33mm, anchor=north] (gross) at (8.6,-1.6) {\textbf{gross error}\\failure, spike, frozen or saturated signal\\[2pt]{\footnotesize\itshape\color{fcgray} tests, robust estimation, ch.~\ref{ch:gross}}};
+  \draw[arrow] (rnd.north) |- ([yshift=-2mm]inst.south west) -- ([xshift=4mm,yshift=-0.2mm]inst.south west);
+  \draw[arrow] (sys.north) -- (inst.south);
+  \draw[arrow] (gross.north) |- ([yshift=-2mm]inst.south east) -- ([xshift=-4mm,yshift=-0.2mm]inst.south east);
+\end{tikzpicture}
+\caption[The components of a measurement error]{The components of a measurement error, their typical causes and the part of the book that deals with them. Reconciliation by weighted least squares is designed for the random component; the other two must be detected or modelled.}\label{fig:errors-anatomy}
+\end{figure}
+
+\emph{Random errors} come from the noise of the sensor and the electronics, from turbulence at the primary element, from quantisation. They change from sample to sample, average out over time, and are well described by a zero-mean distribution with a standard deviation that the instrument specification and the plant data can supply.
+
+\emph{Systematic errors} persist. A wrongly calibrated transmitter reads too high by the same amount day after day; an orifice plate whose edge wears reads increasingly wrong; a thermocouple in a poorly insulated well reads systematically low. Averaging does not remove a systematic error, because every sample has it. A constant offset is called a \emph{bias}, a slowly growing one a \emph{drift}.
+
+\emph{Gross errors} are large deviations caused by something going wrong: a failed sensor, a signal frozen at its last value, a transmitter at the end of its range, a spike from an electrical disturbance, a wrong unit or a wrong range in the configuration. A biased meter is often also called a gross error when the bias is large compared with the random error; the distinction is one of size, and the tests of \cref{ch:gross} treat both.
+
+\Cref{fig:02_errors/plot_01_error_types_1} builds a signal from these components. The fresh-feed flow of the teaching plant steps from 100 to 108\unit{kg/h} at 20 hours; the meter adds noise with a standard deviation of 1.5\unit{kg/h}, a constant bias of 3\unit{kg/h}, a drift of 0.25\unit{kg/h} per hour after 30 hours, three spikes and a frozen period of four hours. The point of the figure is that the components are not equally visible. The spikes are obvious; the frozen period is visible to an eye that knows to look for a flat line; the bias and the drift are invisible in the signal itself, because there is nothing to compare it with. Only a second source of information --- another meter, a balance, a laboratory analysis --- can reveal them. This is the role of the model in reconciliation.
+
+\exf{02_errors/plot_01_error_types_1}[Components of a measurement error]{A simulated flow measurement built from its components: random error, a constant bias, a drift after 30 hours, and gross errors (spikes and a frozen signal, shaded). The bias and the drift cannot be seen in the signal alone.}
+
+\section{The statistical model of reconciliation}\label{sec:errors:model}
+
+Reconciliation describes a set of $p$ simultaneous measurements by the additive model
+\begin{equation}\label{eq:errors:model}
+\vy=\vx+\veps,\qquad \E[\veps]=\mathbf{0},\qquad \cov(\veps)=\Sig ,
+\end{equation}
+where $\vx$ holds the true values of the measured variables and $\Sig$ is the $p\times p$ covariance matrix of the random errors. In most plants the errors of different instruments are independent, so $\Sig=\diag(\sigma_1^2,\dots,\sigma_p^2)$ is diagonal; correlation appears when several values are computed from a shared signal (a temperature used in the compensation of two flow meters, a common analyser that measures several streams through a sample switching system) and must then be included in $\Sig$.
+
+The model needs a second ingredient, the laws that the true values obey. Denoting the unmeasured variables by $\vu$, the model of the system is a set of constraints
+\begin{equation}\label{eq:errors:constraints}
+\vf(\vx,\vu)=\mathbf{0},
+\end{equation}
+linear balances $\mAx\vx+\mAu\vu=\vc$ in the simplest case. \Cref{ch:models} shows how they are written down. Given the measurements, reconciliation looks for the values that satisfy the constraints and are as close to the measurements as their uncertainty allows. When the errors are Gaussian, the most probable such values solve
+\begin{equation}\label{eq:errors:wls}
+\min_{\vx,\vu}\;(\vy-\vx)\T\Sig\inv(\vy-\vx)\quad\text{subject to}\quad \vf(\vx,\vu)=\mathbf{0},
+\end{equation}
+which is the weighted least-squares problem behind most of this book. The weights $\Sig\inv$ make a precise meter expensive to adjust and an imprecise one cheap.
+
+\section{The assumptions and what happens when they fail}\label{sec:errors:assumptions}
+
+Problem~\eqref{eq:errors:wls} gives the maximum-likelihood estimate, with all the optimality that this implies, only under a set of assumptions. Every one of them can fail in a real plant, and each failure has a remedy. \Cref{tab:errors:assumptions} lists them; it is also a map of the rest of the book.
+
+\begin{table}[htbp]\centering\small
+\caption[The assumptions of reconciliation]{The assumptions behind weighted least-squares reconciliation, what their failure does, and where the book deals with it.}\label{tab:errors:assumptions}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.13\linewidth}@{}}
+\toprule
+Assumption & If it fails & Remedy\\
+\midrule
+A1. The errors have zero mean & a bias is spread over the neighbouring measurements (smearing) & tests, \cref{ch:gross}\\\addlinespace[2pt]
+A2. The covariance $\Sig$ is known & wrong weights; the statistical tests lose their level & \cref{sec:errors:variances}, \cref{ch:learning}\\\addlinespace[2pt]
+A3. The errors are Gaussian & outliers pull the estimate; least squares is no longer efficient & robust estimators, \cref{ch:gross}\\\addlinespace[2pt]
+A4. Samples are independent in time & the tests reject too often; information is double counted & \cref{ch:dynamic}\\\addlinespace[2pt]
+A5. The model is exact & a leak or an unmodelled stream is blamed on the meters & model errors, \cref{ch:gross}\\\addlinespace[2pt]
+A6. The system is at steady state & accumulation is mistaken for imbalance & \cref{ch:dynamic}\\\addlinespace[2pt]
+A7. Parameters of the model are known & parameter errors look like measurement errors & \cref{ch:identification}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two of the assumptions deserve a comment here. Assumption A5, the exact model, is the one most often forgotten. A balance written for a unit with an unmetered drain, a heat balance that ignores the heat loss of an uninsulated pipe, a component balance with an approximate reaction stoichiometry: all are models with errors. Reconciliation treats the model as the truth and the measurements as the suspects, so a model error is silently converted into adjustments of the meters. \Cref{sec:gross:model} shows how a model error can be given its own uncertainty, so that it competes with the measurement errors on fair terms.
+
+Assumption A3, Gaussian errors, matters for two reasons. The weighted least-squares estimate remains the best \emph{linear} unbiased estimate whatever the distribution, as long as A1 and A2 hold; but an estimate that is optimal for Gaussian errors can be poor when large deviations are more frequent than the normal distribution allows. The second panel of the example, \cref{fig:02_errors/plot_01_error_types_2}, compares a normal error with a Student-$t$ error of the same standard deviation. Beyond three standard deviations the normal distribution puts 0.3 percent of the errors; the $t$ distribution with three degrees of freedom puts 1.4 percent, almost five times as many. The squared loss of~\eqref{eq:errors:wls} gives these rare large errors a dominating influence, which is the motivation of the robust estimators in \cref{sec:gross:robust}.
+
+\exf{02_errors/plot_01_error_types_2}[Normal and heavy-tailed errors]{Density of a normal error and of a Student-$t$ error with three degrees of freedom, both with unit standard deviation (logarithmic scale). The heavy tail produces large errors almost five times as often beyond three standard deviations.}
+
+\section{Where the variances come from}\label{sec:errors:variances}
+
+The covariance matrix $\Sig$ is the most important input of reconciliation and usually the least known one. There are three sources, and in practice they are combined.
+
+\paragraph{Instrument specifications.} A data sheet gives the accuracy of a new, correctly installed and calibrated instrument. It is a lower bound of the real uncertainty in the plant, which also contains installation effects, the age of the instrument and the conversions in the control system. It is the right starting point for a new plant and for instruments without history.
+
+\paragraph{The direct method.} The variance of each signal during a period that looks steady is an estimate of its error variance, provided the true value does not move. This proviso is rarely met: throughput, feed composition and ambient conditions change all the time, and every change of the true value inflates the sample variance. Morad, Svrcek and McKay made the direct method more robust against slow trends \cite{morad1999}, but it cannot separate fast process variation from noise.
+
+\paragraph{The indirect method.} The balances themselves separate the two. If the true values satisfy $\mA\vx=\mathbf{0}$, then the balance residuals of the measurements,
+\begin{equation}
+\vr=\mA\vy=\mA\vx+\mA\veps=\mA\veps,
+\end{equation}
+contain no process variation at all, only measurement errors, and their covariance is $\cov(\vr)=\mA\Sig\mA\T$. With a diagonal $\Sig$ this is linear in the unknown variances $\sigma_j^2$, and the variances can be fitted by least squares to the sample covariance of the residuals. This is the indirect method of Almasy and Mah \cite{almasy1984}; Keller, Zasadzinski and Darouach gave an analytical form \cite{keller1992}. The residual covariance has $m(m+1)/2$ distinct elements for $m$ balances, which limits the number of variances that can be identified.
+
+\pysnippet{examples/02_errors/plot_02_variance_estimation.py}{estimate}
+
+The example measures all seven streams of the teaching plant (\cref{ch:models}) for 500 samples while the fresh feed and the recycle vary slowly by a few percent, as they do in a real plant. \Cref{fig:02_errors/plot_02_variance_estimation_1} compares the two estimates with the true standard deviations. The direct estimates are two to three and a half times too large for every stream that carries the variation; only the purge, whose flow varies little, comes out a modest 30 percent too high. The indirect estimates are within about ten percent of the truth for six streams. The seventh, the purge F7, is estimated as zero: its true standard deviation of 0.4\unit{kg/h} is small compared with those of the two other streams of the same balance, F5 and F6, and with 500 samples the residual variance of the splitter cannot be split finely enough to see it. The indirect method needs enough data to resolve the smallest variance of a balance, and a lower bound from the instrument specification is the sensible safeguard.
+
+\exf{02_errors/plot_02_variance_estimation_1}[Direct and indirect variance estimates]{Estimated standard deviations of the seven flow meters of the teaching plant divided by the true ones. The direct method mistakes the variation of the throughput for measurement noise; the indirect method uses the balance residuals, from which the true values cancel.}
+
+\Cref{ch:learning} returns to the problem from a different direction: when neither the variances nor the balances are known, iterative principal component analysis estimates both from data \cite{narasimhan2008}.
+
+\section{Redundancy is information}\label{sec:errors:redundancy}
+
+The simplest case of reconciliation shows why the model is worth having. Two independent thermometers in the same pipe read $y_1$ and $y_2$ with standard deviations $\sigma_1$ and $\sigma_2$. The model says that they measure the same temperature, $x_1-x_2=0$. Problem~\eqref{eq:errors:wls} gives the familiar weighted mean
+\begin{equation}
+\hat x=\frac{y_1/\sigma_1^2+y_2/\sigma_2^2}{1/\sigma_1^2+1/\sigma_2^2},\qquad \frac{1}{\hat\sigma^2}=\frac{1}{\sigma_1^2}+\frac{1}{\sigma_2^2},
+\end{equation}
+whose variance is smaller than either of the two. Two equally good thermometers give a standard deviation $1/\sqrt2$, about 71 percent, of either one. The difference $y_1-y_2$, on the other hand, has nothing to do with the temperature; its variance $\sigma_1^2+\sigma_2^2$ is known, so a difference much larger than $\sqrt{\sigma_1^2+\sigma_2^2}$ tells that one of the thermometers is wrong. Precision gained by averaging and errors exposed by inconsistency are the two products of redundancy. A balance around a mixer does the same with three different quantities instead of one, as \cref{ch:introduction} showed, and the next chapters generalise it to any network and any model.
+
+\begin{summarybox}{The error model of reconciliation}
+\begin{itemize}[leftmargin=1.2em]
+\item A measurement is $y=x+\varepsilon$; the error has random, systematic and gross components with different causes and remedies.
+\item Reconciliation assumes zero-mean errors with known covariance $\Sig$ and exact constraints $\vf(\vx,\vu)=\mathbf{0}$; under Gaussian errors the weighted least-squares problem~\eqref{eq:errors:wls} gives the maximum-likelihood estimate.
+\item Seven assumptions (\cref{tab:errors:assumptions}) can fail; each failure has a remedy in a later chapter. The exact model (A5) is the most often forgotten.
+\item Variances come from specifications (a lower bound), the direct method (inflated by process variation) and the indirect method (balance residuals, free of process variation but data hungry).
+\end{itemize}
+\end{summarybox}

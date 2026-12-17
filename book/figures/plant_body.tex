@@ -1,0 +1,19 @@
+% body of the teaching-plant flowsheet (see plant.tex)
+\node[unit] (M1) at (0,0) {M1};
+\node[vessel] (R1) at (3.2,0) {R1};
+\node[tallvessel] (S1) at (6.4,0) {S1};
+\node[unit] (SP1) at (6.4,-3.0) {SP1};
+\draw[stream, F1] (-2.6,0) -- coordinate[pos=0.45] (mF1) (M1.west);
+\draw[stream, F2] (M1.east) -- coordinate[pos=0.5] (mF2) (R1.west);
+\draw[stream, F3] (R1.east) -- coordinate[pos=0.5] (mF3) (S1.west);
+\draw[stream, F4] (S1.north) |- coordinate[pos=0.75] (mF4) (9.0,1.9);
+\draw[stream, F5] (S1.south) -- coordinate[pos=0.5] (mF5) (SP1.north);
+\draw[stream, F6] (SP1.west) -| coordinate[pos=0.25] (mF6) (M1.south);
+\draw[stream, F7] (SP1.east) -- coordinate[pos=0.55] (mF7) (9.0,-3.0);
+\node[slabel, below] at (mF1) {F1};
+\node[slabel, below] at (mF2) {F2};
+\node[slabel, below] at (mF3) {F3};
+\node[slabel, below] at (mF4) {F4};
+\node[slabel, right] at (mF5) {F5};
+\node[slabel, below] at (mF6) {F6};
+\node[slabel, below] at (mF7) {F7};

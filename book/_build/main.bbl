@@ -1,0 +1,330 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global}
+    \entry{gum2008}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=06bfa51bd1bb8240fcaa1ae04d2c5d59}{%
+           family={{Joint Committee for Guides in Metrology}},
+           familyi={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
+      \strng{fullhash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
+      \strng{bibnamehash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
+      \strng{authorbibnamehash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
+      \strng{authornamehash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
+      \strng{authorfullhash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{BIPM, Sèvres}
+      \field{title}{{Evaluation of measurement data -- Guide to the expression of uncertainty in measurement (JCGM 100:2008)}}
+      \field{year}{2008}
+    \endentry
+    \entry{vdi2048}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=b72003ef20a8eeaaf8ea3204757fd44e}{%
+           family={{Verein Deutscher Ingenieure}},
+           familyi={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{b72003ef20a8eeaaf8ea3204757fd44e}
+      \strng{fullhash}{b72003ef20a8eeaaf8ea3204757fd44e}
+      \strng{bibnamehash}{b72003ef20a8eeaaf8ea3204757fd44e}
+      \strng{authorbibnamehash}{b72003ef20a8eeaaf8ea3204757fd44e}
+      \strng{authornamehash}{b72003ef20a8eeaaf8ea3204757fd44e}
+      \strng{authorfullhash}{b72003ef20a8eeaaf8ea3204757fd44e}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{VDI-Richtlinie, Beuth Verlag, Berlin}
+      \field{title}{{VDI 2048 Part 1: Control and quality improvement of process data and their uncertainties by means of correction calculation for operation and acceptance tests}}
+      \field{year}{2017}
+    \endentry
+    \entry{morad1999}{article}{}
+      \name{author}{3}{}{%
+        {{hash=ba39205259eb6b0419612d2b74e3babc}{%
+           family={Morad},
+           familyi={M\bibinitperiod},
+           given={K.},
+           giveni={K\bibinitperiod}}}%
+        {{hash=c95137060fcec982d9c18b99232bfe65}{%
+           family={Svrcek},
+           familyi={S\bibinitperiod},
+           given={W.\bibnamedelimi Y.},
+           giveni={W\bibinitperiod\bibinitdelim Y\bibinitperiod}}}%
+        {{hash=eeb5133c06d60f93f8bcd342fe6d45ee}{%
+           family={McKay},
+           familyi={M\bibinitperiod},
+           given={I.},
+           giveni={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{40d60d74d5ab1245fb5b22033d1beb75}
+      \strng{fullhash}{40d60d74d5ab1245fb5b22033d1beb75}
+      \strng{bibnamehash}{40d60d74d5ab1245fb5b22033d1beb75}
+      \strng{authorbibnamehash}{40d60d74d5ab1245fb5b22033d1beb75}
+      \strng{authornamehash}{40d60d74d5ab1245fb5b22033d1beb75}
+      \strng{authorfullhash}{40d60d74d5ab1245fb5b22033d1beb75}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computers \& Chemical Engineering}
+      \field{number}{7}
+      \field{title}{A robust direct approach for calculating measurement error covariance matrix}
+      \field{volume}{23}
+      \field{year}{1999}
+      \field{pages}{889\bibrangedash 897}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1016/s0098-1354(99)00259-8
+      \endverb
+    \endentry
+    \entry{almasy1984}{article}{}
+      \name{author}{2}{}{%
+        {{hash=e5667a42324cd0bcd79119fb3f6569d8}{%
+           family={Almasy},
+           familyi={A\bibinitperiod},
+           given={George\bibnamedelima A.},
+           giveni={G\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=5654b2960e503aadf561623c79a0f6f7}{%
+           family={Mah},
+           familyi={M\bibinitperiod},
+           given={Richard\bibnamedelimb S.\bibnamedelimi H.},
+           giveni={R\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \strng{namehash}{5e17df17ca30574b1a5bf6c89b073a73}
+      \strng{fullhash}{5e17df17ca30574b1a5bf6c89b073a73}
+      \strng{bibnamehash}{5e17df17ca30574b1a5bf6c89b073a73}
+      \strng{authorbibnamehash}{5e17df17ca30574b1a5bf6c89b073a73}
+      \strng{authornamehash}{5e17df17ca30574b1a5bf6c89b073a73}
+      \strng{authorfullhash}{5e17df17ca30574b1a5bf6c89b073a73}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Industrial \& Engineering Chemistry Process Design and Development}
+      \field{number}{4}
+      \field{title}{Estimation of measurement error variances from process data}
+      \field{volume}{23}
+      \field{year}{1984}
+      \field{pages}{779\bibrangedash 784}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.1021/i200027a026
+      \endverb
+    \endentry
+    \entry{keller1992}{article}{}
+      \name{author}{3}{}{%
+        {{hash=4bb6a3de5cd25d60117fab64c446e8da}{%
+           family={Keller},
+           familyi={K\bibinitperiod},
+           given={J.\bibnamedelimi Y.},
+           giveni={J\bibinitperiod\bibinitdelim Y\bibinitperiod}}}%
+        {{hash=6d030bcbe2789c1c661b740bc8f69a5a}{%
+           family={Zasadzinski},
+           familyi={Z\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=9f37ec4c242f9673bb467d79b49bb8ad}{%
+           family={Darouach},
+           familyi={D\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{640f3880f7ed0cc72406ab9c0086f455}
+      \strng{fullhash}{640f3880f7ed0cc72406ab9c0086f455}
+      \strng{bibnamehash}{640f3880f7ed0cc72406ab9c0086f455}
+      \strng{authorbibnamehash}{640f3880f7ed0cc72406ab9c0086f455}
+      \strng{authornamehash}{640f3880f7ed0cc72406ab9c0086f455}
+      \strng{authorfullhash}{640f3880f7ed0cc72406ab9c0086f455}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computers \& Chemical Engineering}
+      \field{number}{3}
+      \field{title}{Analytical estimator of measurement error variances in data reconciliation}
+      \field{volume}{16}
+      \field{year}{1992}
+      \field{pages}{185\bibrangedash 188}
+      \range{pages}{4}
+      \verb{doi}
+      \verb 10.1016/0098-1354(92)85005-s
+      \endverb
+    \endentry
+    \entry{narasimhan2008}{article}{}
+      \name{author}{2}{}{%
+        {{hash=92c3202bee4075606cff3c69e1239068}{%
+           family={Narasimhan},
+           familyi={N\bibinitperiod},
+           given={Shankar},
+           giveni={S\bibinitperiod}}}%
+        {{hash=6088509c77d0a3409a7f611e78440f35}{%
+           family={Shah},
+           familyi={S\bibinitperiod},
+           given={Sirish\bibnamedelima L.},
+           giveni={S\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \strng{namehash}{802c4084ca8f22b48bbd211cf3ee0d2d}
+      \strng{fullhash}{802c4084ca8f22b48bbd211cf3ee0d2d}
+      \strng{bibnamehash}{802c4084ca8f22b48bbd211cf3ee0d2d}
+      \strng{authorbibnamehash}{802c4084ca8f22b48bbd211cf3ee0d2d}
+      \strng{authornamehash}{802c4084ca8f22b48bbd211cf3ee0d2d}
+      \strng{authorfullhash}{802c4084ca8f22b48bbd211cf3ee0d2d}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Control Engineering Practice}
+      \field{number}{1}
+      \field{title}{Model identification and error covariance matrix estimation from noisy data using {PCA}}
+      \field{volume}{16}
+      \field{year}{2008}
+      \field{pages}{146\bibrangedash 155}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1016/j.conengprac.2007.04.006
+      \endverb
+    \endentry
+    \entry{mah1990}{book}{}
+      \name{author}{1}{}{%
+        {{hash=5654b2960e503aadf561623c79a0f6f7}{%
+           family={Mah},
+           familyi={M\bibinitperiod},
+           given={Richard\bibnamedelimb S.\bibnamedelimi H.},
+           giveni={R\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Boston}%
+      }
+      \list{publisher}{1}{%
+        {Butterworths}%
+      }
+      \strng{namehash}{5654b2960e503aadf561623c79a0f6f7}
+      \strng{fullhash}{5654b2960e503aadf561623c79a0f6f7}
+      \strng{bibnamehash}{5654b2960e503aadf561623c79a0f6f7}
+      \strng{authorbibnamehash}{5654b2960e503aadf561623c79a0f6f7}
+      \strng{authornamehash}{5654b2960e503aadf561623c79a0f6f7}
+      \strng{authorfullhash}{5654b2960e503aadf561623c79a0f6f7}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Chemical Process Structures and Information Flows}
+      \field{year}{1990}
+    \endentry
+    \entry{vaclavek1969}{article}{}
+      \name{author}{1}{}{%
+        {{hash=572db63c69d7dde18faf5a4c1db30b17}{%
+           family={Václavek},
+           familyi={V\bibinitperiod},
+           given={V.},
+           giveni={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{572db63c69d7dde18faf5a4c1db30b17}
+      \strng{fullhash}{572db63c69d7dde18faf5a4c1db30b17}
+      \strng{bibnamehash}{572db63c69d7dde18faf5a4c1db30b17}
+      \strng{authorbibnamehash}{572db63c69d7dde18faf5a4c1db30b17}
+      \strng{authornamehash}{572db63c69d7dde18faf5a4c1db30b17}
+      \strng{authorfullhash}{572db63c69d7dde18faf5a4c1db30b17}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Chemical Engineering Science}
+      \field{number}{6}
+      \field{title}{Studies on system engineering---{III}. Optimal choice of the balance measurements in complicated chemical engineering systems}
+      \field{volume}{24}
+      \field{year}{1969}
+      \field{pages}{947\bibrangedash 955}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1016/0009-2509(69)87003-x
+      \endverb
+    \endentry
+    \entry{crowe1989}{article}{}
+      \name{author}{1}{}{%
+        {{hash=0015ed8c79bcd5bf4a5ef873a967e444}{%
+           family={Crowe},
+           familyi={C\bibinitperiod},
+           given={C.\bibnamedelimi M.},
+           giveni={C\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{0015ed8c79bcd5bf4a5ef873a967e444}
+      \strng{fullhash}{0015ed8c79bcd5bf4a5ef873a967e444}
+      \strng{bibnamehash}{0015ed8c79bcd5bf4a5ef873a967e444}
+      \strng{authorbibnamehash}{0015ed8c79bcd5bf4a5ef873a967e444}
+      \strng{authornamehash}{0015ed8c79bcd5bf4a5ef873a967e444}
+      \strng{authorfullhash}{0015ed8c79bcd5bf4a5ef873a967e444}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Chemical Engineering Science}
+      \field{number}{12}
+      \field{title}{Observability and redundancy of process data for steady state reconciliation}
+      \field{volume}{44}
+      \field{year}{1989}
+      \field{pages}{2909\bibrangedash 2917}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1016/0009-2509(89)85100-0
+      \endverb
+    \endentry
+    \entry{sanchez1996}{article}{}
+      \name{author}{2}{}{%
+        {{hash=d3dbe0633c6509f4c14799b5deec26a0}{%
+           family={Sánchez},
+           familyi={S\bibinitperiod},
+           given={Mabel},
+           giveni={M\bibinitperiod}}}%
+        {{hash=5ab364123f557e055e24e90338810765}{%
+           family={Romagnoli},
+           familyi={R\bibinitperiod},
+           given={José},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{487b7bc60e36a91ee96757edfc90bf4c}
+      \strng{fullhash}{487b7bc60e36a91ee96757edfc90bf4c}
+      \strng{bibnamehash}{487b7bc60e36a91ee96757edfc90bf4c}
+      \strng{authorbibnamehash}{487b7bc60e36a91ee96757edfc90bf4c}
+      \strng{authornamehash}{487b7bc60e36a91ee96757edfc90bf4c}
+      \strng{authorfullhash}{487b7bc60e36a91ee96757edfc90bf4c}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computers \& Chemical Engineering}
+      \field{number}{5}
+      \field{title}{Use of orthogonal transformations in data classification-reconciliation}
+      \field{volume}{20}
+      \field{year}{1996}
+      \field{pages}{483\bibrangedash 493}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1016/0098-1354(95)00212-x
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

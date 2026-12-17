@@ -1,0 +1,186 @@
+\chapter{From flowsheet to equations: process models as graphs}\label{ch:models}
+\begin{roadmap}
+Reconciliation needs the laws that the true values obey, written as equations. For flow networks these equations follow mechanically from the flowsheet: the flowsheet is a graph, the graph has an incidence matrix, and the incidence matrix is the coefficient matrix of the balances. This chapter makes each step explicit on the teaching plant that runs through the book, fixes the notation used in every later chapter, and then asks the two structural questions that decide what reconciliation can achieve before a single value is measured: which unmeasured quantities can be computed, and which measured quantities can be checked. The answers, observability and redundancy, are shown meter by meter.
+\end{roadmap}
+
+\taskcard{Which equations link the variables, which variables can be computed, and which measurements can be checked?}
+{A flowsheet (or P\&I diagram) and the list of measured streams}
+{Steady state; the model of every unit is a balance}
+{The incidence matrix $\mB$, its partition into measured and unmeasured columns, the class of every variable}
+{\code{FlowNetwork}, \code{classify}, \code{classify\_graph}, \code{equivalent\_sets}}
+
+\section{The teaching plant}\label{sec:models:plant}
+
+\Cref{fig:models:plant} shows the plant that serves as the running example of the book. A fresh feed F1 is mixed in M1 with a recycle F6; the reactor feed F2 enters the reactor R1, where a reactant A is partly converted into a product B; the reactor effluent F3 is separated in S1 into an overhead product F4 and a bottom stream F5; the splitter SP1 returns most of the bottoms as the recycle F6 and removes the rest as a purge F7, which keeps inerts from accumulating in the loop. The figure gives the true flows that the examples use. They close every balance exactly: 100\unit{kg/h} of fresh feed leave as 92\unit{kg/h} of product and 8\unit{kg/h} of purge, while 80\unit{kg/h} circulate in the loop.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=0.92, every node/.style={transform shape}]
+\input{figures/plant_body}
+\input{figures/plant_notes}
+\plantvalues{100}{180}{180}{92}{88}{80}{8}
+\end{tikzpicture}
+\caption[The teaching plant]{The teaching plant: mixer M1, reactor R1, separator S1 and splitter SP1, with seven streams and their true flows in kg/h. The plant is small enough to follow every number by hand and has the feature that makes real plants interesting: a recycle loop.}\label{fig:models:plant}
+\end{figure}
+
+Small as it is, the plant has the features that make real reconciliation problems hard. The recycle means that the flows inside the loop cannot be computed from the flows that cross the plant boundary. The reactor changes the composition, so its component balances contain a reaction term. The separator has two outlets whose split is not known in advance. Later chapters add the compositions (\cref{ch:nonlinear}), the temperatures (\cref{ch:nonlinear}) and the dynamics (\cref{ch:dynamic}); this chapter needs only the flows.
+
+\section{From flowsheet to graph}\label{sec:models:graph}
+
+A flowsheet becomes a directed graph $\G=(\Vs,\Es)$ by two rules. Every process unit for which a balance is written becomes a node; every stream becomes an edge from the unit it leaves to the unit it enters. Streams that cross the plant boundary need an end, so one extra node, the \emph{environment}, is added: it is the source of every feed and the sink of every product. \Cref{fig:models:graph} shows the graph of the teaching plant.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=0.92, every node/.style={transform shape}]
+\node[gnode] (M1) at (0,0) {M1};
+\node[gnode] (R1) at (3.2,0) {R1};
+\node[gnode] (S1) at (6.4,0) {S1};
+\node[gnode] (SP1) at (6.4,-2.8) {SP1};
+\node[genv] (ENV) at (9.0,-4.4) {ENV};
+\draw[gedge] (ENV.south) -- (9.0,-5.4) -| (-1.4,0) -- node[slabel, above, pos=0.5] {F1} (M1.west);
+\draw[gedge] (M1) -- node[slabel, above] {F2} (R1);
+\draw[gedge] (R1) -- node[slabel, above] {F3} (S1);
+\draw[gedge] (S1.north) |- (9.0,1.2) -- node[slabel, right, pos=0.35] {F4} (ENV.north);
+\draw[gedge] (S1) -- node[slabel, right] {F5} (SP1);
+\draw[gedge] (SP1.west) -| node[slabel, below, pos=0.25] {F6} (M1.south);
+\draw[gedge] (SP1.south) |- node[slabel, below, pos=0.75] {F7} (ENV.west);
+\end{tikzpicture}
+\caption[The graph of the teaching plant]{The graph of the teaching plant. Units are nodes, streams are directed edges, and the environment node ENV closes the feed and the product streams. Every cycle of this graph, the recycle loop M1--R1--S1--SP1 and the paths through ENV, is a structure that the classification rules of \cref{sec:models:rules} look for.}\label{fig:models:graph}
+\end{figure}
+
+The choice of the nodes is a modelling decision. A node is a \emph{control volume}: a region of the plant around which a balance is written. It can be one vessel, a group of vessels whose internal streams are not of interest, or a single tee of piping. Grouping nodes removes the streams between them from the model and removes their balances too; it never adds information. Splitting a node adds a balance only if the new internal stream is a variable of interest. The rule of thumb is to place a node wherever a measured stream meets another stream.
+
+\section{From graph to equations}\label{sec:models:equations}
+
+The steady-state total mass balance of a unit says that what enters it leaves it. For the mixer, $F_1+F_6-F_2=0$. Writing such a balance for every unit except the environment and collecting the coefficients gives the \emph{incidence matrix} $\mB\in\{-1,0,1\}^{m\times n}$ of the graph: row $i$ belongs to unit $i$, column $j$ to stream $j$, and
+\begin{equation}
+B_{ij}=\begin{cases}+1 & \text{stream } j \text{ enters unit } i,\\ -1 & \text{stream } j \text{ leaves unit } i,\\ \phantom{+}0 & \text{otherwise.}\end{cases}
+\end{equation}
+For the teaching plant, with the streams in the order F1--F7,
+\begin{equation}\label{eq:models:B}
+\mB=\bordermatrix{ & \stream{F1} & \stream{F2} & \stream{F3} & \stream{F4} & \stream{F5} & \stream{F6} & \stream{F7}\cr
+\stream{M1} & 1 & -1 & 0 & 0 & 0 & 1 & 0\cr
+\stream{R1} & 0 & 1 & -1 & 0 & 0 & 0 & 0\cr
+\stream{S1} & 0 & 0 & 1 & -1 & -1 & 0 & 0\cr
+\stream{SP1} & 0 & 0 & 0 & 0 & 1 & -1 & -1},
+\qquad \mB\vx=\mathbf{0}.
+\end{equation}
+Each column has at most one $+1$ and one $-1$, because a stream leaves one node and enters one; a feed or a product has only one non-zero entry, because its other end is the environment, whose row is left out. The row of the environment would be minus the sum of the other rows: it is the overall balance of the plant, F1 = F4 + F7, and adds no information.
+
+\pysnippet{examples/03_models/plot_01_incidence.py}{incidence}
+
+The rank of the incidence matrix of a connected graph is the number of nodes minus one \cite{mah1990}; with the environment row removed, the $m$ balances are independent. The teaching plant has $m=4$ independent balances and $n=7$ flows, so $n-m=3$ flows are free: three flows, if chosen well, determine all the others. This number is the \emph{degree of freedom} of the network; every measurement beyond it adds redundancy, as long as it is placed where the balances can use it.
+
+\paragraph{Beyond the total mass.} The total mass balance is linear in the flows. The balances of the components and of the energy are not: the flow of component $k$ in stream $j$ is $F_j w_{jk}$, the product of a flow and a mass fraction, and the enthalpy flow is $F_j h_j(T_j)$. These products make component and energy balances \emph{bilinear}, and \cref{ch:nonlinear} treats them. A reaction adds a term to the component balances of the reactor: with the extent $\xi$ of the reaction A~$\to$~B,
+\begin{equation}
+F_2 w_{2A}-F_3 w_{3A}-\xi=0,\qquad F_2 w_{2B}-F_3 w_{3B}+\xi=0,
+\end{equation}
+and the total mass balance stays as it was, because the reaction conserves mass. Splitters add their own constraints: the outlets of a splitter have the composition and the temperature of its inlet. All these equations have the same structure as~\eqref{eq:models:B} with respect to the streams, which is why the graph remains the backbone of the model.
+
+\section{Measured and unmeasured variables}\label{sec:models:partition}
+
+In a real plant only some streams carry a meter. Splitting the columns of $\mB$ into the measured ones, $\mAx$, and the unmeasured ones, $\mAu$, and the flows accordingly into the measured $\vx$ and the unmeasured $\vu$, the balances read
+\begin{equation}\label{eq:models:partition}
+\mAx\vx+\mAu\vu=\vc ,
+\end{equation}
+with $\vc=\mathbf{0}$ for pure flow balances; $\vc$ collects known terms such as a fixed feed or a known reaction rate. This is the form of the constraints used throughout the book. Two questions now arise, and they can be answered from the structure of $\mAx$ and $\mAu$ alone, without any measured value.
+
+\begin{definition}[Observability]\label{def:observable}
+An unmeasured variable $u_j$ is \emph{observable} if its value is uniquely determined by the constraints~\eqref{eq:models:partition} and the values of the measured variables; otherwise it is \emph{unobservable}.
+\end{definition}
+
+\begin{definition}[Redundancy]\label{def:redundant}
+A measured variable $x_j$ is \emph{redundant} if it would remain observable when its own measurement were removed; otherwise it is \emph{nonredundant} (or just measured).
+\end{definition}
+
+A redundant measurement can be checked against the others and corrected by reconciliation; a nonredundant one cannot be corrected, because nothing else carries information about it, and its reconciled value equals its measured value. An unobservable variable cannot be estimated at all, however precise the measurements. The classes depend on which streams are measured, and they are the first thing to establish in any reconciliation project: a reconciliation that adjusts no measurement and computes no unmeasured flow is not worth running.
+
+\section{Classification by graph rules}\label{sec:models:rules}
+
+For flow networks, two rules on the graph give the classes without any algebra \cite{vaclavek1969,mah1990}.
+
+\begin{enumerate}[leftmargin=1.4em, label=\textbf{Rule \arabic*.}]
+\item Delete the measured streams from the graph. An unmeasured stream is \emph{unobservable} if it lies on a cycle of the remaining graph, the environment node included; otherwise it is observable.
+\item Merge every pair of nodes joined by an unmeasured stream into one node. A measured stream whose two ends fall into the same merged node becomes a self-loop and is \emph{nonredundant}; a measured stream that still joins two different nodes is \emph{redundant}.
+\end{enumerate}
+
+The reasoning behind both rules is short. Flow can circulate around a cycle of unmeasured streams without changing any balance, so the flows of such a cycle are not determined. Merging the nodes joined by unmeasured streams adds up their balances, which eliminates the unmeasured flows; the balances of the merged nodes contain only measured flows, and a measured flow takes part in such a balance exactly when its two ends are different merged nodes.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=0.85, every node/.style={transform shape}]
+\begin{scope}
+\node[font=\small\fcsemi, text=fcink] at (3.0,1.6) {(a) unmeasured streams only};
+\node[gnode] (M1) at (0,0) {M1};
+\node[gnode] (R1) at (2.0,0) {R1};
+\node[gnode] (S1) at (4.0,0) {S1};
+\node[gnode] (SP1) at (4.0,-2.2) {SP1};
+\node[genv] (ENV) at (6.0,-2.2) {ENV};
+\draw[gedge, observable] (R1) -- node[slabel, above] {F3} (S1);
+\draw[gedge, observable] (S1) -- node[slabel, right] {F5} (SP1);
+\draw[gedge, observable] (SP1) -- node[slabel, above] {F7} (ENV);
+\end{scope}
+\draw[-{Latex[length=3mm]}, very thick, fcgray] (7.0,-0.8) -- node[above, font=\scriptsize, text=fcgray] {merge} (8.2,-0.8);
+\begin{scope}[xshift=9.6cm]
+\node[font=\small\fcsemi, text=fcink] at (2.0,1.6) {(b) after merging};
+\node[gnode] (M1b) at (0,-0.8) {M1};
+\node[gnode, ellipse, minimum width=24mm, minimum height=13mm, align=center, font=\scriptsize\fcsemi] (X) at (4.0,-0.8) {R1\,S1\\SP1\,ENV};
+\draw[gedge, redundant] (X.north west) to[bend right=30] node[slabel, above] {F6} (M1b.north east);
+\draw[gedge, redundant] (M1b) -- node[slabel, above, pos=0.45] {F2} (X);
+\draw[gedge, redundant] (X.south west) to[bend left=30] node[slabel, below] {F1} (M1b.south east);
+\draw[gedge, nonredundant] (X.south east) .. controls +(1.6,-1.0) and +(1.6,1.0) .. node[slabel, right] {F4} (X.north east);
+\end{scope}
+\end{tikzpicture}
+\caption[Graph rules of classification]{The graph rules for the meters F1, F2, F4 and F6. (a) The unmeasured streams F3, F5, F7 form no cycle, so all three are observable (rule~1). (b) Merging the nodes they join leaves M1 and one merged node; F1, F2 and F6 still connect two different nodes and are redundant, while F4 becomes a self-loop and is nonredundant (rule~2).}\label{fig:models:rules}
+\end{figure}
+
+\Cref{fig:models:rules} applies the rules to the meters F1, F2, F4 and F6. The unmeasured streams F3, F5 and F7 form a path, not a cycle, so all three are observable. Merging the nodes they join puts R1, S1, SP1 and the environment into one node; the measured F1, F2 and F6 still join this node with the mixer and are redundant, and the product meter F4 becomes a self-loop and is nonredundant. The result makes physical sense: the mixer balance F1 + F6 = F2 involves three measured flows and checks them, while F4 enters only balances that also contain unmeasured flows, so no combination of the balances can test it.
+
+The algebraic counterpart of the rules works for any linear model, not only for flow networks, and is introduced with the projection of \cref{sec:linear:projection}: an unmeasured variable is observable when it has a zero component in every vector of the null space of $\mAu$, and a measured variable is redundant when its column survives the projection that eliminates $\vu$ \cite{crowe1989,sanchez1996}. The package implements both methods; on the teaching plant and on the steam network of \cref{sec:models:steam} they agree for every one of the $2^7$ and $2^{16}$ possible sets of meters.
+
+\section{Meter by meter}\label{sec:models:sequence}
+
+The classes change as meters are added, and following the change is the best way to understand them. \Cref{fig:models:sequence} starts with the two meters that every plant has, on the fresh feed and on the product, and adds one meter at a time.
+
+\begin{figure}[htbp]\centering
+\newcommand{\panel}[2]{\begin{tikzpicture}[smallplant, #1]\renewcommand{\metertap}{0.45}\input{figures/plant_body}#2\end{tikzpicture}}
+\begin{tabular}{@{}c@{\hspace{4mm}}c@{}}
+\panel{F1/.style={nonredundant},F4/.style={nonredundant},F2/.style={unobservable},F3/.style={unobservable},F5/.style={unobservable},F6/.style={unobservable},F7/.style={observable}}{\meter{mF1}{FI}\meter{mF4}{FI}} &
+\panel{F1/.style={nonredundant},F4/.style={nonredundant},F6/.style={nonredundant},F2/.style={observable},F3/.style={observable},F5/.style={observable},F7/.style={observable}}{\meter{mF1}{FI}\meter{mF4}{FI}\meter{mF6}{FI}}\\[-1mm]
+{\small (a) F1, F4} & {\small (b) + F6}\\[3mm]
+\panel{F1/.style={redundant},F2/.style={redundant},F6/.style={redundant},F4/.style={nonredundant},F3/.style={observable},F5/.style={observable},F7/.style={observable}}{\meter{mF1}{FI}\meter{mF4}{FI}\meter{mF6}{FI}\meter{mF2}{FI}} &
+\panel{F1/.style={redundant},F2/.style={redundant},F3/.style={redundant},F6/.style={redundant},F4/.style={nonredundant},F5/.style={observable},F7/.style={observable}}{\meter{mF1}{FI}\meter{mF4}{FI}\meter{mF6}{FI}\meter{mF2}{FI}\meter{mF3}{FI}}\\[-1mm]
+{\small (c) + F2} & {\small (d) + F3}
+\end{tabular}\par\medskip
+\classlegend
+\caption[Observability and redundancy, meter by meter]{The classes of the streams of the teaching plant as flow meters are added. (a) Feed and product only: the purge follows from the overall balance, the loop is unobservable. (b) A recycle meter makes every flow observable but none redundant. (c) A fourth meter on the reactor feed makes the three mixer streams redundant. (d) A fifth meter on the reactor effluent makes it redundant too; F1 and F6 now form an equivalent set.}\label{fig:models:sequence}
+\end{figure}
+
+\paragraph{(a) Feed and product.} With F1 and F4 measured, the overall balance gives the purge, F7 = F1 $-$ F4, so F7 is observable. The four streams of the recycle loop are not: any amount of flow could circulate in the loop without changing the two measured values. Neither measurement is redundant, because each is needed to compute F7.
+
+\paragraph{(b) A recycle meter.} Adding a meter on F6 makes the whole plant observable: the mixer gives F2 = F1 + F6, the reactor F3 = F2, the splitter F5 = F6 + F7. Three meters, three degrees of freedom: every flow is known, but nothing is known twice, so no meter can be checked. This is the situation of many plants that ``close their balances'' with computed flows: every number on the screen is consistent, and every number inherits the error of the meters it was computed from.
+
+\paragraph{(c) A meter on the reactor feed.} The fourth meter, on F2, measures something that could already be computed, F1 + F6. The mixer balance now contains three measured flows, and F1, F2 and F6 become redundant. F4 is still nonredundant: it is needed, with F1, to compute the purge. One redundant equation means one degree of redundancy, and all three redundant meters are in a single equation, so they form one equivalent set: a gross error in any of them produces the same imbalance of the mixer, and the tests of \cref{ch:gross} will detect it without being able to say which meter is at fault.
+
+\paragraph{(d) A meter on the reactor effluent.} A fifth meter on F3 adds the reactor balance F2 = F3. Now there are two redundant equations, and a bias in F2 disturbs both of them while a bias in F3 disturbs only the second: the two meters can be told apart. The meters F1 and F6 still appear only in the mixer balance, with the same coefficient, and remain an equivalent set.
+
+\pysnippet{examples/03_models/plot_02_meter_by_meter.py}{sequence}
+
+Two lessons generalise. A meter adds redundancy only if it measures something the other meters already determine; and redundancy is not uniform, since a meter can be redundant and still be indistinguishable from another one. \Cref{ch:design} turns these observations into a method for placing meters.
+
+\section{A larger network}\label{sec:models:steam}
+
+The second benchmark of the book, a steam and condensate network of nine units and sixteen streams (\cref{fig:03_models/plot_03_steam_network_1}), is the size of the classical studies of gross-error detection. A boiler B supplies the high-pressure header HP; two turbines and a let-down valve feed the medium-pressure header MP; a third turbine feeds the low-pressure header LP; process users draw steam from each header, and condensate returns through the deaerator D. Twelve streams carry flow meters; the turbine flows S4 and S8, the let-down flow S6 and the condensate return S16 do not.
+
+\pysnippet{examples/03_models/plot_03_steam_network.py}{classify}
+
+All four unmeasured flows are observable, eleven meters are redundant and one, on the let-down outlet S10, is not: with S6 unmeasured, the let-down valve balance S6 = S10 only computes S6 and cannot check S10. Four pairs of meters form equivalent sets. One of them is the textbook case: S5 and S9, the inlet and outlet of turbine T2, are two meters in series on the same flow, and nothing else in the network separates them.
+
+\exf{03_models/plot_03_steam_network_1}[Classification of the steam network]{The steam network with twelve flow meters (instrument bubbles), coloured by class. Green streams are redundant, the orange let-down outlet S10 is nonredundant, blue unmeasured streams are observable.}
+
+\begin{summarybox}{From flowsheet to equations}
+\begin{enumerate}[leftmargin=1.4em]
+\item Units become nodes, streams become edges; an environment node closes the feeds and the products.
+\item The incidence matrix $\mB$ ($+1$ in, $-1$ out, environment row removed) is the coefficient matrix of the total mass balances $\mB\vx=\mathbf{0}$; its $m$ rows are independent, leaving $n-m$ degrees of freedom.
+\item Component and energy balances have the same graph structure but are bilinear (\cref{ch:nonlinear}).
+\item Partition the columns into measured and unmeasured: $\mAx\vx+\mAu\vu=\vc$.
+\item Classify: unmeasured streams on a cycle of the unmeasured graph are unobservable; measured streams that become self-loops after merging along unmeasured streams are nonredundant. Redundant meters with parallel projected columns form equivalent sets.
+\end{enumerate}
+\end{summarybox}

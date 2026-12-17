@@ -28,6 +28,15 @@ class FlowNetwork:
     units:
         Optional explicit order of the internal units. By default the units are
         listed in order of first appearance.
+    layout:
+        Optional coordinates ``unit -> (x, y)`` of a flowsheet drawing. With a
+        layout, :func:`~datareconciliation.plotting.plot_network` draws the plant
+        with orthogonal lines in the arrangement of the P&I figures of the book.
+    routes:
+        Optional way points ``stream -> [(x, y), ...]`` of the line of a stream
+        between its two ends (for recycles and other streams that should not
+        take the default route). A feed starts and a product ends at its first
+        and last way point.
 
     Examples
     --------
@@ -38,6 +47,8 @@ class FlowNetwork:
 
     streams: Mapping[str, tuple[str, str]]
     units: Sequence[str] | None = None
+    layout: Mapping[str, tuple[float, float]] | None = None
+    routes: Mapping[str, Sequence[tuple[float, float]]] | None = None
     _units: list[str] = field(init=False, repr=False)
 
     def __post_init__(self) -> None:
@@ -83,6 +94,14 @@ class FlowNetwork:
                 A[idx[dst], j] += 1.0
         return A
 
+    def inlets(self, unit: str) -> list[str]:
+        """Streams that enter a unit."""
+        return [s for s, (_, d) in self.streams.items() if d == unit]
+
+    def outlets(self, unit: str) -> list[str]:
+        """Streams that leave a unit."""
+        return [s for s, (a, _) in self.streams.items() if a == unit]
+
     def index(self, names: Iterable[str]) -> np.ndarray:
         """Column indices of the given streams."""
         pos = {s: j for j, s in enumerate(self.streams)}
@@ -117,7 +136,9 @@ class FlowNetwork:
     def from_dict(cls, spec: Mapping) -> "FlowNetwork":
         """Build from ``{"streams": {name: [src, dst], ...}, "units": [...]}``."""
         streams = {k: tuple(v) for k, v in spec["streams"].items()}
-        return cls(streams, spec.get("units"))
+        layout = {k: tuple(v) for k, v in spec.get("layout", {}).items()} or None
+        routes = {k: [tuple(p) for p in v] for k, v in spec.get("routes", {}).items()} or None
+        return cls(streams, spec.get("units"), layout, routes)
 
     @classmethod
     def from_yaml(cls, path: str) -> "FlowNetwork":
@@ -127,7 +148,12 @@ class FlowNetwork:
             return cls.from_dict(yaml.safe_load(fh))
 
     def to_dict(self) -> dict:
-        return {"units": self.unit_names, "streams": {k: list(v) for k, v in self.streams.items()}}
+        d = {"units": self.unit_names, "streams": {k: list(v) for k, v in self.streams.items()}}
+        if self.layout:
+            d["layout"] = {k: list(v) for k, v in self.layout.items()}
+        if self.routes:
+            d["routes"] = {k: [list(p) for p in v] for k, v in self.routes.items()}
+        return d
 
     def __repr__(self) -> str:  # pragma: no cover - cosmetic
         return f"FlowNetwork({self.n_units} units, {self.n_streams} streams)"

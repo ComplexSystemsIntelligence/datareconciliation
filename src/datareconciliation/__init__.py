@@ -1,11 +1,11 @@
-"""datareconciliation -- reconciled data for reliable soft sensors.
+"""datareconciliation -- where models meet measurements.
 
-Companion package of the open book *Data Reconciliation and Soft Sensors*
-(Abonyi, University of Pannonia). The main entry points:
+Companion package of the open book *Data Reconciliation in Python* (Abonyi,
+University of Pannonia). The main entry points:
 
 >>> from datareconciliation import FlowNetwork, reconcile
->>> from datareconciliation.benchmarks import mixer_splitter, make_measurements
->>> net, x = mixer_splitter()
+>>> from datareconciliation.benchmarks import teaching_plant, make_measurements
+>>> net, x = teaching_plant()
 >>> y = make_measurements(x, sigma=1.0, seed=1).iloc[0]
 >>> res = reconcile(net, y.to_dict(), sigma=1.0)
 >>> bool(net.is_consistent(res.x_hat))
@@ -21,6 +21,7 @@ from .dynamic import ExtendedKalmanFilter, KalmanFilter, augment_input_model, mo
 from .steady import r_statistic, steady_segments, steady_state_mask
 from .design import enumerate_sensor_sets, evaluate_sensor_set, greedy_placement, pareto_front
 from .monitor import BalanceMonitor, PageHinkley, PCAMonitor, cusum, ewma, population_stability_index, signal_quality
+from .classify import Classification, classify, classify_graph, equivalent_sets
 from .softsensor import (ConformalRegressor, LogRatioFeatures, pca_constraints, HybridRegressor, ReconcilingTransformer, estimate_delays,
                          lagged_features, regression_report)
 from .hierarchical import Hierarchy, error_weights, reconcile_hierarchy

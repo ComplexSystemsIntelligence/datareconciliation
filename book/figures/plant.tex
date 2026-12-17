@@ -1,0 +1,16 @@
+% Teaching plant (the running example): helpers for figures/plant_body.tex.
+% Usage:
+%   \begin{tikzpicture}[F2/.style={redundant}, ...]
+%     \input{figures/plant_body}
+%     \meter{mF1}{FI} ...            instrument bubbles (mF1..mF7, F5 uses \meterleft)
+%     \plantvalues{100}{180}{180}{92}{88}{80}{8}
+%   \end{tikzpicture}
+\newcommand{\plantvalues}[7]{%
+  \node[svalue, below=11pt] at (mF1) {#1};
+  \node[svalue, below=11pt] at (mF2) {#2};
+  \node[svalue, below=11pt] at (mF3) {#3};
+  \node[svalue, below=11pt] at (mF4) {#4};
+  \node[svalue, right=3pt, yshift=-9pt] at (mF5) {#5};
+  \node[svalue, below=11pt] at (mF6) {#6};
+  \node[svalue, below=11pt] at (mF7) {#7};}
+\tikzset{F1/.style={}, F2/.style={}, F3/.style={}, F4/.style={}, F5/.style={}, F6/.style={}, F7/.style={}}
