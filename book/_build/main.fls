@@ -803,6 +803,8 @@ INPUT /usr/share/texlive/texmf-dist/fonts/vf/impallari/raleway/Raleway-Bold-tlf-
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/impallari/raleway/Raleway-Bold-tlf-t1--base.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/vf/impallari/raleway/Raleway-Regular-tlf-t1.vf
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/impallari/raleway/Raleway-Regular-tlf-t1--base.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/libertinus-type1/LibertinusSerif-Italic-tlf-t1.vf
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Italic-tlf-t1--base.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/vf/impallari/raleway/Raleway-Bold-tlf-t1.vf
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/impallari/raleway/Raleway-Bold-tlf-t1--base.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinust1math/libusEX.enc
@@ -829,8 +831,6 @@ INPUT ./chapters/02_errors.tex
 INPUT chapters/02_errors.tex
 INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinust1math/libusBMR.enc
 INPUT /usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinust1math/libusBMI.enc
-INPUT /usr/share/texlive/texmf-dist/fonts/vf/public/libertinus-type1/LibertinusSerif-Italic-tlf-t1.vf
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/libertinus-type1/LibertinusSerif-Italic-tlf-t1--base.tfm
 INPUT ./figures/02_errors/plot_01_error_types_1.pdf
 INPUT ./figures/02_errors/plot_01_error_types_1.pdf
 INPUT ./figures/02_errors/plot_01_error_types_1.pdf

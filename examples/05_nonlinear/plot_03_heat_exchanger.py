@@ -1,6 +1,6 @@
 """
 Energy balances: a heat exchanger with temperature-dependent heat capacity
-=========================================================================
+==========================================================================
 
 A thermal oil is cooled by water in a heat exchanger. Both flows and all four
 temperatures are measured, and the energy balance links them:
