@@ -1,4 +1,4 @@
-"""Sphinx configuration of the alarmkit documentation."""
+"""Sphinx configuration of the datareconciliation documentation."""
 
 import os
 import sys
@@ -6,12 +6,12 @@ from datetime import date
 
 sys.path.insert(0, os.path.abspath("../src"))
 
-import alarmkit  # noqa: E402
+import datareconciliation  # noqa: E402
 
-project = "alarmkit"
-author = "Gyula Dörgő, László Bántay, János Abonyi"
+project = "datareconciliation"
+author = "János Abonyi"
 copyright = f"{date.today().year}, {author}"
-release = alarmkit.__version__
+release = datareconciliation.__version__
 version = release
 
 extensions = [
@@ -82,13 +82,13 @@ sphinx_gallery_conf = {
     "matplotlib_animations": False,
     "image_scrapers": ("matplotlib",),
     "capture_repr": ("_repr_html_", "__repr__"),
-    "reference_url": {"alarmkit": None},
+    "reference_url": {"datareconciliation": None},
     "backreferences_dir": os.path.join("api", "generated"),
-    "doc_module": ("alarmkit",),
+    "doc_module": ("datareconciliation",),
     "inspect_global_variables": False,
     "binder": {
         "org": "ComplexSystemsIntelligence",
-        "repo": "alarmkit",
+        "repo": "datareconciliation",
         "branch": "main",
         "binderhub_url": "https://mybinder.org",
         "dependencies": "../binder/requirements.txt",
@@ -96,24 +96,13 @@ sphinx_gallery_conf = {
         "use_jupyter_lab": True,
     },
     "promote_jupyter_magic": True,
-    "first_notebook_cell": "%pip install -q alarmkit",
+    "first_notebook_cell": "%pip install -q datareconciliation",
     "default_thumb_file": os.path.join(os.path.dirname(__file__), "_static", "logo.png"),
 }
 from sphinx_gallery.sorting import ExplicitOrder  # noqa: E402
 
 sphinx_gallery_conf["subsection_order"] = ExplicitOrder(
-    [
-        "_gallery_src/01_data",
-        "_gallery_src/02_kpi",
-        "_gallery_src/03_nuisance",
-        "_gallery_src/04_design",
-        "_gallery_src/05_correlation",
-        "_gallery_src/06_patterns",
-        "_gallery_src/07_floods",
-        "_gallery_src/08_prediction",
-        "_gallery_src/09_operator",
-        "_gallery_src/10_operation",
-    ]
+    [f"_gallery_src/{d}" for d in sorted(os.listdir(_SRC)) if os.path.isdir(os.path.join(_SRC, d))]
 )
 
 # --- HTML -------------------------------------------------------------------
@@ -124,10 +113,10 @@ html_css_files = ["custom.css"]
 html_js_files = ["new-tab.js"]
 html_logo = "_static/logo.svg"
 html_favicon = "_static/favicon.png"
-html_title = "alarmkit"
+html_title = "datareconciliation"
 html_theme_options = {
-    "github_url": "https://github.com/ComplexSystemsIntelligence/alarmkit",
-    "logo": {"text": "alarmkit"},
+    "github_url": "https://github.com/ComplexSystemsIntelligence/datareconciliation",
+    "logo": {"text": "datareconciliation"},
     # common link of the ComplexSystemsIntelligence open-textbook series
     "external_links": [
         {"name": "All textbooks", "url": "https://complexsystemsintelligence.github.io/#textbooks"},
@@ -139,7 +128,7 @@ html_theme_options = {
     "footer_start": ["copyright"],
     "footer_end": ["sphinx-version"],
 }
-html_context = {"github_user": "ComplexSystemsIntelligence", "github_repo": "alarmkit", "github_version": "main", "doc_path": "docs"}
+html_context = {"github_user": "ComplexSystemsIntelligence", "github_repo": "datareconciliation", "github_version": "main", "doc_path": "docs"}
 mathjax3_config = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1]}}}
 
 # GoatCounter page-view counter (added by add_goatcounter.py)

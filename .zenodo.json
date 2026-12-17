@@ -1,11 +1,30 @@
 {
-  "title": "Data Reconciliation and Soft Sensors: From Balance Equations to Reliable Machine Learning in Process Operations",
+  "title": "Data Reconciliation in Python: Where Models Meet Measurements",
   "upload_type": "publication",
   "publication_type": "book",
   "language": "eng",
   "license": "cc-by-nc-sa-4.0",
-  "creators": [{"name": "Abonyi, János", "affiliation": "University of Pannonia"}],
-  "keywords": ["data reconciliation", "gross error detection", "soft sensor", "virtual sensor", "MLOps", "process systems engineering", "open textbook"],
-  "description": "Open textbook with the datareconciliation Python package: data reconciliation, gross error detection, measurement network design, data-driven and hybrid soft sensors, data fusion, hierarchical reconciliation of model predictions, monitoring and the lifecycle of soft sensors.",
-  "related_identifiers": [{"identifier": "https://complexsystemsintelligence.github.io/datareconciliation/", "relation": "isDocumentedBy"}]
+  "creators": [
+    {
+      "name": "Abonyi, János",
+      "affiliation": "University of Pannonia"
+    }
+  ],
+  "keywords": [
+    "data reconciliation",
+    "gross error detection",
+    "observability",
+    "redundancy",
+    "state estimation",
+    "moving horizon estimation",
+    "sensor network design",
+    "open textbook"
+  ],
+  "description": "Open book with the datareconciliation Python package: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors, robust and Bayesian estimation, measurement network design, parameter estimation, learning constraints and models from reconciled data, and reconciliation in operation.",
+  "related_identifiers": [
+    {
+      "identifier": "https://complexsystemsintelligence.github.io/datareconciliation/",
+      "relation": "isDocumentedBy"
+    }
+  ]
 }

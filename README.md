@@ -1,105 +1,101 @@
 <p align="center">
-  <img src=".github/readme/cover.png" width="260" alt="Cover of Data Reconciliation and Soft Sensors">
+  <img src=".github/readme/cover.png" width="240" alt="Cover of Data Reconciliation in Python">
 </p>
 
-# Data Reconciliation and Soft Sensors
+# Data Reconciliation in Python
 
-**From balance equations to reliable machine learning in process operations**
+**Where models meet measurements**
 
-An open textbook and a Python package by János Abonyi (University of Pannonia, HUN-REN-PE Complex
-Systems Research Group). The book treats data reconciliation not as a one-off preprocessing step but
-as a quality layer that accompanies a soft sensor through its whole life: from linear, nonlinear and
-dynamic reconciliation, gross error detection and measurement network design, through data-driven,
-reconciled and hybrid soft sensors, data fusion and the reconciliation of hierarchical model
-predictions, to monitoring and the MLOps lifecycle of soft sensors.
+An open book and a Python package by János Abonyi (University of Pannonia, HUN-REN-PE Complex
+Systems Research Group, [abonyilab.com](https://www.abonyilab.com)). Every measurement is wrong
+and every model is incomplete; where the two meet they disagree, and the disagreement is
+information. Data reconciliation adjusts redundant measurements to the laws of the system,
+estimates what is not measured, tells how precise the results are, and points at the instruments
+and model equations that cannot be trusted. The book develops the method from the error model and
+the graph of a flowsheet to linear, nonlinear, dynamic and hierarchical reconciliation, gross-error
+detection, robust and Bayesian estimation and the design of measurement networks, and connects it
+with parameter estimation, learning from data and operation.
 
 | | |
 |:--|:--|
-| Read online | <https://complexsystemsintelligence.github.io/datareconciliation/book/> |
-| PDF / EPUB | [PDF](https://complexsystemsintelligence.github.io/datareconciliation/book/data-reconciliation-and-soft-sensors.pdf) · [EPUB](https://complexsystemsintelligence.github.io/datareconciliation/book/data-reconciliation-and-soft-sensors.epub) |
-| Notebooks | [`notebooks/`](notebooks) (one per chapter, runs in Google Colab) |
-| Package | [`src/datareconciliation`](src/datareconciliation) |
+| Documentation and example gallery | <https://complexsystemsintelligence.github.io/datareconciliation/> |
+| The book: web edition | <https://complexsystemsintelligence.github.io/datareconciliation/book/> |
+| The book: PDF / EPUB | [PDF](https://complexsystemsintelligence.github.io/datareconciliation/datareconciliation-book.pdf) · [EPUB](https://complexsystemsintelligence.github.io/datareconciliation/datareconciliation-book.epub) |
+| All textbooks of the series | <https://complexsystemsintelligence.github.io/#textbooks> |
 
-## The Python package
+## Install
 
 ```bash
 pip install "datareconciliation @ git+https://github.com/ComplexSystemsIntelligence/datareconciliation"
 ```
 
+## A first session
+
 ```python
 import datareconciliation as dr
-from datareconciliation.benchmarks import utility_network, make_measurements
+from datareconciliation.benchmarks import teaching_plant
 
-net, x = utility_network()                                  # 9 units, 16 streams
-y = make_measurements(x, 0.02, relative=True, seed=7).iloc[0]
-res = dr.reconcile(net, y.to_dict(), sigma=(0.02 * x).to_dict())
-print(res)                                                  # global test, dof
-res.to_frame()                                              # reconciled values and uncertainties
+net, x = teaching_plant()                    # mixer, reactor, separator, splitter; 7 streams
+y = {"F1": 99.0, "F2": 179.6, "F3": 184.2, "F4": 92.8, "F6": 80.0}
+sigma = {"F1": 1.5, "F2": 2.5, "F3": 2.5, "F4": 1.2, "F6": 1.6}
+res = dr.reconcile(net, y, sigma)            # F5 and F7 are not measured
+print(res.to_frame())                        # reconciled values, standard deviations, classes
+print(dr.global_test(res))                   # is the disagreement larger than the meters explain?
+print(dr.classify(net.incidence(), list(y), net.stream_names).to_dict())
 ```
+
+<p align="center"><img src=".github/readme/steam.png" width="640" alt="The steam network of the book, classified"></p>
+
+## What is inside
 
 | Module | Contents |
 |:--|:--|
-| `network`, `linear`, `nonlinear` | flowsheets, linear (Crowe projection) and nonlinear reconciliation, observability and redundancy, variance estimation |
-| `gross`, `robust` | global, nodal, measurement and GLR tests, serial elimination, power analysis, M-estimators |
-| `dynamic`, `steady` | Kalman and extended Kalman filters with constraints, input estimation, window reconciliation, steady-state detection |
-| `design` | sensor network evaluation, enumeration, Pareto front, greedy and multi-regime design |
-| `softsensor`, `fusion`, `hierarchical` | reconciling transformer, hybrid and conformal regressors, PCA constraints, data fusion levels, hierarchical reconciliation (MinT) |
-| `monitor`, `lifecycle`, `report` | PCA monitoring, balance monitor, charts, signal checks, model registry, model cards, retraining rules, VDI 2048-style reports |
-| `benchmarks`, `datasets` | utility network, recycle plant, CSTR, blending tank, polymer MFI process, spectra, positioning; Tennessee Eastman loader |
+| `network`, `classify` | flowsheets as graphs, incidence matrices, observability and redundancy (algebraic and graph rules), equivalent sets |
+| `linear`, `nonlinear`, `thermo` | weighted least squares with linear, bilinear and nonlinear constraints, bounds, model-error covariance, SQP and successive linearisation, phase equilibrium and enthalpy constraints |
+| `gross`, `robust` | global, nodal, measurement and GLR tests, serial elimination, power; Huber, Cauchy, Tukey estimators |
+| `dynamic`, `steady` | steady-state detection, Kalman filters with constraints, EKF, moving-horizon estimation |
+| `hierarchical` | hierarchies across structure and time, WLS/MinT reconciliation of measurements and predictions |
+| `design` | evaluation, enumeration, Pareto fronts, forward and backward greedy sensor placement, operating regimes |
+| `identification`, `learning`, `bayes` | errors-in-variables parameter estimation, iterative PCA, reconciled training data, constraint projection of predictions, Bayesian posteriors |
+| `monitor`, `lifecycle` | balance monitors, CUSUM/EWMA, retraining policies, model cards and registry |
+| `benchmarks` | teaching plant, steam network, heat exchanger, CSTR, positioning |
 
-## Chapters
+## The book
 
-| Part | Chapters |
-|:--|:--|
-| I Foundations | 1 Why every measurement is wrong · 2 Process models as constraints |
-| II Reconciliation | 3 Linear steady-state reconciliation · 4 Nonlinear reconciliation · 5 Dynamic reconciliation and state estimation · 6 Gross errors and robust estimation · 7 Designing the measurement network |
-| III Soft sensors | 8 Data-driven soft sensors · 9 Reconciliation before and inside the soft sensor · 10 Hybrid and semi-mechanistic soft sensors · 11 Data fusion and synthetic data · 12 Reconciling predictions across a hierarchy |
-| IV Operation | 13 Monitoring and diagnosis · 14 The lifecycle of a soft sensor · 15 Deployment in the plant |
-| V Applications | 16 Case studies · 17 Open problems |
-| Appendices | A Mathematical background · B The package · C Benchmarks · D Glossary |
+Part I, Foundations: 1 Where models meet measurements · 2 Measurements, errors and assumptions ·
+3 From flowsheet to equations. Part II, Reconciliation: 4 Linear · 5 Nonlinear · 6 Gross errors,
+non-Gaussian errors and model errors · 7 Dynamic · 8 Hierarchical and multi-scale · 9 Designing
+measurement networks. Part III, Reconciliation and modelling: 10 Parameter estimation · 11 Learning
+models and constraints · 12 Bayesian and learning-based reconciliation · 13 Operation.
 
-## Repository layout
+Every computed figure of the book is produced by a script in [`examples/`](examples) (a
+sphinx-gallery collection, runnable in Colab); the LaTeX sources are in [`book/`](book).
 
-```
-book/            Quarto book: chapters, appendices, TikZ figures (figures/tikz -> figures/gen), frozen results
-notebooks/       one executed notebook per chapter, built by notebooks/_build.py
-src/             the datareconciliation package
-tests/           pytest suite
-_shared/         series identity: LaTeX preamble, SCSS, filters, fonts, logos, references.bib
-landing/         landing page of the website
-build.sh         builds the website into _site/ (HTML, PDF, EPUB)
-release.sh       builds and copies PDF and EPUB into release/
-```
-
-## Building
-
-Requirements: Python 3.10+, Quarto 1.11+, TeX Live with XeLaTeX, poppler-utils and the fonts in
-`_shared/fonts/ttf` installed.
+## Build
 
 ```bash
-pip install -e ".[dev]" && pip install -r requirements.txt
-pytest                      # package tests
-./build.sh                  # website, PDF and EPUB in _site/
-python notebooks/_build.py  # regenerate and execute the notebooks
+pip install -e ".[dev,book]"
+pytest                                       # tests
+python docs/build_api_pages.py && sphinx-build -b html docs docs/_build/html   # documentation
+book/build.sh                                # PDF (needs TeX Live with raleway, plex, libertinus, biber)
+python book/epub/make_epub.py; python book/web/make_web.py                     # EPUB and web edition
 ```
 
-Chapter results are frozen in `book/_freeze`; delete a chapter's folder there to re-execute it.
+## License
 
-## Licence and citation
+The book is licensed under [CC BY-NC-SA 4.0](LICENSE); the software under the [MIT License](LICENSE-CODE).
+The research was supported by the National Research, Development and Innovation Office of Hungary
+(NKFIH) through project OTKA 143482.
 
-Text and figures: [CC BY-NC-SA 4.0](LICENSE). Code (package, notebooks, scripts): [MIT](LICENSE-CODE).
-Fonts: SIL Open Font License 1.1.
+## Citation
 
 ```bibtex
 @book{abonyi2026datareconciliation,
   author    = {Abonyi, János},
-  title     = {Data Reconciliation and Soft Sensors: From Balance Equations to Reliable Machine Learning in Process Operations},
+  title     = {Data Reconciliation in Python: Where Models Meet Measurements},
   publisher = {University of Pannonia},
   address   = {Veszprém},
   year      = {2026},
   url       = {https://complexsystemsintelligence.github.io/datareconciliation/}
 }
 ```
-
-The work was supported by the OTKA 143482 project of the National Research, Development and
-Innovation Fund of Hungary.

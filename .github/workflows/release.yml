@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/alarmkit/
+      url: https://pypi.org/project/datareconciliation/
     permissions:
       id-token: write
     steps:
@@ -65,7 +65,7 @@ jobs:
         run: |
           files=(dist/*)
           for ext in pdf epub; do
-            book="alarmkit-${TAG#v}-book.$ext"
-            if git show "origin/gh-pages:alarmkit-book.$ext" > "$book"; then files+=("$book"); fi
+            book="datareconciliation-${TAG#v}-book.$ext"
+            if git show "origin/gh-pages:datareconciliation-book.$ext" > "$book"; then files+=("$book"); fi
           done
           gh release upload "$TAG" "${files[@]}" --clobber

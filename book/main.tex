@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper,twoside,openright]{book}
+\input{preamble}
+\newcommand{\fcversion}{0.2}
+\newcommand{\fcdate}{December 2026}
+\addbibresource{references.bib}
+\hypersetup{pdftitle={Data Reconciliation in Python},pdfauthor={J\'anos Abonyi},pdfsubject={Where models meet measurements. The datareconciliation toolbox},pdfkeywords={data reconciliation, gross error detection, observability, redundancy, state estimation, moving-horizon estimation, sensor network design, parameter estimation, Python}}
+\begin{document}
+\pagenumbering{alph}
+\includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}
+\cleardoublepage
+\frontmatter
+\input{titlepage}
+\cleardoublepage
+\input{chapters/00_preface}
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\mainmatter
+\part{Foundations}\label{part:foundations}
+\input{chapters/01_introduction}
+\input{chapters/02_errors}
+\input{chapters/03_models}
+\part{Reconciliation}\label{part:reconciliation}
+\input{chapters/04_linear}
+\input{chapters/05_nonlinear}
+\input{chapters/06_gross}
+\input{chapters/07_dynamic}
+\input{chapters/08_hierarchical}
+\input{chapters/09_design}
+\part{Reconciliation and modelling}\label{part:modelling}
+\input{chapters/10_identification}
+\input{chapters/11_learning}
+\input{chapters/12_modern}
+\input{chapters/13_operation}
+\appendix
+\input{chapters/A_math}
+\input{chapters/B_api}
+\input{chapters/C_examples}
+\backmatter
+\printbibliography[heading=bibintoc]
+\clearpage
+\ifodd\value{page}\null\thispagestyle{empty}\newpage\fi
+\includepdf[pages=2,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}
+\end{document}

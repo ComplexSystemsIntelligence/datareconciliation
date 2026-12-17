@@ -1,27 +1,40 @@
-# Quarto outputs
-/_site/
-.quarto/
-/book/*.tex
-/book/*_files/
-/book/chapters/*_files/
-/book/appendices/*_files/
-*.log
-*.aux
-# copied by pre-render
-/book/assets/fonts/
-/book/assets/logo/
-# figure build by-products (figures/gen is versioned)
-/book/figures/tikz/*.pdf
-/book/figures/tikz/*.aux
-/book/figures/tikz/*.log
-# Python, Jupyter
 __pycache__/
+*.pyc
 *.egg-info/
-.ipynb_checkpoints/
-.venv/
-.pytest_cache/
-build/
 dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.ipynb_checkpoints
+# documentation build
+docs/_build/
+docs/auto_examples/
+docs/gen_modules/
+docs/sg_execution_times.rst
+docs/api/
+docs/_gallery_src/
+# book build (figures are produced by book/build_figures.py; the flowsheet sources stay)
+book/figures/*/
+book/_build/
+book/_build_epub/
+book/_build_web/
+book/*.aux
+book/*.log
+book/*.out
+book/*.toc
+book/*.bbl
+book/*.bcf
+book/*.blg
+book/*.run.xml
+book/*.fls
+book/*.fdb_latexmk
+book/cover/*.aux
+book/cover/*.log
+book/cover/*.fls
+book/cover/*.fdb_latexmk
+book/cover/*.pdf
+book/cover/*.png
 # system
 .DS_Store
 Thumbs.db

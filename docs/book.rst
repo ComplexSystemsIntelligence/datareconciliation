@@ -4,29 +4,40 @@ The book
 .. image:: _static/book-cover.png
    :width: 220px
    :align: right
-   :alt: Cover of Data-Driven Alarm Management in Python
-   :target: alarmkit-book.pdf
+   :alt: Cover of Data Reconciliation in Python
+   :target: datareconciliation-book.pdf
 
-*Data-Driven Alarm Management in Python: The alarmkit toolbox* is the companion
-book of the package. It develops the methods in one notation and illustrates
-each of them with the scripts of the :doc:`example gallery <auto_examples/index>`,
-so the book, the documentation and the code show the same results. The book is
-published under the CC BY 4.0 license: read the `web edition <book/index.html>`__ or download the
-`PDF <alarmkit-book.pdf>`__ or the `EPUB <alarmkit-book.epub>`__ edition.
+*Data Reconciliation in Python: Where models meet measurements* is the companion
+book of the package. It develops the methods in one notation and illustrates each
+of them with the scripts of the :doc:`example gallery <auto_examples/index>`, so
+the book, the documentation and the code show the same results. The book is
+published under the CC BY-NC-SA 4.0 license: read the `web edition <book/index.html>`__
+or download the `PDF <datareconciliation-book.pdf>`__ or the
+`EPUB <datareconciliation-book.epub>`__ edition.
 
 Contents
 --------
 
-1. Alarm management as a data problem: why alarm systems fail, the lifecycle and the data, the package, a first session
-2. Alarm data: logs, configuration, hierarchy and benchmarks
-3. Measuring alarm-system performance: load metrics, bad actors, the seven categories of KPIs, quality versus quantity
-4. Nuisance alarms: chattering, fleeting and standing alarms, run-length and duration filters, delay-timers
-5. Designing informative alarms: FAR, MAR and detection delay, decision-tree limits, multivariate and state-based alarms
-6. Finding related alarms and the paths of propagation: similarity, propagation networks, transfer entropy
-7. Mining temporal patterns and suppressing predictable alarms: multi-temporal and hierarchical patterns, suppression rules, grammar compression
-8. Detecting, comparing and classifying alarm floods: detection, alignment, clustering, early and open-set classification
-9. Predicting alarms: next alarm, progression, predictive alarms from process data, a recurrent network
-10. Supporting the operator: fault isolation, embeddings, operator actions, the rationalisation worksheet
-11. Bringing alarm analytics into operation: validation, model cards, drift, an online assistant, language models, a benchmark
+Part I, Foundations
 
-Appendices: API reference and catalogue of the example scripts.
+1. Where models meet measurements: disagreement is information, the idea in one example, the fields, what reconciliation is not
+2. Measurements, errors and the assumptions behind reconciliation: error components, the statistical model, seven assumptions, variance estimation
+3. From flowsheet to equations: the teaching plant, graphs and incidence matrices, observability and redundancy meter by meter
+
+Part II, Reconciliation
+
+4. Linear reconciliation: all measured, the projection method, precision, the PCA view, reconciliation as optimisation
+5. Nonlinear reconciliation: bilinear balances, energy balances, phase equilibrium, positioning, solvers
+6. When the assumptions fail: smearing, statistical tests, identification and power, robust estimation, model errors
+7. Dynamic reconciliation: steady-state detection, the Kalman filter, moving-horizon estimation
+8. Hierarchical and multi-scale reconciliation: metering hierarchies, temporal hierarchies, reconciling predictions
+9. Designing measurement networks: criteria, Pareto fronts, greedy placement, operating regimes
+
+Part III, Reconciliation and modelling
+
+10. Reconciliation and parameter estimation: parameters as unknowns, errors in variables, tracking fouling
+11. Learning models and constraints from reconciled data: iterative PCA, training on reconciled data, projecting predictions
+12. Bayesian and learning-based reconciliation: priors, posteriors near bounds, learning-based variants, choosing a method
+13. Reconciliation in operation: the service cycle, drift monitoring, maintenance decisions, reproducibility
+
+Appendices: mathematical background, API reference and catalogue of the example scripts.

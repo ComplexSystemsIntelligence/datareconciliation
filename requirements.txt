@@ -1,9 +1,0 @@
-# Building the book executes the chapters with the package; install it in editable mode:
-#   pip install -e ".[dev]"
-# plus the tools for executing and building notebooks:
-nbformat>=5.9
-nbclient>=0.9
-ipykernel>=6.25
-jupyter-client>=8
-tabulate>=0.9
-pyyaml>=6

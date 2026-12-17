@@ -1,44 +1,31 @@
 Installation
 ============
 
-``alarmkit`` requires Python 3.10 or newer and depends on NumPy, SciPy, pandas,
-scikit-learn, NetworkX and matplotlib.
+``datareconciliation`` requires Python 3.10 or newer and depends on NumPy, SciPy,
+pandas, scikit-learn, NetworkX and matplotlib.
 
 .. code-block:: bash
 
-   pip install alarmkit
+   pip install datareconciliation
 
 Optional extras
 ---------------
 
 .. code-block:: bash
 
-   pip install "alarmkit[llm]"       # Anthropic SDK for explanations by Claude
-   pip install "alarmkit[interop]"   # spmviz and openpyxl
-   pip install "alarmkit[dev]"       # documentation, tests, ruff, build and twine
+   pip install "datareconciliation[yaml]"    # flowsheets from YAML files
+   pip install "datareconciliation[mlflow]"  # logging models to MLflow
+   pip install "datareconciliation[dev]"     # documentation, tests, ruff, build and twine
 
-The connector to Claude reads the API key from the ``ANTHROPIC_API_KEY``
-environment variable (in Colab: a secret exported to the environment); the
-package never stores or prints it. Any other model can be used through a
-function that takes a prompt and returns the answer.
+Large nonlinear and dynamic problems can be handed to IPOPT through Pyomo or
+CasADi; the package itself uses SciPy and needs no external solver.
 
-From source
------------
+From the sources
+----------------
 
 .. code-block:: bash
 
-   git clone https://github.com/ComplexSystemsIntelligence/alarmkit.git
-   cd alarmkit
+   git clone https://github.com/ComplexSystemsIntelligence/datareconciliation
+   cd datareconciliation
    pip install -e ".[dev]"
    pytest
-
-Building the documentation, the notebooks and the book
-------------------------------------------------------
-
-.. code-block:: bash
-
-   python docs/build_api_pages.py
-   sphinx-build -b html docs docs/_build/html      # executes every gallery example
-   python tools/make_notebooks.py                  # Colab notebooks, one per book chapter
-   book/build.sh                                   # needs TeX Live with latexmk, biber and
-                                                   # the raleway, plex and libertinus packages

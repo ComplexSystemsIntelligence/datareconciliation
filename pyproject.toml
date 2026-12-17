@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "datareconciliation"
-version = "0.1.0"
-description = "Data reconciliation, gross error detection and reconciled soft sensors with a lifecycle (MLOps) toolkit"
+version = "0.2.0"
+description = "Data reconciliation in Python: where models meet measurements"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "János Abonyi", email = "janos@abonyilab.com" }]
-keywords = ["data reconciliation", "gross error detection", "soft sensor", "virtual sensor",
-            "process monitoring", "MLOps", "process systems engineering"]
+keywords = ["data reconciliation", "gross error detection", "observability", "redundancy", "state estimation",
+            "moving horizon estimation", "sensor network design", "errors in variables", "process systems engineering"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "License :: OSI Approved :: MIT License",
@@ -21,17 +21,23 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Information Analysis",
 ]
 dependencies = ["numpy>=1.24", "scipy>=1.10", "pandas>=2.0", "scikit-learn>=1.3", "joblib>=1.3",
-                "networkx>=3.0"]
+                "networkx>=3.0", "matplotlib>=3.7"]
 
 [project.optional-dependencies]
 yaml = ["pyyaml>=6"]
 mlflow = ["mlflow>=2.9"]
-dev = ["pytest>=7", "pyyaml>=6", "tabulate>=0.9", "matplotlib>=3.7"]
+test = ["pytest>=7", "pyyaml>=6"]
+docs = ["sphinx>=7", "pydata-sphinx-theme", "sphinx-gallery>=0.15", "numpydoc", "myst-parser", "sphinx-copybutton",
+        "sphinx-design"]
+book = ["beautifulsoup4>=4.12", "lxml", "pillow"]
+dev = ["datareconciliation[docs,test,yaml]", "ruff", "build", "twine"]
 
 [project.urls]
-Homepage = "https://complexsystemsintelligence.github.io/datareconciliation/"
-Source = "https://github.com/ComplexSystemsIntelligence/datareconciliation"
+Homepage = "https://github.com/ComplexSystemsIntelligence/datareconciliation"
+Documentation = "https://complexsystemsintelligence.github.io/datareconciliation"
+Repository = "https://github.com/ComplexSystemsIntelligence/datareconciliation"
 Issues = "https://github.com/ComplexSystemsIntelligence/datareconciliation/issues"
+"Book (PDF)" = "https://complexsystemsintelligence.github.io/datareconciliation/datareconciliation-book.pdf"
 
 [tool.setuptools.packages.find]
 where = ["src"]

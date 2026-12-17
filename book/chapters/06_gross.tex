@@ -85,9 +85,9 @@ The example draws the errors of the steam network from a contaminated distributi
 
 The last failure is the most dangerous because it looks like the first. A model error is a constraint that the true values do not satisfy: a leak or an unmetered drain, a stream missing from the model, an approximate reaction stoichiometry, a wrong thermodynamic correlation (\cref{sec:nonlinear:energy}). Writing the model as
 \begin{equation}
-\mA\vx=\vc+\boldsymbol{\delta}
+\mA\vx=\vc+\bm{\delta}
 \end{equation}
-with a model error $\boldsymbol{\delta}$, three treatments are available.
+with a model error $\bm{\delta}$, three treatments are available.
 
 \paragraph{Test for it.} A leak in unit $i$ is a gross error with the signature $-\mathbf{e}_i$ and competes with the biases in the GLR test. In the example the separator of the teaching plant loses 6\unit{kg/h} through a relief valve that is not in the model, all seven flows are measured, and the exact model is used. The global test rejects in 151 of 200 samples, and on average every meter is adjusted, the fresh feed by $+2.0$ and the product by $-2.3$ standard deviations. The GLR test ranks the separator leak first --- tied exactly with a bias in the product meter F4:
 
@@ -99,7 +99,7 @@ The tie is not a weakness of the test but a property of the plant. The product F
 
 \paragraph{Give it an uncertainty.} When a balance is known to be approximate without a known cause, the model error can be treated as a random variable with covariance $\Sig_\delta$, so that it competes with the measurement errors on equal terms:
 \begin{equation}
-\min_{\vx,\boldsymbol{\delta}}\;(\vy-\vx)\T\Sig\inv(\vy-\vx)+\boldsymbol{\delta}\T\Sig_\delta\inv\boldsymbol{\delta}\quad\text{subject to}\quad\mA\vx=\vc+\boldsymbol{\delta}.
+\min_{\vx,\bm{\delta}}\;(\vy-\vx)\T\Sig\inv(\vy-\vx)+\bm{\delta}\T\Sig_\delta\inv\bm{\delta}\quad\text{subject to}\quad\mA\vx=\vc+\bm{\delta}.
 \end{equation}
 The solution has the form~\eqref{eq:linear:solution} with $\mV=\mA\Sig\mA\T+\Sig_\delta$: the reconciled values satisfy the balances only up to the estimated model error, and the residual covariance includes it, so the tests no longer blame the meters for it. Giving the separator balance a standard deviation of 4\unit{kg/h} reduces the rejections of the global test from 151 to 17 of 200. The price is a weaker separator balance: what it can no longer check, it can no longer correct. In the material-flow-analysis community, where balances of whole economies are reconciled, such uncertain constraints are standard \cite{cencic2016}.
 

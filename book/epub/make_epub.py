@@ -11,7 +11,7 @@ scripts are converted from book/figures/*.pdf to PNG.
 Requirements: book/figures (python build_figures.py), cover/cover.pdf,
 tex4ebook, biber, dvisvgm and poppler-utils.
 
-Usage: python book/epub/make_epub.py   ->  book/_build_epub/alarmkit-book.epub
+Usage: python book/epub/make_epub.py   ->  book/_build_epub/datareconciliation-book.epub
 """
 from __future__ import annotations
 
@@ -66,7 +66,8 @@ def make_preamble() -> str:
         "\\newenvironment{hintbox}[1]{\\par\\noindent\\textbf{#1}\\par}{\\par}\n"
         "\\newenvironment{roadmap}{\\par}{\\par}\n"
         "\\newenvironment{apibox}[1]{\\par\\noindent\\textbf{\\code{#1}}\\par}{\\par}\n\n") + s[j:]
-    return s + "\n\\renewcommand{\\index}[1]{}\n"
+    # bold math fonts of bm break tex4ht inside TikZ pictures: plain bold instead
+    return s + "\n\\renewcommand{\\index}[1]{}\n\\renewcommand{\\bm}[1]{\\mathbf{#1}}\n"
 
 
 
@@ -84,8 +85,8 @@ def make_main() -> str:
     return "\n".join([
         r"\documentclass[11pt]{book}", r"\input{preamble_epub}",
         rf"\newcommand{{\fcversion}}{{{version}}}", rf"\newcommand{{\fcdate}}{{{date}}}", bibs,
-        r"\title{Data-Driven Alarm Management in Python: The alarmkit Toolbox}",
-        r"\author{Gyula D\"org\H{o} \and L\'aszl\'o B\'antay \and J\'anos Abonyi}", rf"\date{{Version {version}, {date}}}",
+        r"\title{Data Reconciliation in Python: Where Models Meet Measurements}",
+        r"\author{J\'anos Abonyi}", rf"\date{{Version {version}, {date}}}",
         r"\begin{document}", (HERE / "front_epub.tex").read_text(), *body,
         r"\printbibliography[heading=bibintoc]", r"\end{document}", ""])
 
@@ -255,12 +256,12 @@ def tidy_and_pack(src: pathlib.Path, out: pathlib.Path) -> None:
     s = s.replace("href='cover_epub.jpg' id='cover-image' media-type='image/png'",
                   "href='cover_epub.jpg' id='cover-image' media-type='image/jpeg'")
     s = re.sub(r"<dc:identifier id='dcidid'>[^<]*</dc:identifier>",
-               "<dc:identifier id='dcidid'>https://complexsystemsintelligence.github.io/alarmkit/"
-               "alarmkit-book.epub</dc:identifier>\n<dc:publisher>University of Pannonia</dc:publisher>\n"
-               "<dc:rights>CC BY 4.0, https://creativecommons.org/licenses/by/4.0/</dc:rights>\n"
-               "<dc:subject>alarm management</dc:subject>\n<dc:subject>process safety</dc:subject>\n"
+               "<dc:identifier id='dcidid'>https://complexsystemsintelligence.github.io/datareconciliation/"
+               "datareconciliation-book.epub</dc:identifier>\n<dc:publisher>University of Pannonia</dc:publisher>\n"
+               "<dc:rights>CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/</dc:rights>\n"
+               "<dc:subject>data reconciliation</dc:subject>\n<dc:subject>process systems engineering</dc:subject>\n"
                "<dc:subject>Python</dc:subject>\n"
-               "<dc:description>Companion book of the alarmkit Python toolbox.</dc:description>", s)
+               "<dc:description>Companion book of the datareconciliation Python toolbox.</dc:description>", s)
     for page in (src / "OEBPS").glob("*.xhtml"):  # the mathml property only where there is math
         if "<math" not in page.read_text(encoding="utf-8"):
             s = s.replace(f"href='{page.name}' id=", f"href='{page.name}' data-nomath='1' id=")
@@ -287,6 +288,9 @@ def main() -> None:
     for name in ["chapters", "bib", "cover"]:
         if (BOOK / name).exists():
             shutil.copytree(BOOK / name, STAGE / name)
+    (STAGE / "figures").mkdir(exist_ok=True)
+    for t in (BOOK / "figures").glob("*.tex"):   # flowsheet sources (TikZ)
+        shutil.copy(t, STAGE / "figures" / t.name)
     shutil.copy(BOOK / "references.bib", STAGE)
     for name in ["epub.cfg", "epub.css", "main_epub.mk4"]:
         shutil.copy(HERE / name, STAGE)
@@ -307,7 +311,7 @@ def main() -> None:
         if not (STAGE / "main_epub-epub3" / "OEBPS").is_dir():
             raise SystemExit(f"tex4ebook failed with exit status {res.returncode}")
         print(f"warning: tex4ebook exited with status {res.returncode}; using its output")
-    out = STAGE / "alarmkit-book.epub"
+    out = STAGE / "datareconciliation-book.epub"
     tidy_and_pack(STAGE / "main_epub-epub3", out)
     print(f"{out}: {out.stat().st_size / 1e6:.1f} MB")
 

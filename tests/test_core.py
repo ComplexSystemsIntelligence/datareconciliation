@@ -3,9 +3,16 @@ import pandas as pd
 import pytest
 
 import datareconciliation as dr
-from datareconciliation.benchmarks import (make_measurements, mixer_splitter, recycle_plant, simulate_blending,
-                                           simulate_cstr, simulate_polymer_grade, simulate_positioning,
-                                           simulate_spectra, utility_network)
+from datareconciliation.benchmarks import (make_measurements, recycle_plant, simulate_blending, simulate_cstr,
+                                           simulate_positioning, steam_network, teaching_plant, utility_network)
+
+
+def mixer_splitter():
+    """Two feeds mixed, heated and split (test fixture)."""
+    net = dr.FlowNetwork({"F1": ("ENV", "M"), "F2": ("ENV", "M"), "F3": ("M", "H"),
+                          "F4": ("H", "S"), "F5": ("S", "ENV"), "F6": ("S", "ENV")})
+    x = pd.Series({"F1": 60.0, "F2": 40.0, "F3": 100.0, "F4": 100.0, "F5": 70.0, "F6": 30.0}, name="true")
+    return net, x
 
 
 def test_incidence_and_consistency():
@@ -170,18 +177,15 @@ def test_reconciling_transformer_matches_reconcile():
     assert t2.transform(Y).shape == (20, 6 + 1 + 6)
 
 
-def test_hybrid_and_conformal():
+def test_conformal():
     rng = np.random.default_rng(0)
     X = rng.uniform(0, 1, (400, 2))
     y = 3 * X[:, 0] + np.sin(4 * X[:, 1]) + rng.normal(0, 0.05, 400)
     from sklearn.ensemble import RandomForestRegressor
 
-    h = dr.HybridRegressor(lambda Z: 3 * np.asarray(Z)[:, 0], RandomForestRegressor(50, random_state=0))
-    h.fit(X[:300], y[:300])
-    assert dr.regression_report(y[300:], h.predict(X[300:]))["R2"] > 0.95
     c = dr.ConformalRegressor(RandomForestRegressor(50, random_state=0), alpha=0.1).fit(X[:300], y[:300])
     p, lo, hi = c.predict_interval(X[300:])
-    assert dr.regression_report(y[300:], p, lo, hi)["coverage"] > 0.8
+    assert np.mean((y[300:] >= lo) & (y[300:] <= hi)) > 0.8
 
 
 def test_hierarchy_equals_mint():
@@ -197,22 +201,9 @@ def test_hierarchy_equals_mint():
     assert h.coherence_error(rec)[0] < 1e-10
 
 
-def test_fusion_runs():
-    from datareconciliation.fusion import HighLevelFusion, LowLevelFusion, MidLevelFusion
-
-    d = simulate_spectra(n=150)
-    X = np.hstack([d["X_a"], d["X_b"]])
-    blocks = [d["X_a"].shape[1], d["X_b"].shape[1]]
-    for m in (LowLevelFusion(blocks), MidLevelFusion(blocks, 5), HighLevelFusion(blocks)):
-        m.fit(X[:100], d["y"][:100])
-        assert dr.regression_report(d["y"][100:], m.predict(X[100:]))["R2"] > 0.5
-
-
 def test_simulators():
     c = simulate_cstr(t_end=5, noise={"T": 0.5})
     assert {"CA", "T", "T_meas"} <= set(c.columns)
-    p = simulate_polymer_grade(400)
-    assert p["MFI_lab"].notna().sum() == 100
     q = simulate_positioning(100)
     assert np.allclose(np.hypot(q.x2 - q.x1, q.y2 - q.y1), 1.2)
 
@@ -241,3 +232,92 @@ def test_report():
     res = dr.reconcile(net, x.to_dict(), sigma=1.0)
     rep = dr.uncertainty_report(res)
     assert (rep["U rec."] <= rep["U meas."] + 1e-12).all()
+
+
+def test_classification_methods_agree():
+    import itertools
+
+    net, _ = teaching_plant()
+    B, names = net.incidence(), net.stream_names
+    for r in range(1, 8):
+        for c in itertools.combinations(names, r):
+            assert dr.classify(B, list(c), names).to_dict() == dr.classify_graph(net, list(c)).to_dict()
+    assert dr.equivalent_sets(B, ["F1", "F2", "F3", "F4", "F6"], names) == [["F1", "F6"]]
+
+
+def test_bounds_and_model_cov():
+    net, x = teaching_plant()
+    x = x.copy()
+    x["F7"], x["F5"], x["F4"] = 0.8, 80.8, 99.2
+    sig = {"F1": 1.5, "F2": 2.5, "F3": 2.5, "F4": 1.2, "F6": 1.6}
+    y = {"F1": 98.0, "F2": 180.0, "F3": 181.0, "F4": 100.5, "F6": 80.0}
+    free = dr.reconcile(net, y, sig)
+    bounded = dr.reconcile(net, y, sig, bounds=(0.0, np.inf))
+    assert free.x_hat[6] < 0 <= bounded.x_hat[6] + 1e-9
+    assert net.is_consistent(bounded.x_hat, tol=1e-6)
+    B = net.incidence()
+    exact = dr.reconcile_linear(B, x.to_numpy() + 1.0, 1.0)
+    soft = dr.reconcile_linear(B, x.to_numpy() + 1.0, 1.0, model_cov=[0, 0, 100.0, 0])
+    assert exact.global_test()[0] > soft.global_test()[0]
+
+
+def test_mhe_tracks_linear_system():
+    rng = np.random.default_rng(0)
+    f = lambda x: np.array([0.9 * x[0] + x[1], x[1]])
+    h = lambda x: np.array([x[0]])
+    xs = [np.array([0.0, 0.5])]
+    for _ in range(40):
+        xs.append(f(xs[-1]))
+    X = np.array(xs)
+    Y = X[:, :1] + rng.normal(0, 0.1, (41, 1))
+    m = dr.MovingHorizonEstimator(f, h, np.diag([1e-4, 1e-4]), np.array([[0.01]]), [0.0, 0.0], np.eye(2),
+                                  horizon=8).run(Y)
+    assert abs(m.iloc[-1, 1] - 0.5) < 0.05
+
+
+def test_errors_in_variables_unbiased():
+    rng = np.random.default_rng(1)
+    T = rng.uniform(397, 403, 200)
+    sigma = np.array([1.5, 0.5])
+    Y = np.column_stack([T, -120 + 0.5 * T]) + rng.normal(0, sigma, (200, 2))
+    r = dr.errors_in_variables(lambda v, th: np.array([v[1] - th[0] - th[1] * v[0]]), Y, sigma, [-60.0, 0.3])
+    assert abs(r.theta[1] - 0.5) < 0.12
+
+
+def test_ipca_and_projection():
+    rng = np.random.default_rng(5)
+    net, _ = teaching_plant()
+    B = net.incidence()
+    feed = 100 + 8 * rng.standard_normal(3000)
+    rec = 80 + 6 * rng.standard_normal(3000)
+    purge = (0.08 + 0.01 * rng.standard_normal(3000)) * feed
+    X = np.column_stack([feed, feed + rec, feed + rec, feed - purge, rec + purge, rec, purge])
+    sigma = np.array([0.5, 2.5, 2.5, 1.2, 1.8, 5.0, 0.6])
+    Y = X + rng.normal(0, sigma, X.shape)
+    m = dr.PCAConstraints(4).fit(Y)
+    assert np.allclose(m.noise_std_[:6], sigma[:6], rtol=0.15)
+    from sklearn.neighbors import KNeighborsRegressor
+
+    S = np.column_stack([feed, rec, purge / feed])
+    p = dr.ConstraintProjector(KNeighborsRegressor(5), B, W=sigma ** 2).fit(S[:2000], Y[:2000])
+    P = p.predict(S[2000:])
+    assert np.abs(P @ B.T).max() < 1e-8
+
+
+def test_gaussian_posterior_matches_reconcile():
+    net, x = teaching_plant()
+    B = net.incidence()
+    sig = np.array([1.5, 2.5, 2.5, 1.2, 1.8, 1.6, 0.4])
+    y = x.to_numpy() + np.array([1.0, -2.0, 1.5, 0.3, -1.0, 0.5, 0.1])
+    mean, cov = dr.gaussian_posterior(B, y, sig, np.ones(7, bool))
+    r = dr.reconcile_linear(B, y, sig)
+    assert np.allclose(mean, r.x_hat, atol=1e-4)
+    draws = dr.sample_bounded_posterior(mean, cov, B, lower=0.0, n_samples=200, burn=50)
+    assert np.abs(draws @ B.T).max() < 1e-6 and draws.min() >= -1e-9
+
+
+def test_backward_elimination():
+    net, x = steam_network()
+    sigma = (0.025 * x).clip(lower=0.5).to_numpy()
+    back = dr.backward_elimination(net.incidence(), sigma)
+    assert back["n_sensors"].min() == 7 and np.isfinite(back["mean_sd_key"]).all()

@@ -10,27 +10,24 @@ ROOT = pathlib.Path(__file__).resolve().parent / "api"
 ROOT.mkdir(exist_ok=True)
 
 SECTIONS = [
-    ("alarmkit.log", "Alarm logs and episodes", "AlarmLog, Episode and EpisodeSet: the data model of alarm and event logs."),
-    ("alarmkit.config", "Configuration and hierarchy",
-     "Master alarm database, ISA-18.2 priority matrix and the ISA-95 plant hierarchy."),
-    ("alarmkit.datasets", "Data sets", "The benchmark plant simulator, the alkylation-plant log and readers of public data sets."),
-    ("alarmkit.kpi", "Performance metrics", "ISA-18.2 / EEMUA 191 load metrics and the seven categories of alarm KPIs."),
-    ("alarmkit.preprocessing", "Cleaning and features",
-     "Chattering, fleeting and standing alarms, run-length and duration filters, process-data features."),
-    ("alarmkit.design", "Alarm design", "FAR/MAR/EDD analysis, delay-timers and deadbands, decision-tree, PCA and mode-based alarms."),
-    ("alarmkit.correlation", "Correlated alarms", "Binary similarity measures, lagged correlation and alarm clustering."),
-    ("alarmkit.causality", "Causality and propagation", "Propagation networks, dependency, lift and transfer entropy."),
-    ("alarmkit.patterns", "Temporal patterns and suppression",
-     "Multi-temporal and hierarchical sequence mining, suppression rules, grammar compression."),
-    ("alarmkit.floods", "Alarm floods", "Detection, Smith-Waterman alignment, clustering and (early) classification of floods."),
-    ("alarmkit.prediction", "Prediction", "Next-alarm and progression predictors, predictive alarms, the LSTM classifier."),
-    ("alarmkit.diagnosis", "Fault diagnosis", "Fault isolation from alarms, fault complexity and the analysis of embeddings."),
-    ("alarmkit.operator", "Operator support", "Operator actions, process maps and action recommendation."),
-    ("alarmkit.hmi", "Operator displays", "Workflows, display coefficient and data-driven design of operator displays."),
-    ("alarmkit.rationalization", "Rationalisation", "Rationalisation worksheet and before-after comparison."),
-    ("alarmkit.mlops", "Operation and MLOps", "Time-aware validation, model cards, drift monitoring, online assistant, benchmark."),
-    ("alarmkit.llm", "Language models", "Evidence-grounded situation context, prompts and operator explanations."),
-    ("alarmkit.viz", "Visualization", "Timelines, EEMUA charts, alarm-rate plots, heatmaps, networks, alignments and more."),
+    ("datareconciliation.network", "Process networks", "FlowNetwork: units, streams, the incidence matrix and the flowsheet layout."),
+    ("datareconciliation.classify", "Observability and redundancy", "Algebraic and graph-based classification of the variables, equivalent sets."),
+    ("datareconciliation.linear", "Linear reconciliation", "Weighted least squares with linear constraints, the projection method, bounds and model-error covariance."),
+    ("datareconciliation.nonlinear", "Nonlinear reconciliation", "Bilinear and nonlinear constraints: SQP, trust-region and successive linearisation."),
+    ("datareconciliation.thermo", "Thermodynamic relations", "Antoine vapour pressures, Raoult equilibrium and polynomial enthalpies as constraints."),
+    ("datareconciliation.gross", "Gross-error detection", "Global, nodal, measurement and GLR tests, serial elimination and power simulation."),
+    ("datareconciliation.robust", "Robust reconciliation", "M-estimators (Huber, Fair, Cauchy, Hampel, Tukey) solved by IRLS."),
+    ("datareconciliation.dynamic", "Dynamic reconciliation", "Kalman filters with constraints, the extended Kalman filter and moving-horizon estimation."),
+    ("datareconciliation.steady", "Steady-state detection", "The R statistic of Cao and Rhinehart and steady windows."),
+    ("datareconciliation.hierarchical", "Hierarchical reconciliation", "Hierarchies, summing matrices and WLS/MinT reconciliation of measurements and predictions."),
+    ("datareconciliation.design", "Measurement network design", "Evaluation, enumeration, Pareto fronts, forward and backward greedy placement."),
+    ("datareconciliation.identification", "Parameter estimation", "Errors-in-variables estimation of model parameters from reconciled data."),
+    ("datareconciliation.learning", "Learning", "Iterative PCA, reconciling transformers, constraint projection of predictions, conformal intervals."),
+    ("datareconciliation.bayes", "Bayesian reconciliation", "Gaussian posteriors with priors and bounded posterior sampling."),
+    ("datareconciliation.monitor", "Monitoring", "Balance monitors, CUSUM, EWMA, Page-Hinkley and signal quality checks."),
+    ("datareconciliation.lifecycle", "Lifecycle", "Model cards, registry and retraining policies."),
+    ("datareconciliation.plotting", "Figures", "Flowsheets with orthogonal lines and reconciliation plots."),
+    ("datareconciliation.benchmarks", "Benchmarks", "The teaching plant, the steam network, the heat exchanger and the CSTR."),
 ]
 
 
@@ -44,7 +41,7 @@ def kind(obj):
 
 def main():
     index = ["API reference", "=" * 13, "",
-             "The public API of ``alarmkit`` by module. Every estimator follows the scikit-learn "
+             "The public API of ``datareconciliation`` by module. Estimators that learn from data follow the scikit-learn "
              "conventions; the notation is the one of the :doc:`book <../book>`.", "",
              ".. toctree::", "   :maxdepth: 1", ""]
     for modname, title, blurb in SECTIONS:

@@ -1,34 +1,34 @@
-alarmkit: data-driven alarm management in Python
-================================================
+datareconciliation: where models meet measurements
+===================================================
 
 .. image:: _static/banner.png
-   :alt: alarmkit
+   :alt: datareconciliation
    :class: fc-banner
 
-**alarmkit** covers the alarm management lifecycle of ISA-18.2 / IEC 62682 with
-data. It measures the performance of an alarm system, removes nuisance alarms,
-designs informative alarms, finds correlated alarms and the paths along which
-malfunctions spread, mines temporal patterns and suppression rules, detects and
-classifies alarm floods, predicts alarms, isolates faults, learns from the actions
-of the operators, and brings the models into operation with time-aware
-validation, model cards, drift monitoring, an online assistant and
-evidence-grounded explanations by language models. Every model is a scikit-learn
-estimator.
+**datareconciliation** makes measurements and models agree. It adjusts redundant
+measurements so that they satisfy the laws a system obeys, estimates the quantities
+that are not measured, tells how precise the results are, and finds the
+instruments and the model equations that cannot be trusted. It covers linear,
+nonlinear, dynamic and hierarchical reconciliation, gross-error tests and robust
+estimation, observability and redundancy, the design of measurement networks,
+parameter estimation with reconciled data (errors in variables), learning
+constraints and models from data, Bayesian reconciliation, and the monitoring of
+reconciliation in operation.
 
 .. code-block:: python
 
-   import alarmkit as ak
+   import datareconciliation as dr
+   from datareconciliation.benchmarks import teaching_plant
 
-   plant = ak.datasets.load_plant(days=28)
-   print(ak.kpi.load_metrics(plant.log))
-   clean = ak.ChatterFilter().fit_transform(plant.log)
-   floods = ak.detect_floods(clean)
+   net, x = teaching_plant()
+   res = dr.reconcile(net, {"F1": 99.0, "F2": 179.6, "F3": 184.2, "F4": 92.8, "F6": 80.0},
+                      {"F1": 1.5, "F2": 2.5, "F3": 2.5, "F4": 1.2, "F6": 1.6})
+   print(res.to_frame())
+   print(dr.global_test(res))
 
-The package collects the alarm-management research of the University of
-Pannonia, in particular the PhD thesis of Gyula Dörgő (2021) and the
-process-mining and compression work of László Bántay, and places it among the
-methods of the wider literature. The :doc:`example gallery <auto_examples/index>`
-reproduces every figure of the :doc:`companion book <book>`.
+The package is the companion of the open book *Data Reconciliation in Python:
+Where models meet measurements*. The :doc:`example gallery <auto_examples/index>`
+reproduces every computed figure of the :doc:`book <book>`.
 
 .. toctree::
    :maxdepth: 1
@@ -48,25 +48,25 @@ reproduces every figure of the :doc:`companion book <book>`.
       :link: installation
       :link-type: doc
 
-      ``pip install alarmkit``
+      ``pip install datareconciliation``
 
    .. grid-item-card:: Example gallery
       :link: auto_examples/index
       :link-type: doc
 
-      37 runnable examples on the benchmark plant and the alkylation-plant log.
+      Runnable examples on the benchmark processes of the book, as notebooks in Colab.
 
    .. grid-item-card:: API reference
       :link: api/index
       :link-type: doc
 
-      Eighteen modules, from the alarm log to the online assistant.
+      From the flow network to the Bayesian posterior.
 
    .. grid-item-card:: The book
       :link: book
       :link-type: doc
 
-      *Data-Driven Alarm Management in Python* (CC BY 4.0).
+      *Data Reconciliation in Python* (CC BY-NC-SA 4.0): web, PDF and EPUB.
 
    .. grid-item-card:: Citing
       :link: citing

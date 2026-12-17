@@ -1,0 +1,41 @@
+% Title page and imprint (verso). Version and date come from main.tex.
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north east, inner sep=0] at ([xshift=-22mm,yshift=-24mm]current page.north east) {\fclogo[0.5]};
+\end{tikzpicture}
+\vspace*{38mm}
+\noindent{\color{fcverm}\rule{1.6cm}{2.2pt}}\par\vspace{14pt}
+\noindent{\fcblack\fontsize{30}{35}\selectfont\color{fcink}Data Reconciliation\\in Python\par}
+\vspace{14pt}
+\noindent{\fcmedium\fontsize{16}{20}\selectfont\color{fcbrand}Where models meet measurements\par}
+\vspace{6pt}
+\noindent{\fcmedium\fontsize{12}{15}\selectfont\color{fcgray}With the {\ttfamily\mdseries\upshape datareconciliation} toolbox\par}
+\vspace{40mm}
+\noindent{\fcsemi\fontsize{15}{19}\selectfont\color{fcink}J\'anos Abonyi\par}
+\vspace{4pt}
+\noindent{\fclightface\fontsize{11}{14}\selectfont\color{fcgray}University of Pannonia, Veszpr\'em\par}
+\vfill
+\noindent{\fcmedium\small\color{fcgray}Version \fcversion\enspace\textperiodcentered\enspace\fcdate\par}
+\end{titlepage}
+\newpage
+\thispagestyle{empty}
+{\small\raggedright
+\vspace*{\fill}
+\noindent\textbf{Data Reconciliation in Python. Where models meet measurements}\\
+J\'anos Abonyi\\
+Version \fcversion, \fcdate
+
+\bigskip
+\noindent\textcopyright~2026 J\'anos Abonyi. This book is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0, \url{https://creativecommons.org/licenses/by-nc-sa/4.0/}): it may be copied, redistributed and adapted for non-commercial purposes, provided the source is credited and adaptations are shared under the same license. The \texttt{datareconciliation} software described in the book is released under the MIT License.
+
+\bigskip
+\noindent Software: \url{https://github.com/ComplexSystemsIntelligence/datareconciliation}\\
+Documentation: \url{https://complexsystemsintelligence.github.io/datareconciliation}\\
+Installation: \texttt{pip install datareconciliation}
+
+\bigskip
+\noindent The book builds on the data-reconciliation and soft-sensor research of the Complex Systems Research Group of the University of Pannonia, in particular on the work of Barbara Farsang, Gyula D\"org\H{o}, P\'al P\'eter Hanzelik and Andr\'as R\'acz-Szab\'o. The research summarised in this book was supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through project OTKA 143482.
+
+\bigskip
+\noindent Typeset with \LaTeX\ in Libertinus Serif, Raleway and IBM Plex Mono. Every figure that shows a computed result was produced by an example script of the package; the flowsheets and concept figures are drawn in TikZ. The cover shows two hundred noisy measurements of a three-variable system, each pulled by reconciliation onto the curved surface of its model.
+\par}

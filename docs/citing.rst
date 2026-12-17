@@ -1,16 +1,17 @@
 Citing
 ======
 
-If you use ``alarmkit`` in academic work, please cite the toolbox together with
-the original publications of the methods you use — every docstring and every
-chapter of the book lists them.
+If you use ``datareconciliation`` in academic work, please cite the book and the
+toolbox:
 
-   G. Dörgő, L. Bántay, J. Abonyi, *alarmkit: data-driven alarm management in
-   Python*, version 1.0.1, 2026. https://doi.org/10.5281/zenodo.25150501
+.. code-block:: text
 
-Most methods of the package come from
+   J. Abonyi, Data Reconciliation in Python: Where models meet measurements.
+   University of Pannonia, Veszprém, 2026.
+   https://complexsystemsintelligence.github.io/datareconciliation/
 
-   G. Dörgő, *Machine learning techniques for alarm management*, PhD thesis,
-   University of Pannonia, Veszprém, 2021.
-
-``CITATION.cff`` in the repository holds the same information in machine-readable form.
+and, where the methods are used, the original publications cited in the book,
+in particular Farsang et al. on reconciliation in industrial practice, Dörgő,
+Haragovics and Abonyi (2019) on operating-regime-based sensor placement,
+Hanzelik et al. on the reconciliation of hierarchical predictions, and
+Rácz-Szabó, Ruppert and Abonyi (2024) on the reconciliation of positioning data.

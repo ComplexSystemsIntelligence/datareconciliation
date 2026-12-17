@@ -4,7 +4,7 @@
 The chapters are converted with tex4ht exactly as for the EPUB edition (see
 book/epub/make_epub.py: same staging, same e-book preamble, MathML formulas,
 SVG algorithm boxes and TikZ figures, PNG figures of the example scripts).
-The pages are then laid out as a reading site in the look of the alarmkit
+The pages are then laid out as a reading site in the look of the datareconciliation
 documentation: one page per chapter, the table of contents on the left, the
 sections of the chapter on the right, previous/next links, and next to every
 figure of an example script a link that opens the script as a notebook in
@@ -35,10 +35,10 @@ import make_epub as ep  # noqa: E402
 
 STAGE = BOOK / "_build_web"
 SITE = STAGE / "site"
-REPO = "ComplexSystemsIntelligence/alarmkit"
+REPO = "ComplexSystemsIntelligence/datareconciliation"
 COLAB = f"https://colab.research.google.com/github/{REPO}/blob/gh-pages/notebooks/auto_examples"
-TITLE = "Data-Driven Alarm Management in Python"
-SUBTITLE = "The alarmkit toolbox"
+TITLE = "Data Reconciliation in Python"
+SUBTITLE = "Where models meet measurements"
 
 
 # --------------------------------------------------------------------------- build
@@ -49,6 +49,9 @@ def stage() -> None:
     for name in ["chapters", "bib", "cover"]:
         if (BOOK / name).exists():
             shutil.copytree(BOOK / name, STAGE / name)
+    (STAGE / "figures").mkdir(exist_ok=True)
+    for t in (BOOK / "figures").glob("*.tex"):   # flowsheet sources (TikZ)
+        shutil.copy(t, STAGE / "figures" / t.name)
     shutil.copy(BOOK / "references.bib", STAGE)
     for tex in (STAGE / "chapters").glob("*.tex"):
         tex.write_text(ep.tex4ht_safe(tex.read_text()))
@@ -115,58 +118,50 @@ def header_html() -> str:
         "<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' "
         f"height='34' /><span><b>{TITLE}</b><small>{SUBTITLE}</small></span></a>"
         "<nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html'>Examples</a>"
-        "<a href='../alarmkit-book.pdf'>PDF</a><a href='../alarmkit-book.epub'>EPUB</a>"
+        "<a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a>"
         f"<a href='https://github.com/{REPO}'>GitHub</a>"
         "<a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>")
 
 
-FOOTER = ("<footer class='foot'>© 2026 Gyula Dörgő, László Bántay, János Abonyi, University of Pannonia · "
+FOOTER = ("<footer class='foot'>© 2026 János Abonyi, University of Pannonia · "
           "licensed under "
-          "<a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a> · "
+          "<a href='https://creativecommons.org/licenses/by-nc-sa/4.0/'>CC BY-NC-SA 4.0</a> · "
           "web edition of the book, generated from the same LaTeX source as the "
-          "<a href='../alarmkit-book.pdf'>PDF</a> · software: "
-          f"<a href='https://github.com/{REPO}'>alarmkit</a> (MIT) · "
-          "<code>pip install alarmkit</code></footer>")
+          "<a href='../datareconciliation-book.pdf'>PDF</a> · software: "
+          f"<a href='https://github.com/{REPO}'>datareconciliation</a> (MIT) · "
+          "<code>pip install datareconciliation</code></footer>")
 
 
-BASE = "https://complexsystemsintelligence.github.io/alarmkit/book/"
-DESCRIPTION = ("Open-access book on data-driven alarm management in Python with the alarmkit toolbox: performance "
-               "metrics of ISA-18.2 and EEMUA 191, nuisance alarms, alarm design, correlated alarms and propagation, "
-               "temporal patterns and suppression rules, alarm floods, alarm prediction, fault isolation, operator "
-               "support and display design, and the operation of the models, with runnable examples.")
+BASE = "https://complexsystemsintelligence.github.io/datareconciliation/book/"
+DESCRIPTION = ("Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, "
+               "process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical "
+               "reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning "
+               "constraints from data, Bayesian reconciliation and operation, with runnable examples.")
 
 # Bibliographic metadata of the book (Google Scholar inclusion guidelines: citation_* tags on the
 # landing page, https://scholar.google.com/intl/en/scholar/inclusion.html; schema.org Book for search).
 SCHOLAR_META = f"""<meta name="citation_title" content="{TITLE}: {SUBTITLE}" />
-<meta name="citation_author" content="Dörgő, Gyula" />
-<meta name="citation_author_institution" content="University of Pannonia, Veszprém, Hungary" />
-<meta name="citation_author" content="Bántay, László" />
-<meta name="citation_author_institution" content="University of Pannonia, Veszprém, Hungary" />
 <meta name="citation_author" content="Abonyi, János" />
 <meta name="citation_author_institution" content="University of Pannonia, Veszprém, Hungary" />
 <meta name="citation_author_orcid" content="0000-0001-8593-1493" />
-<meta name="citation_publication_date" content="2026/12/13" />
+<meta name="citation_publication_date" content="2026/12/17" />
 <meta name="citation_publisher" content="University of Pannonia, Complex Systems Intelligence" />
 <meta name="citation_language" content="en" />
-<meta name="citation_pdf_url" content="https://complexsystemsintelligence.github.io/alarmkit/alarmkit-book.pdf" />
+<meta name="citation_pdf_url" content="https://complexsystemsintelligence.github.io/datareconciliation/datareconciliation-book.pdf" />
 <meta name="citation_abstract_html_url" content="{BASE}" />
-<meta name="citation_keywords" content="alarm management; ISA-18.2; EEMUA 191; alarm floods; fault diagnosis; sequence mining; process safety; Python" />
-<meta name="DC.rights" content="CC BY 4.0" />
+<meta name="citation_keywords" content="data reconciliation; gross error detection; observability; redundancy; state estimation; moving horizon estimation; sensor network design; Python" />
+<meta name="DC.rights" content="CC BY-NC-SA 4.0" />
 <script type="application/ld+json">
 {{"@context": "https://schema.org", "@type": "Book", "name": "{TITLE}", "alternativeHeadline": "{SUBTITLE}",
- "author": [{{"@type": "Person", "name": "Gyula Dörgő",
-   "affiliation": {{"@type": "CollegeOrUniversity", "name": "University of Pannonia"}}}},
-   {{"@type": "Person", "name": "László Bántay",
-   "affiliation": {{"@type": "CollegeOrUniversity", "name": "University of Pannonia"}}}},
-   {{"@type": "Person", "name": "János Abonyi", "sameAs": "https://orcid.org/0000-0001-8593-1493",
+ "author": [{{"@type": "Person", "name": "János Abonyi", "sameAs": "https://orcid.org/0000-0001-8593-1493",
    "affiliation": {{"@type": "CollegeOrUniversity", "name": "University of Pannonia"}}}}],
- "datePublished": "2026-12-13", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "numberOfPages": 118,
- "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/",
+ "datePublished": "2026-12-17", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "numberOfPages": 150,
+ "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
  "url": "{BASE}",
  "publisher": {{"@type": "Organization", "name": "University of Pannonia, Complex Systems Intelligence"}},
  "description": "{DESCRIPTION}",
- "encoding": [{{"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://complexsystemsintelligence.github.io/alarmkit/alarmkit-book.pdf"}},
-   {{"@type": "MediaObject", "encodingFormat": "application/epub+zip", "contentUrl": "https://complexsystemsintelligence.github.io/alarmkit/alarmkit-book.epub"}}]}}
+ "encoding": [{{"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://complexsystemsintelligence.github.io/datareconciliation/datareconciliation-book.pdf"}},
+   {{"@type": "MediaObject", "encodingFormat": "application/epub+zip", "contentUrl": "https://complexsystemsintelligence.github.io/datareconciliation/datareconciliation-book.epub"}}]}}
 </script>
 """
 
@@ -181,7 +176,7 @@ def wrap(title: str, body: str, left: str, right: str, extra_class: str = "", pa
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{html.escape(title)} · {TITLE}</title>
 <meta name="description" content="{html.escape(DESCRIPTION)}" />
-<meta name="author" content="Gyula Dörgő, László Bántay, János Abonyi" />
+<meta name="author" content="János Abonyi" />
 <link rel="canonical" href="{canonical}" />
 <meta property="og:title" content="{html.escape(title)} · {TITLE}" />
 <meta property="og:type" content="book" />
@@ -298,18 +293,19 @@ def build_site() -> None:
     index = f"""<section class="hero">
 <img class="cover" src="cover.png" alt="Cover of {TITLE}" width="260" />
 <div>
-<p class="kicker">Open book · version 1.0 · December 2026</p>
+<p class="kicker">Open book · version 0.2 · December 2026</p>
 <h1>{TITLE}</h1>
 <p class="sub">{SUBTITLE}</p>
-<p class="author">Gyula Dörgő · László Bántay · János Abonyi · University of Pannonia, Veszprém</p>
-<p class="lead">An alarm system works when every alarm tells the operator something that needs action. Most
-do not: they chatter, repeat each other and arrive in floods. This book follows the alarm management lifecycle of
-ISA-18.2 with data &mdash; measuring performance, removing nuisance alarms, designing informative limits, finding how
-malfunctions spread, mining temporal patterns and suppression rules, classifying floods, predicting alarms, isolating
-faults, learning from operator actions and designing displays &mdash; each with the <code>alarmkit</code> Python package.
-Every figure of a computed result comes from an example script that runs as a Jupyter notebook.</p>
-<p class="buttons"><a class="main" href="{pages[1]['new']}">Start reading</a><a href="../alarmkit-book.pdf">PDF</a>
-<a href="../alarmkit-book.epub">EPUB</a><a href="../">Software documentation</a></p>
+<p class="author">János Abonyi · University of Pannonia, Veszprém</p>
+<p class="lead">Every measurement is wrong, and every model is incomplete. Where the two meet &mdash; in a process plant,
+a power grid, a positioning system, a material-flow account or a hierarchy of forecasts &mdash; they disagree, and the
+disagreement is information. This book shows how data reconciliation uses it: adjusting redundant measurements to the
+laws of the system, estimating what is not measured, telling how precise the results are, finding the instruments and
+model equations that cannot be trusted, and connecting all this with parameter estimation, learning from data and
+operation &mdash; each with the <code>datareconciliation</code> Python package. Every figure of a computed result comes
+from an example script that runs as a Jupyter notebook.</p>
+<p class="buttons"><a class="main" href="{pages[1]['new']}">Start reading</a><a href="../datareconciliation-book.pdf">PDF</a>
+<a href="../datareconciliation-book.epub">EPUB</a><a href="../">Software documentation</a></p>
 </div>
 </section>
 <h2 class="toc-head">Contents</h2>
