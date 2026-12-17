@@ -1,1 +1,70 @@
 \chapter{Dynamic reconciliation}\label{ch:dynamic}
+\begin{roadmap}
+Plants are rarely at steady state, and steady-state reconciliation applied to a moving plant mistakes accumulation for measurement error. This chapter first shows how to recognise steady periods and what goes wrong outside them, then makes the model dynamic: an inventory balance turns reconciliation into the Kalman filter, and a nonlinear model with bounds turns it into moving-horizon estimation, the modern standard of dynamic reconciliation. The examples are a storage tank and the exothermic reactor that serves as the nonlinear benchmark of the estimation literature.
+\end{roadmap}
+
+\taskcard{How are measurements reconciled when the system moves?}
+{Time series of measurements; a dynamic model $\vx_{k+1}=\vf(\vx_k,\mathbf{u}_k)+\vw_k$, $\vy_k=\mathbf{h}(\vx_k)+\vv_k$}
+{Process noise $\vw_k$ and measurement noise $\vv_k$ with covariances $\mQ$ and $\mR$; known inputs; bounds on the states}
+{Steady periods; filtered and smoothed estimates of measured and unmeasured states, including unknown disturbances}
+{\code{steady\_state\_mask}, \code{KalmanFilter}, \code{ExtendedKalmanFilter}, \code{MovingHorizonEstimator}}
+
+\section{Steady state or not}\label{sec:dynamic:steady}
+
+A balance written without an accumulation term is a statement about a steady plant. When the throughput of the teaching plant increases by 10 percent, the separator does not pass the change on at once: its level rises until the outflows catch up, and for a while the inflow exceeds the outflows. \Cref{fig:07_dynamic/plot_01_steady_state_1} simulates eight hours of the plant at one sample per minute, with the load step after three hours and a separator that responds with a time constant of 20 minutes, and reconciles every sample with the steady-state model. In the steady periods the global test rejects in 5 percent of the samples, its nominal false-alarm rate. In the transient it rejects in 58 percent: the accumulation in the separator is read as a gross error, and the reconciled values are wrong in a systematic way.
+
+\pysnippet{examples/07_dynamic/plot_01_steady_state.py}{detect}
+
+\exf{07_dynamic/plot_01_steady_state_1}[Steady-state reconciliation during a load change]{A 10 percent load increase of the teaching plant. Top: the separator inflow and its outflows; they differ while the level settles. Bottom: the global test of sample-by-sample steady-state reconciliation, which rejects mostly in the transient (shaded) detected by the R statistic.}
+
+Two practical answers exist. The first is to reconcile only where the plant is steady. Steady-state detection tests whether a signal is drifting; the R statistic of Cao and Rhinehart compares two estimates of the variance, one from the deviations around an exponentially filtered mean and one from successive differences, whose ratio is near one for a steady signal and grows when the signal moves \cite{cao1995}. Industrial reconciliation packages reconcile averages over steady windows of an hour or a shift, which also reduces the random errors by averaging. The second answer, the subject of the rest of the chapter, is to put the accumulation into the model.
+
+\section{Inventory balances and the Kalman filter}\label{sec:dynamic:kalman}
+
+A storage tank receives a feed $F_{\mathrm{in}}$ and supplies a consumer $F_{\mathrm{out}}$; the inflow, the outflow and the level, converted to the mass $M$ in the tank, are measured every minute. The tank balance
+\begin{equation}
+M_{k+1}=M_k+\Delta t\,(F_{\mathrm{in},k}-F_{\mathrm{out},k})
+\end{equation}
+is a dynamic constraint: the flows need not be equal, but their difference must match the change of the inventory. Mah, Stanley and Downing formulated the reconciliation of flows and inventories in exactly these terms \cite{mah1976}. Treating the flows as states that change slowly, as random walks $F_{k+1}=F_k+w_k$, gives a linear state-space model
+\begin{equation}
+\vx_{k+1}=\mF\vx_k+\vw_k,\qquad\vy_k=\mH\vx_k+\vv_k,\qquad \vx=\begin{bmatrix}M\\F_{\mathrm{in}}\\F_{\mathrm{out}}\end{bmatrix},\quad \mF=\begin{bmatrix}1&\Delta t&-\Delta t\\0&1&0\\0&0&1\end{bmatrix},
+\end{equation}
+with process noise $\vw_k\sim\N(\mathbf{0},\mQ)$ and measurement noise $\vv_k\sim\N(\mathbf{0},\mR)$.
+
+The Kalman filter \cite{kalman1960} is reconciliation applied recursively. At every step it predicts the state from the model, $\hat\vx_{k|k-1}=\mF\hat\vx_{k-1}$ with covariance $\mP_{k|k-1}=\mF\mP_{k-1}\mF\T+\mQ$, and then reconciles the prediction with the new measurement exactly as in \cref{ch:linear}: the prediction plays the role of one more measurement with covariance $\mP_{k|k-1}$, and the gain $\mK_k=\mP_{k|k-1}\mH\T(\mH\mP_{k|k-1}\mH\T+\mR)\inv$ weighs the two. Equality constraints that hold at every instant, such as a steady node inside a dynamic network, can be imposed on each estimate by the same projection as in~\eqref{eq:linear:solution}, with the filter covariance in place of $\Sig$ \cite{simon2002}. The ratio $\mQ/\mR$ is the tuning knob: a small $\mQ$ trusts the model and smooths more, a large one follows the measurements.
+
+\pysnippet{examples/07_dynamic/plot_02_inventory_kalman.py}{tank}
+
+\Cref{fig:07_dynamic/plot_02_inventory_kalman_1} compares three estimates of the flows over six hours with two step changes of the feed and an oscillating demand. The raw meters have errors of about 2\unit{t/h}. Steady-state reconciliation, which forces the inflow and the outflow to be equal, is worse than the raw meters, with root-mean-square errors above 3\unit{t/h}: whenever the level moves, it averages two flows that are genuinely different. The Kalman filter uses the level as the link between them and halves the error of both flows, to 0.9 and 0.8\unit{t/h}.
+
+\exf{07_dynamic/plot_02_inventory_kalman_1}[Reconciling a storage tank]{Inflow and outflow of a storage tank: measured (grey), reconciled with the steady-state model (orange), estimated by the Kalman filter with the inventory balance (blue), and true (dashed).}
+
+\section{Nonlinear dynamics and moving-horizon estimation}\label{sec:dynamic:mhe}
+
+The extended Kalman filter (EKF) carries the recursion to nonlinear models by linearising $\vf$ and $\mathbf{h}$ at the current estimate. It is cheap and often good, but it has two weaknesses that matter for reconciliation: bounds can only be imposed by clipping the estimate after the update, and a poor linearisation can make it converge slowly or to a wrong state \cite{haseltine2005}.
+
+Moving-horizon estimation (MHE) treats the last $N+1$ states as the unknowns of one reconciliation problem,
+\begin{equation}\label{eq:dynamic:mhe}
+\min_{\vx_{k-N},\dots,\vx_k}\;\norm{\vx_{k-N}-\bar\vx_{k-N}}^2_{\mP\inv}+\sum_{i=k-N}^{k-1}\norm{\vx_{i+1}-\vf(\vx_i,\mathbf{u}_i)}^2_{\mQ\inv}+\sum_{i=k-N}^{k}\norm{\vy_i-\mathbf{h}(\vx_i)}^2_{\mR\inv}
+\end{equation}
+subject to $\vx_{\min}\le\vx_i\le\vx_{\max}$, and moves the window forward by one sample at every step \cite{rao2003}. The three terms are the three sources of information: the \emph{arrival cost}, which summarises the data before the window by a prior $\bar\vx_{k-N}$ with covariance $\mP$; the model, as a soft constraint with the process-noise covariance; and the measurements. Problem~\eqref{eq:dynamic:mhe} is dynamic data reconciliation in the sense of Liebman, Edgar and Lasdon \cite{liebman1992} and Albuquerque and Biegler \cite{albuquerque1996}; the Kalman filter is its special case for linear models, no bounds and a horizon of one sample. With bounds and nonlinear models MHE is a nonlinear least-squares problem, which the package solves with SciPy's bounded trust-region solver; plant-scale problems use IPOPT through CasADi or Pyomo.
+
+\paragraph{The CSTR benchmark.} The exothermic reactor of Seborg et al.\ \cite{seborg2016} has the concentration $C_A$ and the temperature $T$ as states. The temperature is measured every 0.1 minutes with a standard deviation of 0.5\unit{K}; the concentration only by an analyser every two minutes with a standard deviation of 0.03\unit{mol/L}. After six minutes the feed concentration drops from 1.0 to 0.75\unit{mol/L}, and the reaction cannot sustain itself: the reactor extinguishes, its temperature falls from 350 to 321\unit{K} and the concentration rises from 0.50 to 0.68\unit{mol/L}. The feed concentration is not measured; both estimators add it to the states as a random walk, so that it is reconciled along with them.
+
+\pysnippet{examples/07_dynamic/plot_03_mhe_cstr.py}{setup}
+
+\exf{07_dynamic/plot_03_mhe_cstr_1}[EKF and MHE on the CSTR]{Estimates of the reactor concentration (top) and of the unmeasured feed concentration (bottom) by the extended Kalman filter (orange) and moving-horizon estimation with a 15-sample window (blue); dashed: true values, dots: analyser readings every two minutes.}
+
+Both estimators track the extinction and identify the drop of the feed concentration within a minute or two, from the temperature alone between analyser readings (\cref{fig:07_dynamic/plot_03_mhe_cstr_1}). Their errors are close: 0.017\unit{mol/L} for the reactor concentration with both, 0.052 and 0.050\unit{mol/L} for the feed concentration. This is the typical result for a well-instrumented, mildly constrained system, and it is worth stating plainly: MHE is not automatically more accurate than the EKF. Its advantages are elsewhere. It handles bounds as constraints of the problem rather than by clipping, which matters when estimates live near their limits (concentrations near zero, valve positions near saturation); it can use measurements that arrive late or at irregular times, since every measurement is simply a term in the window; and it extends naturally to robust losses and to unknown parameters, the subject of \cref{ch:identification}. Its price is computation: one nonlinear program per sample instead of one matrix update.
+
+\paragraph{Gross errors in dynamic reconciliation.} The tests of \cref{ch:gross} carry over to the innovations $\vy_k-\mathbf{h}(\hat\vx_{k|k-1})$ of the filter: under the null hypothesis their normalised squares are $\chi^2$ distributed, and a bias shows up as a persistent shift \cite{narasimhan1988}. In MHE a robust loss on the measurement term plays the role of the robust estimators of \cref{sec:gross:robust}.
+
+\begin{summarybox}{Dynamic reconciliation}
+\begin{enumerate}[leftmargin=1.4em]
+\item Test for steady state (R statistic); reconcile steady windows with the steady-state model, never transients.
+\item If accumulation matters, write the inventory balances as a state-space model; treat slowly varying flows and disturbances as random-walk states.
+\item Linear model, no bounds: Kalman filter, with the equality-constraint projection where needed. Tune $\mQ$ against $\mR$.
+\item Nonlinear model or bounds: EKF as a fast baseline, MHE~\eqref{eq:dynamic:mhe} when bounds, irregular measurements or robustness matter.
+\item Monitor the innovations as the dynamic counterpart of the residual tests.
+\end{enumerate}
+\end{summarybox}

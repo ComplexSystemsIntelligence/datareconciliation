@@ -18,7 +18,7 @@ import pandas as pd
 
 from .linear import reconcile_linear
 
-__all__ = ["KalmanFilter", "ExtendedKalmanFilter", "augment_input_model", "moving_window_reconciliation", "exponential_filter"]
+__all__ = ["KalmanFilter", "ExtendedKalmanFilter", "MovingHorizonEstimator", "augment_input_model", "moving_window_reconciliation", "exponential_filter"]
 
 
 @dataclass
@@ -217,3 +217,82 @@ class ExtendedKalmanFilter:
         names = names or [f"x{i + 1}" for i in range(n)]
         rows = [np.concatenate([x, s, [nis]]) for x, s, nis in self.history[-Y.shape[0]:]]
         return pd.DataFrame(rows, columns=list(names) + [f"sd_{c}" for c in names] + ["nis"])
+
+
+class MovingHorizonEstimator:
+    """Moving-horizon estimation (MHE) for ``x+ = f(x, u) + w``, ``y = h(x) + v``.
+
+    At every time ``k`` the states of the last ``horizon + 1`` samples are
+    estimated together by solving the bounded nonlinear least-squares problem
+
+    ``min  |x_{k-N} - xbar|^2_{P^-1} + sum |x_{i+1} - f(x_i, u_i)|^2_{Q^-1} + sum |y_i - h(x_i)|^2_{R^-1}``
+
+    subject to ``lower <= x_i <= upper``: dynamic data reconciliation with the
+    model as a soft constraint (Rao, Rawlings and Mayne 2003). The first term,
+    the arrival cost, summarises the data before the window; its mean is the
+    previous estimate of the first state of the window and its covariance is
+    propagated by an extended Kalman filter running alongside. Missing
+    measurements (``nan``) are skipped, so slow analysers fit naturally.
+    """
+
+    def __init__(self, f, h, Q, R, x0, P0, horizon: int = 15, lower=None, upper=None):
+        self.f, self.h = f, h
+        self.Q, self.R = np.atleast_2d(Q), np.atleast_2d(R)
+        self.N = int(horizon)
+        self.x0 = np.asarray(x0, float)
+        self.P0 = np.atleast_2d(P0)
+        n = self.x0.size
+        self.lower = np.full(n, -np.inf) if lower is None else np.asarray(lower, float)
+        self.upper = np.full(n, np.inf) if upper is None else np.asarray(upper, float)
+        self.LQ = np.linalg.cholesky(np.linalg.inv(self.Q)).T
+        self.LR = np.linalg.cholesky(np.linalg.inv(self.R)).T
+
+    def run(self, Y, U=None, names=None) -> pd.DataFrame:
+        from scipy.optimize import least_squares
+
+        Y = np.atleast_2d(np.asarray(Y, float))
+        T, n = Y.shape[0], self.x0.size
+        ekf = ExtendedKalmanFilter(self.f, self.h, self.Q, self.R, self.x0.copy(), self.P0.copy(),
+                                   lower=self.lower, upper=self.upper)
+        est = np.zeros((T, n))
+        Pf = {}                                  # filtered covariance of the EKF at every time
+        prior = {0: self.x0.copy()}              # prior mean of the first state of a window
+        X = None
+        for k in range(T):
+            ekf.step(Y[k], None if U is None else U[k])
+            Pf[k] = ekf.P.copy()
+            s = max(0, k - self.N)
+            m = k - s + 1
+            xbar = prior.get(s, est[s])
+            Pbar = self.P0 if s == 0 else Pf[s - 1] + self.Q
+            LP = np.linalg.cholesky(np.linalg.inv(Pbar)).T
+            if X is None:
+                z0 = np.tile(self.x0, m)
+            elif len(X) == m:                    # full window: shift by one, append the EKF estimate
+                z0 = np.vstack([X[1:], ekf.x]).ravel()
+            else:                                # growing window
+                z0 = np.vstack([X, ekf.x]).ravel()
+            lo, hi = np.tile(self.lower, m), np.tile(self.upper, m)
+            z0 = np.clip(z0, np.where(np.isfinite(lo), lo + 1e-9, lo), np.where(np.isfinite(hi), hi - 1e-9, hi))
+
+            def resid(z, s=s, m=m, xbar=xbar, LP=LP):
+                Xw = z.reshape(m, n)
+                out = [LP @ (Xw[0] - xbar)]
+                for i in range(m):
+                    yi = Y[s + i]
+                    ok = np.isfinite(yi)
+                    if ok.any():
+                        r = np.where(ok, yi - np.atleast_1d(self.h(Xw[i])), 0.0)
+                        out.append(self.LR @ r)
+                    if i < m - 1:
+                        ui = () if U is None else (U[s + i + 1],)
+                        out.append(self.LQ @ (Xw[i + 1] - np.asarray(self.f(Xw[i], *ui), float)))
+                return np.concatenate(out)
+
+            sol = least_squares(resid, z0, bounds=(lo, hi), method="trf", x_scale="jac", max_nfev=200)
+            X = sol.x.reshape(m, n)
+            est[k] = X[-1]
+            if m == self.N + 1:
+                prior[s + 1] = X[1].copy()
+        names = names or [f"x{i + 1}" for i in range(n)]
+        return pd.DataFrame(est, columns=names)

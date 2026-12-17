@@ -17,7 +17,7 @@ from .nonlinear import numerical_jacobian, reconcile_nonlinear, successive_linea
 from .robust import reconcile_robust
 from .gross import (global_test, glr_test, measurement_test, nodal_test, power_simulation,
                     serial_elimination, sidak)
-from .dynamic import ExtendedKalmanFilter, KalmanFilter, augment_input_model, moving_window_reconciliation
+from .dynamic import ExtendedKalmanFilter, KalmanFilter, MovingHorizonEstimator, augment_input_model, moving_window_reconciliation
 from .steady import r_statistic, steady_segments, steady_state_mask
 from .design import enumerate_sensor_sets, evaluate_sensor_set, greedy_placement, pareto_front
 from .monitor import BalanceMonitor, PageHinkley, PCAMonitor, cusum, ewma, population_stability_index, signal_quality
