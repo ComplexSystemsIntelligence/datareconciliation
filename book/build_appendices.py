@@ -35,6 +35,7 @@ MODULES = [
     ("datareconciliation.bayes", "Bayesian reconciliation"),
     ("datareconciliation.monitor", "Monitoring"),
     ("datareconciliation.lifecycle", "Lifecycle"),
+    ("datareconciliation.softsensors", "Soft sensors"),
     ("datareconciliation.plotting", "Figures"),
     ("datareconciliation.benchmarks", "Benchmarks"),
 ]
@@ -53,6 +54,12 @@ SECTIONS = {
     "11_learning": ("Learning from reconciled data", "ch:learning"),
     "12_modern": ("Bayesian and learning-based reconciliation", "ch:modern"),
     "13_operation": ("Reconciliation in operation", "ch:operation"),
+    "14_datadriven": ("Data-driven soft sensors", "ch:datadriven"),
+    "15_beside": ("Reconciliation before and beside the soft sensor", "ch:beside"),
+    "16_hybrid": ("Hybrid soft sensors", "ch:hybrid"),
+    "17_monitoring": ("Monitoring, diagnosis and the applicability domain", "ch:monitoring"),
+    "18_adaptation": ("Adaptive soft sensors and their lifecycle", "ch:adaptation"),
+    "19_deployment": ("Deployment and a complete case", "ch:deployment"),
 }
 
 UNI = {"σ": r"$\sigma$", "Σ": r"$\Sigma$", "θ": r"$\theta$", "ξ": r"$\xi$", "–": "--", "—": "---", "×": r"$\times$", "≥": r"$\geq$", "≤": r"$\leq$", "²": r"$^2$", "−": "$-$",

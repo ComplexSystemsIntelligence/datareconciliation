@@ -18,9 +18,12 @@
     "state estimation",
     "moving horizon estimation",
     "sensor network design",
-    "open textbook"
+    "open textbook",
+    "soft sensors",
+    "hybrid modelling",
+    "process monitoring"
   ],
-  "description": "Open book with the datareconciliation Python package: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors, robust and Bayesian estimation, measurement network design, parameter estimation, learning constraints and models from reconciled data, and reconciliation in operation.",
+  "description": "Open book with the datareconciliation Python package: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors, robust and Bayesian estimation, measurement network design, parameter estimation, learning constraints and models from reconciled data, and reconciliation in operation, and soft sensors built on reconciled data: data-driven and hybrid inferential models, monitoring and the applicability domain, adaptation, lifecycle and deployment.",
   "related_identifiers": [
     {
       "identifier": "https://complexsystemsintelligence.github.io/datareconciliation/",

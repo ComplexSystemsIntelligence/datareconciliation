@@ -72,7 +72,7 @@ Reconciliation needs a model, and model identification needs reconciled data. In
   \draw[arrow] (rec) -- (est);
   \draw[arrow] (est) -- (check);
   \draw[arrow] (check) -- node[below, font=\scriptsize, text=fcgray, yshift=-1mm] {tests pass} (ok);
-  \draw[arrow] (check) -- node[right, font=\scriptsize, text=fcgray, xshift=1mm] {systematic adjustments} (fix);
+  \draw[arrow] (check) -- node[left, font=\scriptsize, text=fcgray, xshift=-1mm, align=right] {systematic\\adjustments} (fix);
   \draw[arrow] (fix.west) -| (rec.south);
 \end{tikzpicture}
 \caption[Reconciliation and identification in a loop]{Reconciliation and model identification improve each other: the reconciled data give unbiased parameters, the updated model gives better reconciliation, and systematic adjustments point at what the model is still missing.}\label{fig:id:loop}

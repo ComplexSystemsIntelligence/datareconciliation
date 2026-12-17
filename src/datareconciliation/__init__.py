@@ -28,4 +28,4 @@ from .bayes import gaussian_posterior, sample_bounded_posterior
 from .hierarchical import Hierarchy, error_weights, reconcile_hierarchy
 from .report import report_markdown, uncertainty_report
 
-__version__ = "0.1.0"
+__version__ = "0.3.0"

@@ -1,0 +1,137 @@
+\chapter{Adaptive soft sensors and their lifecycle}\label{ch:adaptation}
+\begin{roadmap}
+Processes change. Catalysts age, heat exchangers foul, feedstocks vary, instruments drift, and the relation a soft sensor learned slowly stops being true. This chapter is about keeping soft sensors right over years. It distinguishes the kinds of change and the signals that reveal them, compares the classical adaptation mechanisms --- bias update, moving windows, recursive PLS, just-in-time learning --- on a benchmark where adaptation does not pay and on one where it is indispensable, and then describes the controlled alternative to continuous adaptation: discrete model versions that are retrained by rule, tested in the shadow of the production model and promoted on evidence. Reconciliation takes part at every step, because data that violate the balances must not train a model.
+\end{roadmap}
+
+\taskcard{When and how should a soft sensor be updated, and how are updates kept under control?}
+{A soft sensor in operation; laboratory values arriving with a delay; balance statistics of its inputs}
+{Changes are slow or occasional compared with the rate of laboratory values}
+{An adaptation mechanism matched to the change; versioned models with documented reasons for every change}
+{\code{RecursivePLS}, \code{MovingWindowRegressor}, \code{JustInTimeRegressor}, \code{RetrainPolicy}, \code{ModelRegistry}, \code{ModelCard}, \code{ShadowDeployment}}
+
+\section{What changes, and how it shows}\label{sec:adapt:drift}
+
+The machine-learning literature calls the degradation of a model by changes of its environment \emph{concept drift} and distinguishes two kinds \cite{gama2014}. In \emph{covariate shift} the distribution of the inputs changes but their relation to the target stays: the plant moves to a new operating region. In \emph{concept drift} proper the relation itself changes: the same inputs now mean a different quality. Both can be sudden (a new catalyst batch), gradual (deactivation, fouling) or recurring (seasons, feedstock campaigns). Kadlec, Grbić and Gabrys reviewed the adaptation mechanisms of soft sensors along these lines \cite{kadlec2011}.
+
+For a soft sensor whose inputs are reconciled, a third kind of change must be kept apart: a fault of an input instrument. It looks like concept drift to the model --- the laboratory disagrees with the prediction --- but the cure is a technician, not retraining. \Cref{tab:adapt:signals} lists the signals that tell the three apart; \cref{sec:op:policy} turned them into a policy.
+
+\begin{table}[htbp]\centering\small
+\caption[Signals of change]{Signals that distinguish the kinds of change a soft sensor meets.}\label{tab:adapt:signals}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
+\toprule
+change & signal & action \\
+\midrule
+instrument fault & balance violations, a persistent suspect meter (\cref{ch:beside}) & check the instrument; keep the data out of training \\
+covariate shift & inputs outside the applicability domain (\cref{ch:monitoring}) & flag predictions; collect laboratory data in the new region \\
+concept drift & laboratory bias, falling interval coverage, with clean balances & adapt or retrain the model \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Adaptation mechanisms}\label{sec:adapt:mechanisms}
+
+Four mechanisms cover most of practice (\cref{fig:adapt:mechanisms}).
+\begin{description}[leftmargin=1.2em, style=nextline]
+\item[Bias update.] The prediction is corrected by an exponentially weighted mean of the recent laboratory residuals. It adapts one number, the offset, and is the standard practice for inferential control loops.
+\item[Moving window.] The model is refitted on the last $N$ labelled samples. It adapts everything, with a memory of exactly $N$ samples.
+\item[Recursive PLS.] The means, variances and cross-products of the data are updated with every labelled sample with a forgetting factor $\lambda$, and the PLS regression is recomputed from them \cite{qin1998,dayal1997}. Its memory is about $1/(1-\lambda)$ samples, and older samples fade instead of dropping out.
+\item[Just-in-time learning.] For every query a local model is fitted to the most similar stored samples \cite{cheng2004}. It adapts by adding samples to the database, and it handles nonlinearity and recurring regimes, at the cost of a fit per prediction.
+\end{description}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\footnotesize, x=4.1mm, y=4.4mm]
+  \foreach \row/\name/\what in {0/bias update/fixed model; offset from recent residuals,
+                               1/moving window/last $N$ samples; equal weight,
+                               2/recursive PLS/all samples; weight $\lambda^{\text{age}}$,
+                               3/just-in-time/samples most similar to the query}{
+    \node[anchor=east, align=right, text width=40mm] at (-0.5, -\row*2.4+0.3) {\textbf{\name}\\[-1pt]{\scriptsize\color{fcgray}\what}};}
+  \foreach \i in {0,...,19}{\fill[fcgray!30] (\i,0) rectangle ++(0.8,0.6);}
+  \foreach \i in {16,...,19}{\fill[fcorange!80] (\i,0) rectangle ++(0.8,0.6);}
+  \foreach \i in {0,...,19}{\pgfmathsetmacro{\o}{\i>=12 ? 85 : 8}\fill[fcblue!\o] (\i,-2.4) rectangle ++(0.8,0.6);}
+  \foreach \i in {0,...,19}{\pgfmathsetmacro{\o}{int(85*0.86^(19-\i))+5}\fill[fcblue!\o] (\i,-4.8) rectangle ++(0.8,0.6);}
+  \foreach \i in {0,...,19}{\fill[fcgray!15] (\i,-7.2) rectangle ++(0.8,0.6);}
+  \foreach \i in {2,3,9,10,11,17}{\fill[fcgreen!75] (\i,-7.2) rectangle ++(0.8,0.6);}
+  \draw[arrow] (0,-8.2) -- (20.5,-8.2) node[below left] {time (labelled samples)};
+\end{tikzpicture}
+\caption[Four adaptation mechanisms]{Four adaptation mechanisms and the labelled samples each of them uses for the current prediction (colour intensity: weight).}\label{fig:adapt:mechanisms}
+\end{figure}
+
+All four trade stability for plasticity. A short memory follows changes quickly but also learns the noise, the outliers and the collinearity of the latest samples; a long memory is stable but slow. The right memory depends on what changes and how fast, and the following two examples show that the answer can be ``not at all'' as well as ``as fast as possible''.
+
+\section{When adaptation does not pay}\label{sec:adapt:sru}
+
+The H$_2$S soft sensor of the sulphur recovery unit (\cref{sec:mon:domain}) is trained on the first 4000 minutes and run over the remaining six days with recursive PLS and moving windows of different memories. The analyser values arrive ten minutes late and are used for updating as soon as they arrive.
+
+\pysnippet{examples/18_adaptation/plot_01_memory.py}{online}
+
+No adaptive model beats the static one by a useful margin (\cref{fig:18_adaptation/plot_01_memory_1}). With memories of 1000 samples or more recursive PLS stays within a few percent of the static error (0.035 against 0.034); with shorter memories it becomes worse, 0.075 at a memory of 500 samples. The moving window behaves the same way, from 0.112 with 1000 samples to the static value with 4000. A bias update gains three percent. The reason is visible in \cref{fig:17_monitoring/plot_03_domain_1}: the large errors of this soft sensor come in episodes in which the inputs leave the training region and the H$_2$S concentration peaks. A model refitted on a few hundred samples of such an episode learns its peculiarities and extrapolates them into the next one. The change here is covariate shift, and adapting the regression does not cure it.
+
+\exf{18_adaptation/plot_01_memory_1}[Adaptive soft sensors of the sulphur recovery unit]{Test error of adaptive H$_2$S soft sensors as a function of their memory, compared with the static model and with a bias update. Short memories make the soft sensor worse.}
+
+\section{When adaptation is indispensable}\label{sec:adapt:drift-example}
+
+The melt-index reactor of \cref{sec:hybrid:mi} is now run for 60 days with a catalyst that slowly loses activity: the instantaneous $\ln\mathrm{MI}$ falls by 0.006 per day, and a new catalyst batch on day 40 lowers it by a further 0.12. The online measurements see neither change; only the laboratory does, every four hours and one hour late. The hybrid soft sensor is trained on the first 15 days and run in five ways:
+
+\pysnippet{examples/18_adaptation/plot_02_drift.py}{adapt}
+
+\begin{table}[htbp]\centering\small
+\caption[Adaptation under catalyst deactivation]{Root-mean-square error of $\ln\mathrm{MI}$ from day 15 to day 60 with a deactivating catalyst.}\label{tab:adapt:drift}
+\begin{tabular}{lr}
+\toprule
+soft sensor & RMSE \\
+\midrule
+static hybrid & 0.272 \\
+just-in-time, 30 neighbours & 0.172 \\
+moving window, 30 laboratory values & 0.025 \\
+recursive least squares, memory 10 & 0.023 \\
+bias update & 0.021 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Without adaptation the error grows with the age of the catalyst and jumps on day 40 (\cref{fig:18_adaptation/plot_02_drift_1}); over the 45 days it averages 0.27 in $\ln\mathrm{MI}$, about 30 percent of the melt index. Three mechanisms keep the error near the level of the laboratory, 0.02--0.03 (\cref{tab:adapt:drift}). The simplest is the best: the bias update matches the structure of the change, which shifts $\ln\mathrm{MI}_i$ by an offset, and adapting one number is less noisy than adapting three. Just-in-time learning fails because its notion of similarity is the inputs, and the inputs do not show the change: the most similar past samples are the old ones, from the time when the catalyst was fresh.
+
+\exf{18_adaptation/plot_02_drift_1}[Adaptation under catalyst deactivation]{Error of five melt-index soft sensors under a deactivating catalyst, with a new catalyst batch on day 40. The static model drifts away; bias update, recursive least squares and the moving window follow the change.}
+
+The two examples bracket the practice. Adaptation is a model of the change: it pays when the change is in the relation and of the kind the mechanism can follow, and it hurts when the change is in the inputs or faster than the laboratory can teach. The choice should be made on historical data with known events, like any other modelling choice, and re-examined when the plant changes.
+
+\section{Versions instead of continuous change}\label{sec:adapt:versions}
+
+Continuous adaptation changes the model with every laboratory value, and after a year no one can say which model made a given prediction. Many plants prefer discrete, documented versions, a practice that the machine-learning community formalised as MLOps and CRISP-ML(Q) \cite{studer2021,kreuzberger2023} and that Hanzelik, Kummer and Abonyi adapted to soft sensors running on edge devices \cite{hanzelik2022}. \Cref{fig:adapt:lifecycle} shows the cycle. A version is \emph{trained} on a documented period, described by a model card (purpose, inputs, training data fingerprint, validation metrics, reconciliation model, known limitations) and registered as a \emph{candidate}. It runs in \emph{shadow} beside the production version, on the same inputs, without being used. It is \emph{promoted} only when the laboratory values collected in the shadow period favour it, and the version it replaces is \emph{archived}. Every transition is recorded with its reason. Machine-learning systems accumulate hidden technical debt when such discipline is missing \cite{sculley2015}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small, node distance=8mm and 11.5mm]
+  \node[block, text width=15mm] (c) {candidate};
+  \node[block, right=of c, text width=15mm] (s) {shadow};
+  \node[block, right=of s, text width=15mm, fill=fcgreen!10, draw=fcgreen!70!black] (p) {production};
+  \node[block, right=of p, text width=15mm, fill=fcgray!10, draw=fcgray] (a) {archived};
+  \node[data, above=9mm of c, text width=28mm] (t) {train on a documented period, write the model card};
+  \node[result, above=9mm of p, text width=30mm] (r) {daily review: laboratory, balances, domain};
+  \draw[arrow] (t) -- (c);
+  \draw[arrow] (c) -- node[above, font=\scriptsize] {register} (s);
+  \draw[arrow] (s) -- node[above, font=\scriptsize, align=center] {paired\\test} (p);
+  \draw[arrow] (p) -- node[above, font=\scriptsize] {replaced} (a);
+  \draw[arrow] (p) -- (r);
+  \draw[arrow] (r.west) -- node[above, font=\scriptsize] {retrain} (t.east);
+  \draw[arrow, densely dashed] (s.south) -- ++(0,-5mm) -| node[pos=0.25, below, font=\scriptsize] {rejected} (a.south);
+\end{tikzpicture}
+\caption[The lifecycle of a soft-sensor version]{The lifecycle of a soft-sensor version: a review triggers retraining, the candidate runs in the shadow of the production version, and it is promoted only on the evidence of new laboratory values.}\label{fig:adapt:lifecycle}
+\end{figure}
+
+The comparison in the shadow period is a paired test: both versions predict the same laboratory samples, and the difference of their squared errors is tested for a mean greater than zero, the idea of the Diebold--Mariano test \cite{diebold1995}. Laboratory samples a few hours apart are nearly independent; for closer samples the variance of the mean must account for autocorrelation.
+
+\pysnippet{examples/18_adaptation/plot_03_lifecycle.py}{lifecycle}
+
+The example runs the melt-index reactor for 60 days with two step changes that the online meters do not see: a new catalyst batch on day 25 lowers $\ln\mathrm{MI}_i$ by 0.15, and a change of the comonomer supplier on day 45 raises it by 0.10. Version 1 is trained on the first 15 days. A daily review applies the policy of \cref{sec:op:policy} to the laboratory errors of the last two days. On day 26 it asks for retraining; a candidate, recalibrated on the laboratory values of the last day, shadows the production model for two days and is promoted on day 28. The same happens after the second change, on days 47 and 49 (\cref{fig:18_adaptation/plot_03_lifecycle_1}). The registry ends with three versions, each with its card, training period and the reasons for each transition.
+
+\exf{18_adaptation/plot_03_lifecycle_1}[Versions of a melt-index soft sensor]{Laboratory errors of the production version of the melt-index soft sensor over 60 days with two unseen step changes. Dotted lines: a candidate enters the shadow; solid lines: it is promoted.}
+
+\begin{summarybox}{Adaptive soft sensors and their lifecycle}
+\begin{enumerate}[leftmargin=1.4em]
+\item Tell instrument faults, covariate shift and concept drift apart: balance violations, the applicability domain and laboratory residuals point to different actions.
+\item Match the adaptation to the change: a bias update for offsets, recursive PLS or moving windows for changing relations, just-in-time learning for recurring regimes; none of them for covariate shift.
+\item Choose the memory on historical data with known events; short memories learn noise.
+\item For traceability, prefer discrete versions: retrain by rule, test in shadow with a paired test, promote on evidence, record every transition in a registry with model cards.
+\item Never train on data that violate the balances.
+\end{enumerate}
+\end{summarybox}

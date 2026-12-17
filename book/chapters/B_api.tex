@@ -154,6 +154,40 @@ The public objects of the package, module by module, with their call signatures 
 \code{STAGES} {\footnotesize\color{fcgray}constant} &  \\[2pt]
 \end{longtable}}
 
+\section{Soft sensors: \code{datareconciliation.softsensors}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{load\_debutanizer} {\footnotesize\color{fcgray}function} & Debutanizer column: inputs u1 ... \\[2pt]
+\code{load\_sru} {\footnotesize\color{fcgray}function} & Sulphur recovery unit: inputs u1 ... \\[2pt]
+\code{load\_tep} {\footnotesize\color{fcgray}function} & Tennessee Eastman data of Braatz et al. \\[2pt]
+\code{data\_home} {\footnotesize\color{fcgray}function} & Folder of the cached data sets. \\[2pt]
+\code{TEP\_FAULTS} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{TEP\_VARIABLES} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{lagged} {\footnotesize\color{fcgray}function} & Columns name[t-k] for every input and lag. \\[2pt]
+\code{LagFeatures} {\footnotesize\color{fcgray}class} & scikit-learn transformer producing lagged inputs. \\[2pt]
+\code{cross\_correlation\_delay} {\footnotesize\color{fcgray}function} & Delay (in samples) at which x best explains y. \\[2pt]
+\code{vip\_scores} {\footnotesize\color{fcgray}function} & Variable importance in projection of a fitted sklearn.cross\_decomposition.PLSRegression (one output). \\[2pt]
+\code{BlockedSplit} {\footnotesize\color{fcgray}class} & K contiguous folds; the samples within gap of the test block are removed from the training set on both sides. \\[2pt]
+\code{ForwardSplit} {\footnotesize\color{fcgray}class} & Expanding-window (forward-chaining) validation: train on everything before a block, test on the block, with a gap in between. \\[2pt]
+\code{chronological\_split} {\footnotesize\color{fcgray}function} & Index arrays for a train / (validation) / test split in time order, with gap samples discarded between consecutive parts. \\[2pt]
+\code{regression\_metrics} {\footnotesize\color{fcgray}function} & RMSE, MAE, coefficient of determination and maximum absolute error. \\[2pt]
+\code{evaluate} {\footnotesize\color{fcgray}function} & Fit every model on the training indices and score it on the test indices. \\[2pt]
+\code{ParallelHybrid} {\footnotesize\color{fcgray}class} & y = first\_principles(X) + estimator(X). \\[2pt]
+\code{SerialHybrid} {\footnotesize\color{fcgray}class} & y = structure(X, theta) with theta = estimator(X[:, inputs]). \\[2pt]
+\code{mixing\_filter} {\footnotesize\color{fcgray}function} & Pass every column of Z through a well-mixed vessel with residence time tau. \\[2pt]
+\code{MovingWindowRegressor} {\footnotesize\color{fcgray}class} & Refit estimator on the last window labelled samples after every refit\_every new labels. \\[2pt]
+\code{RecursivePLS} {\footnotesize\color{fcgray}class} & Exponentially weighted PLS with forgetting factor forgetting. \\[2pt]
+\code{JustInTimeRegressor} {\footnotesize\color{fcgray}class} & Local regression on the k nearest stored samples of every query. \\[2pt]
+\code{kernel\_pls} {\footnotesize\color{fcgray}function} & PLS regression coefficients from the cross-product matrices of centred (and scaled) data, one output (improved kernel algorithm of Dayal and MacGregor, 1997). \\[2pt]
+\code{ApplicabilityDomain} {\footnotesize\color{fcgray}class} & PCA model of the training inputs with T\textasciicircum{}2, Q and their combined index. \\[2pt]
+\code{model\_jacobian} {\footnotesize\color{fcgray}function} & Central-difference gradient of a scalar prediction with respect to the inputs. \\[2pt]
+\code{propagate} {\footnotesize\color{fcgray}function} & Standard uncertainty of predict(x) caused by input errors with covariance cov. \\[2pt]
+\code{Historian} {\footnotesize\color{fcgray}class} & Time-stamped values of named tags, kept in memory. \\[2pt]
+\code{SoftSensorRuntime} {\footnotesize\color{fcgray}class} & Connect a datareconciliation.lifecycle.SoftSensorService to a Historian. \\[2pt]
+\code{ShadowDeployment} {\footnotesize\color{fcgray}class} & Champion and challenger on the same inputs; only the champion's prediction is used. \\[2pt]
+\code{opcua\_write} {\footnotesize\color{fcgray}function} & Write \{node\_id: value\} to an OPC UA server, e.g. \\[2pt]
+\end{longtable}}
+
 \section{Figures: \code{datareconciliation.plotting}}
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
 \toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
@@ -180,4 +214,6 @@ The public objects of the package, module by module, with their call signatures 
 \code{make\_measurements} {\footnotesize\color{fcgray}function} & Noisy measurements of the true values, with optional constant biases. \\[2pt]
 \code{simulate\_blending} {\footnotesize\color{fcgray}function} & Tank with feeds F1 (concentration c1) and F2 (c2) and gravity outflow. \\[2pt]
 \code{simulate\_positioning} {\footnotesize\color{fcgray}function} & Two tags on a forklift moving along a track, measured with noise. \\[2pt]
+\code{PolymerReactor} {\footnotesize\color{fcgray}class} & PolymerReactor(a0: 'float' = 2.2, a1: 'float' = 1.15, a2: 'float' = -9000.0, T0: 'float' = 358.0, W: 'float' = 60.0, grades: 'tuple' = ((0.1, 356.0), (0.22, 358.0), (0.06, 354.0), (0.35, 360.0), (0.15, 357.0))) \\[2pt]
+\code{simulate\_polymer} {\footnotesize\color{fcgray}function} & Simulate the reactor; time in hours, flows in t/h. \\[2pt]
 \end{longtable}}

@@ -117,6 +117,12 @@ src/datareconciliation/
 5. **Warehouse positioning** (chapters 1, 5): two positioning systems and the aisle geometry
    (Rácz-Szabó, Ruppert, Abonyi 2024).
 6. **Energy hierarchy** (chapter 8): site → plants → units, hourly → daily → monthly.
+7. **Polymerisation reactor** (chapters 16, 18): grade changes, melt index with the
+   McAuley–MacGregor structure (learned instantaneous MI, known log-mixing with residence time
+   W/P), discharge rate reconciled from E = P + V; catalyst deactivation and step changes.
+8. **Industrial benchmarks** (chapters 14, 17, 18): debutanizer column and sulphur recovery unit
+   (Fortuna et al. 2003, 2005, 2007) and the Tennessee Eastman process (Downs & Vogel 1993; data
+   of Braatz et al.), downloaded and cached by `datareconciliation.softsensors` on first use.
 
 ## 6. Book
 
@@ -144,6 +150,14 @@ Part III — Reconciliation and modelling
 12. Bayesian and learning-based reconciliation
 13. Reconciliation in operation
 
+Part IV — Soft sensors built on reconciled data
+14. Data-driven soft sensors (dynamic regressors, time-aware validation, model families)
+15. Reconciliation before and beside the soft sensor (input uncertainty, conformal intervals, gross errors)
+16. Hybrid soft sensors (serial and parallel structures, the CSTR, a melt-index sensor, state estimators)
+17. Monitoring, diagnosis and the applicability domain (T², Q, Tennessee Eastman, contributions)
+18. Adaptive soft sensors and their lifecycle (drift types, adaptation mechanisms, versions and shadow tests)
+19. Deployment and a complete case (architecture, runtime, a month of operation on the teaching plant)
+
 Appendices: A. Mathematical background; B. API reference; C. Example scripts and benchmarks.
 
 ## 7. Literature base
@@ -157,3 +171,6 @@ Rawlings & Mayne 2003; Haseltine & Rawlings 2005), robust (Arora & Biegler 2001;
 (Hyndman et al. 2011; Wickramasuriya et al. 2019; Athanasopoulos et al. 2024), hard-constrained
 learning (Chen, Constante Flores & Li 2024), MFA (Cencic 2016). Own work: Farsang et al.,
 Dörgő et al. 2019, Hanzelik et al., Rácz-Szabó et al. 2024, Győry et al. 2024.
+Soft sensors: Fortuna et al. (2007), Kadlec et al. (2009, 2011), McAuley & MacGregor (1991),
+Psichogios & Ungar (1992), von Stosch et al. (2014), Qin (1998), Cheng & Chiu (2004), Yue & Qin
+(2001), Bergmeir & Benítez (2012), Studer et al. (2021), Feil et al. (2004), Hanzelik et al. (2022).

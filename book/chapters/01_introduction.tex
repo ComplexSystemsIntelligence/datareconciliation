@@ -74,40 +74,49 @@ Reconciliation also has hard limits, set by the structure of the problem. It can
 
 \section{The book and the package}\label{sec:intro:book}
 
-\Cref{fig:intro:map} shows the structure of the book. \emph{Part I} lays the foundations: how measurements go wrong and what reconciliation assumes about it (\cref{ch:errors}), and how a flowsheet becomes a set of equations whose structure decides what can be computed and checked (\cref{ch:models}). \emph{Part II} develops reconciliation itself: linear (\cref{ch:linear}), nonlinear (\cref{ch:nonlinear}) and dynamic (\cref{ch:dynamic}), the treatment of gross errors, non-Gaussian errors and model errors (\cref{ch:gross}), hierarchies across structure and time (\cref{ch:hierarchical}), and the design of measurement networks (\cref{ch:design}). \emph{Part III} connects reconciliation with modelling: parameter estimation (\cref{ch:identification}), learning models and constraints from reconciled data (\cref{ch:learning}), Bayesian and learning-based variants (\cref{ch:modern}), and operation over the long run (\cref{ch:operation}).
+\Cref{fig:intro:map} shows the structure of the book. \emph{Part I} lays the foundations: how measurements go wrong and what reconciliation assumes about it (\cref{ch:errors}), and how a flowsheet becomes a set of equations whose structure decides what can be computed and checked (\cref{ch:models}). \emph{Part II} develops reconciliation itself: linear (\cref{ch:linear}), nonlinear (\cref{ch:nonlinear}) and dynamic (\cref{ch:dynamic}), the treatment of gross errors, non-Gaussian errors and model errors (\cref{ch:gross}), hierarchies across structure and time (\cref{ch:hierarchical}), and the design of measurement networks (\cref{ch:design}). \emph{Part III} connects reconciliation with modelling: parameter estimation (\cref{ch:identification}), learning models and constraints from reconciled data (\cref{ch:learning}), Bayesian and learning-based variants (\cref{ch:modern}), and operation over the long run (\cref{ch:operation}). \emph{Part IV} builds soft sensors on reconciled data: data-driven sensors and their validation (\cref{ch:datadriven}), reconciliation in front of and beside the model (\cref{ch:beside}), hybrid sensors (\cref{ch:hybrid}), monitoring and the applicability domain (\cref{ch:monitoring}), adaptation and the lifecycle of model versions (\cref{ch:adaptation}), and deployment with a complete case (\cref{ch:deployment}).
 
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[font=\small, node distance=2.5mm]
-  \tikzset{ch/.style={block, text width=30mm, minimum height=7mm, font=\footnotesize, inner sep=2pt},
+  \tikzset{ch/.style={block, text width=24mm, minimum width=26.5mm, minimum height=7mm, font=\footnotesize, inner sep=2pt},
            ptitle/.style={font=\small\fcbold, text=fcbrand}}
   \node[ptitle] (p1) at (0,0) {I Foundations};
   \node[ch, below=of p1] (c1) {1 Models meet measurements};
   \node[ch, below=of c1] (c2) {2 Errors and assumptions};
   \node[ch, below=of c2] (c3) {3 Flowsheet to equations};
-  \node[ptitle] (p2) at (4.2,0) {II Reconciliation};
+  \node[ptitle] (p2) at (3.25,0) {II Reconciliation};
   \node[ch, below=of p2] (c4) {4 Linear};
   \node[ch, below=of c4] (c5) {5 Nonlinear};
   \node[ch, below=of c5] (c6) {6 Gross and model errors};
   \node[ch, below=of c6] (c7) {7 Dynamic};
   \node[ch, below=of c7] (c8) {8 Hierarchical};
   \node[ch, below=of c8] (c9) {9 Network design};
-  \node[ptitle] (p3) at (8.4,0) {III Modelling};
+  \node[ptitle] (p3) at (6.5,0) {III Modelling};
   \node[ch, below=of p3] (c10) {10 Parameter estimation};
   \node[ch, below=of c10] (c11) {11 Learning};
   \node[ch, below=of c11] (c12) {12 Bayesian, learning-based};
   \node[ch, below=of c12] (c13) {13 Operation};
+  \node[ptitle] (p4) at (9.75,0) {IV Soft sensors};
+  \node[ch, below=of p4] (c14) {14 Data-driven};
+  \node[ch, below=of c14] (c15) {15 Before and beside};
+  \node[ch, below=of c15] (c16) {16 Hybrid};
+  \node[ch, below=of c16] (c17) {17 Monitoring, domain};
+  \node[ch, below=of c17] (c18) {18 Adaptation, lifecycle};
+  \node[ch, below=of c18] (c19) {19 Deployment, case};
   \draw[arrow] (c3.east) -- ++(2.5mm,0) |- (c4.west);
   \draw[arrow] (c9.east) -- ++(2.5mm,0) |- (c10.west);
+  \draw[arrow] (c13.east) -- ++(2.5mm,0) |- (c14.west);
   \begin{scope}[on background layer]
     \node[fill=fcpaper, rounded corners=3pt, fit=(p1)(c3), inner sep=2mm] {};
     \node[fill=fcpaper, rounded corners=3pt, fit=(p2)(c9), inner sep=2mm] {};
     \node[fill=fcpaper, rounded corners=3pt, fit=(p3)(c13), inner sep=2mm] {};
+    \node[fill=fcpaper, rounded corners=3pt, fit=(p4)(c19), inner sep=2mm] {};
   \end{scope}
 \end{tikzpicture}
-\caption[The structure of the book]{The structure of the book: foundations, reconciliation, and its connection with modelling.}\label{fig:intro:map}
+\caption[The structure of the book]{The structure of the book: foundations, reconciliation, its connection with modelling, and soft sensors built on reconciled data.}\label{fig:intro:map}
 \end{figure}
 
-Every method of the book is implemented in the Python package \drpkg{}, released under the MIT license and installed with \code{pip install datareconciliation}. The package builds on NumPy, SciPy, pandas, scikit-learn and NetworkX; its estimators that learn from data follow the scikit-learn conventions, so they compose with the rest of the Python ecosystem. Every figure of the book that shows a computed result is produced by an example script of the package, and every code listing is an excerpt of such a script, marked with links to its page in the online gallery and to a notebook that runs in Google Colab. The examples use a small set of benchmarks that run through the book: the teaching plant introduced in \cref{ch:models}, a steam network of the size of the classical gross-error studies, a heat exchanger, a flash drum, an exothermic reactor, a warehouse positioning system and a metering hierarchy. All are simulated with known true values, so every number in the book can be checked against the truth.
+Every method of the book is implemented in the Python package \drpkg{}, released under the MIT license and installed with \code{pip install datareconciliation}. The package builds on NumPy, SciPy, pandas, scikit-learn and NetworkX; its estimators that learn from data follow the scikit-learn conventions, so they compose with the rest of the Python ecosystem. Every figure of the book that shows a computed result is produced by an example script of the package, and every code listing is an excerpt of such a script, marked with links to its page in the online gallery and to a notebook that runs in Google Colab. The examples use a small set of benchmarks that run through the book: the teaching plant introduced in \cref{ch:models}, a steam network of the size of the classical gross-error studies, a heat exchanger, a flash drum, an exothermic reactor, a warehouse positioning system, a metering hierarchy and a polymerisation reactor with grade changes. All are simulated with known true values, so every number can be checked against the truth. Part~IV adds three industrial benchmarks of soft-sensor research: the debutanizer column and the sulphur recovery unit of Fortuna and co-workers \cite{fortuna2007}, and the Tennessee Eastman process \cite{downs1993}.
 
 \section*{Further reading}
 

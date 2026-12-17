@@ -1,0 +1,164 @@
+\chapter{Data-driven soft sensors}\label{ch:datadriven}
+\begin{roadmap}
+A soft sensor predicts a quality that is measured rarely, late or expensively from variables that are measured continuously. Part~IV builds soft sensors on the foundations of the first three parts: reconciled inputs, known balances, honest uncertainties. This chapter starts with the purely data-driven sensor, because it is what most plants build first and because its failure modes motivate the rest of the part. It shows how the dynamics of the process enter a regression through delayed inputs and delayed analyser values, why time-ordered data need time-ordered validation, and why the most flexible model is rarely the best one in the future of its training data. The benchmark throughout is the debutanizer column of Fortuna and co-workers.
+\end{roadmap}
+
+\taskcard{How is a data-driven soft sensor built and validated so that its error in operation is known in advance?}
+{Historical records of online measurements and of the target quality, in time order}
+{The relation between inputs and target stays as it was in the training period; the target is measured often enough to validate the model}
+{A dynamic regression model and an estimate of its error on future data}
+{\code{lagged}, \code{cross\_correlation\_delay}, \code{chronological\_split}, \code{BlockedSplit}, \code{ForwardSplit}, \code{regression\_metrics}}
+
+\section{What a soft sensor is for}\label{sec:dd:what}
+
+Quality variables are expensive to measure. A composition is measured by a gas chromatograph that needs minutes to analyse a sample and an hour of maintenance a week; a melt index or a viscosity is measured in the laboratory a few times a shift; an emission is measured by an analyser that drifts and needs calibration gases. Between two values the process runs blind, and a controller that waits for the analyser reacts to disturbances that happened half an hour earlier. A soft sensor, also called an inferential sensor or a virtual analyser, fills the gap with a model that computes the quality from variables measured every second: temperatures, pressures, flows \cite{fortuna2007,kadlec2009}. Surveys of the process industries find soft sensors among the most common applications of process data, used for monitoring, as a backup of a hardware analyser, and as the controlled variable of a control loop \cite{kano2010,ge2017,perera2023}.
+
+\Cref{fig:dd:workflow} shows the workflow that the literature converged on \cite{kadlec2009,fortuna2007}: collect and inspect data, select the inputs and their delays, choose a model structure, fit it, validate it on data it has not seen, and maintain it in operation. The steps are not new; what part~IV adds is reconciliation at the points marked in the figure: clean and consistent inputs (\cref{ch:beside}), balances that structure the model (\cref{ch:hybrid}), and balance statistics that tell whether the inputs can be trusted in operation (\cref{ch:monitoring,ch:adaptation}).
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small, node distance=4mm and 4mm]
+  \node[data, text width=17mm] (d) {historical data};
+  \node[block, right=of d, text width=18mm] (p) {inspect, clean, reconcile};
+  \node[block, right=of p, text width=17mm] (s) {inputs and delays};
+  \node[block, right=of s, text width=17mm] (m) {model structure, fit};
+  \node[block, right=of m, text width=17mm] (v) {validate on the future};
+  \node[result, below=7mm of v, text width=17mm] (o) {operate, monitor, adapt};
+  \draw[arrow] (d) -- (p);
+  \draw[arrow] (p) -- (s);
+  \draw[arrow] (s) -- (m);
+  \draw[arrow] (m) -- (v);
+  \draw[arrow] (v) -- (o);
+  \draw[arrow] (o.west) -| (p.south);
+  \node[note, below=1mm of p] {\cref{ch:beside}};
+  \node[note, below=1mm of m] {\cref{ch:hybrid}};
+  \node[note, left=2mm of o, xshift=-24mm] {\cref{ch:monitoring,ch:adaptation,ch:deployment}};
+\end{tikzpicture}
+\caption[The workflow of soft-sensor development]{The workflow of soft-sensor development. Reconciliation enters at the preparation of the data, in the structure of the model, and in operation, where the balances tell whether the inputs can be trusted.}\label{fig:dd:workflow}
+\end{figure}
+
+\section{A benchmark: the debutanizer column}\label{sec:dd:debutanizer}
+
+The debutanizer column of a refinery in Syracuse, Italy, separates propane and butane from a naphtha stream. The butane content of the bottom product must be kept low, but it is measured by a gas chromatograph installed on the overhead of a downstream column, which reports with a long delay. Fortuna, Graziani and Xibilia published seven online measurements of the column and the analyser values, 2394 samples of 15 minutes, normalised to $[0,1]$: the top temperature $u_1$, the top pressure $u_2$, the reflux flow $u_3$, the flow to the next process $u_4$, the temperature of the sixth tray $u_5$ and two bottom temperatures $u_6$ and $u_7$ \cite{fortuna2005,fortuna2007}. The providers shifted the analyser values by eight samples so that $y[t]$ belongs to the state of the column at time $t$. In operation the newest available analyser value at time $t$ is therefore $y[t-8]$.
+
+\pysnippet{examples/14_datadriven/plot_01_debutanizer.py}{data}
+
+The record is split in time: the first half for training, the second half, after a gap of twelve samples, for testing. \Cref{fig:14_datadriven/plot_01_debutanizer_1} shows why this matters: the test half covers a wider range of butane contents than the training half (standard deviation 0.174 against 0.142), so any model is asked to predict values it has rarely seen.
+
+\exf{14_datadriven/plot_01_debutanizer_1}[The debutanizer record]{The debutanizer record: the butane content of the bottom product (top) and two of the seven inputs (bottom). The first half trains the models, the shaded second half tests them.}
+
+\section{Delays and dynamic regressors}\label{sec:dd:dynamics}
+
+A quality responds to its inputs with transport delays and with the dynamics of the vessels between them. A regression on the current inputs alone cannot represent this. The common remedy is a finite impulse response (FIR) structure: every input enters with a set of past values,
+\begin{equation}\label{eq:dd:arx}
+\hat y[t] \;=\; \sum_{j}\sum_{k\in K_j} b_{jk}\,u_j[t-k] \;+\; \sum_{k\ge d} a_k\,y[t-k] \;+\; b_0,
+\end{equation}
+and, when the analyser values are available with a delay $d$, the delayed analyser values join the regressors as autoregressive terms; the result is an ARX model \cite{fortuna2007}. The delays $K_j$ can be chosen from the cross-correlation of each input with the target. Differencing both series first removes the slow common trends that make every pair of process variables look correlated:
+
+\pysnippet{examples/14_datadriven/plot_01_debutanizer.py}{delays}
+
+\exf{14_datadriven/plot_01_debutanizer_2}[Cross-correlations with the target]{Cross-correlation of the differenced inputs with the differenced butane content as a function of the lag. The tray temperature $u_5$, the top temperature $u_1$ and the bottom temperatures respond with lags of 12 to 13 samples (three hours).}
+
+The tray temperature $u_5$ ($r=-0.43$) and the top temperature $u_1$ ($r=-0.32$) carry most of the information, with lags of 12 and 13 samples; the reflux flow $u_3$ acts faster, at lag 7 (\cref{fig:14_datadriven/plot_01_debutanizer_2}). The regressors of the following sections therefore contain each input at lags 0 to 14 and the analyser values $y[t-8]$ to $y[t-11]$, built in one call:
+
+\pysnippet{examples/14_datadriven/plot_02_validation.py}{regressors}
+
+\section{Validation that respects time}\label{sec:dd:validation}
+
+Cross-validation estimates the error of a model on data it has not seen by fitting it repeatedly on parts of the data and testing it on the rest. Random $K$-fold cross-validation assumes that the samples are exchangeable, which process data are not: neighbouring samples are almost copies of each other, so with random folds every test sample has its neighbours in the training set. A model that memorises neighbourhoods --- a tree ensemble, a nearest-neighbour model, a large neural network --- then reports an error it will never reach in operation \cite{bergmeir2012,roberts2017}. \Cref{fig:dd:cv} contrasts the schemes: \emph{blocked} cross-validation tests on contiguous blocks and removes a gap on both sides of the test block from the training set; \emph{forward chaining} trains only on the past of each test block, exactly as the model will be used.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\footnotesize, x=3.6mm, y=5mm]
+  \foreach \row/\name in {0/random, 1/blocked, 2/forward}{
+    \node[anchor=east] at (-0.6, -\row*1.4) {\name};
+  }
+  % random: scattered test samples
+  \foreach \i in {0,...,23}{
+    \pgfmathsetmacro{\t}{mod(\i*7,5)==0 ? 1 : 0}
+    \ifdim\t pt=1pt \fill[fcverm!80] (\i,0) rectangle ++(0.85,0.7);
+    \else \fill[fcblue!55] (\i,0) rectangle ++(0.85,0.7); \fi
+  }
+  % blocked: test block 10-14, gap 8-9 and 15-16
+  \foreach \i in {0,...,23}{
+    \pgfmathsetmacro{\c}{(\i>=10 && \i<=14) ? 2 : ((\i>=8 && \i<=16) ? 1 : 0)}
+    \ifdim\c pt=2pt \fill[fcverm!80] (\i,-1.4) rectangle ++(0.85,0.7);
+    \else\ifdim\c pt=1pt \fill[fcgray!25] (\i,-1.4) rectangle ++(0.85,0.7);
+    \else \fill[fcblue!55] (\i,-1.4) rectangle ++(0.85,0.7); \fi\fi
+  }
+  % forward: train 0-11, gap 12-13, test 14-18
+  \foreach \i in {0,...,23}{
+    \pgfmathsetmacro{\c}{(\i>=14 && \i<=18) ? 2 : ((\i>=12 && \i<=13) ? 1 : ((\i<12) ? 0 : 3))}
+    \ifdim\c pt=2pt \fill[fcverm!80] (\i,-2.8) rectangle ++(0.85,0.7);
+    \else\ifdim\c pt=1pt \fill[fcgray!25] (\i,-2.8) rectangle ++(0.85,0.7);
+    \else\ifdim\c pt=0pt \fill[fcblue!55] (\i,-2.8) rectangle ++(0.85,0.7);
+    \else \draw[fcgray!40] (\i,-2.8) rectangle ++(0.85,0.7); \fi\fi\fi
+  }
+  \draw[arrow] (0,-3.7) -- (24,-3.7) node[right] {time};
+  \fill[fcblue!55] (25,0) rectangle ++(0.85,0.7); \node[anchor=west] at (26,0.35) {training};
+  \fill[fcverm!80] (25,-1.4) rectangle ++(0.85,0.7); \node[anchor=west] at (26,-1.05) {test};
+  \fill[fcgray!25] (25,-2.8) rectangle ++(0.85,0.7); \node[anchor=west] at (26,-2.45) {gap};
+\end{tikzpicture}
+\caption[Cross-validation schemes for time-ordered data]{One fold of three cross-validation schemes. Random folds scatter the test samples among their neighbours; blocked folds test on a contiguous block and leave a gap on both sides; forward chaining trains on the past only.}\label{fig:dd:cv}
+\end{figure}
+
+The example applies the three schemes to the training half of the debutanizer record, with a linear ARX model and with gradient-boosted trees on the same regressors, and compares the estimates with the true error on the test half:
+
+\pysnippet{examples/14_datadriven/plot_02_validation.py}{cv}
+
+\exf{14_datadriven/plot_02_validation_1}[Cross-validation and the error on future data]{Root-mean-square error of two soft sensors of the debutanizer as estimated by three cross-validation schemes on the training half, and as measured on the test half. Random folds rank the models the wrong way round.}
+
+Random folds rate the boosted trees best, with an error of 0.024 against 0.036 for the linear model (\cref{fig:14_datadriven/plot_02_validation_1}). On the test half the order is reversed and the gap is wide: 0.176 for the trees, 0.043 for the linear model. Blocked folds (0.076 and 0.041) and forward chaining (0.089 and 0.049) rank the models correctly; forward chaining is the most pessimistic for the trees and the closest to the truth. The gap between the blocked estimate and the test error of the trees has a second cause besides leakage, which the next section shows: the test half asks for values outside the training range, and trees cannot extrapolate.
+
+\begin{hintbox}{Rules for validating a soft sensor}
+\begin{itemize}[leftmargin=1.2em]
+\item Never use random folds on time series. Use blocked folds with a gap at least as long as the longest lag in the regressors, or forward chaining.
+\item Keep a final test period, later than everything used for choosing inputs, lags and hyperparameters, and look at it once.
+\item Compare with the trivial predictor: the last available analyser value. A soft sensor that does not beat it is not worth deploying.
+\item Report the error in the units of the quality and next to its specification limits, not only as $R^2$.
+\end{itemize}
+\end{hintbox}
+
+\section{From a static regression to a dynamic soft sensor}\label{sec:dd:models}
+
+Five predictors are compared on the test half: the \emph{analyser hold}, which repeats the newest available analyser value $y[t-8]$; a \emph{static} linear regression on the seven current inputs; an \emph{FIR} regression on the inputs at lags 0 to 14; the \emph{ARX} model~\eqref{eq:dd:arx}, as a ridge regression with the regularisation chosen by internal cross-validation; and the same ARX regressors in gradient-boosted trees.
+
+\pysnippet{examples/14_datadriven/plot_03_models.py}{models}
+
+\begin{table}[htbp]\centering\small
+\caption[Soft sensors of the debutanizer]{Soft sensors of the butane content of the debutanizer, trained on the first half of the record and tested on the second (normalised units).}\label{tab:dd:models}
+\begin{tabular}{lrrr}
+\toprule
+predictor & RMSE & $R^2$ & max.\ error \\
+\midrule
+analyser hold, $y[t-8]$ & 0.110 & 0.60 & 0.47 \\
+static regression on $u[t]$ & 0.181 & $-0.09$ & 0.78 \\
+FIR regression, lags 0--14 & 0.142 & 0.33 & 0.46 \\
+ARX, linear (ridge) & 0.043 & 0.94 & 0.20 \\
+ARX, boosted trees & 0.176 & $-0.04$ & 0.68 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:dd:models} contains three lessons. First, the inputs alone are poor predictors of this quality in the future: the static regression is worse than predicting the mean ($R^2<0$), and even with fourteen lags the FIR model explains only a third of the variance. Second, the analyser hold, the baseline every soft sensor has to beat, is far better than either. Third, the linear ARX model, which starts from the delayed analyser value and corrects it with what the inputs say has happened since, reduces the error of the hold by a factor of 2.6 ($R^2=0.94$). The soft sensor does what a good operator does: it anticipates the analyser (\cref{fig:14_datadriven/plot_03_models_1}).
+
+\exf{14_datadriven/plot_03_models_1}[A soft sensor that anticipates the analyser]{Three and a half days of the test period: the analyser value shifted to process time (black), the analyser hold that is available in operation (dashed), and the linear and tree-based ARX soft sensors.}
+
+The boosted trees, fitted to the same regressors, overshoot every peak of the test period. A tree predicts a constant in each leaf; its predictions are confined to the range of the training targets and its response to an input outside the training range is flat. The linear model extrapolates the trend. In the debutanizer data the test half reaches higher butane contents than the training half, and the trees fail exactly there. This is not an argument against flexible models but against using them where the data do not support them; \cref{ch:monitoring} shows how to detect such regions online.
+
+\exf[0.8\textwidth]{14_datadriven/plot_03_models_2}[Where the information lies]{Standardised coefficients of the input terms of the linear ARX model, by input and lag. The delayed analyser values carry most of the weight (0.46 for $y[t-8]$); the input terms correct it; the tray temperature $u_5$ has the largest coefficients, spread over many lags.}
+
+\Cref{fig:14_datadriven/plot_03_models_2} shows the coefficients of the input terms. The analyser terms dominate: the coefficient of $y[t-8]$ is 0.46, and those of $y[t-9]$ and $y[t-10]$ are negative ($-0.23$ and $-0.16$), so that the model extrapolates the latest trend of the analyser. Among the inputs, the tray temperature $u_5$ contributes over a range of lags, in agreement with the cross-correlations of \cref{fig:14_datadriven/plot_01_debutanizer_2}. A coefficient map of this kind is the simplest check that a model has learned something physically plausible; the variable importance in projection (VIP) of a PLS model plays the same role for correlated inputs \cite{wold2001}.
+
+\section{Model families}\label{sec:dd:families}
+
+The literature on data-driven soft sensors is large; reviews organise it by model family \cite{kadlec2009,sun2021,survey2024,cao2025}. Linear models --- multiple regression, ridge regression, principal component regression and partial least squares (PLS) --- remain the workhorses, because they extrapolate predictably, need little data and can be inspected. PLS deals with many correlated inputs, the normal situation with lagged regressors, by regressing on a few latent variables \cite{wold2001}. Nonlinear models --- neural networks, Gaussian processes, support vector regression, tree ensembles --- capture curvature and interactions, at the price of more data, less transparency and uncertain behaviour outside the training region. Deep architectures add learned dynamics (recurrent and convolutional networks, autoencoders for unlabelled data) and have become the focus of recent research \cite{sun2021}. Gaussian processes and ensembles provide a predictive variance, which is useful in operation if it is calibrated (\cref{ch:beside}).
+
+Three properties matter more in practice than the family: how the model behaves outside the training data, how its uncertainty is estimated, and how it is maintained. A recent comparison of interpretable and stable soft sensors reached the same conclusion from a different angle \cite{cao2025}. The rest of this part addresses the three in turn.
+
+\begin{summarybox}{Data-driven soft sensors}
+\begin{enumerate}[leftmargin=1.4em]
+\item Build dynamic regressors: inputs at the lags suggested by cross-correlations of differenced series, plus the delayed analyser values when they exist (ARX).
+\item Validate in time order: blocked folds with a gap, or forward chaining, and a final test period in the future of all choices. Random folds overrate flexible models.
+\item Beat the trivial predictor, the last available analyser value; report errors in the units of the quality.
+\item Prefer models whose behaviour outside the training data is predictable; inspect coefficients or VIP scores.
+\end{enumerate}
+\end{summarybox}

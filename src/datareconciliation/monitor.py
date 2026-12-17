@@ -77,7 +77,7 @@ class PCAMonitor:
         E = Z - T @ self.P_.T
         q = np.sum(E ** 2, axis=1)
         return pd.DataFrame({"T2": t2, "Q": q, "T2_limit": self.t2_limit_, "Q_limit": self.q_limit_,
-                             "alarm": (t2 > self.t2_limit_) | (q > self.q_limit_)})
+                             "alarm": (t2 > self.t2_limit_) | (q > self.q_limit_ + 1e-10)})
 
     def q_contributions(self, X) -> np.ndarray:
         Z = self._z(X)

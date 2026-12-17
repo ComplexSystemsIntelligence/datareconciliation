@@ -19,6 +19,7 @@ import numpy as np
 import pandas as pd
 from scipy import linalg
 from sklearn.base import BaseEstimator, RegressorMixin, TransformerMixin, clone
+from sklearn.linear_model import Ridge
 
 from .linear import estimate_variances, project
 

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this book or the package, please cite it as below."
 type: software
 title: "Data Reconciliation in Python: Where Models Meet Measurements"
-version: 0.2.0
+version: 0.3.0
 date-released: 2026-12-17
 authors:
   - family-names: Abonyi

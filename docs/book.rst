@@ -40,4 +40,13 @@ Part III, Reconciliation and modelling
 12. Bayesian and learning-based reconciliation: priors, posteriors near bounds, learning-based variants, choosing a method
 13. Reconciliation in operation: the service cycle, drift monitoring, maintenance decisions, reproducibility
 
+Part IV, Soft sensors built on reconciled data
+
+14. Data-driven soft sensors: the debutanizer column, delays and dynamic regressors, validation that respects time, model families
+15. Reconciliation before and beside the soft sensor: propagation of input uncertainty, conformal intervals, a failing meter
+16. Hybrid soft sensors: serial and parallel structures, extrapolation on the CSTR, a melt-index soft sensor, state estimators
+17. Monitoring, diagnosis and the applicability domain: T² and Q, the Tennessee Eastman benchmark, contributions, the domain of a soft sensor
+18. Adaptive soft sensors and their lifecycle: kinds of drift, adaptation mechanisms, model versions and shadow tests
+19. Deployment and a complete case: architecture, runtime, a month of a soft sensor in operation
+
 Appendices: mathematical background, API reference and catalogue of the example scripts.

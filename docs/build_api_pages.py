@@ -26,8 +26,9 @@ SECTIONS = [
     ("datareconciliation.bayes", "Bayesian reconciliation", "Gaussian posteriors with priors and bounded posterior sampling."),
     ("datareconciliation.monitor", "Monitoring", "Balance monitors, CUSUM, EWMA, Page-Hinkley and signal quality checks."),
     ("datareconciliation.lifecycle", "Lifecycle", "Model cards, registry and retraining policies."),
+    ("datareconciliation.softsensors", "Soft sensors", "Benchmark data (debutanizer, SRU, Tennessee Eastman), lagged regressors, time-aware validation, hybrid and adaptive models, the applicability domain, uncertainty propagation and deployment."),
     ("datareconciliation.plotting", "Figures", "Flowsheets with orthogonal lines and reconciliation plots."),
-    ("datareconciliation.benchmarks", "Benchmarks", "The teaching plant, the steam network, the heat exchanger and the CSTR."),
+    ("datareconciliation.benchmarks", "Benchmarks", "The teaching plant, the steam network, the heat exchanger, the CSTR and the polymerisation reactor."),
 ]
 
 

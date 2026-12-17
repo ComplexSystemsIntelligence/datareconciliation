@@ -14,7 +14,10 @@ estimates what is not measured, tells how precise the results are, and points at
 and model equations that cannot be trusted. The book develops the method from the error model and
 the graph of a flowsheet to linear, nonlinear, dynamic and hierarchical reconciliation, gross-error
 detection, robust and Bayesian estimation and the design of measurement networks, and connects it
-with parameter estimation, learning from data and operation.
+with parameter estimation, learning from data and operation. Its fourth part builds soft sensors
+on reconciled data: data-driven and hybrid inferential models, monitoring and the applicability
+domain, adaptation, versioned lifecycles and deployment, on the debutanizer, sulphur recovery unit
+and Tennessee Eastman benchmarks.
 
 | | |
 |:--|:--|
@@ -58,7 +61,8 @@ print(dr.classify(net.incidence(), list(y), net.stream_names).to_dict())
 | `design` | evaluation, enumeration, Pareto fronts, forward and backward greedy sensor placement, operating regimes |
 | `identification`, `learning`, `bayes` | errors-in-variables parameter estimation, iterative PCA, reconciled training data, constraint projection of predictions, Bayesian posteriors |
 | `monitor`, `lifecycle` | balance monitors, CUSUM/EWMA, retraining policies, model cards and registry |
-| `benchmarks` | teaching plant, steam network, heat exchanger, CSTR, positioning |
+| `softsensors` | debutanizer, SRU and Tennessee Eastman loaders; lagged regressors, time-aware validation; serial and parallel hybrids; recursive PLS, moving-window and just-in-time models; applicability domain; uncertainty propagation; historian replay, runtime, shadow deployment, OPC UA |
+| `benchmarks` | teaching plant, steam network, heat exchanger, CSTR, positioning, polymerisation reactor with grade changes |
 
 ## The book
 
@@ -66,7 +70,10 @@ Part I, Foundations: 1 Where models meet measurements · 2 Measurements, errors 
 3 From flowsheet to equations. Part II, Reconciliation: 4 Linear · 5 Nonlinear · 6 Gross errors,
 non-Gaussian errors and model errors · 7 Dynamic · 8 Hierarchical and multi-scale · 9 Designing
 measurement networks. Part III, Reconciliation and modelling: 10 Parameter estimation · 11 Learning
-models and constraints · 12 Bayesian and learning-based reconciliation · 13 Operation.
+models and constraints · 12 Bayesian and learning-based reconciliation · 13 Operation. Part IV,
+Soft sensors built on reconciled data: 14 Data-driven soft sensors · 15 Reconciliation before and
+beside the soft sensor · 16 Hybrid soft sensors · 17 Monitoring, diagnosis and the applicability
+domain · 18 Adaptive soft sensors and their lifecycle · 19 Deployment and a complete case.
 
 Every computed figure of the book is produced by a script in [`examples/`](examples) (a
 sphinx-gallery collection, runnable in Colab); the LaTeX sources are in [`book/`](book).

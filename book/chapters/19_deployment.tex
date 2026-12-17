@@ -1,0 +1,102 @@
+\chapter{Deployment and a complete case}\label{ch:deployment}
+\begin{roadmap}
+A soft sensor is useful only when its predictions reach the people and the controllers that act on them, reliably, every minute, for years. This last chapter connects the models of the book to the plant's information systems: where a soft sensor runs, how it reads its inputs and writes its outputs, and what it must record so that every prediction can be explained later. It then puts everything together on the teaching plant, from the flowsheet to a soft sensor that runs for a month through a meter fault, a catalyst change and a move into a new operating region, and decides each time what to do.
+\end{roadmap}
+
+\taskcard{How does a validated soft sensor become a dependable part of plant operation?}
+{A validated model with its reconciliation, intervals and applicability domain; the plant's historian and control system}
+{The plant provides a historian or an OPC UA server, laboratory results in a LIMS, and a place to run the model}
+{A running soft sensor that writes predictions, intervals and validity flags as tags, and a record of every decision}
+{\code{Historian}, \code{SoftSensorRuntime}, \code{SoftSensorService}, \code{ShadowDeployment}, \code{opcua\_write}}
+
+\section{Where a soft sensor lives}\label{sec:deploy:architecture}
+
+\Cref{fig:deploy:architecture} shows the usual architecture. Field instruments report to the distributed control system (DCS), which stores the signals in a process historian; laboratory results are kept in a laboratory information management system (LIMS) and copied to the historian with the time stamps of sampling. The soft sensor runs as a service next to the historian, on a server or an edge device close to the process: it reads the latest values of its input tags, reconciles them, predicts, and writes the prediction, its interval and its validity flag back as tags. From there they reach the operator displays and, if the soft sensor is part of a control loop, the controller. OPC UA (IEC 62541) is the common interface for reading and writing tags across vendors. Hanzelik, Kummer and Abonyi described such a framework for soft sensors on edge devices, with model training in the cloud and inference at the edge \cite{hanzelik2022}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small, node distance=9mm and 7mm]
+  \node[data, text width=17mm] (field) {field instruments};
+  \node[block, right=of field, text width=14mm] (dcs) {DCS};
+  \node[block, right=of dcs, text width=18mm] (hist) {process historian};
+  \node[block, right=13mm of hist, text width=26mm, fill=fcorange!8, draw=fcorange!80!black] (ss) {\textbf{soft-sensor service}\\[1pt]\footnotesize reconcile, predict, interval, domain, review};
+  \node[result, below=of dcs, text width=22mm] (op) {operator displays, control loops};
+  \node[data, below=of hist, text width=18mm] (lims) {laboratory (LIMS)};
+  \node[block, below=of ss, text width=27mm, fill=fcgray!8, draw=fcgray] (reg) {model registry, cards, decision log};
+  \draw[arrow] (field) -- (dcs);
+  \draw[arrow] (dcs) -- (hist);
+  \draw[arrow] (lims) -- (hist);
+  \draw[arrow] (dcs) -- (op);
+  \draw[arrow] ([yshift=2.5mm]hist.east) -- node[above, font=\scriptsize] {inputs} ([yshift=2.5mm]ss.west);
+  \draw[arrow] ([yshift=-2.5mm]ss.west) -- node[below, font=\scriptsize] {tags} ([yshift=-2.5mm]hist.east);
+  \draw[arrow] (ss.north) -- ++(0,6mm) -| node[pos=0.25, above, font=\scriptsize] {OPC UA: prediction, interval, validity} (dcs.north);
+  \draw[arrow] (ss) -- (reg);
+\end{tikzpicture}
+\caption[A soft sensor in the plant's information systems]{A soft sensor in the plant's information systems. The service reads its inputs from the historian, writes its outputs back as tags, publishes them to operators and controllers, and records every model version and decision.}\label{fig:deploy:architecture}
+\end{figure}
+
+Three requirements follow from the architecture. The service must be \emph{robust to its inputs}: a frozen tag, a missing value or a communication failure must produce an invalid flag, not a plausible number (the signal checks of \cref{sec:op:service}). It must be \emph{traceable}: every stored prediction carries the version of the model and of the reconciliation that made it (\cref{sec:op:reproducible}). And it must be \emph{secure}: a soft sensor that writes to the control system is part of it, with the access control and network separation that standards such as IEC 62443 require; writes to control loops are better done through the DCS, which keeps the final authority, than directly.
+
+\section{Reading, predicting, writing}\label{sec:deploy:runtime}
+
+The package does not replace a historian, a DCS or an MLOps platform. It provides the few pieces that connect a validated model to them, in a form that can be tested offline: \code{Historian}, a minimal in-memory stand-in for a process historian that replays recorded data as if they were arriving online, and \code{SoftSensorRuntime}, which polls new input values, passes them through a \code{SoftSensorService} (\cref{sec:op:policy}) and writes \code{name}, \code{name.lo}, \code{name.hi} and \code{name.valid} back as tags. Against a real server only the reading and writing change; with OPC UA they are a few lines:
+\begin{lstlisting}
+from datareconciliation.softsensors import opcua_write
+opcua_write("opc.tcp://historian:4840",
+            {"ns=2;s=QI101.PV": prediction,
+             "ns=2;s=QI101.HI": upper,
+             "ns=2;s=QI101.LO": lower,
+             "ns=2;s=QI101.VALID": float(valid)})
+\end{lstlisting}
+Authentication, certificates and the write permissions of the nodes are configured on the server; in production they are not optional.
+
+\section{A complete case}\label{sec:deploy:case}
+
+The case collects the methods of the book on the teaching plant (\cref{fig:deploy:chain}). The purity of the product is measured in the laboratory three times a day; a soft sensor predicts it every hour from the seven flow meters. The flowsheet gives the balances (\cref{ch:models}); reconciliation cleans the inputs in training and in operation (\cref{ch:linear,ch:beside}); a model of the purity is trained on reconciled data and wrapped in conformal intervals (\cref{ch:learning,ch:beside}); a PCA model of the reconciled training inputs is its applicability domain (\cref{ch:monitoring}); a daily review applies the maintenance policy (\cref{ch:operation,ch:adaptation}).
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=4mm and 2.6mm]
+  \node[data, text width=12mm, inner sep=2pt] (a) {flowsheet};
+  \node[block, right=of a, text width=13mm, inner sep=2pt, font=\footnotesize] (b) {balances, $\mA\vx=\vc$};
+  \node[block, right=of b, text width=13mm, inner sep=2pt, font=\footnotesize] (c) {reconciled history};
+  \node[block, right=of c, text width=13mm, inner sep=2pt, font=\footnotesize] (d) {model, intervals};
+  \node[block, right=of d, text width=14mm, inner sep=2pt, font=\footnotesize] (e) {applicability domain};
+  \node[result, right=of e, text width=12mm, inner sep=2pt, font=\footnotesize] (f) {runtime, review};
+  \foreach \u/\v in {a/b,b/c,c/d,d/e,e/f} \draw[arrow] (\u) -- (\v);
+  \node[note, below=1mm of b] {ch.\,3};
+  \node[note, below=1mm of c] {ch.\,4, 15};
+  \node[note, below=1mm of d] {ch.\,11, 15};
+  \node[note, below=1mm of e] {ch.\,17};
+  \node[note, below=1mm of f] {ch.\,13, 18};
+\end{tikzpicture}
+\caption[From the flowsheet to a soft sensor in operation]{From the flowsheet to a soft sensor in operation: the chain of the complete case and the chapters behind each link.}\label{fig:deploy:chain}
+\end{figure}
+
+\pysnippet{examples/19_deployment/plot_01_runtime.py}{build}
+
+The service is then run for thirty days on a recorded historian. Three events are built into the record: on days 8 to 12 the recycle meter reads 8\unit{kg/h} too high; on day 18 a new catalyst lowers the purity by 0.6 percentage points at the same recycle ratio; and from day 24 the plant runs at recycle ratios around 1.4, above the training range of 0.5 to 1.1. Every day the runtime processes the new hours, and the review decides on the last two days. A decision to retrain on the evidence of a laboratory bias is answered by a recalibrated version, whose offset is re-estimated from the laboratory values of the last two days; a decision caused by inputs outside the training range is reported but not acted on, because no recalibration repairs an extrapolation.
+
+\pysnippet{examples/19_deployment/plot_01_runtime.py}{replay}
+
+\exf{19_deployment/plot_01_runtime_1}[A month of a soft sensor in operation]{Thirty days of the purity soft sensor in operation. Top: true purity, laboratory values, prediction with its 90 percent interval, and predictions flagged as outside the applicability domain. Bottom: share of hourly samples failing the global balance test. Dotted lines: decisions of the daily review (red: check instruments; green: recalibrate; orange: inputs outside the training range).}
+
+The decisions follow the events (\cref{fig:19_deployment/plot_01_runtime_1}). From day 9 to day 12 the review reports balance violations in 48 to 92 percent of the hours and asks for the instruments to be checked; it postpones retraining even though the interval coverage falls, because the inputs cannot be trusted. Reconciliation keeps the prediction close to the truth meanwhile. After the catalyst change the laboratory disagrees with the prediction while the balances are clean. On day 19 the interval coverage has already fallen and the review asks for retraining, without a measured bias yet; on day 21, when enough laboratory values have accumulated, the review finds a bias of 3.5 validation errors and the recalibrated version brings the prediction back. From day 25 most inputs lie outside the training range: the predictions are flagged, the review asks for a new model, and the prediction indeed drifts away from the truth, by up to half a percentage point, because the model extrapolates. Nothing in the review needed a human to look at a plot; every decision was made from the three signals of \cref{tab:adapt:signals} and written to the decision log with its reasons.
+
+\begin{hintbox}{Before a soft sensor goes live}
+\begin{itemize}[leftmargin=1.2em]
+\item The test error on a period later than all modelling choices beats the last available laboratory or analyser value, in the units of the quality.
+\item The reconciliation used in training is the one used in operation, and its model is versioned.
+\item Every prediction carries an interval, a validity flag and the model version; invalid inputs produce invalid flags, not numbers.
+\item The maintenance policy, its thresholds and the owner of each action are written down; instrument faults go to maintenance, not to retraining.
+\item The model card states the intended use, the training period, the applicability domain and the known limitations.
+\item A shadow period on live data precedes the first use in a control loop.
+\end{itemize}
+\end{hintbox}
+
+\begin{summarybox}{Deployment}
+\begin{enumerate}[leftmargin=1.4em]
+\item Run the soft sensor as a service beside the historian; read inputs and write prediction, interval and validity as tags; publish through the DCS.
+\item Make it robust to its inputs, traceable to model versions, and secure as part of the control system.
+\item Test the whole chain offline by replaying recorded data through the same runtime.
+\item Let the review decide from three signals --- balances, applicability domain, laboratory --- and record every decision with its reason.
+\end{enumerate}
+\end{summarybox}

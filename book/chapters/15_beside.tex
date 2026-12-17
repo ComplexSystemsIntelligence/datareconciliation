@@ -1,0 +1,91 @@
+\chapter{Reconciliation before and beside the soft sensor}\label{ch:beside}
+\begin{roadmap}
+The previous chapter treated the inputs of a soft sensor as given. They are measurements, with random errors, biases and occasional failures, and every one of these reaches the prediction. This chapter places reconciliation in front of the model and beside it. In front, it cleans the inputs and reduces their uncertainty; the law of propagation of uncertainty tells by how much the prediction gains. Beside the model, the balance statistics say whether the inputs can be trusted at all, and serial elimination keeps a soft sensor running through the failure of one of its meters. The running example is the purity soft sensor of the teaching plant, introduced in \cref{sec:learn:train}.
+\end{roadmap}
+
+\taskcard{What does reconciliation of the inputs do for the prediction of a soft sensor, and how is it used in operation?}
+{A soft sensor whose inputs are linked by balances; the measurement covariance of its inputs}
+{Input errors are random with known covariance, except for occasional gross errors}
+{The uncertainty of each prediction caused by its inputs; predictions that survive a failed meter; a flag for predictions made from inconsistent inputs}
+{\code{ReconcilingTransformer}, \code{propagate}, \code{ConformalRegressor}, \code{serial\_elimination}, \code{global\_test}}
+
+\section{Three services of reconciliation}\label{sec:beside:services}
+
+\Cref{fig:beside:services} shows what a reconciliation layer offers a soft sensor. It replaces the raw measurements $\vy$ by the reconciled values $\hat\vx$, which satisfy the balances and have a smaller covariance $\hat\Sig$; it computes the global test statistic and the standardised adjustments of every sample; and, when the test fails, it identifies the suspect meters and recomputes the reconciled values without them. The model receives the first; the second and third decide what its prediction is worth.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small, node distance=6mm and 11mm]
+  \node[data, text width=18mm] (y) {raw meters\\$\vy$, $\Sig$};
+  \node[block, right=10mm of y, text width=24mm, minimum height=16mm] (r) {reconciliation\\[2pt]\footnotesize balances $\mA\vx=\vc$};
+  \node[block, right=of r, text width=18mm] (m) {soft sensor\\$f(\hat\vx)$};
+  \node[result, right=8mm of m, text width=20mm] (o) {prediction\\$\pm$ interval};
+  \node[result, below=10mm of o, text width=20mm] (v) {validity flag};
+  \draw[arrow] (y) -- (r);
+  \draw[arrow] ([yshift=3mm]r.east) -- node[above, font=\scriptsize] {$\hat\vx$} ([yshift=3mm]m.west);
+  \draw[arrow, densely dashed] ([yshift=-3mm]r.east) -- node[below, font=\scriptsize] {$\hat\Sig$} ([yshift=-3mm]m.west);
+  \draw[arrow] (m) -- (o);
+  \draw[arrow] (r.south) |- node[pos=0.75, below, font=\scriptsize] {global test $\gamma$, adjustments $z_i$, suspect meters} (v.west);
+  \node[note, below=1mm of y, text width=22mm] {1 clean inputs\\2 uncertainty\\3 test, identify,\\\phantom{3 }eliminate};
+\end{tikzpicture}
+\caption[Reconciliation in front of and beside a soft sensor]{Reconciliation in front of and beside a soft sensor: the reconciled values and their covariance feed the model, the test statistics and the identified suspects decide whether its prediction is valid.}\label{fig:beside:services}
+\end{figure}
+
+The same reconciliation must be used in training and in operation. A model trained on reconciled data and fed with raw data in operation, or the reverse, sees inputs with a different error structure and is biased in ways no validation detects. In scikit-learn the reconciler is the first step of the pipeline (\cref{sec:learn:train}), so that the two cannot drift apart. Farsang and co-workers used reconciliation in this way, with constraints estimated by PCA where no balance model existed, in the development of a melt-index soft sensor of an industrial polymerisation plant \cite{farsang2015mfi}.
+
+\section{How input uncertainty reaches the prediction}\label{sec:beside:propagation}
+
+A prediction $\hat q=f(\vx)$ computed from inputs with error covariance $\Sig_x$ inherits an uncertainty from them. To first order, by the law of propagation of uncertainty of the GUM \cite{gum2008},
+\begin{equation}\label{eq:beside:gum}
+u^2(\hat q) \;\approx\; \vJ\,\Sig_x\,\vJ^{\mathsf T},\qquad \vJ=\frac{\partial f}{\partial \vx}\Big|_{\vx},
+\end{equation}
+and the contribution of input $j$ to the variance is $J_j(\Sig_x\vJ^{\mathsf T})_j$. With raw inputs $\Sig_x=\Sig$, the measurement covariance; with reconciled inputs $\Sig_x=\hat\Sig$, the posterior covariance of reconciliation~\eqref{eq:linear:cov}, which is never larger. For a nonlinear model the linearisation is checked by Monte Carlo: inputs are sampled from $\N(\vx,\Sig_x)$ and the spread of the predictions is computed. \code{propagate} does both:
+
+\pysnippet{examples/15_beside/plot_01_uncertainty.py}{propagate}
+
+The purity model depends on the recycle ratio $R=F_6/F_1$. With raw meters, its prediction at $R=0.8$ has a standard uncertainty of 0.153 percentage points, of which 64 percent comes from the recycle meter $F_6$ and 36 percent from the feed meter $F_1$. With reconciled flows the uncertainty falls to 0.109 points, by a factor of 1.4 (\cref{fig:15_beside/plot_01_uncertainty_1}). The factor is set by the redundancy of the two meters: the balances around the mixer, the reactor and the splitter give $F_1$ and $F_6$ independent second estimates from the other five meters. The Monte Carlo points lie on the linearised curves; the model is smooth enough for~\eqref{eq:beside:gum}.
+
+\exf{15_beside/plot_01_uncertainty_1}[Uncertainty of a prediction from raw and reconciled inputs]{Standard uncertainty of the predicted purity caused by the errors of the flow meters, as a function of the recycle ratio, with raw and with reconciled flows: linearised propagation (lines) and Monte Carlo with 4000 samples (circles).}
+
+The uncertainty propagated from the inputs is only part of the error of a prediction; the model itself is an approximation, and the laboratory values it was fitted to have errors of their own. Split-conformal prediction gives an interval for the total error without assumptions on its distribution: a part of the training data is held out, and the half-width of the interval is an empirical quantile of the absolute errors on it \cite{lei2018}. Under exchangeability the coverage is at least the nominal level.
+
+\pysnippet{examples/15_beside/plot_01_uncertainty.py}{conformal}
+
+The 90 percent intervals of the purity model are $\pm0.361$ points with raw flows and $\pm0.307$ with reconciled ones, and both cover the new data as promised (93 and 94 percent). The narrower interval is the input uncertainty removed by reconciliation, seen in the total. Exchangeability is the weak point of conformal intervals in process applications: drift breaks it, and the coverage falls. That is not a defect but a signal, used in \cref{ch:adaptation,ch:deployment} as an alarm.
+
+\section{A failing meter: dilute, identify, eliminate}\label{sec:beside:gross}
+
+Reconciliation spreads the adjustment of every sample over all meters in proportion to their variances. A gross error in one meter is therefore diluted, not removed: the reconciled values are better than the raw ones, but still wrong. The tests of \cref{ch:gross} detect the inconsistency, and serial elimination identifies the suspect meter and reconciles again without it. In operation the three steps run on every sample:
+
+\pysnippet{examples/15_beside/plot_02_gross.py}{event}
+
+Between hours 80 and 140 the recycle meter $F_6$ reads 8\unit{kg/h} too high, five of its standard deviations. \Cref{tab:beside:gross} summarises the effect on three versions of the same purity model. With raw flows the error of the prediction grows by a factor of 3.6, to 0.55 points, more than three times the input-induced uncertainty of \cref{fig:15_beside/plot_01_uncertainty_1}. Reconciliation halves it, to 0.30 points; serial elimination brings it down to 0.18 points, close to the 0.12 points of normal operation. The global test flags 88 percent of the faulty hours and 1 percent of the normal ones, and serial elimination names $F_6$ as the suspect in 87 percent of the faulty hours (\cref{fig:15_beside/plot_02_gross_1}).
+
+\begin{table}[htbp]\centering\small
+\caption[A soft sensor through a meter fault]{Root-mean-square error of the predicted purity (percentage points) in normal operation and while the recycle meter is biased by 8\unit{kg/h}.}\label{tab:beside:gross}
+\begin{tabular}{lrr}
+\toprule
+inputs of the model & normal operation & meter fault \\
+\midrule
+raw flows & 0.152 & 0.550 \\
+reconciled flows & 0.120 & 0.304 \\
+reconciled after serial elimination & 0.120 & 0.176 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\exf{15_beside/plot_02_gross_1}[A soft sensor through a meter fault]{The purity soft sensor through a fault of the recycle meter (shaded): predictions with raw flows, reconciled flows and flows reconciled after serial elimination (top), and the global test statistic with its critical value (bottom).}
+
+Two remarks qualify the result. Elimination works because the faulty meter is redundant: its flow can be computed from the balances without it. A soft sensor whose key input is non-redundant (\cref{ch:models}) has no such fallback, and the only honest output during a fault of that meter is an invalid flag. And elimination is a repair for the duration of the fault, not a substitute for maintenance: \cref{sec:op:policy} turns a persistent suspect into an instrument check, and \cref{ch:adaptation} keeps data with balance violations out of retraining.
+
+\section{Predictions as measurements}\label{sec:beside:fusion}
+
+The relation also works in the other direction. When several soft sensors predict quantities that are linked by balances --- the flows and compositions of the streams of a separation, the energy flows of a utility system --- their predictions can be reconciled like measurements, with the prediction errors as their covariance (\cref{sec:learn:project}). The reconciled predictions obey the balances and, if the errors of the models are not perfectly correlated, are more accurate than any of them. Hanzelik and co-workers used this principle to combine machine-learning models of a multi-stage process into a hierarchical, balance-consistent prediction \cite{hanzelik2024}.
+
+\begin{summarybox}{Reconciliation before and beside the soft sensor}
+\begin{enumerate}[leftmargin=1.4em]
+\item Use the same reconciliation in training and in operation: make it the first step of the model pipeline.
+\item Propagate the input covariance through the model, $u^2=\vJ\Sig_x\vJ^{\mathsf T}$; with reconciled inputs use the posterior covariance. Check nonlinear models by Monte Carlo.
+\item Wrap the model in conformal intervals for the total error; falling coverage is an alarm.
+\item Run the global test beside the model; on failure, eliminate the suspect meter if it is redundant, flag the prediction if it is not.
+\end{enumerate}
+\end{summarybox}

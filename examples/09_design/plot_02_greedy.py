@@ -28,10 +28,12 @@ B, names = net.incidence(), net.stream_names
 sigma = (0.025 * x).clip(lower=0.5).to_numpy()
 steps = greedy_placement(B, sigma)
 back = backward_elimination(B, sigma)
-cmp_ = steps.set_index("n_sensors")["mean_sd_key"].rename("forward").to_frame().join(
-    back.set_index("n_sensors")["mean_sd_key"].rename("backward"))
+fwd = steps.set_index("n_sensors")["mean_sd_key"].rename("forward")
+bwd = back.set_index("n_sensors")["mean_sd_key"].rename("backward")
+cmp_ = fwd.to_frame().join(bwd)
 print(cmp_.loc[7:].round(3).T.to_string())
-print("backward design with 7 meters:", [names[i] for i in back.set_index("n_sensors").loc[7, "sensors"]])
+seven = back.set_index("n_sensors").loc[7, "sensors"]
+print("backward design with 7 meters:", [names[i] for i in seven])
 # [/snippet:greedy]
 
 rand = {}

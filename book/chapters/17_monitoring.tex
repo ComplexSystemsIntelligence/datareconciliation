@@ -1,0 +1,84 @@
+\chapter{Monitoring, diagnosis and the applicability domain}\label{ch:monitoring}
+\begin{roadmap}
+A soft sensor in operation needs a second model beside it: one that tells whether the plant still looks like the data the soft sensor was built on. Statistical process monitoring provides it. This chapter introduces the two statistics of multivariate monitoring, Hotelling's $T^2$ and the squared prediction error $Q$, tests them on the Tennessee Eastman benchmark, and shows how contributions lead from an alarm to a cause. It then turns the same statistics into the applicability domain of a soft sensor: the region of inputs in which its predictions are supported by data. Balance residuals, the monitoring statistics that come from reconciliation, complete the picture.
+\end{roadmap}
+
+\taskcard{How do we know, sample by sample, whether the plant and the inputs of a soft sensor are in the state the models were built for?}
+{Data of normal operation; the inputs of a soft sensor in operation}
+{Normal operation is described by the correlation structure of the training data}
+{Alarms with controlled false-alarm rates; the variables responsible for an alarm; a validity flag for each prediction}
+{\code{PCAMonitor}, \code{ApplicabilityDomain}, \code{BalanceMonitor}, \code{load\_tep}}
+
+\section{Two statistics}\label{sec:mon:statistics}
+
+Process variables are correlated: flows, temperatures and pressures of a plant move together because the plant links them. Principal component analysis (PCA) of standardised normal-operation data finds the few directions in which they move, and two statistics measure how a new sample departs from this picture \cite{macgregor1995,qin2003}. With the loadings $\mathbf P$ of the first $k$ components and their variances $\lambda_a$, a standardised sample $\vz$ has the scores $\vt=\mathbf P^{\mathsf T}\vz$ and the residual $\ve=\vz-\mathbf P\vt$, and
+\begin{equation}\label{eq:mon:stats}
+T^2 = \sum_{a=1}^{k}\frac{t_a^2}{\lambda_a},\qquad Q = \ve^{\mathsf T}\ve .
+\end{equation}
+$T^2$ is large when the sample moves along the usual directions but further than usual; $Q$ is large when it breaks the correlation structure, moving in a direction the training data never moved (\cref{fig:mon:pca}). Control limits follow from an $F$ distribution for $T^2$ and from the approximation of Jackson and Mudholkar for $Q$ \cite{jackson1979}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small, scale=1]
+  \begin{scope}[rotate=25]
+    \fill[fcblue!10] (0,0) ellipse (2.6 and 0.75);
+    \draw[fcblue!70!black, thick] (0,0) ellipse (2.6 and 0.75);
+    \foreach \x/\y in {-2.0/0.2,-1.6/-0.3,-1.1/0.35,-0.7/-0.2,-0.2/0.1,0.3/-0.4,0.8/0.3,1.2/-0.1,1.7/0.25,2.1/-0.2,-0.4/0.45,0.6/-0.1}{
+      \fill[fcgray] (\x,\y) circle (1.4pt);}
+    \draw[arrow, fcbrand] (-3.1,0) -- (3.2,0) node[right, font=\footnotesize] {model plane (PC 1)};
+    \fill[fcorange] (3.4,0.2) circle (2.4pt) node[above right, font=\footnotesize, text=fcink] {large $T^2$};
+    \fill[fcverm] (0.4,1.6) circle (2.4pt) node[right, font=\footnotesize, text=fcink] {large $Q$};
+    \draw[fcverm, densely dashed] (0.4,1.6) -- (0.4,0);
+  \end{scope}
+\end{tikzpicture}
+\caption[Hotelling's $T^2$ and $Q$]{Normal-operation data (grey) and their PCA model. A sample far along the model plane has a large $T^2$; a sample off the plane, breaking the correlation structure, has a large $Q$.}\label{fig:mon:pca}
+\end{figure}
+
+Reconciliation has its own monitoring statistics: the global test statistic and the standardised adjustments of every sample (\cref{ch:gross}), followed over time with CUSUM or EWMA charts (\cref{sec:op:drift}). They differ from $T^2$ and $Q$ in one important respect: their reference is a model of physics, not a sample of history. A balance holds in every operating regime, including those never seen before; a PCA model of history knows only the regimes in its training data. The two kinds of statistic therefore complement each other: balance statistics are specific to instruments and immune to new regimes, PCA statistics see every kind of change, including those no balance describes.
+
+\section{The Tennessee Eastman benchmark}\label{sec:mon:tep}
+
+The Tennessee Eastman process is a simulated chemical plant with five units --- reactor, condenser, recycle compressor, separator and stripper --- and four reactions, published by Downs and Vogel as a plant-wide control problem \cite{downs1993}. The data set of Braatz and co-workers, simulated with the plant under closed-loop control, became the standard benchmark of process monitoring \cite{russell2000,chiang2001book}: 41 measurements and 11 manipulated variables sampled every three minutes, 500 samples of normal operation for training, and for each of 21 faults a test record of 960 samples with the fault introduced after sample 160. The package downloads the records on first use with \code{load\_tep}.
+
+\pysnippet{examples/17_monitoring/plot_01_tep.py}{monitor}
+
+A PCA model with nine components, fitted to the normal data, has false-alarm rates of 2.1 percent for $T^2$ and 5.2 percent for $Q$ on the normal test record, at a nominal level of 1 percent. The excess is typical: the records are autocorrelated and the training record is short, while the limits assume independent samples and a well-estimated covariance. \Cref{fig:17_monitoring/plot_01_tep_1} shows the detection rates. Eleven faults are detected in more than 90 percent of the faulty samples, mostly by $Q$; faults 3, 9 and 15 are almost invisible (11, 10 and 16 percent, close to the false-alarm rate). This pattern is reported consistently in the literature \cite{russell2000,chiang2001book}: the three faults change the measured variables so little that the control system absorbs them, and many studies leave them out of comparisons for that reason.
+
+\exf{17_monitoring/plot_01_tep_1}[Fault detection on the Tennessee Eastman process]{Detection rates of $T^2$ and $Q$ for the 21 faults of the Tennessee Eastman process (PCA with nine components, 99 percent limits). Faults 3, 9 and 15 remain at the level of false alarms.}
+
+\section{From an alarm to a cause}\label{sec:mon:diagnosis}
+
+An alarm says that something changed; it does not say what. The contribution of variable $j$ to $Q$ is its squared residual $e_j^2$; its contribution to $T^2$ is the part of the statistic that passes through it. Variables with large contributions are where to look, with the caveat that a fault spreads through the controllers to variables it did not originally affect \cite{qin2003,yue2001}.
+
+\pysnippet{examples/17_monitoring/plot_02_diagnosis.py}{contrib}
+
+In fault 4 the inlet temperature of the reactor cooling water steps up. The temperature controller of the reactor opens the cooling-water valve to compensate, so that the reactor temperature itself returns to its set point. $T^2$ hardly moves (10 percent of the faulty samples flagged), $Q$ flags all of them, and its contributions point at the manipulated cooling-water flow XMV(10), with 45 percent of $Q$, followed by the reactor temperature XMEAS(9) and the cooling-water outlet temperature XMEAS(21), with 4 and 3 percent (\cref{fig:17_monitoring/plot_02_diagnosis_1}). The diagnosis is correct and instructive: the symptom appears in the controller's action, not in the controlled variable. A soft sensor that used the reactor temperature as an input would see nothing unusual.
+
+\exf{17_monitoring/plot_02_diagnosis_1}[Diagnosis of a cooling-water fault]{Fault 4 of the Tennessee Eastman process: $T^2$ and $Q$ with their limits (the fault starts at the dotted line) and the mean contributions of the 52 variables to $Q$ in the faulty period.}
+
+\section{The applicability domain of a soft sensor}\label{sec:mon:domain}
+
+A data-driven model interpolates between its training samples; outside the region they cover its prediction is an extrapolation of unknown quality, even when the number looks plausible. \Cref{sec:dd:models} showed the consequence for tree ensembles. A PCA model of the training inputs of a soft sensor describes that region, and the statistics~\eqref{eq:mon:stats} of a new input measure how far it lies outside: $T^2$ for an input that is unusually far along the directions of normal variation, $Q$ for one that breaks their correlation. Yue and Qin's combined index $\varphi = T^2/T^2_{\lim} + Q/Q_{\lim}$ summarises the two in one number \cite{yue2001}. A prediction whose input is outside both limits is flagged; the prediction itself is still computed, but it is not used for control or reporting without a warning.
+
+\pysnippet{examples/17_monitoring/plot_03_domain.py}{domain}
+
+The example trains two soft sensors of the H$_2$S concentration in the tail gas of the sulphur recovery unit of Fortuna and co-workers \cite{fortuna2003,fortuna2007} on the first 4000 minutes of the record and runs them for the remaining six days. A PCA model of the training inputs with three components finds 34 percent of the test samples outside the domain. That third carries most of the error (\cref{fig:17_monitoring/plot_03_domain_1}): the ridge regression has an error of 0.0285 inside and 0.0437 outside, the boosted trees 0.0365 inside and 0.144 outside, four times as much. The domain does not repair the predictions; it says which ones not to believe, which is what an operator needs to know.
+
+\exf{17_monitoring/plot_03_domain_1}[The applicability domain in operation]{Absolute errors of two H$_2$S soft sensors of the sulphur recovery unit (top) and the combined index $\varphi$ of their inputs (bottom); shading marks samples outside the applicability domain.}
+
+\begin{hintbox}{Validity in operation: three questions per prediction}
+\begin{enumerate}[leftmargin=1.4em]
+\item Are the inputs consistent with each other and with the balances? (global test, \cref{ch:beside})
+\item Are the inputs inside the region the model was trained on? ($T^2$, $Q$ or $\varphi$ of the inputs)
+\item Is the model still right where it is used? (laboratory residuals, interval coverage, \cref{ch:adaptation})
+\end{enumerate}
+A prediction that fails the first question points to an instrument; one that fails only the second points to a new operating regime; one that fails only the third points to a change of the process itself.
+\end{hintbox}
+
+\begin{summarybox}{Monitoring and the applicability domain}
+\begin{enumerate}[leftmargin=1.4em]
+\item Monitor the plant with $T^2$ (variation along the usual directions) and $Q$ (new directions); set limits from normal data and check the false-alarm rate on separate normal data.
+\item Follow alarms to causes with contributions, remembering that controllers move faults from controlled to manipulated variables.
+\item Give every soft sensor an applicability domain: a PCA model of its training inputs. Flag predictions from inputs outside it.
+\item Combine PCA statistics, which see every change but know only the past, with balance statistics, which are specific to instruments and valid in every regime.
+\end{enumerate}
+\end{summarybox}

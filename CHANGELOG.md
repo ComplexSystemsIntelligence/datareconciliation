@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.3.0 (December 2026)
+
+Part IV of the book, *Soft sensors built on reconciled data*, with six new chapters
+(data-driven soft sensors; reconciliation before and beside the soft sensor; hybrid
+soft sensors; monitoring, diagnosis and the applicability domain; adaptive soft sensors
+and their lifecycle; deployment and a complete case) and 14 new examples.
+
+* New subpackage `datareconciliation.softsensors`: loaders of the debutanizer, sulphur
+  recovery unit and Tennessee Eastman benchmarks (downloaded and cached on first use);
+  `lagged`, `LagFeatures`, `cross_correlation_delay`, `vip_scores`; `BlockedSplit`,
+  `ForwardSplit`, `chronological_split`, `regression_metrics`, `evaluate`;
+  `SerialHybrid`, `ParallelHybrid`, `mixing_filter`; `RecursivePLS` (kernel PLS with
+  forgetting), `MovingWindowRegressor`, `JustInTimeRegressor`; `ApplicabilityDomain`;
+  `propagate` (GUM propagation of input uncertainty with Monte Carlo check);
+  `Historian`, `SoftSensorRuntime`, `ShadowDeployment`, `opcua_write`.
+* New benchmark: `simulate_polymer`, a polymerisation reactor with grade changes and the
+  melt-index structure of McAuley and MacGregor (1991).
+* `PCAMonitor`: no false Q alarms when all components are retained.
+* Book: gallery and Colab links of the listings point to this package.
+
 ## 0.2.0 (December 2026)
 
 A complete revision of the package and of the book, now *Data Reconciliation in

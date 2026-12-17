@@ -1,0 +1,158 @@
+\chapter{Hybrid soft sensors}\label{ch:hybrid}
+\begin{roadmap}
+A data-driven soft sensor knows nothing about the process except what its training data show; outside them it guesses. A first-principles model knows the balances but rarely the kinetics, the efficiencies and the correlations that make it accurate. Hybrid, or semi-mechanistic, soft sensors combine the two: the balances provide the structure, data supply the parts that theory cannot. This chapter introduces the two classical structures, parallel and serial, shows on the CSTR why the serial structure extrapolates, and develops a melt-index soft sensor in which reconciled flows set the residence time of the known mixing dynamics. State estimators, the dynamic form of the same idea, close the chapter.
+\end{roadmap}
+
+\taskcard{How do balances and data-driven models combine into a soft sensor that remains valid outside its training data?}
+{A balance model with unknown parts (rates, correlations, efficiencies); data with laboratory values of the target}
+{The balance structure is right; the unknown parts depend on measured variables in a way that data can learn}
+{A hybrid model; the learned unknown parts as interpretable functions; predictions that respect the balances}
+{\code{SerialHybrid}, \code{ParallelHybrid}, \code{mixing\_filter}}
+
+\section{Two ways to combine knowledge and data}\label{sec:hybrid:structures}
+
+Hybrid modelling has a long history in process systems engineering \cite{psichogios1992,thompson1994,vonstosch2014}. \Cref{fig:hybrid:structures} shows its two basic structures. In the \emph{parallel} structure a first-principles model $f(\vx)$ makes a prediction and a data-driven model $g(\vx)$ learns its residual,
+\begin{equation}\label{eq:hybrid:parallel}
+\hat q = f(\vx) + g(\vx).
+\end{equation}
+The first-principles model carries the extrapolation; the correction is trusted only where it was trained. In the \emph{serial} structure the data-driven model supplies a quantity $\theta$ that the first-principles model needs but cannot compute, and the first-principles model turns it into the prediction,
+\begin{equation}\label{eq:hybrid:serial}
+\hat q = f\bigl(\vx,\ \theta\bigr),\qquad \theta = g(\vx).
+\end{equation}
+The unknown quantity is usually a rate, a kinetic constant, a transfer coefficient or an efficiency, and $g$ often depends on few variables (a rate constant on the temperature). The difficulty of the serial structure is that $\theta$ is not measured. When $f$ can be inverted, $\theta=f^{-1}(\vx,q)$ gives training targets for $g$ from the laboratory values; otherwise the parameters of $g$ are fitted through $f$, which is a nonlinear regression \cite{psichogios1992}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small, node distance=5mm and 8mm]
+  % parallel
+  \node[data] (x1) {$\vx$};
+  \node[block, right=of x1, yshift=6mm, text width=24mm] (f1) {first principles $f(\vx)$};
+  \node[block, right=of x1, yshift=-6mm, text width=24mm, fill=fcorange!10, draw=fcorange!80!black] (g1) {data-driven $g(\vx)$};
+  \node[circle, draw=fcbrand, thick, right=8mm of f1, yshift=-6mm, inner sep=1pt] (s1) {$+$};
+  \node[result, right=6mm of s1] (q1) {$\hat q$};
+  \draw[arrow] (x1.east) -- ++(3mm,0) |- (f1.west);
+  \draw[arrow] (x1.east) -- ++(3mm,0) |- (g1.west);
+  \draw[arrow] (f1.east) -| (s1.north);
+  \draw[arrow] (g1.east) -| (s1.south);
+  \draw[arrow] (s1) -- (q1);
+  \node[note, above=1mm of f1] {parallel};
+  % serial
+  \node[data, below=22mm of x1] (x2) {$\vx$};
+  \node[block, right=of x2, text width=22mm, fill=fcorange!10, draw=fcorange!80!black] (g2) {data-driven\\$\theta=g(\vx)$};
+  \node[block, right=of g2, text width=24mm] (f2) {first principles\\$f(\vx,\theta)$};
+  \node[result, right=6mm of f2] (q2) {$\hat q$};
+  \draw[arrow] (x2) -- (g2);
+  \draw[arrow] (g2) -- node[above, font=\scriptsize] {$\theta$} (f2);
+  \draw[arrow] (f2) -- (q2);
+  \draw[arrow] (x2.south) -- ++(0,-4mm) -| (f2.south);
+  \node[note, above=1mm of g2, xshift=14mm] {serial};
+\end{tikzpicture}
+\caption[Parallel and serial hybrid models]{Parallel and serial hybrid models. In the parallel structure the data-driven part corrects the prediction of the first-principles model; in the serial structure it supplies a quantity that the first-principles model needs.}\label{fig:hybrid:structures}
+\end{figure}
+
+Recent work adds a third flavour: physics-informed learning, in which a flexible model is fitted with the residuals of the governing equations as an extra penalty \cite{raissi2019}, or with linear balances imposed as hard constraints \cite{chen2024hpinn}. The penalty version is a soft-constraint relative of the serial structure, in which the balances hold exactly. Bikmukhametov and J\"aschke showed on virtual flow metering of oil wells that features derived from first principles make data-driven models both more accurate and easier to explain, at the price of modelling effort \cite{bikmukhametov2020}.
+
+\section{Extrapolation: the CSTR}\label{sec:hybrid:cstr}
+
+The outlet concentration of the reactor of \cref{ch:dynamic} is to be inferred from the feed rate $q$, the feed concentration $C_{Af}$ and the reactor temperature $T$, all measured online. The steady-state component balance is known,
+\begin{equation}\label{eq:hybrid:cstr}
+C_A \;=\; \frac{(q/V)\,C_{Af}}{q/V + k(T)},
+\end{equation}
+the rate constant $k(T)$ is not. Solving~\eqref{eq:hybrid:cstr} for $k$ turns every laboratory value into a measured rate constant, and the serial hybrid learns $\ln k$ as a linear function of $1/T$ --- the Arrhenius form, chosen from chemistry, not from the data. The training data cover reactor temperatures from 335 to 352\unit{K}; the soft sensor is used from 352 to 375\unit{K}.
+
+\pysnippet{examples/16_hybrid/plot_01_cstr.py}{hybrids}
+
+\begin{table}[htbp]\centering\small
+\caption[Soft sensors of the CSTR inside and outside the training range]{Root-mean-square error of four soft sensors of the outlet concentration (mol/L), on the training data and at reactor temperatures above the training range.}\label{tab:hybrid:cstr}
+\begin{tabular}{lrr}
+\toprule
+soft sensor & 335--352\unit{K} & 352--375\unit{K} \\
+\midrule
+balance, textbook rate constant & 0.113 & 0.111 \\
+data-driven, cubic regression & 0.010 & 0.045 \\
+data-driven, boosted trees & 0.007 & 0.205 \\
+parallel hybrid & 0.010 & 0.008 \\
+serial hybrid & 0.011 & 0.003 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All models but the uncorrected balance fit the training data equally well, with errors at the level of the laboratory (0.01\unit{mol/L}). Outside the training range they separate (\cref{tab:hybrid:cstr,fig:16_hybrid/plot_01_cstr_1}). The trees predict the last value they have seen; the cubic regression bends away; the parallel hybrid, whose balance carries the trend, keeps the error at 0.008; the serial hybrid is the most accurate, 0.003, because it has learned the right function in the right place. Its learned law, $k_0=7.03\cdot10^{10}$\unit{1/min} and $E/R=8742$\unit{K}, is within 2.5 and 0.1 percent of the true values: the data-driven part of a serial hybrid is often a physically meaningful quantity that can be checked against the literature and monitored over time.
+
+\exf{16_hybrid/plot_01_cstr_1}[Hybrid and data-driven soft sensors of the CSTR]{Outlet concentration of the CSTR along a temperature sweep at nominal feed: the true balance and four soft sensors trained between 335 and 352\unit{K} (shaded).}
+
+\section{A melt-index soft sensor}\label{sec:hybrid:mi}
+
+The melt index (MI) is the standard quality of polyolefins: the mass of molten polymer extruded through a standard die in ten minutes. It is measured in the laboratory, a few times a shift; operators need it continuously, above all during the transitions between grades, when off-specification polymer is produced. The structure of the soft sensor used here goes back to McAuley and MacGregor's inference of polyethylene properties \cite{mcauley1991}; the group of the author has worked on melt-index soft sensors for industrial polyolefin plants, both semi-mechanistic \cite{feil2004} and reconciliation-based \cite{farsang2015mfi}. It has two parts.
+\begin{itemize}[leftmargin=1.2em]
+\item The polymer made at time $t$ has an \emph{instantaneous} melt index that depends on the hydrogen-to-ethylene ratio $r$ and the temperature $T$ of the reactor,
+\begin{equation}\label{eq:hybrid:mii}
+\ln \mathrm{MI}_i = b_0 + b_1 \ln r + b_2/T .
+\end{equation}
+The coefficients are plant-specific and are learned from data.
+\item The bed is a well-mixed blend of the polymer made over the last few residence times, and the logarithm of the melt index mixes linearly, so that
+\begin{equation}\label{eq:hybrid:mixing}
+\tau(t)\,\frac{\mathrm d \ln \mathrm{MI}}{\mathrm dt} = \ln \mathrm{MI}_i - \ln \mathrm{MI},\qquad \tau = W/P,
+\end{equation}
+with the bed mass $W$ and the discharge rate $P$. This part is known.
+\end{itemize}
+The mixing equation~\eqref{eq:hybrid:mixing} is linear in $\ln\mathrm{MI}_i$, and~\eqref{eq:hybrid:mii} is linear in its coefficients. Passing the features $[1,\ \ln r,\ 1/T]$ through the mixing filter with the current residence time therefore gives features that enter the laboratory values linearly, and the coefficients follow from ordinary least squares. The serial hybrid needs no nonlinear fitting.
+
+The residence time needs the discharge rate, and the discharge rate of a gas-phase reactor is hard to meter: the polymer leaves in batches through a system of discharge valves, and its rate is often inferred from their cycles. Here it reads 15 percent high. The ethylene feed and the vent are metered well, and the mass balance $E=P+V$ lets reconciliation correct the discharge rate (\cref{fig:hybrid:mi}):
+
+\pysnippet{examples/16_hybrid/plot_02_melt_index.py}{reconcile}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small, node distance=5mm and 7mm]
+  \node[data, text width=18mm] (meters) {meters\\$E$, $P$, $V$};
+  \node[block, right=of meters, text width=22mm] (rec) {reconcile\\$E=P+V$};
+  \node[block, right=of rec, text width=22mm] (tau) {residence time\\$\tau=W/\hat P$};
+  \node[data, below=8mm of meters, text width=18mm] (rt) {$r$, $T$};
+  \node[block, right=of rt, text width=22mm, fill=fcorange!10, draw=fcorange!80!black] (inst) {learned\\$\ln\mathrm{MI}_i(r,T)$};
+  \node[block, right=of inst, text width=22mm] (mix) {known mixing\\\eqref{eq:hybrid:mixing}};
+  \node[result, right=of mix, text width=12mm] (mi) {MI};
+  \node[data, below=8mm of inst, text width=22mm] (lab) {laboratory MI};
+  \draw[arrow] (meters) -- (rec);
+  \draw[arrow] (rec) -- (tau);
+  \draw[arrow] (rt) -- (inst);
+  \draw[arrow] (inst) -- (mix);
+  \draw[arrow] (tau) -- (mix);
+  \draw[arrow] (mix) -- (mi);
+  \draw[arrow, densely dashed] (lab) -- node[right, font=\scriptsize] {fit $b_0, b_1, b_2$ through the mixing filter} (inst);
+\end{tikzpicture}
+\caption[The structure of the melt-index soft sensor]{The melt-index soft sensor: reconciled flows give the residence time of the known mixing dynamics; the instantaneous melt index is learned from the laboratory values through them.}\label{fig:hybrid:mi}
+\end{figure}
+
+The reconciled discharge rate averages 19.45\unit{t/h} against a true 19.38 and a metered 22.28\unit{t/h}. The hybrid is then fitted twice, with the metered and with the reconciled residence time, on 30 days with four grades, and tested on the next 30 days, which include a grade never seen in training:
+
+\pysnippet{examples/16_hybrid/plot_02_melt_index.py}{hybrid}
+
+\begin{table}[htbp]\centering\small
+\caption[Melt-index soft sensors]{Root-mean-square error of $\ln\mathrm{MI}$ on the 30 test days and in the first 12 hours of each grade.}\label{tab:hybrid:mi}
+\begin{tabular}{lrr}
+\toprule
+soft sensor & test period & first 12 h of a grade \\
+\midrule
+laboratory hold (last value) & 0.155 & 0.366 \\
+static regression on $[1,\ln r,1/T]$ & 0.199 & 0.459 \\
+hybrid, metered discharge rate & 0.023 & 0.050 \\
+hybrid, reconciled discharge rate & 0.007 & 0.006 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The static regression, which uses the same features without the mixing dynamics, is worse than holding the last laboratory value; during transitions it is wrong by almost 60 percent of the melt index ($e^{0.46}$). The hybrid follows the transitions, including those to the new grade (\cref{fig:16_hybrid/plot_02_melt_index_1}). With the metered discharge rate it assumes a residence time 13 percent too short: its transitions run ahead of the true ones, its error in the first twelve hours of a grade is eight times that of the hybrid with the reconciled rate (\cref{tab:hybrid:mi}), and its kinetic coefficients are distorted ($b_2=-8504$ against $-8923$\unit{K} with reconciled flows and $-9000$\unit{K} in the simulation). The learned part of a hybrid absorbs the errors of the known part; reconciliation keeps the known part right.
+
+\exf{16_hybrid/plot_02_melt_index_1}[A grade transition seen by four melt-index soft sensors]{The first transition to the new grade and the next change: true and laboratory melt index with four soft sensors (top) and the error of the two hybrids in $\ln\mathrm{MI}$ (bottom).}
+
+\section{State estimators as soft sensors}\label{sec:hybrid:observers}
+
+When a dynamic first-principles model exists, the most complete hybrid is a state estimator: a Kalman filter, an extended Kalman filter or a moving-horizon estimator (\cref{sec:dynamic:kalman,sec:dynamic:mhe}) that propagates the model between measurements and corrects it with every online and laboratory value. Unknown kinetic parameters and disturbances become states, estimated together with the quality. The estimator is a soft sensor that uses the laboratory as a measurement rather than as training data, and its covariance gives the uncertainty of every prediction. Its price is a dynamic model good enough to propagate, and tuning of the noise covariances; data-driven parts can supply what the model lacks, as in the semi-mechanistic MI estimator of Feil and co-workers, in which a neural network represents the unknown part of the model inside an extended Kalman filter \cite{feil2004}.
+
+\begin{summarybox}{Hybrid soft sensors}
+\begin{enumerate}[leftmargin=1.4em]
+\item Use the balances as the structure and learn only what they lack: in series when an unknown rate or coefficient is needed, in parallel when a known model needs a correction.
+\item Choose the form of the learned part from physics (Arrhenius in $1/T$, power laws in ratios) and check the learned values against the literature.
+\item Keep the known part right: reconcile the flows and holdups that set residence times and throughputs, otherwise the learned part absorbs their errors.
+\item With a dynamic model, a state estimator is the most complete hybrid soft sensor.
+\end{enumerate}
+\end{summarybox}

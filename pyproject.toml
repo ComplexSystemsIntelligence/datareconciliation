@@ -4,14 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "datareconciliation"
-version = "0.2.0"
+version = "0.3.0"
 description = "Data reconciliation in Python: where models meet measurements"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "János Abonyi", email = "janos@abonyilab.com" }]
 keywords = ["data reconciliation", "gross error detection", "observability", "redundancy", "state estimation",
-            "moving horizon estimation", "sensor network design", "errors in variables", "process systems engineering"]
+            "moving horizon estimation", "sensor network design", "errors in variables", "process systems engineering",
+            "soft sensors", "inferential sensors", "hybrid modelling", "process monitoring", "MLOps"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "License :: OSI Approved :: MIT License",

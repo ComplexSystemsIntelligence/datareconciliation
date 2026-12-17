@@ -175,6 +175,9 @@
 \newcommand{\vw}{\mathbf{w}}
 \providecommand{\vv}{}\renewcommand{\vv}{\mathbf{v}}
 \newcommand{\vz}{\mathbf{z}}
+\newcommand{\vJ}{\mathbf{J}}            % gradient of a soft sensor (row vector)
+\providecommand{\vt}{}\renewcommand{\vt}{\mathbf{t}}  % PCA scores
+\providecommand{\ve}{}\renewcommand{\ve}{\mathbf{e}}  % PCA residuals
 \newcommand{\vth}{\bm{\theta}}   % model parameters
 \newcommand{\veps}{\bm{\varepsilon}} % measurement errors
 \newcommand{\vlam}{\bm{\lambda}} % Lagrange multipliers
@@ -285,8 +288,8 @@
 % a listing never starts with fewer than four lines at the foot of a page
 \newcommand{\pysnippet}[2]{\Needspace{5\baselineskip}\lstinputlisting[linerange=#2-#2]{../#1}\snippetlink{#1}}
 % link from a snippet to the page of its example in the gallery and to its notebook in Colab
-\newcommand{\fcdocs}{https://complexsystemsintelligence.github.io/alarmkit}
-\newcommand{\fccolab}{https://colab.research.google.com/github/ComplexSystemsIntelligence/alarmkit/blob/gh-pages/notebooks/auto_examples}
+\newcommand{\fcdocs}{https://complexsystemsintelligence.github.io/datareconciliation}
+\newcommand{\fccolab}{https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples}
 \newcommand{\snippetlink}[1]{%
   \StrBehind{#1}{examples/}[\fcexname]\StrBefore{\fcexname}{.py}[\fcexname]%
   \par\nopagebreak\vspace{-0.45\baselineskip}%
