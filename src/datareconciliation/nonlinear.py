@@ -83,13 +83,36 @@ def reconcile_nonlinear(f: Callable, y, sigma, x0, measured=None, bounds=None, j
         g[measured] = -2 * Si @ (ym - x[measured])
         return g
 
+    H = np.zeros((n, n))
+    H[np.ix_(measured, measured)] = 2 * Si
+
+    def _hess(x):
+        return H
+
     cons = {"type": "eq", "fun": f}
     if jac is not None:
         cons["jac"] = jac
-    sol = optimize.minimize(obj, np.asarray(x0, float), jac=grad, constraints=[cons], bounds=bounds,
-                            method=method, options={"maxiter": 500, "ftol": 1e-12, **(options or {})})
-    info = {"success": bool(sol.success), "message": str(sol.message), "nit": int(sol.nit),
-            "objective": float(sol.fun), "max_constraint_violation": float(np.max(np.abs(f(sol.x))))}
+    history = []
+
+    def cb(xk, *args):
+        history.append((float(obj(xk)), float(np.max(np.abs(f(xk))))))
+
+    opts = {"maxiter": 500, **(options or {})}
+    if method == "SLSQP":
+        opts.setdefault("ftol", 1e-12)
+    if method == "trust-constr":
+        cons = optimize.NonlinearConstraint(f, 0.0, 0.0, jac=jac if jac is not None else "2-point")
+        opts.setdefault("gtol", 1e-10)
+        opts.setdefault("xtol", 1e-12)
+        sol = optimize.minimize(obj, np.asarray(x0, float), jac=grad, hess=lambda x: _hess(x), constraints=[cons],
+                                bounds=bounds, method=method, options=opts,
+                                callback=lambda xk, state=None: cb(xk))
+    else:
+        sol = optimize.minimize(obj, np.asarray(x0, float), jac=grad, constraints=[cons], bounds=bounds,
+                                method=method, options=opts, callback=cb)
+    info = {"success": bool(sol.success), "message": str(sol.message), "nit": int(getattr(sol, "nit", 0)),
+            "objective": float(sol.fun), "max_constraint_violation": float(np.max(np.abs(f(sol.x)))),
+            "history": history, "method": method}
     del scale
     return _linearised_result(f, jac, sol.x, y, S, measured, names, info)
 
@@ -110,6 +133,8 @@ def successive_linearization(f: Callable, y, sigma, x0, measured=None, jac=None,
         s = s[measured]
     S = np.diag(s ** 2) if s.ndim == 1 else s
     x = np.asarray(x0, float).copy()
+    Si = np.linalg.inv(S)
+    history = []
     for it in range(max_iter):
         J = jac(x) if jac is not None else numerical_jacobian(f, x)
         b = np.atleast_1d(f(x)) - J @ x
@@ -117,8 +142,10 @@ def successive_linearization(f: Callable, y, sigma, x0, measured=None, jac=None,
         x_new = np.where(np.isfinite(lin.x_hat), lin.x_hat, x)
         step = np.max(np.abs(x_new - x))
         x = x_new
+        d = y[measured] - x[measured]
+        history.append((float(d @ Si @ d), float(np.max(np.abs(f(x))))))
         if step < tol * max(1.0, np.max(np.abs(x))):
             break
-    info = {"success": True, "nit": it + 1,
+    info = {"success": True, "nit": it + 1, "history": history, "method": "successive linearisation",
             "max_constraint_violation": float(np.max(np.abs(f(x))))}
     return _linearised_result(f, jac, x, y, S, measured, names, info)

@@ -157,7 +157,7 @@ class ReconciliationResult:
         sd_h = self.std_hat
         with np.errstate(invalid="ignore", divide="ignore"):
             red = np.where(self.measured, 100 * (1 - sd_h / sd_m), np.nan)
-        status = np.where(self.measured, np.where(self.redundant_full, "redundant", "just measured"),
+        status = np.where(self.measured, np.where(self.redundant_full, "redundant", "nonredundant"),
                           np.where(self.observable, "observable", "unobservable"))
         return pd.DataFrame({
             "measured": self.y,
@@ -190,7 +190,7 @@ def _as_cov(sigma, n: int) -> np.ndarray:
     return s
 
 
-def reconcile_linear(A, y, sigma, measured=None, b=None, names=None, c=None) -> ReconciliationResult:
+def reconcile_linear(A, y, sigma, measured=None, b=None, names=None, c=None, bounds=None) -> ReconciliationResult:
     """Reconcile measurements against linear constraints ``A x = c`` (or ``A x + b = 0``).
 
     Parameters
@@ -207,6 +207,11 @@ def reconcile_linear(A, y, sigma, measured=None, b=None, names=None, c=None) -> 
     names : variable names.
     c : right-hand side of the constraints ``A x = c``; the notation of the book.
           Give ``b`` or ``c``, not both.
+    bounds : optional ``(lower, upper)`` arrays over all variables (use
+          ``-inf``/``inf`` for no bound). When the closed-form solution violates
+          a bound, the bounded problem is solved as a quadratic program; the
+          reported covariance is that of the unbounded estimate and
+          ``info["active"]`` lists the variables at a bound.
     """
     A = np.asarray(A, dtype=float)
     n = A.shape[1]
@@ -282,12 +287,42 @@ def reconcile_linear(A, y, sigma, measured=None, b=None, names=None, c=None) -> 
             cov[ia, im] = cov_um[a]
             cov[im, ia] = cov_um[a]
 
+    info = {}
+    if bounds is not None:
+        lo, hi = (np.broadcast_to(np.asarray(v, float), (n,)) for v in bounds)
+        xt = np.where(np.isfinite(x_hat), x_hat, 0.0)
+        if np.any(xt < lo - 1e-9) or np.any(xt > hi + 1e-9):
+            from scipy.optimize import minimize
+            Si = linalg.inv(S)
+
+            def obj_fn(z):
+                d = ym - z[measured]
+                return float(d @ Si @ d)
+
+            def grad_fn(z):
+                g = np.zeros(n)
+                g[measured] = -2 * Si @ (ym - z[measured])
+                return g
+
+            z0 = np.clip(xt, np.where(np.isfinite(lo), lo, -1e300), np.where(np.isfinite(hi), hi, 1e300))
+            cons = [{"type": "eq", "fun": lambda z: A @ z + b, "jac": lambda z: A}]
+            bnds = [(None if not np.isfinite(a) else a, None if not np.isfinite(bb_) else bb_) for a, bb_ in zip(lo, hi)]
+            sol = minimize(obj_fn, z0, jac=grad_fn, constraints=cons, bounds=bnds, method="SLSQP",
+                           options={"maxiter": 500, "ftol": 1e-12})
+            z = sol.x
+            x_hat = np.where(observable, z, np.nan)
+            obj = float(sol.fun)
+            info["active"] = [names[j] for j in range(n) if (np.isfinite(lo[j]) and abs(z[j] - lo[j]) < 1e-6)
+                              or (np.isfinite(hi[j]) and abs(z[j] - hi[j]) < 1e-6)]
+            info["qp_success"] = bool(sol.success)
+        else:
+            info["active"] = []
     return ReconciliationResult(names=names, measured=measured, y=y_full, sigma=S, x_hat=x_hat,
                                 cov_hat=cov, observable=observable, redundant=P.redundant_m,
-                                G=G, c=c, residual=r, V=V, objective=obj)
+                                G=G, c=c, residual=r, V=V, objective=obj, info=info)
 
 
-def reconcile(network, y, sigma, measured=None) -> ReconciliationResult:
+def reconcile(network, y, sigma, measured=None, bounds=None) -> ReconciliationResult:
     """Convenience wrapper: reconcile flow measurements on a :class:`FlowNetwork`.
 
     ``y`` and ``sigma`` may be dictionaries keyed by stream name; streams not
@@ -303,10 +338,10 @@ def reconcile(network, y, sigma, measured=None) -> ReconciliationResult:
             if sg.ndim == 0:
                 sg = np.full(len(names), float(sg))
         measured = np.isfinite(yy) if measured is None else network.mask(measured)
-        return reconcile_linear(network.incidence(), yy, sg, measured, names=names)
+        return reconcile_linear(network.incidence(), yy, sg, measured, names=names, bounds=bounds)
     if measured is not None and not isinstance(measured, np.ndarray):
         measured = network.mask(measured)
-    return reconcile_linear(network.incidence(), y, sigma, measured, names=names)
+    return reconcile_linear(network.incidence(), y, sigma, measured, names=names, bounds=bounds)
 
 
 def estimate_variances(A, Y, nonnegative: bool = True) -> np.ndarray:

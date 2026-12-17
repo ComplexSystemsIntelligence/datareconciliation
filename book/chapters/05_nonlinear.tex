@@ -1,1 +1,145 @@
 \chapter{Nonlinear reconciliation}\label{ch:nonlinear}
+\begin{roadmap}
+Total mass balances are linear, but almost everything else a model says is not: component flows are products of flows and compositions, enthalpy flows are products of flows and functions of temperature, phase equilibria are exponential in temperature, and the geometry of a positioning system is a set of distances. This chapter shows where the nonlinearity comes from, starting with the bilinear balances that dominate process plants, adds thermodynamic and geometric constraints, and then explains how such problems are solved and how much the statistics of the linear case still mean.
+\end{roadmap}
+
+\taskcard{How are measurements reconciled when the model is nonlinear?}
+{Measurements $\vy$ with covariance $\Sig$; nonlinear constraints $\vf(\vx,\vu)=\mathbf{0}$; bounds}
+{As in \cref{ch:linear}; the constraints are smooth, and a starting point near the solution is available}
+{Reconciled values, estimates of unmeasured variables and parameters, linearised covariances}
+{\code{reconcile\_nonlinear}, \code{successive\_linearization}, \code{thermo}}
+
+\section{Where nonlinearity comes from}\label{sec:nonlinear:sources}
+
+The problem keeps the form of \cref{ch:errors},
+\begin{equation}\label{eq:nonlinear:problem}
+\min_{\vx,\vu}\;(\vy-\vx)\T\Sig\inv(\vy-\vx)\quad\text{subject to}\quad\vf(\vx,\vu)=\mathbf{0},\quad \vx_{\min}\le\vx\le\vx_{\max},
+\end{equation}
+but the constraints are now nonlinear functions. Four sources cover most applications.
+\begin{itemize}[leftmargin=1.2em]
+\item \emph{Component balances.} The flow of component $k$ in stream $j$ is $F_jw_{jk}$. When both the flow and the composition are measured, every term of the balance is a product of two variables: the constraint is \emph{bilinear} \cite{crowe1986,meyer1993}.
+\item \emph{Energy balances.} The enthalpy flow is $F_jh(T_j)$, a flow times a function of temperature (and of composition and pressure in general). With a constant heat capacity the balance is bilinear in flows and temperatures; with a temperature-dependent one it is nonlinear in the temperatures as well \cite{stanley1977}.
+\item \emph{Thermodynamic and kinetic relations.} Phase equilibria, reaction equilibria and rate laws link compositions to temperature and pressure through exponential functions. They are not balances, but they are laws the true values obey, and they carry information.
+\item \emph{Geometry.} Distances, angles and positions of a positioning or surveying system, and the kinematics of moving objects.
+\end{itemize}
+The rest of this chapter takes one example of each kind.
+
+\section{Bilinear component balances}\label{sec:nonlinear:bilinear}
+
+The teaching plant converts a reactant A into a product B; the reaction is an isomerisation, so the total mass balances of \cref{ch:models} are unchanged. Composition analysers measure the mass fraction of A in the reactor feed ($w_2$), the reactor effluent ($w_3$), the product ($w_4$) and the bottoms ($w_5$). The fresh feed is pure A, and the splitter does not change the composition, so the recycle and the purge have the composition of the bottoms. The balances of A are
+\begin{align}
+\text{M1:}&\quad F_1\cdot 1+F_6w_5-F_2w_2=0,\nonumber\\
+\text{R1:}&\quad F_2w_2-F_3w_3-\xi=0,\label{eq:nonlinear:componentA}\\
+\text{S1:}&\quad F_3w_3-F_4w_4-F_5w_5=0,\nonumber
+\end{align}
+where $\xi$ is the amount of A converted per hour, the extent of the reaction, which no instrument measures. With the four total mass balances this gives seven equations in twelve variables: seven flows, four mass fractions and $\xi$. Nine are measured (five flows, four fractions), three are not (F5, F7, $\xi$). In the true state of the example, 89.8\unit{kg/h} of A react, the reactor feed contains 86.7 percent A and the effluent 36.8 percent.
+
+\pysnippet{examples/05_nonlinear/plot_01_bilinear.py}{model}
+
+Reconciling one set of measurements with the SQP solver of SciPy gives \cref{tab:nonlinear:bilinear}. Two effects of the component balances stand out. First, the product meter F4, nonredundant in the flow-only problem of \cref{ch:linear}, is now redundant: the separator balance of A links it to F3, F5 and the compositions, so it is checked and corrected. Second, the analysers gain a lot: the standard deviation of the reactor-feed analyser drops from 0.010 to 0.004, because the mixer balance determines $w_2$ from the fresh feed, the recycle and its composition. The extent of reaction, which no instrument measures, is estimated at 90.7\unit{kg/h} with a standard deviation of 0.9, about one percent, from the difference between the A entering and leaving the reactor.
+
+\begin{table}[htbp]\centering\small
+\caption[Bilinear reconciliation of the teaching plant]{Bilinear reconciliation of the teaching plant: flows (kg/h), mass fractions of A and the extent of reaction $\xi$ (kg/h). The standard deviations of the estimates are those of the problem linearised at the solution.}\label{tab:nonlinear:bilinear}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Variable & True & Measured & $\sigma$ & Reconciled & $\hat\sigma$ & Class\\
+\midrule
+F1 & 100.00 & 100.54 & 1.5 & 100.46 & 1.25 & redundant\\
+F2 & 180.00 & 183.78 & 2.5 & 179.62 & 1.34 & redundant\\
+F3 & 180.00 & 175.53 & 2.5 & 179.62 & 1.34 & redundant\\
+F4 & 92.00 & 94.02 & 1.2 & 93.90 & 1.12 & redundant\\
+F5 & 88.00 & --- & --- & 85.72 & 1.68 & observable\\
+F6 & 80.00 & 78.72 & 1.6 & 79.16 & 1.29 & redundant\\
+F7 & 8.00 & --- & --- & 6.55 & 1.66 & observable\\
+$w_2$ & 0.867 & 0.856 & 0.010 & 0.868 & 0.004 & redundant\\
+$w_3$ & 0.368 & 0.366 & 0.010 & 0.363 & 0.006 & redundant\\
+$w_4$ & 0.050 & 0.054 & 0.005 & 0.054 & 0.005 & redundant\\
+$w_5$ & 0.700 & 0.706 & 0.010 & 0.701 & 0.009 & redundant\\
+$\xi$ & 89.80 & --- & --- & 90.74 & 0.92 & observable\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{fig:05_nonlinear/plot_01_bilinear_1} compares the precision of the flows with the flow-only reconciliation. The component balances improve every flow a little, the purge and the bottoms most (from 1.75 to 1.66 and from 1.83 to 1.68\unit{kg/h}). The improvement is modest because the analysers are not very precise relative to the composition differences; a more precise analyser on the bottoms would sharpen the purge most, a hint for the sensor placement of \cref{ch:design}.
+
+\exf{05_nonlinear/plot_01_bilinear_1}[Component balances sharpen the flows]{Standard deviations of the flows of the teaching plant reconciled with the total mass balances only (grey) and with the component balances of A added (blue).}
+
+\paragraph{Two strategies for bilinear problems.} Bilinear problems can be solved as general nonlinear programs, as here, or by exploiting their structure. Crowe's method reconciles the flows first, then the component flows with the flows fixed, and iterates \cite{crowe1986}; Sánchez and Romagnoli used orthogonal transformations to classify and reconcile in stages \cite{sanchez1996}. Staged methods are fast and need no general solver, but they do not give the joint maximum-likelihood estimate, because the composition measurements also carry information about the flows. With modern solvers the simultaneous solution of~\eqref{eq:nonlinear:problem} is the default, and the staged methods remain useful for classification and as starting points.
+
+\section{Energy balances and the thermodynamic model}\label{sec:nonlinear:energy}
+
+A thermal oil is cooled by water in a heat exchanger; both flows and all four terminal temperatures are measured. The energy balance
+\begin{equation}\label{eq:nonlinear:hx}
+m_h\bigl[h(T_{h,\mathrm{in}})-h(T_{h,\mathrm{out}})\bigr]=m_c\,c_w\,(T_{c,\mathrm{out}}-T_{c,\mathrm{in}})
+\end{equation}
+is one equation in six measured variables, one degree of redundancy. The enthalpy of the oil follows from a heat capacity that grows with temperature, $c_p=1.80+0.0036\,T$\unit{kJ/(kg\,K)}, an illustrative correlation for a mineral heat-transfer oil, so $h(T)=1.80\,T+0.0018\,T^2$ and the balance is nonlinear in the oil temperatures.
+
+\pysnippet{examples/05_nonlinear/plot_03_heat_exchanger.py}{model}
+
+The thermodynamic model is part of the constraint, and it can be wrong. The example reconciles 300 samples twice: with the correct enthalpy, and with the shortcut of a constant heat capacity taken at 25\unit{^\circ C}. With the correct model the adjustments scatter around zero (\cref{fig:05_nonlinear/plot_03_heat_exchanger_1}). With the constant heat capacity the duty computed from the oil side is 15 percent too small at these temperatures, and reconciliation, which trusts the model, makes up the difference by moving the meters: on average it raises the oil flow by 2.1 standard deviations, lowers the water flow by 2.3, and shifts all four temperatures by 0.9 to 1.9 standard deviations. Every individual adjustment looks plausible; only their systematic pattern reveals that the model, not the meters, is at fault. This is assumption A5 of \cref{tab:errors:assumptions} at work, and \cref{sec:gross:model} returns to it.
+
+\exf{05_nonlinear/plot_03_heat_exchanger_1}[A wrong thermodynamic model]{Adjustments (in units of the measurement standard deviation) of the six heat-exchanger measurements over 300 samples, reconciled with the correct temperature-dependent heat capacity (blue) and with a constant heat capacity at 25\unit{^\circ C} (orange). The wrong model produces systematic adjustments of every meter.}
+
+\section{Phase equilibrium as a constraint}\label{sec:nonlinear:vle}
+
+The thermodynamic relations of a plant are constraints in their own right. A flash drum separates a feed of benzene and toluene (F, benzene mole fraction $z$) at temperature $T$ and pressure $P$ into a vapour (V, fraction $y$) and a liquid (L, fraction $x$). The mass balances
+\begin{equation}
+F-V-L=0,\qquad Fz-Vy-Lx=0
+\end{equation}
+leave the temperature and the pressure free. Vapour--liquid equilibrium links them to the compositions; for an ideal mixture Raoult's law with Antoine vapour pressures gives, for benzene and for toluene,
+\begin{equation}\label{eq:nonlinear:vle}
+yP-x\,P^{\mathrm{sat}}_{B}(T)=0,\qquad (1-y)P-(1-x)\,P^{\mathrm{sat}}_{T}(T)=0,\qquad \log_{10}P^{\mathrm{sat}}=A-\frac{B}{C+T}.
+\end{equation}
+At 95\unit{^\circ C} and 760\unit{mmHg} an equimolar feed splits into 43\unit{mol/h} of vapour with 62.6 percent benzene and 57\unit{mol/h} of liquid with 40.4 percent benzene.
+
+\pysnippet{examples/05_nonlinear/plot_02_flash.py}{model}
+
+The drum carries three flow meters, three analysers, a thermometer and a pressure gauge. \Cref{fig:05_nonlinear/plot_02_flash_1} compares the precision after reconciling with the mass balances only and with the equilibrium added. The mass balances improve the flows and the compositions somewhat and leave the temperature and the pressure untouched: they do not appear in the balances, so their measurements are nonredundant. The equilibrium changes this. The temperature becomes redundant and its standard deviation drops from 0.5 to 0.19\unit{K}; the vapour and liquid compositions drop from 0.010 to 0.005. In this sample the thermometer read 94.5\unit{^\circ C}; reconciled with the equilibrium it becomes 95.3\unit{^\circ C}, closer to the truth. The thermodynamic model turns three analysers and a thermometer into a mutually checking set. The price is the same as for the heat capacity above: Raoult's law is exact only for ideal mixtures, and for a strongly non-ideal mixture an activity-coefficient model is needed, or the equilibrium must be given an uncertainty of its own.
+
+\exf{05_nonlinear/plot_02_flash_1}[Phase equilibrium as a constraint]{Standard deviations of the reconciled flash-drum variables relative to the measurements: mass balances only (light blue) and mass balances with vapour--liquid equilibrium (blue). The equilibrium makes the temperature redundant and halves the uncertainty of the compositions.}
+
+\section{Geometry: reconciling a positioning system}\label{sec:nonlinear:positioning}
+
+The same mathematics applies far from chemical plants. An ultra-wideband (UWB) positioning system in a warehouse measures the distances $d_i$ between a tag on a forklift and four anchors $\mathbf{a}_i$ in the corners of a 20\unit{m}\,$\times$\,10\unit{m} hall. The position $\mathbf{p}$ of the tag is not measured; it is linked to the distances by
+\begin{equation}
+d_i-\norm{\mathbf{p}-\mathbf{a}_i}=0,\qquad i=1,\dots,4,
+\end{equation}
+four constraints in four measured and two unmeasured variables, two degrees of redundancy. Reconciling the distances and estimating $\mathbf{p}$ is the classical nonlinear least-squares trilateration. The layout of the warehouse adds knowledge: the forklift drives along an aisle at $y=4$\unit{m}, one more constraint. Rácz-Szabó, Ruppert and Abonyi used constraints of this kind, derived from the layout and the motion of the vehicles, to improve the position data of a real warehouse \cite{racz2024}.
+
+\pysnippet{examples/05_nonlinear/plot_04_positioning.py}{track}
+
+With range errors of 0.3\unit{m}, the positions estimated from the ranges alone have a root-mean-square error of 0.34\unit{m}; adding the aisle constraint halves it to 0.16\unit{m} (\cref{fig:05_nonlinear/plot_04_positioning_1}). The constraint removes the error across the aisle completely and leaves only the error along it. The example is a small instance of what the power-systems community calls state estimation \cite{schweppe1970,abur2004} and the navigation community map matching: a model and redundant measurements, reconciled.
+
+\exf{05_nonlinear/plot_04_positioning_1}[Reconciling a positioning system]{Positions of a forklift on an aisle estimated from the ranges to four anchors (light blue) and with the aisle constraint added (blue). The constraint removes the error across the aisle.}
+
+\section{Solving nonlinear reconciliation problems}\label{sec:nonlinear:solving}
+
+Problem~\eqref{eq:nonlinear:problem} has a convex quadratic objective and nonconvex constraints. Three families of methods solve it.
+
+\paragraph{Successive linearisation.} Linearise the constraints at the current estimate $\vz^{(k)}=(\vx^{(k)},\vu^{(k)})$,
+\begin{equation}
+\vf(\vz^{(k)})+\mJ^{(k)}(\vz-\vz^{(k)})=\mathbf{0},\qquad \mJ^{(k)}=\frac{\partial\vf}{\partial\vz}\Big|_{\vz^{(k)}},
+\end{equation}
+solve the linear reconciliation problem of \cref{ch:linear} in closed form, and repeat \cite{knepper1980}. Each iteration is cheap and the projection of \cref{sec:linear:projection} handles the unmeasured variables. The method converges fast when the constraints are mildly nonlinear and the start is good; it has no safeguard against divergence and cannot handle bounds.
+
+\paragraph{Sequential quadratic programming (SQP).} SQP also solves a quadratic subproblem with linearised constraints in every iteration, but it adds a line search on a merit function and handles bounds and inequalities. It is the workhorse for problems of moderate size; SciPy's SLSQP is an implementation \cite{virtanen2020}.
+
+\paragraph{Interior-point methods.} Interior-point methods replace the bounds by a barrier term and follow a path of solutions to the solution of the original problem. With exact first and second derivatives and sparse linear algebra they solve problems with hundreds of thousands of variables, which is why IPOPT \cite{wachter2006} is the standard solver for plant-wide and dynamic reconciliation, accessible from Python through Pyomo \cite{hart2011} and CasADi \cite{andersson2019}. SciPy's \code{trust-constr} is a smaller relative of the same ideas.
+
+\pysnippet{examples/05_nonlinear/plot_05_solvers.py}{solve}
+
+\Cref{fig:05_nonlinear/plot_05_solvers_1} solves the bilinear problem of \cref{sec:nonlinear:bilinear} from a poor starting point with all three. They reach the same solution, with the same objective value 7.359 and the same extent of reaction 90.744\unit{kg/h}. Successive linearisation needs five iterations, because the problem is only mildly nonlinear and every iteration solves the linearised problem exactly; SLSQP and \code{trust-constr} need 40 and 51 iterations, with a cheaper step each. For small problems the choice hardly matters; for large ones derivatives and sparsity decide, and an algebraic modelling layer that provides exact derivatives pays for itself.
+
+\exf{05_nonlinear/plot_05_solvers_1}[Convergence of three solvers]{Objective (left) and largest constraint violation (right) after every iteration of three solvers on the bilinear problem of the teaching plant. All reach the same solution.}
+
+\paragraph{Statistics of the nonlinear estimate.} The covariance of a nonlinear estimate has no closed form. The standard approximation, used in the tables of this chapter, linearises the constraints at the solution and applies~\eqref{eq:linear:cov} to the linearised problem. It is accurate when the constraints are nearly linear over the range of the measurement errors, which is usually the case for balances with errors of a few percent, and it can mislead for strongly curved constraints or estimates near a bound; a Monte Carlo check like that of \cref{sec:linear:precision} settles doubts. The same linearisation gives the residuals and their covariance for the gross-error tests of the next chapter.
+
+\begin{summarybox}{Nonlinear reconciliation}
+\begin{enumerate}[leftmargin=1.4em]
+\item Write all laws the true values obey: total, component and energy balances (bilinear), thermodynamic and kinetic relations, geometry.
+\item Add bounds (non-negative flows, fractions between 0 and 1) and a starting point: the measurements, with rough values for the unmeasured variables, or the solution of the flow-only problem.
+\item Solve~\eqref{eq:nonlinear:problem} simultaneously: successive linearisation for small, mildly nonlinear problems; SQP with bounds; interior point (IPOPT) for large ones.
+\item Linearise at the solution for the covariance, the classification and the residuals; check by simulation where the constraints are strongly curved.
+\item Treat the thermodynamic model as part of the model: a wrong correlation produces systematic adjustments of the meters.
+\end{enumerate}
+\end{summarybox}
