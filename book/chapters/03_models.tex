@@ -105,7 +105,7 @@ For flow networks, two rules on the graph give the classes without any algebra \
 The reasoning behind both rules is short. Flow can circulate around a cycle of unmeasured streams without changing any balance, so the flows of such a cycle are not determined. Merging the nodes joined by unmeasured streams adds up their balances, which eliminates the unmeasured flows; the balances of the merged nodes contain only measured flows, and a measured flow takes part in such a balance exactly when its two ends are different merged nodes.
 
 \begin{figure}[htbp]\centering
-\begin{tikzpicture}[scale=0.85, every node/.style={transform shape}]
+\begin{tikzpicture}[scale=0.76, every node/.style={transform shape}]
 \begin{scope}
 \node[font=\small\fcsemi, text=fcink] at (3.0,1.6) {(a) unmeasured streams only};
 \node[gnode] (M1) at (0,0) {M1};

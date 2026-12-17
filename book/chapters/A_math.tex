@@ -44,7 +44,8 @@ is a linear constraint $\mJ\vz=\mJ\vz_0-\vf(\vz_0)$. Successive linearisation so
 \section{The Kalman filter as recursive reconciliation}\label{app:math:kalman}
 
 For $\vx_{k}=\mF\vx_{k-1}+\vw_k$, $\vy_k=\mH\vx_k+\vv_k$ with $\vw_k\sim\N(\mathbf{0},\mQ)$, $\vv_k\sim\N(\mathbf{0},\mR)$, the prediction $\hat\vx_{k|k-1}=\mF\hat\vx_{k-1}$, $\mP_{k|k-1}=\mF\mP_{k-1}\mF\T+\mQ$ is a measurement of $\vx_k$ with covariance $\mP_{k|k-1}$. Reconciling it with $\vy_k$ under the model $\vy_k=\mH\vx_k$ gives the update
-\begin{equation}
-\hat\vx_k=\hat\vx_{k|k-1}+\mK_k(\vy_k-\mH\hat\vx_{k|k-1}),\quad \mK_k=\mP_{k|k-1}\mH\T(\mH\mP_{k|k-1}\mH\T+\mR)\inv,\quad \mP_k=(\mI-\mK_k\mH)\mP_{k|k-1},
-\end{equation}
+\begin{align}
+\hat\vx_k&=\hat\vx_{k|k-1}+\mK_k(\vy_k-\mH\hat\vx_{k|k-1}),\nonumber\\
+\mK_k&=\mP_{k|k-1}\mH\T(\mH\mP_{k|k-1}\mH\T+\mR)\inv,\qquad \mP_k=(\mI-\mK_k\mH)\mP_{k|k-1},
+\end{align}
 the Kalman filter.

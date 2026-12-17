@@ -21,10 +21,10 @@ Two feeds are mixed, and three flow meters measure the two feeds and the mixed s
   \draw[stream] (M.east) -- coordinate[pos=0.5] (m3) (3.0,0);
   \meter{m1}{FI}\meter{m3}{FI}
   \draw[tap] (m2) -- ++(0,-0.5); \node[meter, anchor=north] at ($(m2)+(0,-0.5)$) {FI};
-  \node[slabel, below] at (m1) {F1: 61.2 $\pm$ 1.0};
-  \node[slabel, above] at (m2) {F2: 39.1 $\pm$ 1.0};
-  \node[slabel, below] at (m3) {F3: 103.0 $\pm$ 1.5};
-  \node[note, anchor=west] at (3.2,0) {$F_1+F_2-F_3=-2.7$};
+  \node[slabel, anchor=east] at (-3.3,0.9) {F1: 61.2 $\pm$ 1.0};
+  \node[slabel, anchor=east] at (-3.3,-0.9) {F2: 39.1 $\pm$ 1.0};
+  \node[slabel, below=2pt] at (m3) {F3: 103.0 $\pm$ 1.5};
+  \node[note, anchor=west] at (0.6,-0.9) {imbalance $F_1+F_2-F_3=-2.7$};
 \end{tikzpicture}
 \caption[Three meters around a mixer]{Three flow meters around a mixer (kg/h, with the standard deviations of the meters). The readings violate the mass balance by 2.7\unit{kg/h}.}\label{fig:intro:mixer}
 \end{figure}
@@ -107,7 +107,7 @@ Reconciliation also has hard limits, set by the structure of the problem. It can
 \caption[The structure of the book]{The structure of the book: foundations, reconciliation, and its connection with modelling.}\label{fig:intro:map}
 \end{figure}
 
-Every method of the book is implemented in the Python package \code{datareconciliation}, released under the MIT license and installed with \code{pip install datareconciliation}. The package builds on NumPy, SciPy, pandas, scikit-learn and NetworkX; its estimators that learn from data follow the scikit-learn conventions, so they compose with the rest of the Python ecosystem. Every figure of the book that shows a computed result is produced by an example script of the package, and every code listing is an excerpt of such a script, marked with links to its page in the online gallery and to a notebook that runs in Google Colab. The examples use a small set of benchmarks that run through the book: the teaching plant introduced in \cref{ch:models}, a steam network of the size of the classical gross-error studies, a heat exchanger, a flash drum, an exothermic reactor, a warehouse positioning system and a metering hierarchy. All are simulated with known true values, so every number in the book can be checked against the truth.
+Every method of the book is implemented in the Python package \drpkg{}, released under the MIT license and installed with \code{pip install datareconciliation}. The package builds on NumPy, SciPy, pandas, scikit-learn and NetworkX; its estimators that learn from data follow the scikit-learn conventions, so they compose with the rest of the Python ecosystem. Every figure of the book that shows a computed result is produced by an example script of the package, and every code listing is an excerpt of such a script, marked with links to its page in the online gallery and to a notebook that runs in Google Colab. The examples use a small set of benchmarks that run through the book: the teaching plant introduced in \cref{ch:models}, a steam network of the size of the classical gross-error studies, a heat exchanger, a flash drum, an exothermic reactor, a warehouse positioning system and a metering hierarchy. All are simulated with known true values, so every number in the book can be checked against the truth.
 
 \section*{Further reading}
 

@@ -15,10 +15,10 @@ Data-driven models and reconciliation meet in two directions. Reconciliation giv
 
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[font=\small, node distance=6mm and 14mm]
-  \node[block, text width=34mm, minimum height=24mm] (rec) {\textbf{Reconciliation}\\[2pt]constraints\\error covariance\\tests};
-  \node[block, right=40mm of rec, text width=34mm, minimum height=24mm] (ml) {\textbf{Learning}\\[2pt]regression, PCA,\\neural networks};
-  \draw[arrow, fcgreen!70!black, line width=1.2pt] ([yshift=6mm]rec.east) -- node[above, font=\scriptsize, text=fcink, align=center] {reconciled inputs and labels;\\drift and validity signals} ([yshift=6mm]ml.west);
-  \draw[arrow, fcverm!80!black, line width=1.2pt] ([yshift=-6mm]ml.west) -- node[below, font=\scriptsize, text=fcink, align=center] {learned constraints and variances;\\predictions as measurements} ([yshift=-6mm]rec.east);
+  \node[block, text width=30mm, minimum height=24mm] (rec) {\textbf{Reconciliation}\\[2pt]constraints\\error covariance\\tests};
+  \node[block, right=58mm of rec, text width=30mm, minimum height=24mm] (ml) {\textbf{Learning}\\[2pt]regression, PCA,\\neural networks};
+  \draw[arrow, fcgreen!70!black, line width=1.2pt] ([yshift=6mm]rec.east) -- node[above=1mm, font=\scriptsize, text=fcink, align=center] {reconciled inputs and labels;\\drift and validity signals} ([yshift=6mm]ml.west);
+  \draw[arrow, fcverm!80!black, line width=1.2pt] ([yshift=-6mm]ml.west) -- node[below=1mm, font=\scriptsize, text=fcink, align=center] {learned constraints and variances;\\predictions as measurements} ([yshift=-6mm]rec.east);
   \node[note, below=3mm of rec] {\cref{ch:linear,ch:gross,ch:hierarchical}};
   \node[note, below=3mm of ml] {\cref{sec:learn:train,sec:learn:project}};
 \end{tikzpicture}

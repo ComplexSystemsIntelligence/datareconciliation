@@ -20,10 +20,7 @@ from datareconciliation.plotting import plot_reconciliation, use_style
 use_style()
 
 # [snippet:session]
-net = FlowNetwork({"F1": ("ENV", "M"), "F2": ("ENV", "M"), "F3": ("M", "ENV")},
-                  layout={"M": (0.0, 0.0)},
-                  routes={"F1": [(-1.6, 0.4), (-0.6, 0.4), (-0.6, 0.0), (0.0, 0.0)],
-                          "F2": [(-1.6, -0.4), (-0.6, -0.4), (-0.6, 0.0), (0.0, 0.0)]})
+net = FlowNetwork({"F1": ("ENV", "M"), "F2": ("ENV", "M"), "F3": ("M", "ENV")})
 y = {"F1": 61.2, "F2": 39.1, "F3": 103.0}
 sigma = {"F1": 1.0, "F2": 1.0, "F3": 1.5}
 res = reconcile(net, y, sigma)

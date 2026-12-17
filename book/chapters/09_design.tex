@@ -21,9 +21,9 @@ A measurement network is good when it serves the purpose of the data. Five crite
 \end{description}
 Cost is the counterweight of all five. Bagajewicz formulated the classical design problem as the minimisation of the cost of the meters subject to precision constraints on the key variables \cite{bagajewicz1997,bagajewicz2010}; Madron and Veverka developed the same ideas for balancing systems \cite{veverka1997}. With binary decision variables $q_j\in\{0,1\}$ (meter on stream $j$ or not),
 \begin{equation}\label{eq:design:problem}
-\min_{\vq\in\{0,1\}^n}\;\sum_j c_jq_j\quad\text{subject to}\quad\hat\sigma_k(\vq)\le\sigma_k^{\max}\ \text{for every key variable }k,
+\min_{\vq\in\{0,1\}^n}\;\sum_j c_jq_j\quad\text{subject to}\quad\hat\sigma_k(\vq)\le\sigma_k^{\max},\ k\in\mathcal{K},
 \end{equation}
-a nonlinear integer program, since $\hat\sigma_k$ depends on $\vq$ through the projection and the matrix inverse of \cref{ch:linear}. Variants add redundancy, detectability or reliability constraints, or choose among several instruments for each stream.
+where $\mathcal{K}$ is the set of key variables: a nonlinear integer program, since $\hat\sigma_k$ depends on $\vq$ through the projection and the matrix inverse of \cref{ch:linear}. Variants add redundancy, detectability or reliability constraints, or choose among several instruments for each stream.
 
 \section{Exhaustive search on the teaching plant}\label{sec:design:pareto}
 

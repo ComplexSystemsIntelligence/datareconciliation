@@ -33,9 +33,11 @@ key = [names.index("F4"), names.index("F7")]
 sets = enumerate_sensor_sets(B, sigma, key=key, cost=cost)
 front = pareto_front(sets, cost="cost", quality="max_sd_key")
 front["meters"] = [", ".join(names[i] for i in s) for s in front["sensors"]]
-front["equivalent sets"] = [len(equivalent_sets(B, [names[i] for i in s], names)) for s in front["sensors"]]
+front["equivalent sets"] = [len(equivalent_sets(B, [names[i] for i in s], names))
+                           for s in front["sensors"]]
 print("observable sets:", len(sets))
-print(front[["meters", "cost", "max_sd_key", "n_redundant", "equivalent sets"]].round(3).to_string(index=False))
+cols = ["meters", "cost", "max_sd_key", "n_redundant", "equivalent sets"]
+print(front[cols].round(3).to_string(index=False))
 # [/snippet:enumerate]
 
 fig, ax = plt.subplots(figsize=(6.0, 3.0))

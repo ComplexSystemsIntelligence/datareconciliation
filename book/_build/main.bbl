@@ -19,25 +19,165 @@
 
 \refsection{0}
   \datalist[entry]{none/global//global/global}
-    \entry{gum2008}{misc}{}
-      \name{author}{1}{}{%
-        {{hash=06bfa51bd1bb8240fcaa1ae04d2c5d59}{%
-           family={{Joint Committee for Guides in Metrology}},
-           familyi={J\bibinitperiod}}}%
+    \entry{kuehn1961}{article}{}
+      \name{author}{2}{}{%
+        {{hash=f25403541fee786b21dd142c0056b560}{%
+           family={Kuehn},
+           familyi={K\bibinitperiod},
+           given={D.\bibnamedelimi R.},
+           giveni={D\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=269c0f6c2e262b053fd9ba2e83b14ae6}{%
+           family={Davidson},
+           familyi={D\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
       }
-      \strng{namehash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
-      \strng{fullhash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
-      \strng{bibnamehash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
-      \strng{authorbibnamehash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
-      \strng{authornamehash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
-      \strng{authorfullhash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
+      \strng{namehash}{bad28d730991f57a6dfbf9475776506f}
+      \strng{fullhash}{bad28d730991f57a6dfbf9475776506f}
+      \strng{bibnamehash}{bad28d730991f57a6dfbf9475776506f}
+      \strng{authorbibnamehash}{bad28d730991f57a6dfbf9475776506f}
+      \strng{authornamehash}{bad28d730991f57a6dfbf9475776506f}
+      \strng{authorfullhash}{bad28d730991f57a6dfbf9475776506f}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{BIPM, Sèvres}
-      \field{title}{{Evaluation of measurement data -- Guide to the expression of uncertainty in measurement (JCGM 100:2008)}}
-      \field{year}{2008}
+      \field{journaltitle}{Chemical Engineering Progress}
+      \field{number}{6}
+      \field{title}{Computer control {II}: Mathematics of control}
+      \field{volume}{57}
+      \field{year}{1961}
+      \field{pages}{44\bibrangedash 47}
+      \range{pages}{4}
+    \endentry
+    \entry{narasimhan1999}{book}{}
+      \name{author}{2}{}{%
+        {{hash=92c3202bee4075606cff3c69e1239068}{%
+           family={Narasimhan},
+           familyi={N\bibinitperiod},
+           given={Shankar},
+           giveni={S\bibinitperiod}}}%
+        {{hash=6626e685966f4b3f25935d292be7be4f}{%
+           family={Jordache},
+           familyi={J\bibinitperiod},
+           given={Cornelius},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Houston}%
+      }
+      \list{publisher}{1}{%
+        {Gulf Publishing}%
+      }
+      \strng{namehash}{f34a52623b3cfe16d20246c8ecc73f5d}
+      \strng{fullhash}{f34a52623b3cfe16d20246c8ecc73f5d}
+      \strng{bibnamehash}{f34a52623b3cfe16d20246c8ecc73f5d}
+      \strng{authorbibnamehash}{f34a52623b3cfe16d20246c8ecc73f5d}
+      \strng{authornamehash}{f34a52623b3cfe16d20246c8ecc73f5d}
+      \strng{authorfullhash}{f34a52623b3cfe16d20246c8ecc73f5d}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-0-88415-255-2}
+      \field{title}{Data Reconciliation and Gross Error Detection: An Intelligent Use of Process Data}
+      \field{year}{1999}
+    \endentry
+    \entry{romagnoli2000}{book}{}
+      \name{author}{2}{}{%
+        {{hash=29778cb011949b663cb9a14c48e5961d}{%
+           family={Romagnoli},
+           familyi={R\bibinitperiod},
+           given={José\bibnamedelima A.},
+           giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=ec3ef6eade8d9f0fe8656c2e9f8e2376}{%
+           family={Sánchez},
+           familyi={S\bibinitperiod},
+           given={Mabel\bibnamedelima C.},
+           giveni={M\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {San Diego}%
+      }
+      \list{publisher}{1}{%
+        {Academic Press}%
+      }
+      \strng{namehash}{0d4f1e0d13ee89fae9268909ddc08b81}
+      \strng{fullhash}{0d4f1e0d13ee89fae9268909ddc08b81}
+      \strng{bibnamehash}{0d4f1e0d13ee89fae9268909ddc08b81}
+      \strng{authorbibnamehash}{0d4f1e0d13ee89fae9268909ddc08b81}
+      \strng{authornamehash}{0d4f1e0d13ee89fae9268909ddc08b81}
+      \strng{authorfullhash}{0d4f1e0d13ee89fae9268909ddc08b81}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{series}{Process Systems Engineering}
+      \field{title}{Data Processing and Reconciliation for Chemical Process Operations}
+      \field{volume}{2}
+      \field{year}{2000}
+    \endentry
+    \entry{veverka1997}{book}{}
+      \name{author}{2}{}{%
+        {{hash=5a7f0314047868cc7d4ab7d0db6faf63}{%
+           family={Veverka},
+           familyi={V\bibinitperiod},
+           given={V.\bibnamedelimi V.},
+           giveni={V\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=5f5ba3a76d3ee60dc8ca6f6a2cdfd41b}{%
+           family={Madron},
+           familyi={M\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Amsterdam}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{bbdb72380e67dbf8cc8b22f502fb2ab8}
+      \strng{fullhash}{bbdb72380e67dbf8cc8b22f502fb2ab8}
+      \strng{bibnamehash}{bbdb72380e67dbf8cc8b22f502fb2ab8}
+      \strng{authorbibnamehash}{bbdb72380e67dbf8cc8b22f502fb2ab8}
+      \strng{authornamehash}{bbdb72380e67dbf8cc8b22f502fb2ab8}
+      \strng{authorfullhash}{bbdb72380e67dbf8cc8b22f502fb2ab8}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{series}{Computer-Aided Chemical Engineering}
+      \field{title}{Material and Energy Balancing in the Process Industries: From Microscopic Balances to Large Plants}
+      \field{volume}{7}
+      \field{year}{1997}
+    \endentry
+    \entry{bagajewicz2010}{book}{}
+      \name{author}{1}{}{%
+        {{hash=f41784eb4aa198f47f93b67557b4ac98}{%
+           family={Bagajewicz},
+           familyi={B\bibinitperiod},
+           given={Miguel\bibnamedelima J.},
+           giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{1}{%
+        {McGraw-Hill}%
+      }
+      \strng{namehash}{f41784eb4aa198f47f93b67557b4ac98}
+      \strng{fullhash}{f41784eb4aa198f47f93b67557b4ac98}
+      \strng{bibnamehash}{f41784eb4aa198f47f93b67557b4ac98}
+      \strng{authorbibnamehash}{f41784eb4aa198f47f93b67557b4ac98}
+      \strng{authornamehash}{f41784eb4aa198f47f93b67557b4ac98}
+      \strng{authorfullhash}{f41784eb4aa198f47f93b67557b4ac98}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Smart Process Plants: Software and Hardware Solutions for Accurate Data and Profitable Operations}
+      \field{year}{2010}
     \endentry
     \entry{vdi2048}{misc}{}
       \name{author}{1}{}{%
@@ -51,13 +191,297 @@
       \strng{authorbibnamehash}{b72003ef20a8eeaaf8ea3204757fd44e}
       \strng{authornamehash}{b72003ef20a8eeaaf8ea3204757fd44e}
       \strng{authorfullhash}{b72003ef20a8eeaaf8ea3204757fd44e}
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{howpublished}{VDI-Richtlinie, Beuth Verlag, Berlin}
       \field{title}{{VDI 2048 Part 1: Control and quality improvement of process data and their uncertainties by means of correction calculation for operation and acceptance tests}}
       \field{year}{2017}
+    \endentry
+    \entry{cencic2016}{article}{}
+      \name{author}{1}{}{%
+        {{hash=48f06f06485a63a20476573ffabf11c6}{%
+           family={Cencic},
+           familyi={C\bibinitperiod},
+           given={Oliver},
+           giveni={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{48f06f06485a63a20476573ffabf11c6}
+      \strng{fullhash}{48f06f06485a63a20476573ffabf11c6}
+      \strng{bibnamehash}{48f06f06485a63a20476573ffabf11c6}
+      \strng{authorbibnamehash}{48f06f06485a63a20476573ffabf11c6}
+      \strng{authornamehash}{48f06f06485a63a20476573ffabf11c6}
+      \strng{authorfullhash}{48f06f06485a63a20476573ffabf11c6}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Sustainable Environment Research}
+      \field{number}{6}
+      \field{title}{Nonlinear data reconciliation in material flow analysis with software {STAN}}
+      \field{volume}{26}
+      \field{year}{2016}
+      \field{pages}{291\bibrangedash 298}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1016/j.serj.2016.06.002
+      \endverb
+    \endentry
+    \entry{schweppe1970}{article}{}
+      \name{author}{2}{}{%
+        {{hash=e0f4a9b91b174082be178ab03b9e3d9b}{%
+           family={Schweppe},
+           familyi={S\bibinitperiod},
+           given={Fred\bibnamedelima C.},
+           giveni={F\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=45dcf950f3a90c62f532f08d5ae053f1}{%
+           family={Wildes},
+           familyi={W\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{02b471d8e7cc5b73102d7f211461f596}
+      \strng{fullhash}{02b471d8e7cc5b73102d7f211461f596}
+      \strng{bibnamehash}{02b471d8e7cc5b73102d7f211461f596}
+      \strng{authorbibnamehash}{02b471d8e7cc5b73102d7f211461f596}
+      \strng{authornamehash}{02b471d8e7cc5b73102d7f211461f596}
+      \strng{authorfullhash}{02b471d8e7cc5b73102d7f211461f596}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Power Apparatus and Systems}
+      \field{number}{1}
+      \field{title}{Power system static-state estimation, {Part I}: Exact model}
+      \field{volume}{PAS-89}
+      \field{year}{1970}
+      \field{pages}{120\bibrangedash 125}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.1109/tpas.1970.292678
+      \endverb
+    \endentry
+    \entry{abur2004}{book}{}
+      \name{author}{2}{}{%
+        {{hash=e4e537ce619ddba378a7e3dc7999861d}{%
+           family={Abur},
+           familyi={A\bibinitperiod},
+           given={Ali},
+           giveni={A\bibinitperiod}}}%
+        {{hash=98fdac43388247e2e41223a1b5c10b15}{%
+           family={Expósito},
+           familyi={E\bibinitperiod},
+           given={Antonio\bibnamedelima Gómez},
+           giveni={A\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Boca Raton}%
+      }
+      \list{publisher}{1}{%
+        {CRC Press}%
+      }
+      \strng{namehash}{9137e3faab28c0e34f1cbd5e3789bc2d}
+      \strng{fullhash}{9137e3faab28c0e34f1cbd5e3789bc2d}
+      \strng{bibnamehash}{9137e3faab28c0e34f1cbd5e3789bc2d}
+      \strng{authorbibnamehash}{9137e3faab28c0e34f1cbd5e3789bc2d}
+      \strng{authornamehash}{9137e3faab28c0e34f1cbd5e3789bc2d}
+      \strng{authorfullhash}{9137e3faab28c0e34f1cbd5e3789bc2d}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Power System State Estimation: Theory and Implementation}
+      \field{year}{2004}
+      \verb{doi}
+      \verb 10.1201/9780203913673
+      \endverb
+    \endentry
+    \entry{racz2024}{article}{}
+      \name{author}{3}{}{%
+        {{hash=da74a6cb3287e2c0474afb59b40d83d7}{%
+           family={Rácz-Szabó},
+           familyi={R\bibinithyphendelim S\bibinitperiod},
+           given={András},
+           giveni={A\bibinitperiod}}}%
+        {{hash=65825d5b37952d0059ff9888d752e159}{%
+           family={Ruppert},
+           familyi={R\bibinitperiod},
+           given={Tamás},
+           giveni={T\bibinitperiod}}}%
+        {{hash=3d18dded4e15863916b165336c00714e}{%
+           family={Abonyi},
+           familyi={A\bibinitperiod},
+           given={János},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{93bdb64bac1f3e9c5ee401b33900e905}
+      \strng{fullhash}{93bdb64bac1f3e9c5ee401b33900e905}
+      \strng{bibnamehash}{93bdb64bac1f3e9c5ee401b33900e905}
+      \strng{authorbibnamehash}{93bdb64bac1f3e9c5ee401b33900e905}
+      \strng{authornamehash}{93bdb64bac1f3e9c5ee401b33900e905}
+      \strng{authorfullhash}{93bdb64bac1f3e9c5ee401b33900e905}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{MethodsX}
+      \field{title}{Data reconciliation of indoor positioning data: Improve position data accuracy in warehouse environment}
+      \field{volume}{13}
+      \field{year}{2024}
+      \field{pages}{102838}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.mex.2024.102838
+      \endverb
+    \endentry
+    \entry{stone1942}{article}{}
+      \name{author}{3}{}{%
+        {{hash=5b9d6475296c8d84295d25dc97d3ce56}{%
+           family={Stone},
+           familyi={S\bibinitperiod},
+           given={Richard},
+           giveni={R\bibinitperiod}}}%
+        {{hash=f27462cb37c190742c98e67cbd9f273b}{%
+           family={Champernowne},
+           familyi={C\bibinitperiod},
+           given={D.\bibnamedelimi G.},
+           giveni={D\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=8480f1da3005a93d87d83be489dc64b3}{%
+           family={Meade},
+           familyi={M\bibinitperiod},
+           given={J.\bibnamedelimi E.},
+           giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \strng{namehash}{3cd329876ac15cab1eb8d7d6e886fab0}
+      \strng{fullhash}{3cd329876ac15cab1eb8d7d6e886fab0}
+      \strng{bibnamehash}{3cd329876ac15cab1eb8d7d6e886fab0}
+      \strng{authorbibnamehash}{3cd329876ac15cab1eb8d7d6e886fab0}
+      \strng{authornamehash}{3cd329876ac15cab1eb8d7d6e886fab0}
+      \strng{authorfullhash}{3cd329876ac15cab1eb8d7d6e886fab0}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{The Review of Economic Studies}
+      \field{number}{2}
+      \field{title}{The precision of national income estimates}
+      \field{volume}{9}
+      \field{year}{1942}
+      \field{pages}{111}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.2307/2967664
+      \endverb
+    \endentry
+    \entry{hyndman2011}{article}{}
+      \name{author}{4}{}{%
+        {{hash=2f709db8a046ae1d056e75c1f3aad31c}{%
+           family={Hyndman},
+           familyi={H\bibinitperiod},
+           given={Rob\bibnamedelima J.},
+           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=f22236c5bf7360a5e2fa68b02acb440b}{%
+           family={Ahmed},
+           familyi={A\bibinitperiod},
+           given={Roman\bibnamedelima A.},
+           giveni={R\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=95cfbf5a8396e08b434cc6f7f5b18dc8}{%
+           family={Athanasopoulos},
+           familyi={A\bibinitperiod},
+           given={George},
+           giveni={G\bibinitperiod}}}%
+        {{hash=b04e2dfce5c6209480039ee24f93c954}{%
+           family={Shang},
+           familyi={S\bibinitperiod},
+           given={Han\bibnamedelima Lin},
+           giveni={H\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \strng{namehash}{ccc2789bf08f9c87acbe5bd693e108ea}
+      \strng{fullhash}{2ee4c94e14df9db0a4720d0ee9bd8137}
+      \strng{bibnamehash}{2ee4c94e14df9db0a4720d0ee9bd8137}
+      \strng{authorbibnamehash}{2ee4c94e14df9db0a4720d0ee9bd8137}
+      \strng{authornamehash}{ccc2789bf08f9c87acbe5bd693e108ea}
+      \strng{authorfullhash}{2ee4c94e14df9db0a4720d0ee9bd8137}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computational Statistics \& Data Analysis}
+      \field{number}{9}
+      \field{title}{Optimal combination forecasts for hierarchical time series}
+      \field{volume}{55}
+      \field{year}{2011}
+      \field{pages}{2579\bibrangedash 2589}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1016/j.csda.2011.03.006
+      \endverb
+    \endentry
+    \entry{athanasopoulos2024}{article}{}
+      \name{author}{4}{}{%
+        {{hash=95cfbf5a8396e08b434cc6f7f5b18dc8}{%
+           family={Athanasopoulos},
+           familyi={A\bibinitperiod},
+           given={George},
+           giveni={G\bibinitperiod}}}%
+        {{hash=2f709db8a046ae1d056e75c1f3aad31c}{%
+           family={Hyndman},
+           familyi={H\bibinitperiod},
+           given={Rob\bibnamedelima J.},
+           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=1ef5c7d50e5aae1dfaf4d280be2a78e9}{%
+           family={Kourentzes},
+           familyi={K\bibinitperiod},
+           given={Nikolaos},
+           giveni={N\bibinitperiod}}}%
+        {{hash=9345b6b3eae8a07ae0355400dc74983c}{%
+           family={Panagiotelis},
+           familyi={P\bibinitperiod},
+           given={Anastasios},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{a41ba2f9748f717ffbc2c5aea40f68a8}
+      \strng{fullhash}{b6d4394beab6fd47481d688d43dcd353}
+      \strng{bibnamehash}{b6d4394beab6fd47481d688d43dcd353}
+      \strng{authorbibnamehash}{b6d4394beab6fd47481d688d43dcd353}
+      \strng{authornamehash}{a41ba2f9748f717ffbc2c5aea40f68a8}
+      \strng{authorfullhash}{b6d4394beab6fd47481d688d43dcd353}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Forecasting}
+      \field{number}{2}
+      \field{title}{Forecast reconciliation: A review}
+      \field{volume}{40}
+      \field{year}{2024}
+      \field{pages}{430\bibrangedash 456}
+      \range{pages}{27}
+      \verb{doi}
+      \verb 10.1016/j.ijforecast.2023.10.010
+      \endverb
+    \endentry
+    \entry{gum2008}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=06bfa51bd1bb8240fcaa1ae04d2c5d59}{%
+           family={{Joint Committee for Guides in Metrology}},
+           familyi={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
+      \strng{fullhash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
+      \strng{bibnamehash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
+      \strng{authorbibnamehash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
+      \strng{authornamehash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
+      \strng{authorfullhash}{06bfa51bd1bb8240fcaa1ae04d2c5d59}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{BIPM, Sèvres}
+      \field{title}{{Evaluation of measurement data -- Guide to the expression of uncertainty in measurement (JCGM 100:2008)}}
+      \field{year}{2008}
     \endentry
     \entry{morad1999}{article}{}
       \name{author}{3}{}{%
@@ -83,8 +507,8 @@
       \strng{authorbibnamehash}{40d60d74d5ab1245fb5b22033d1beb75}
       \strng{authornamehash}{40d60d74d5ab1245fb5b22033d1beb75}
       \strng{authorfullhash}{40d60d74d5ab1245fb5b22033d1beb75}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Computers \& Chemical Engineering}
@@ -117,8 +541,8 @@
       \strng{authorbibnamehash}{5e17df17ca30574b1a5bf6c89b073a73}
       \strng{authornamehash}{5e17df17ca30574b1a5bf6c89b073a73}
       \strng{authorfullhash}{5e17df17ca30574b1a5bf6c89b073a73}
-      \field{sortinit}{5}
-      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Industrial \& Engineering Chemistry Process Design and Development}
@@ -156,8 +580,8 @@
       \strng{authorbibnamehash}{640f3880f7ed0cc72406ab9c0086f455}
       \strng{authornamehash}{640f3880f7ed0cc72406ab9c0086f455}
       \strng{authorfullhash}{640f3880f7ed0cc72406ab9c0086f455}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Computers \& Chemical Engineering}
@@ -190,8 +614,8 @@
       \strng{authorbibnamehash}{802c4084ca8f22b48bbd211cf3ee0d2d}
       \strng{authornamehash}{802c4084ca8f22b48bbd211cf3ee0d2d}
       \strng{authorfullhash}{802c4084ca8f22b48bbd211cf3ee0d2d}
-      \field{sortinit}{7}
-      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Control Engineering Practice}
@@ -225,8 +649,8 @@
       \strng{authorbibnamehash}{5654b2960e503aadf561623c79a0f6f7}
       \strng{authornamehash}{5654b2960e503aadf561623c79a0f6f7}
       \strng{authorfullhash}{5654b2960e503aadf561623c79a0f6f7}
-      \field{sortinit}{8}
-      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{title}{Chemical Process Structures and Information Flows}
@@ -246,8 +670,8 @@
       \strng{authorbibnamehash}{572db63c69d7dde18faf5a4c1db30b17}
       \strng{authornamehash}{572db63c69d7dde18faf5a4c1db30b17}
       \strng{authorfullhash}{572db63c69d7dde18faf5a4c1db30b17}
-      \field{sortinit}{9}
-      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Chemical Engineering Science}
@@ -275,8 +699,9 @@
       \strng{authorbibnamehash}{0015ed8c79bcd5bf4a5ef873a967e444}
       \strng{authornamehash}{0015ed8c79bcd5bf4a5ef873a967e444}
       \strng{authorfullhash}{0015ed8c79bcd5bf4a5ef873a967e444}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{extraname}{1}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Chemical Engineering Science}
@@ -309,8 +734,8 @@
       \strng{authorbibnamehash}{487b7bc60e36a91ee96757edfc90bf4c}
       \strng{authornamehash}{487b7bc60e36a91ee96757edfc90bf4c}
       \strng{authorfullhash}{487b7bc60e36a91ee96757edfc90bf4c}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Computers \& Chemical Engineering}
@@ -322,6 +747,1831 @@
       \range{pages}{11}
       \verb{doi}
       \verb 10.1016/0098-1354(95)00212-x
+      \endverb
+    \endentry
+    \entry{mah1976}{article}{}
+      \name{author}{3}{}{%
+        {{hash=5654b2960e503aadf561623c79a0f6f7}{%
+           family={Mah},
+           familyi={M\bibinitperiod},
+           given={Richard\bibnamedelimb S.\bibnamedelimi H.},
+           giveni={R\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=0bb2807cda0728079863170ec6f62fd3}{%
+           family={Stanley},
+           familyi={S\bibinitperiod},
+           given={Gregory\bibnamedelima M.},
+           giveni={G\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=27b929a50a28c81bd55a755ca5512ab6}{%
+           family={Downing},
+           familyi={D\bibinitperiod},
+           given={Dennis\bibnamedelima M.},
+           giveni={D\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{2940897babbd2be2418ed705e7e333d2}
+      \strng{fullhash}{2940897babbd2be2418ed705e7e333d2}
+      \strng{bibnamehash}{2940897babbd2be2418ed705e7e333d2}
+      \strng{authorbibnamehash}{2940897babbd2be2418ed705e7e333d2}
+      \strng{authornamehash}{2940897babbd2be2418ed705e7e333d2}
+      \strng{authorfullhash}{2940897babbd2be2418ed705e7e333d2}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Industrial \& Engineering Chemistry Process Design and Development}
+      \field{number}{1}
+      \field{title}{Reconciliation and rectification of process flow and inventory data}
+      \field{volume}{15}
+      \field{year}{1976}
+      \field{pages}{175\bibrangedash 183}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1021/i260057a030
+      \endverb
+    \endentry
+    \entry{crowe1983}{article}{}
+      \name{author}{3}{}{%
+        {{hash=0015ed8c79bcd5bf4a5ef873a967e444}{%
+           family={Crowe},
+           familyi={C\bibinitperiod},
+           given={C.\bibnamedelimi M.},
+           giveni={C\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=983af49a1058914fe8ab648a66baf9a0}{%
+           family={Campos},
+           familyi={C\bibinitperiod},
+           given={Y.\bibnamedelimi A.\bibnamedelimi Garcia},
+           giveni={Y\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=b4a55b1a126f2615286f25169584b07b}{%
+           family={Hrymak},
+           familyi={H\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{a5b1776e01d1180bc6b030b1e1606957}
+      \strng{fullhash}{a5b1776e01d1180bc6b030b1e1606957}
+      \strng{bibnamehash}{a5b1776e01d1180bc6b030b1e1606957}
+      \strng{authorbibnamehash}{a5b1776e01d1180bc6b030b1e1606957}
+      \strng{authornamehash}{a5b1776e01d1180bc6b030b1e1606957}
+      \strng{authorfullhash}{a5b1776e01d1180bc6b030b1e1606957}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{AIChE Journal}
+      \field{number}{6}
+      \field{title}{Reconciliation of process flow rates by matrix projection. Part I: Linear case}
+      \field{volume}{29}
+      \field{year}{1983}
+      \field{pages}{881\bibrangedash 888}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1002/aic.690290602
+      \endverb
+    \endentry
+    \entry{narasimhan2015}{article}{}
+      \name{author}{2}{}{%
+        {{hash=92c3202bee4075606cff3c69e1239068}{%
+           family={Narasimhan},
+           familyi={N\bibinitperiod},
+           given={Shankar},
+           giveni={S\bibinitperiod}}}%
+        {{hash=e600a080a038c7a6e6f956d4f09d5f65}{%
+           family={Bhatt},
+           familyi={B\bibinitperiod},
+           given={Nirav},
+           giveni={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{391b2b6ed3e04f5c644c37058c648208}
+      \strng{fullhash}{391b2b6ed3e04f5c644c37058c648208}
+      \strng{bibnamehash}{391b2b6ed3e04f5c644c37058c648208}
+      \strng{authorbibnamehash}{391b2b6ed3e04f5c644c37058c648208}
+      \strng{authornamehash}{391b2b6ed3e04f5c644c37058c648208}
+      \strng{authorfullhash}{391b2b6ed3e04f5c644c37058c648208}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computers \& Chemical Engineering}
+      \field{title}{Deconstructing principal component analysis using a data reconciliation perspective}
+      \field{volume}{77}
+      \field{year}{2015}
+      \field{pages}{74\bibrangedash 84}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1016/j.compchemeng.2015.03.016
+      \endverb
+    \endentry
+    \entry{virtanen2020}{article}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{3}{}{%
+        {{hash=18703a2bb6a62484483c193a212da2f8}{%
+           family={Virtanen},
+           familyi={V\bibinitperiod},
+           given={Pauli},
+           giveni={P\bibinitperiod}}}%
+        {{hash=646fbfe08374cc41c2f9bd971d8c4725}{%
+           family={Gommers},
+           familyi={G\bibinitperiod},
+           given={Ralf},
+           giveni={R\bibinitperiod}}}%
+        {{hash=d500f4849030f34359cdb3e1513acf83}{%
+           family={Oliphant},
+           familyi={O\bibinitperiod},
+           given={Travis\bibnamedelima E.},
+           giveni={T\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \strng{namehash}{2614ea043823efadef6a201c96446be0}
+      \strng{fullhash}{2614ea043823efadef6a201c96446be0}
+      \strng{bibnamehash}{2614ea043823efadef6a201c96446be0}
+      \strng{authorbibnamehash}{2614ea043823efadef6a201c96446be0}
+      \strng{authornamehash}{2614ea043823efadef6a201c96446be0}
+      \strng{authorfullhash}{2614ea043823efadef6a201c96446be0}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nature Methods}
+      \field{number}{3}
+      \field{title}{{SciPy} 1.0: Fundamental algorithms for scientific computing in {Python}}
+      \field{volume}{17}
+      \field{year}{2020}
+      \field{pages}{261\bibrangedash 272}
+      \range{pages}{12}
+      \verb{doi}
+      \verb 10.1038/s41592-019-0686-2
+      \endverb
+    \endentry
+    \entry{wachter2006}{article}{}
+      \name{author}{2}{}{%
+        {{hash=dc724f071bd0fcc1e9eabf5f96209481}{%
+           family={Wächter},
+           familyi={W\bibinitperiod},
+           given={Andreas},
+           giveni={A\bibinitperiod}}}%
+        {{hash=b4cf951e494c45f4de462df04ec3b5df}{%
+           family={Biegler},
+           familyi={B\bibinitperiod},
+           given={Lorenz\bibnamedelima T.},
+           giveni={L\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+      }
+      \strng{namehash}{842d46b1a24346d113a0e8274fa09dd0}
+      \strng{fullhash}{842d46b1a24346d113a0e8274fa09dd0}
+      \strng{bibnamehash}{842d46b1a24346d113a0e8274fa09dd0}
+      \strng{authorbibnamehash}{842d46b1a24346d113a0e8274fa09dd0}
+      \strng{authornamehash}{842d46b1a24346d113a0e8274fa09dd0}
+      \strng{authorfullhash}{842d46b1a24346d113a0e8274fa09dd0}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Mathematical Programming}
+      \field{number}{1}
+      \field{title}{On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming}
+      \field{volume}{106}
+      \field{year}{2006}
+      \field{pages}{25\bibrangedash 57}
+      \range{pages}{33}
+      \verb{doi}
+      \verb 10.1007/s10107-004-0559-y
+      \endverb
+    \endentry
+    \entry{hart2011}{article}{}
+      \name{author}{3}{}{%
+        {{hash=bc874e1729ad1546f15a50a5d5781523}{%
+           family={Hart},
+           familyi={H\bibinitperiod},
+           given={William\bibnamedelima E.},
+           giveni={W\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=674ebab2a61476821ad4b4bcd4d9c524}{%
+           family={Watson},
+           familyi={W\bibinitperiod},
+           given={Jean-Paul},
+           giveni={J\bibinithyphendelim P\bibinitperiod}}}%
+        {{hash=1968e7a8afc0a428e3d702a8ee380e73}{%
+           family={Woodruff},
+           familyi={W\bibinitperiod},
+           given={David\bibnamedelima L.},
+           giveni={D\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \strng{namehash}{41700aa4805a9624554a5e85ddb8ac14}
+      \strng{fullhash}{41700aa4805a9624554a5e85ddb8ac14}
+      \strng{bibnamehash}{41700aa4805a9624554a5e85ddb8ac14}
+      \strng{authorbibnamehash}{41700aa4805a9624554a5e85ddb8ac14}
+      \strng{authornamehash}{41700aa4805a9624554a5e85ddb8ac14}
+      \strng{authorfullhash}{41700aa4805a9624554a5e85ddb8ac14}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Mathematical Programming Computation}
+      \field{number}{3}
+      \field{title}{Pyomo: Modeling and solving mathematical programs in {Python}}
+      \field{volume}{3}
+      \field{year}{2011}
+      \field{pages}{219\bibrangedash 260}
+      \range{pages}{42}
+      \verb{doi}
+      \verb 10.1007/s12532-011-0026-8
+      \endverb
+    \endentry
+    \entry{andersson2019}{article}{}
+      \name{author}{5}{}{%
+        {{hash=09710eddb25e528b0d0bae5a6fd11eb9}{%
+           family={Andersson},
+           familyi={A\bibinitperiod},
+           given={Joel\bibnamedelimb A.\bibnamedelimi E.},
+           giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=2ffda07362b7874e2f74f66dc2a225ac}{%
+           family={Gillis},
+           familyi={G\bibinitperiod},
+           given={Joris},
+           giveni={J\bibinitperiod}}}%
+        {{hash=0fa126623a6142cf731907bb8a8df131}{%
+           family={Horn},
+           familyi={H\bibinitperiod},
+           given={Greg},
+           giveni={G\bibinitperiod}}}%
+        {{hash=a28ab6b1da316879310a82410e4e8dc4}{%
+           family={Rawlings},
+           familyi={R\bibinitperiod},
+           given={James\bibnamedelima B.},
+           giveni={J\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=ec732fd9120f390fd38c8132a3079900}{%
+           family={Diehl},
+           familyi={D\bibinitperiod},
+           given={Moritz},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{b04d0d55940f67bd98ae0c9236807a4e}
+      \strng{fullhash}{d4ec04d8cc225f8dfb9d40f7c454951a}
+      \strng{bibnamehash}{d4ec04d8cc225f8dfb9d40f7c454951a}
+      \strng{authorbibnamehash}{d4ec04d8cc225f8dfb9d40f7c454951a}
+      \strng{authornamehash}{b04d0d55940f67bd98ae0c9236807a4e}
+      \strng{authorfullhash}{d4ec04d8cc225f8dfb9d40f7c454951a}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Mathematical Programming Computation}
+      \field{number}{1}
+      \field{title}{{CasADi}: A software framework for nonlinear optimization and optimal control}
+      \field{volume}{11}
+      \field{year}{2019}
+      \field{pages}{1\bibrangedash 36}
+      \range{pages}{36}
+      \verb{doi}
+      \verb 10.1007/s12532-018-0139-4
+      \endverb
+    \endentry
+    \entry{crowe1986}{article}{}
+      \name{author}{1}{}{%
+        {{hash=0015ed8c79bcd5bf4a5ef873a967e444}{%
+           family={Crowe},
+           familyi={C\bibinitperiod},
+           given={C.\bibnamedelimi M.},
+           giveni={C\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{0015ed8c79bcd5bf4a5ef873a967e444}
+      \strng{fullhash}{0015ed8c79bcd5bf4a5ef873a967e444}
+      \strng{bibnamehash}{0015ed8c79bcd5bf4a5ef873a967e444}
+      \strng{authorbibnamehash}{0015ed8c79bcd5bf4a5ef873a967e444}
+      \strng{authornamehash}{0015ed8c79bcd5bf4a5ef873a967e444}
+      \strng{authorfullhash}{0015ed8c79bcd5bf4a5ef873a967e444}
+      \field{extraname}{2}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{AIChE Journal}
+      \field{number}{4}
+      \field{title}{Reconciliation of process flow rates by matrix projection. {Part II}: The nonlinear case}
+      \field{volume}{32}
+      \field{year}{1986}
+      \field{pages}{616\bibrangedash 623}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1002/aic.690320410
+      \endverb
+    \endentry
+    \entry{meyer1993}{article}{}
+      \name{author}{3}{}{%
+        {{hash=485df3f926f96d147cac52c554f9248a}{%
+           family={Meyer},
+           familyi={M\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=22ce16132560cc670d9332c2fe8233a4}{%
+           family={Koehret},
+           familyi={K\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod}}}%
+        {{hash=859ad8333788600ffda5c813992b76e8}{%
+           family={Enjalbert},
+           familyi={E\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{b66ca01b51451e7e1ec8e3f4be2cb1e5}
+      \strng{fullhash}{b66ca01b51451e7e1ec8e3f4be2cb1e5}
+      \strng{bibnamehash}{b66ca01b51451e7e1ec8e3f4be2cb1e5}
+      \strng{authorbibnamehash}{b66ca01b51451e7e1ec8e3f4be2cb1e5}
+      \strng{authornamehash}{b66ca01b51451e7e1ec8e3f4be2cb1e5}
+      \strng{authorfullhash}{b66ca01b51451e7e1ec8e3f4be2cb1e5}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computers \& Chemical Engineering}
+      \field{number}{8}
+      \field{title}{Data reconciliation on multicomponent network process}
+      \field{volume}{17}
+      \field{year}{1993}
+      \field{pages}{807\bibrangedash 817}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1016/0098-1354(93)80065-u
+      \endverb
+    \endentry
+    \entry{stanley1977}{article}{}
+      \name{author}{2}{}{%
+        {{hash=a1c52d4d3e624ac61f66952414cbe2d3}{%
+           family={Stanley},
+           familyi={S\bibinitperiod},
+           given={G.\bibnamedelimi M.},
+           giveni={G\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=1bd2348a2e0a7acd90dab234eb2d7a7f}{%
+           family={Mah},
+           familyi={M\bibinitperiod},
+           given={R.\bibnamedelimi S.\bibnamedelimi H.},
+           giveni={R\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \strng{namehash}{511d4ae3ce93be8d8a89c4b78f10a879}
+      \strng{fullhash}{511d4ae3ce93be8d8a89c4b78f10a879}
+      \strng{bibnamehash}{511d4ae3ce93be8d8a89c4b78f10a879}
+      \strng{authorbibnamehash}{511d4ae3ce93be8d8a89c4b78f10a879}
+      \strng{authornamehash}{511d4ae3ce93be8d8a89c4b78f10a879}
+      \strng{authorfullhash}{511d4ae3ce93be8d8a89c4b78f10a879}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{AIChE Journal}
+      \field{number}{5}
+      \field{title}{Estimation of flows and temperatures in process networks}
+      \field{volume}{23}
+      \field{year}{1977}
+      \field{pages}{642\bibrangedash 650}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1002/aic.690230504
+      \endverb
+    \endentry
+    \entry{knepper1980}{article}{}
+      \name{author}{2}{}{%
+        {{hash=2d2102225daff35fab6616327fbc849a}{%
+           family={Knepper},
+           familyi={K\bibinitperiod},
+           given={Jay\bibnamedelima C.},
+           giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=83e9eedb4cef34fda7612b2293d68ef5}{%
+           family={Gorman},
+           familyi={G\bibinitperiod},
+           given={John\bibnamedelima W.},
+           giveni={J\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \strng{namehash}{2f63da1226a483841a6be38dd6dda1b3}
+      \strng{fullhash}{2f63da1226a483841a6be38dd6dda1b3}
+      \strng{bibnamehash}{2f63da1226a483841a6be38dd6dda1b3}
+      \strng{authorbibnamehash}{2f63da1226a483841a6be38dd6dda1b3}
+      \strng{authornamehash}{2f63da1226a483841a6be38dd6dda1b3}
+      \strng{authorfullhash}{2f63da1226a483841a6be38dd6dda1b3}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{AIChE Journal}
+      \field{number}{2}
+      \field{title}{Statistical analysis of constrained data sets}
+      \field{volume}{26}
+      \field{year}{1980}
+      \field{pages}{260\bibrangedash 264}
+      \range{pages}{5}
+      \verb{doi}
+      \verb 10.1002/aic.690260208
+      \endverb
+    \endentry
+    \entry{mah1982tests}{article}{}
+      \name{author}{2}{}{%
+        {{hash=1bd2348a2e0a7acd90dab234eb2d7a7f}{%
+           family={Mah},
+           familyi={M\bibinitperiod},
+           given={R.\bibnamedelimi S.\bibnamedelimi H.},
+           giveni={R\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=226f85bf0f27a1ec5b37b8c43ff89cbf}{%
+           family={Tamhane},
+           familyi={T\bibinitperiod},
+           given={A.\bibnamedelimi C.},
+           giveni={A\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \strng{namehash}{f72b9391a12468aa011464c759f398df}
+      \strng{fullhash}{f72b9391a12468aa011464c759f398df}
+      \strng{bibnamehash}{f72b9391a12468aa011464c759f398df}
+      \strng{authorbibnamehash}{f72b9391a12468aa011464c759f398df}
+      \strng{authornamehash}{f72b9391a12468aa011464c759f398df}
+      \strng{authorfullhash}{f72b9391a12468aa011464c759f398df}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{AIChE Journal}
+      \field{number}{5}
+      \field{title}{Detection of gross errors in process data}
+      \field{volume}{28}
+      \field{year}{1982}
+      \field{pages}{828\bibrangedash 830}
+      \range{pages}{3}
+      \verb{doi}
+      \verb 10.1002/aic.690280519
+      \endverb
+    \endentry
+    \entry{tamhane1985}{article}{}
+      \name{author}{2}{}{%
+        {{hash=d69ce665b50e59cf6191311a7c112d2a}{%
+           family={Tamhane},
+           familyi={T\bibinitperiod},
+           given={Ajit\bibnamedelima C.},
+           giveni={A\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=5654b2960e503aadf561623c79a0f6f7}{%
+           family={Mah},
+           familyi={M\bibinitperiod},
+           given={Richard\bibnamedelimb S.\bibnamedelimi H.},
+           giveni={R\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \strng{namehash}{9f539d1969a0ee255bda14cae827aa00}
+      \strng{fullhash}{9f539d1969a0ee255bda14cae827aa00}
+      \strng{bibnamehash}{9f539d1969a0ee255bda14cae827aa00}
+      \strng{authorbibnamehash}{9f539d1969a0ee255bda14cae827aa00}
+      \strng{authornamehash}{9f539d1969a0ee255bda14cae827aa00}
+      \strng{authorfullhash}{9f539d1969a0ee255bda14cae827aa00}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Technometrics}
+      \field{number}{4}
+      \field{title}{Data Reconciliation and Gross Error Detection in Chemical Process Networks}
+      \field{volume}{27}
+      \field{year}{1985}
+      \field{pages}{409\bibrangedash 422}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1080/00401706.1985.10488080
+      \endverb
+    \endentry
+    \entry{narasimhan1987glr}{article}{}
+      \name{author}{2}{}{%
+        {{hash=2875b7ea5e3c74bf412c85b963763926}{%
+           family={Narasimhan},
+           familyi={N\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=1bd2348a2e0a7acd90dab234eb2d7a7f}{%
+           family={Mah},
+           familyi={M\bibinitperiod},
+           given={R.\bibnamedelimi S.\bibnamedelimi H.},
+           giveni={R\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \strng{namehash}{5e55d7a91b4bd5381492613c308fbbc6}
+      \strng{fullhash}{5e55d7a91b4bd5381492613c308fbbc6}
+      \strng{bibnamehash}{5e55d7a91b4bd5381492613c308fbbc6}
+      \strng{authorbibnamehash}{5e55d7a91b4bd5381492613c308fbbc6}
+      \strng{authornamehash}{5e55d7a91b4bd5381492613c308fbbc6}
+      \strng{authorfullhash}{5e55d7a91b4bd5381492613c308fbbc6}
+      \field{extraname}{1}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{AIChE Journal}
+      \field{number}{9}
+      \field{title}{Generalized likelihood ratio method for gross error identification}
+      \field{volume}{33}
+      \field{year}{1987}
+      \field{pages}{1514\bibrangedash 1521}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1002/aic.690330911
+      \endverb
+    \endentry
+    \entry{rosenberg1987}{article}{}
+      \name{author}{3}{}{%
+        {{hash=290de815bbe5c543c4d7dd6aab41bee4}{%
+           family={Rosenberg},
+           familyi={R\bibinitperiod},
+           given={Joseph},
+           giveni={J\bibinitperiod}}}%
+        {{hash=5654b2960e503aadf561623c79a0f6f7}{%
+           family={Mah},
+           familyi={M\bibinitperiod},
+           given={Richard\bibnamedelimb S.\bibnamedelimi H.},
+           giveni={R\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=a3041a0ff0804d5b69d4edf3dc41db1b}{%
+           family={Iordache},
+           familyi={I\bibinitperiod},
+           given={Corneliu},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{4c584a3fc44c015d581c41d82fe57b0b}
+      \strng{fullhash}{4c584a3fc44c015d581c41d82fe57b0b}
+      \strng{bibnamehash}{4c584a3fc44c015d581c41d82fe57b0b}
+      \strng{authorbibnamehash}{4c584a3fc44c015d581c41d82fe57b0b}
+      \strng{authornamehash}{4c584a3fc44c015d581c41d82fe57b0b}
+      \strng{authorfullhash}{4c584a3fc44c015d581c41d82fe57b0b}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Industrial \& Engineering Chemistry Research}
+      \field{number}{3}
+      \field{title}{Evaluation of schemes for detecting and identifying gross errors in process data}
+      \field{volume}{26}
+      \field{year}{1987}
+      \field{pages}{555\bibrangedash 564}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1021/ie00063a023
+      \endverb
+    \endentry
+    \entry{keller1994}{article}{}
+      \name{author}{3}{}{%
+        {{hash=4bb6a3de5cd25d60117fab64c446e8da}{%
+           family={Keller},
+           familyi={K\bibinitperiod},
+           given={J.\bibnamedelimi Y.},
+           giveni={J\bibinitperiod\bibinitdelim Y\bibinitperiod}}}%
+        {{hash=9f37ec4c242f9673bb467d79b49bb8ad}{%
+           family={Darouach},
+           familyi={D\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=466cefdc9a5a18b9723e025e8a2c150b}{%
+           family={Krzakala},
+           familyi={K\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{6cb744d5772ce08f5ce099c4c8ecc68e}
+      \strng{fullhash}{6cb744d5772ce08f5ce099c4c8ecc68e}
+      \strng{bibnamehash}{6cb744d5772ce08f5ce099c4c8ecc68e}
+      \strng{authorbibnamehash}{6cb744d5772ce08f5ce099c4c8ecc68e}
+      \strng{authornamehash}{6cb744d5772ce08f5ce099c4c8ecc68e}
+      \strng{authorfullhash}{6cb744d5772ce08f5ce099c4c8ecc68e}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computers \& Chemical Engineering}
+      \field{number}{10}
+      \field{title}{Fault detection of multiple biases or process leaks in linear steady state systems}
+      \field{volume}{18}
+      \field{year}{1994}
+      \field{pages}{1001\bibrangedash 1004}
+      \range{pages}{4}
+      \verb{doi}
+      \verb 10.1016/0098-1354(94)e0028-l
+      \endverb
+    \endentry
+    \entry{tjoa1991}{article}{}
+      \name{author}{2}{}{%
+        {{hash=d8df1b90e87af9ae355293c71f681550}{%
+           family={Tjoa},
+           familyi={T\bibinitperiod},
+           given={I.\bibnamedelimi B.},
+           giveni={I\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=0d51d13bf9bc059e72b1dc930629f364}{%
+           family={Biegler},
+           familyi={B\bibinitperiod},
+           given={L.\bibnamedelimi T.},
+           giveni={L\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+      }
+      \strng{namehash}{5d0a6acd76672da353b86bf95d60641b}
+      \strng{fullhash}{5d0a6acd76672da353b86bf95d60641b}
+      \strng{bibnamehash}{5d0a6acd76672da353b86bf95d60641b}
+      \strng{authorbibnamehash}{5d0a6acd76672da353b86bf95d60641b}
+      \strng{authornamehash}{5d0a6acd76672da353b86bf95d60641b}
+      \strng{authorfullhash}{5d0a6acd76672da353b86bf95d60641b}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computers \& Chemical Engineering}
+      \field{number}{10}
+      \field{title}{Simultaneous strategies for data reconciliation and gross error detection of nonlinear systems}
+      \field{volume}{15}
+      \field{year}{1991}
+      \field{pages}{679\bibrangedash 690}
+      \range{pages}{12}
+      \verb{doi}
+      \verb 10.1016/0098-1354(91)85014-l
+      \endverb
+    \endentry
+    \entry{ozyurt2004}{article}{}
+      \name{author}{2}{}{%
+        {{hash=39a0c6d591089d8cf306cc9aebd4f749}{%
+           family={Özyurt},
+           familyi={Ö\bibinitperiod},
+           given={Derya\bibnamedelima B.},
+           giveni={D\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=590bb83e08de9b23946c411f4d492843}{%
+           family={Pike},
+           familyi={P\bibinitperiod},
+           given={Ralph\bibnamedelima W.},
+           giveni={R\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \strng{namehash}{e763e45c16532a84c7ea74a1554b21d4}
+      \strng{fullhash}{e763e45c16532a84c7ea74a1554b21d4}
+      \strng{bibnamehash}{e763e45c16532a84c7ea74a1554b21d4}
+      \strng{authorbibnamehash}{e763e45c16532a84c7ea74a1554b21d4}
+      \strng{authornamehash}{e763e45c16532a84c7ea74a1554b21d4}
+      \strng{authorfullhash}{e763e45c16532a84c7ea74a1554b21d4}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computers \& Chemical Engineering}
+      \field{number}{3}
+      \field{title}{Theory and practice of simultaneous data reconciliation and gross error detection for chemical processes}
+      \field{volume}{28}
+      \field{year}{2004}
+      \field{pages}{381\bibrangedash 402}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.1016/j.compchemeng.2003.07.001
+      \endverb
+    \endentry
+    \entry{huber1964}{article}{}
+      \name{author}{1}{}{%
+        {{hash=2e7489c001c33b64b64d65458065bd5c}{%
+           family={Huber},
+           familyi={H\bibinitperiod},
+           given={Peter\bibnamedelima J.},
+           giveni={P\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \strng{namehash}{2e7489c001c33b64b64d65458065bd5c}
+      \strng{fullhash}{2e7489c001c33b64b64d65458065bd5c}
+      \strng{bibnamehash}{2e7489c001c33b64b64d65458065bd5c}
+      \strng{authorbibnamehash}{2e7489c001c33b64b64d65458065bd5c}
+      \strng{authornamehash}{2e7489c001c33b64b64d65458065bd5c}
+      \strng{authorfullhash}{2e7489c001c33b64b64d65458065bd5c}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{The Annals of Mathematical Statistics}
+      \field{number}{1}
+      \field{title}{Robust Estimation of a Location Parameter}
+      \field{volume}{35}
+      \field{year}{1964}
+      \field{pages}{73\bibrangedash 101}
+      \range{pages}{29}
+      \verb{doi}
+      \verb 10.1214/aoms/1177703732
+      \endverb
+    \endentry
+    \entry{arora2001}{article}{}
+      \name{author}{2}{}{%
+        {{hash=cc8a41fb139464275e377f6bbb9c3b3c}{%
+           family={Arora},
+           familyi={A\bibinitperiod},
+           given={Nikhil},
+           giveni={N\bibinitperiod}}}%
+        {{hash=b4cf951e494c45f4de462df04ec3b5df}{%
+           family={Biegler},
+           familyi={B\bibinitperiod},
+           given={Lorenz\bibnamedelima T.},
+           giveni={L\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+      }
+      \strng{namehash}{90b66f1b865e8d5f5e9cf270f7d18f82}
+      \strng{fullhash}{90b66f1b865e8d5f5e9cf270f7d18f82}
+      \strng{bibnamehash}{90b66f1b865e8d5f5e9cf270f7d18f82}
+      \strng{authorbibnamehash}{90b66f1b865e8d5f5e9cf270f7d18f82}
+      \strng{authornamehash}{90b66f1b865e8d5f5e9cf270f7d18f82}
+      \strng{authorfullhash}{90b66f1b865e8d5f5e9cf270f7d18f82}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computers \& Chemical Engineering}
+      \field{number}{11-12}
+      \field{title}{Redescending estimators for data reconciliation and parameter estimation}
+      \field{volume}{25}
+      \field{year}{2001}
+      \field{pages}{1585\bibrangedash 1599}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1016/s0098-1354(01)00721-9
+      \endverb
+    \endentry
+    \entry{llanos2015}{article}{}
+      \name{author}{3}{}{%
+        {{hash=59cb437e12f2c86faaff99623d4cae97}{%
+           family={Llanos},
+           familyi={L\bibinitperiod},
+           given={Claudia\bibnamedelima E.},
+           giveni={C\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=ec3ef6eade8d9f0fe8656c2e9f8e2376}{%
+           family={Sánchez},
+           familyi={S\bibinitperiod},
+           given={Mabel\bibnamedelima C.},
+           giveni={M\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=34b4b3127b0e7b3b381a2cd9b91ac090}{%
+           family={Maronna},
+           familyi={M\bibinitperiod},
+           given={Ricardo\bibnamedelima A.},
+           giveni={R\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \strng{namehash}{be144bb798cb0edfe3539c6a75316863}
+      \strng{fullhash}{be144bb798cb0edfe3539c6a75316863}
+      \strng{bibnamehash}{be144bb798cb0edfe3539c6a75316863}
+      \strng{authorbibnamehash}{be144bb798cb0edfe3539c6a75316863}
+      \strng{authornamehash}{be144bb798cb0edfe3539c6a75316863}
+      \strng{authorfullhash}{be144bb798cb0edfe3539c6a75316863}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Industrial \& Engineering Chemistry Research}
+      \field{number}{18}
+      \field{title}{Robust estimators for data reconciliation}
+      \field{volume}{54}
+      \field{year}{2015}
+      \field{pages}{5096\bibrangedash 5105}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1021/ie504735a
+      \endverb
+    \endentry
+    \entry{cao1995}{article}{}
+      \name{author}{2}{}{%
+        {{hash=9070166e8adb8da8b04da5eb2d5bb4a0}{%
+           family={Cao},
+           familyi={C\bibinitperiod},
+           given={Songling},
+           giveni={S\bibinitperiod}}}%
+        {{hash=03fe71c02d4f0bc04b018d27c460de77}{%
+           family={Rhinehart},
+           familyi={R\bibinitperiod},
+           given={R.Russell},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{90761afa009817463f15496b335480a4}
+      \strng{fullhash}{90761afa009817463f15496b335480a4}
+      \strng{bibnamehash}{90761afa009817463f15496b335480a4}
+      \strng{authorbibnamehash}{90761afa009817463f15496b335480a4}
+      \strng{authornamehash}{90761afa009817463f15496b335480a4}
+      \strng{authorfullhash}{90761afa009817463f15496b335480a4}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Process Control}
+      \field{number}{6}
+      \field{title}{An efficient method for on-line identification of steady state}
+      \field{volume}{5}
+      \field{year}{1995}
+      \field{pages}{363\bibrangedash 374}
+      \range{pages}{12}
+      \verb{doi}
+      \verb 10.1016/0959-1524(95)00009-f
+      \endverb
+    \endentry
+    \entry{kalman1960}{article}{}
+      \name{author}{1}{}{%
+        {{hash=2bdc83bc7a4c09a9020f492d9e1b5c92}{%
+           family={Kalman},
+           familyi={K\bibinitperiod},
+           given={R.\bibnamedelimi E.},
+           giveni={R\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \strng{namehash}{2bdc83bc7a4c09a9020f492d9e1b5c92}
+      \strng{fullhash}{2bdc83bc7a4c09a9020f492d9e1b5c92}
+      \strng{bibnamehash}{2bdc83bc7a4c09a9020f492d9e1b5c92}
+      \strng{authorbibnamehash}{2bdc83bc7a4c09a9020f492d9e1b5c92}
+      \strng{authornamehash}{2bdc83bc7a4c09a9020f492d9e1b5c92}
+      \strng{authorfullhash}{2bdc83bc7a4c09a9020f492d9e1b5c92}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Basic Engineering}
+      \field{number}{1}
+      \field{title}{A new approach to linear filtering and prediction problems}
+      \field{volume}{82}
+      \field{year}{1960}
+      \field{pages}{35\bibrangedash 45}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1115/1.3662552
+      \endverb
+    \endentry
+    \entry{simon2002}{article}{}
+      \name{author}{2}{}{%
+        {{hash=791fda2672ca10f31dcdf15de2af7a5f}{%
+           family={Simon},
+           familyi={S\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=eef2c51e362d275af6149bf72a0edd83}{%
+           family={Chia},
+           familyi={C\bibinitperiod},
+           given={Tien\bibnamedelima Li},
+           giveni={T\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \strng{namehash}{eac59646ef46787157a6f95de1454597}
+      \strng{fullhash}{eac59646ef46787157a6f95de1454597}
+      \strng{bibnamehash}{eac59646ef46787157a6f95de1454597}
+      \strng{authorbibnamehash}{eac59646ef46787157a6f95de1454597}
+      \strng{authornamehash}{eac59646ef46787157a6f95de1454597}
+      \strng{authorfullhash}{eac59646ef46787157a6f95de1454597}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Aerospace and Electronic Systems}
+      \field{number}{1}
+      \field{title}{Kalman filtering with state equality constraints}
+      \field{volume}{38}
+      \field{year}{2002}
+      \field{pages}{128\bibrangedash 136}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1109/7.993234
+      \endverb
+    \endentry
+    \entry{haseltine2005}{article}{}
+      \name{author}{2}{}{%
+        {{hash=16e004a518748e1a099a69a7f29952d0}{%
+           family={Haseltine},
+           familyi={H\bibinitperiod},
+           given={Eric\bibnamedelima L.},
+           giveni={E\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=a28ab6b1da316879310a82410e4e8dc4}{%
+           family={Rawlings},
+           familyi={R\bibinitperiod},
+           given={James\bibnamedelima B.},
+           giveni={J\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+      }
+      \strng{namehash}{b50abac7744d21711754dbf8d4abccd8}
+      \strng{fullhash}{b50abac7744d21711754dbf8d4abccd8}
+      \strng{bibnamehash}{b50abac7744d21711754dbf8d4abccd8}
+      \strng{authorbibnamehash}{b50abac7744d21711754dbf8d4abccd8}
+      \strng{authornamehash}{b50abac7744d21711754dbf8d4abccd8}
+      \strng{authorfullhash}{b50abac7744d21711754dbf8d4abccd8}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Industrial \& Engineering Chemistry Research}
+      \field{number}{8}
+      \field{title}{Critical evaluation of extended {Kalman} filtering and moving-horizon estimation}
+      \field{volume}{44}
+      \field{year}{2005}
+      \field{pages}{2451\bibrangedash 2460}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1021/ie034308l
+      \endverb
+    \endentry
+    \entry{rao2003}{article}{}
+      \name{author}{3}{}{%
+        {{hash=962b275f0f4b7a93b0809f745064d5df}{%
+           family={Rao},
+           familyi={R\bibinitperiod},
+           given={Christopher\bibnamedelima V.},
+           giveni={C\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=a28ab6b1da316879310a82410e4e8dc4}{%
+           family={Rawlings},
+           familyi={R\bibinitperiod},
+           given={James\bibnamedelima B.},
+           giveni={J\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=6c38c35a89eea5106453dfc184f884e7}{%
+           family={Mayne},
+           familyi={M\bibinitperiod},
+           given={David\bibnamedelima Q.},
+           giveni={D\bibinitperiod\bibinitdelim Q\bibinitperiod}}}%
+      }
+      \strng{namehash}{11a8ca1b195b6fc9e794d76b69cec874}
+      \strng{fullhash}{11a8ca1b195b6fc9e794d76b69cec874}
+      \strng{bibnamehash}{11a8ca1b195b6fc9e794d76b69cec874}
+      \strng{authorbibnamehash}{11a8ca1b195b6fc9e794d76b69cec874}
+      \strng{authornamehash}{11a8ca1b195b6fc9e794d76b69cec874}
+      \strng{authorfullhash}{11a8ca1b195b6fc9e794d76b69cec874}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Automatic Control}
+      \field{number}{2}
+      \field{title}{Constrained state estimation for nonlinear discrete-time systems: Stability and moving horizon approximations}
+      \field{volume}{48}
+      \field{year}{2003}
+      \field{pages}{246\bibrangedash 258}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.1109/tac.2002.808470
+      \endverb
+    \endentry
+    \entry{liebman1992}{article}{}
+      \name{author}{3}{}{%
+        {{hash=fcd03a46df9bdcac1b53e45639699ee1}{%
+           family={Leibman},
+           familyi={L\bibinitperiod},
+           given={M.J.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=f6b12cfb69eb2138d0a58aeda674b4e7}{%
+           family={Edgar},
+           familyi={E\bibinitperiod},
+           given={T.F.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=f60484a0055419b538499e76850f1d71}{%
+           family={Lasdon},
+           familyi={L\bibinitperiod},
+           given={L.S.},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{9448e9852dfd948d64241a822d9bc82f}
+      \strng{fullhash}{9448e9852dfd948d64241a822d9bc82f}
+      \strng{bibnamehash}{9448e9852dfd948d64241a822d9bc82f}
+      \strng{authorbibnamehash}{9448e9852dfd948d64241a822d9bc82f}
+      \strng{authornamehash}{9448e9852dfd948d64241a822d9bc82f}
+      \strng{authorfullhash}{9448e9852dfd948d64241a822d9bc82f}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computers \& Chemical Engineering}
+      \field{number}{10-11}
+      \field{title}{Efficient data reconciliation and estimation for dynamic processes using nonlinear programming techniques}
+      \field{volume}{16}
+      \field{year}{1992}
+      \field{pages}{963\bibrangedash 986}
+      \range{pages}{24}
+      \verb{doi}
+      \verb 10.1016/0098-1354(92)80030-d
+      \endverb
+    \endentry
+    \entry{albuquerque1996}{article}{}
+      \name{author}{2}{}{%
+        {{hash=c6cf9e8a047e4779d60559857f3b7e6d}{%
+           family={Albuquerque},
+           familyi={A\bibinitperiod},
+           given={J.\bibnamedelimi S.},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=0d51d13bf9bc059e72b1dc930629f364}{%
+           family={Biegler},
+           familyi={B\bibinitperiod},
+           given={L.\bibnamedelimi T.},
+           giveni={L\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+      }
+      \strng{namehash}{d18fb04eeafb50cc174eebe58de55b68}
+      \strng{fullhash}{d18fb04eeafb50cc174eebe58de55b68}
+      \strng{bibnamehash}{d18fb04eeafb50cc174eebe58de55b68}
+      \strng{authorbibnamehash}{d18fb04eeafb50cc174eebe58de55b68}
+      \strng{authornamehash}{d18fb04eeafb50cc174eebe58de55b68}
+      \strng{authorfullhash}{d18fb04eeafb50cc174eebe58de55b68}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{AIChE Journal}
+      \field{number}{10}
+      \field{title}{Data reconciliation and gross-error detection for dynamic systems}
+      \field{volume}{42}
+      \field{year}{1996}
+      \field{pages}{2841\bibrangedash 2856}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1002/aic.690421014
+      \endverb
+    \endentry
+    \entry{seborg2016}{book}{}
+      \name{author}{4}{}{%
+        {{hash=1386b7a5bd0410a4b55520c2f88473bf}{%
+           family={Seborg},
+           familyi={S\bibinitperiod},
+           given={Dale\bibnamedelima E.},
+           giveni={D\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=aa35ffca1a3fdd71191e96fc5e86edb6}{%
+           family={Edgar},
+           familyi={E\bibinitperiod},
+           given={Thomas\bibnamedelima F.},
+           giveni={T\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=ccbf3ca0c129d9dc6e9b50ac7fb71476}{%
+           family={Mellichamp},
+           familyi={M\bibinitperiod},
+           given={Duncan\bibnamedelima A.},
+           giveni={D\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=1a26f946cb250b7985f2642744ce1bb0}{%
+           family={Doyle},
+           familyi={D\bibinitperiod},
+           given={Francis\bibnamedelima J.},
+           giveni={F\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Hoboken}%
+      }
+      \list{publisher}{1}{%
+        {Wiley}%
+      }
+      \strng{namehash}{270d919231d915b092a7af6c1770b437}
+      \strng{fullhash}{16e7cb5b85ff01ebf74333b6fad9cdb0}
+      \strng{bibnamehash}{16e7cb5b85ff01ebf74333b6fad9cdb0}
+      \strng{authorbibnamehash}{16e7cb5b85ff01ebf74333b6fad9cdb0}
+      \strng{authornamehash}{270d919231d915b092a7af6c1770b437}
+      \strng{authorfullhash}{16e7cb5b85ff01ebf74333b6fad9cdb0}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{4}
+      \field{title}{Process Dynamics and Control}
+      \field{year}{2016}
+    \endentry
+    \entry{narasimhan1988}{article}{}
+      \name{author}{2}{}{%
+        {{hash=2875b7ea5e3c74bf412c85b963763926}{%
+           family={Narasimhan},
+           familyi={N\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=1bd2348a2e0a7acd90dab234eb2d7a7f}{%
+           family={Mah},
+           familyi={M\bibinitperiod},
+           given={R.\bibnamedelimi S.\bibnamedelimi H.},
+           giveni={R\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \strng{namehash}{5e55d7a91b4bd5381492613c308fbbc6}
+      \strng{fullhash}{5e55d7a91b4bd5381492613c308fbbc6}
+      \strng{bibnamehash}{5e55d7a91b4bd5381492613c308fbbc6}
+      \strng{authorbibnamehash}{5e55d7a91b4bd5381492613c308fbbc6}
+      \strng{authornamehash}{5e55d7a91b4bd5381492613c308fbbc6}
+      \strng{authorfullhash}{5e55d7a91b4bd5381492613c308fbbc6}
+      \field{extraname}{2}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{AIChE Journal}
+      \field{number}{8}
+      \field{title}{Generalized likelihood ratios for gross error identification in dynamic processes}
+      \field{volume}{34}
+      \field{year}{1988}
+      \field{pages}{1321\bibrangedash 1331}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1002/aic.690340810
+      \endverb
+    \endentry
+    \entry{athanasopoulos2017}{article}{}
+      \name{author}{4}{}{%
+        {{hash=95cfbf5a8396e08b434cc6f7f5b18dc8}{%
+           family={Athanasopoulos},
+           familyi={A\bibinitperiod},
+           given={George},
+           giveni={G\bibinitperiod}}}%
+        {{hash=2f709db8a046ae1d056e75c1f3aad31c}{%
+           family={Hyndman},
+           familyi={H\bibinitperiod},
+           given={Rob\bibnamedelima J.},
+           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=1ef5c7d50e5aae1dfaf4d280be2a78e9}{%
+           family={Kourentzes},
+           familyi={K\bibinitperiod},
+           given={Nikolaos},
+           giveni={N\bibinitperiod}}}%
+        {{hash=8a8906bc431b0399f6be129d2e1271a1}{%
+           family={Petropoulos},
+           familyi={P\bibinitperiod},
+           given={Fotios},
+           giveni={F\bibinitperiod}}}%
+      }
+      \strng{namehash}{a41ba2f9748f717ffbc2c5aea40f68a8}
+      \strng{fullhash}{91a5702780482877d1d2fa38ed962813}
+      \strng{bibnamehash}{91a5702780482877d1d2fa38ed962813}
+      \strng{authorbibnamehash}{91a5702780482877d1d2fa38ed962813}
+      \strng{authornamehash}{a41ba2f9748f717ffbc2c5aea40f68a8}
+      \strng{authorfullhash}{91a5702780482877d1d2fa38ed962813}
+      \field{extraname}{2}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{European Journal of Operational Research}
+      \field{number}{1}
+      \field{title}{Forecasting with temporal hierarchies}
+      \field{volume}{262}
+      \field{year}{2017}
+      \field{pages}{60\bibrangedash 74}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1016/j.ejor.2017.02.046
+      \endverb
+    \endentry
+    \entry{hanzelik2024}{article}{}
+      \name{author}{3}{}{%
+        {{hash=285a0974f3f859d1edc92f0471801b8d}{%
+           family={Hanzelik},
+           familyi={H\bibinitperiod},
+           given={Pál\bibnamedelima Péter},
+           giveni={P\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=6b9d788924342de754cd37388be611d4}{%
+           family={Kummer},
+           familyi={K\bibinitperiod},
+           given={Alex},
+           giveni={A\bibinitperiod}}}%
+        {{hash=3d18dded4e15863916b165336c00714e}{%
+           family={Abonyi},
+           familyi={A\bibinitperiod},
+           given={János},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{e147c0359c47349f7febd24379f8e630}
+      \strng{fullhash}{e147c0359c47349f7febd24379f8e630}
+      \strng{bibnamehash}{e147c0359c47349f7febd24379f8e630}
+      \strng{authorbibnamehash}{e147c0359c47349f7febd24379f8e630}
+      \strng{authornamehash}{e147c0359c47349f7febd24379f8e630}
+      \strng{authorfullhash}{e147c0359c47349f7febd24379f8e630}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Machine Learning and Knowledge Extraction}
+      \field{number}{4}
+      \field{title}{Data Reconciliation-Based Hierarchical Fusion of Machine Learning Models}
+      \field{volume}{6}
+      \field{year}{2024}
+      \field{pages}{2601\bibrangedash 2617}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.3390/make6040125
+      \endverb
+    \endentry
+    \entry{hanzelik2026thesis}{thesis}{}
+      \name{author}{1}{}{%
+        {{hash=285a0974f3f859d1edc92f0471801b8d}{%
+           family={Hanzelik},
+           familyi={H\bibinitperiod},
+           given={Pál\bibnamedelima Péter},
+           giveni={P\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \list{institution}{2}{%
+        {University of Pannonia, Doctoral School of Chemical Engineering}%
+        {Material Sciences}%
+      }
+      \list{location}{1}{%
+        {Veszprém}%
+      }
+      \strng{namehash}{285a0974f3f859d1edc92f0471801b8d}
+      \strng{fullhash}{285a0974f3f859d1edc92f0471801b8d}
+      \strng{bibnamehash}{285a0974f3f859d1edc92f0471801b8d}
+      \strng{authorbibnamehash}{285a0974f3f859d1edc92f0471801b8d}
+      \strng{authornamehash}{285a0974f3f859d1edc92f0471801b8d}
+      \strng{authorfullhash}{285a0974f3f859d1edc92f0471801b8d}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Integrated Methodologies for Data-Driven Soft Sensor Enhancement}
+      \field{type}{phdthesis}
+      \field{year}{2026}
+    \endentry
+    \entry{wickramasuriya2019}{article}{}
+      \name{author}{3}{}{%
+        {{hash=f99a0a002e19a6fea83a1ca47c9852ad}{%
+           family={Wickramasuriya},
+           familyi={W\bibinitperiod},
+           given={Shanika\bibnamedelima L.},
+           giveni={S\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=95cfbf5a8396e08b434cc6f7f5b18dc8}{%
+           family={Athanasopoulos},
+           familyi={A\bibinitperiod},
+           given={George},
+           giveni={G\bibinitperiod}}}%
+        {{hash=2f709db8a046ae1d056e75c1f3aad31c}{%
+           family={Hyndman},
+           familyi={H\bibinitperiod},
+           given={Rob\bibnamedelima J.},
+           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \strng{namehash}{8bcd294307986857c3216cfd2e34221a}
+      \strng{fullhash}{8bcd294307986857c3216cfd2e34221a}
+      \strng{bibnamehash}{8bcd294307986857c3216cfd2e34221a}
+      \strng{authorbibnamehash}{8bcd294307986857c3216cfd2e34221a}
+      \strng{authornamehash}{8bcd294307986857c3216cfd2e34221a}
+      \strng{authorfullhash}{8bcd294307986857c3216cfd2e34221a}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the American Statistical Association}
+      \field{number}{526}
+      \field{title}{Optimal Forecast Reconciliation for Hierarchical and Grouped Time Series Through Trace Minimization}
+      \field{volume}{114}
+      \field{year}{2018}
+      \field{pages}{804\bibrangedash 819}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1080/01621459.2018.1448825
+      \endverb
+    \endentry
+    \entry{bagajewicz1997}{article}{}
+      \name{author}{1}{}{%
+        {{hash=f41784eb4aa198f47f93b67557b4ac98}{%
+           family={Bagajewicz},
+           familyi={B\bibinitperiod},
+           given={Miguel\bibnamedelima J.},
+           giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \strng{namehash}{f41784eb4aa198f47f93b67557b4ac98}
+      \strng{fullhash}{f41784eb4aa198f47f93b67557b4ac98}
+      \strng{bibnamehash}{f41784eb4aa198f47f93b67557b4ac98}
+      \strng{authorbibnamehash}{f41784eb4aa198f47f93b67557b4ac98}
+      \strng{authornamehash}{f41784eb4aa198f47f93b67557b4ac98}
+      \strng{authorfullhash}{f41784eb4aa198f47f93b67557b4ac98}
+      \field{extraname}{2}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{AIChE Journal}
+      \field{number}{9}
+      \field{title}{Design and retrofit of sensor networks in process plants}
+      \field{volume}{43}
+      \field{year}{1997}
+      \field{pages}{2300\bibrangedash 2306}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.1002/aic.690430915
+      \endverb
+    \endentry
+    \entry{dorgo2019}{incollection}{}
+      \name{author}{3}{}{%
+        {{hash=15db9e1c256f098faa6e0062580b3a8c}{%
+           family={Dörgő},
+           familyi={D\bibinitperiod},
+           given={Gyula},
+           giveni={G\bibinitperiod}}}%
+        {{hash=d1db2a08957cc670917c34019f80d36a}{%
+           family={Haragovics},
+           familyi={H\bibinitperiod},
+           given={Máté},
+           giveni={M\bibinitperiod}}}%
+        {{hash=3d18dded4e15863916b165336c00714e}{%
+           family={Abonyi},
+           familyi={A\bibinitperiod},
+           given={János},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{c6cc8714b4c416ef81065215eb2a2800}
+      \strng{fullhash}{c6cc8714b4c416ef81065215eb2a2800}
+      \strng{bibnamehash}{c6cc8714b4c416ef81065215eb2a2800}
+      \strng{authorbibnamehash}{c6cc8714b4c416ef81065215eb2a2800}
+      \strng{authornamehash}{c6cc8714b4c416ef81065215eb2a2800}
+      \strng{authorfullhash}{c6cc8714b4c416ef81065215eb2a2800}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Computer Aided Chemical Engineering}
+      \field{title}{Operating regime model based multi-objective sensor placement for data reconciliation}
+      \field{year}{2019}
+      \field{pages}{1027\bibrangedash 1032}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.1016/b978-0-12-818634-3.50172-7
+      \endverb
+    \endentry
+    \entry{kim1990}{article}{}
+      \name{author}{3}{}{%
+        {{hash=2563f3e0b0ccbaee273b631130a9970e}{%
+           family={Kim},
+           familyi={K\bibinitperiod},
+           given={I.-W.},
+           giveni={I\bibinithyphendelim W\bibinitperiod}}}%
+        {{hash=45e76446d28b78beb7f0a48be409f6f4}{%
+           family={Liebman},
+           familyi={L\bibinitperiod},
+           given={M.\bibnamedelimi J.},
+           giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=f6b12cfb69eb2138d0a58aeda674b4e7}{%
+           family={Edgar},
+           familyi={E\bibinitperiod},
+           given={T.\bibnamedelimi F.},
+           giveni={T\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \strng{namehash}{a6ba75ce7ba5e4159bad2198405696fd}
+      \strng{fullhash}{a6ba75ce7ba5e4159bad2198405696fd}
+      \strng{bibnamehash}{a6ba75ce7ba5e4159bad2198405696fd}
+      \strng{authorbibnamehash}{a6ba75ce7ba5e4159bad2198405696fd}
+      \strng{authornamehash}{a6ba75ce7ba5e4159bad2198405696fd}
+      \strng{authorfullhash}{a6ba75ce7ba5e4159bad2198405696fd}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{AIChE Journal}
+      \field{number}{7}
+      \field{title}{Robust error-in-variables estimation using nonlinear programming techniques}
+      \field{volume}{36}
+      \field{year}{1990}
+      \field{pages}{985\bibrangedash 993}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1002/aic.690360703
+      \endverb
+    \endentry
+    \entry{farsang2015catalyst}{article}{}
+      \name{author}{3}{}{%
+        {{hash=93dde9ff6c86eb2ee2111055eb5abf45}{%
+           family={Farsang},
+           familyi={F\bibinitperiod},
+           given={Barbara},
+           giveni={B\bibinitperiod}}}%
+        {{hash=e6868f61682a87d5c5cf15d8591971cc}{%
+           family={Németh},
+           familyi={N\bibinitperiod},
+           given={Sándor},
+           giveni={S\bibinitperiod}}}%
+        {{hash=3d18dded4e15863916b165336c00714e}{%
+           family={Abonyi},
+           familyi={A\bibinitperiod},
+           given={János},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{846de8b4c708580df755b670c7f8fabf}
+      \strng{fullhash}{846de8b4c708580df755b670c7f8fabf}
+      \strng{bibnamehash}{846de8b4c708580df755b670c7f8fabf}
+      \strng{authorbibnamehash}{846de8b4c708580df755b670c7f8fabf}
+      \strng{authornamehash}{846de8b4c708580df755b670c7f8fabf}
+      \strng{authorfullhash}{846de8b4c708580df755b670c7f8fabf}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Periodica Polytechnica Chemical Engineering}
+      \field{number}{2}
+      \field{title}{Online Monitoring of Catalyst Deactivation Based on Data Reconciliation and Flowsheeting Simulator}
+      \field{volume}{59}
+      \field{year}{2015}
+      \field{pages}{145\bibrangedash 150}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.3311/ppch.2182
+      \endverb
+    \endentry
+    \entry{farsang2015mfi}{article}{}
+      \name{author}{5}{}{%
+        {{hash=93dde9ff6c86eb2ee2111055eb5abf45}{%
+           family={Farsang},
+           familyi={F\bibinitperiod},
+           given={Barbara},
+           giveni={B\bibinitperiod}}}%
+        {{hash=bd9cb3a1ddd6611e747bbd8032583663}{%
+           family={Balogh},
+           familyi={B\bibinitperiod},
+           given={Imre},
+           giveni={I\bibinitperiod}}}%
+        {{hash=d397bc4882121b4fa3fd33633a0194e6}{%
+           family={Nemeth},
+           familyi={N\bibinitperiod},
+           given={Sandor},
+           giveni={S\bibinitperiod}}}%
+        {{hash=dd287e75b7e97421cff8d6cd87253bc5}{%
+           family={Szekvolgyi},
+           familyi={S\bibinitperiod},
+           given={Zoltan},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=cb04698c0e463ed4bcbdedf5e22cecf1}{%
+           family={Abonyi},
+           familyi={A\bibinitperiod},
+           given={Janos},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{281f92b347e32938da773de3e8ddd64f}
+      \strng{fullhash}{7747448660d4fd3d132d7b00bb9c7583}
+      \strng{bibnamehash}{7747448660d4fd3d132d7b00bb9c7583}
+      \strng{authorbibnamehash}{7747448660d4fd3d132d7b00bb9c7583}
+      \strng{authornamehash}{281f92b347e32938da773de3e8ddd64f}
+      \strng{authorfullhash}{7747448660d4fd3d132d7b00bb9c7583}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Chemical Engineering Transactions}
+      \field{title}{{PCA} Based Data Reconciliation in Soft Sensor Development -- Application for Melt Flow Index Estimation}
+      \field{volume}{43}
+      \field{year}{2015}
+      \field{pages}{1555\bibrangedash 1560}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.3303/CET1543260
+      \endverb
+    \endentry
+    \entry{chen2024hpinn}{article}{}
+      \name{author}{3}{}{%
+        {{hash=dd060cd064f8f607eb1bee6712820270}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Hao},
+           giveni={H\bibinitperiod}}}%
+        {{hash=3ba554bf76ca903034f826bf9c75e4c1}{%
+           family={Constante\bibnamedelima Flores},
+           familyi={C\bibinitperiod\bibinitdelim F\bibinitperiod},
+           given={Gonzalo\bibnamedelima E.},
+           giveni={G\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=8e6ea9d2aeafe6a7426446dd92acf0ff}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Can},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{daab500617ed7fa84ef78b6d1ba73845}
+      \strng{fullhash}{daab500617ed7fa84ef78b6d1ba73845}
+      \strng{bibnamehash}{daab500617ed7fa84ef78b6d1ba73845}
+      \strng{authorbibnamehash}{daab500617ed7fa84ef78b6d1ba73845}
+      \strng{authornamehash}{daab500617ed7fa84ef78b6d1ba73845}
+      \strng{authorfullhash}{daab500617ed7fa84ef78b6d1ba73845}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computers \& Chemical Engineering}
+      \field{title}{Physics-informed neural networks with hard linear equality constraints}
+      \field{volume}{189}
+      \field{year}{2024}
+      \field{pages}{108764}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.compchemeng.2024.108764
+      \endverb
+    \endentry
+    \entry{raissi2019}{article}{}
+      \name{author}{3}{}{%
+        {{hash=a3194cb4f8e3959e569236521aa2fd86}{%
+           family={Raissi},
+           familyi={R\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=c2e8423b7b49343a85abf9af92ee2a82}{%
+           family={Perdikaris},
+           familyi={P\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=1c2f5930e36485e8d38a87746769fdcc}{%
+           family={Karniadakis},
+           familyi={K\bibinitperiod},
+           given={G.E.},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{a17a0649dc8bad70026488d4ea37c508}
+      \strng{fullhash}{a17a0649dc8bad70026488d4ea37c508}
+      \strng{bibnamehash}{a17a0649dc8bad70026488d4ea37c508}
+      \strng{authorbibnamehash}{a17a0649dc8bad70026488d4ea37c508}
+      \strng{authornamehash}{a17a0649dc8bad70026488d4ea37c508}
+      \strng{authorfullhash}{a17a0649dc8bad70026488d4ea37c508}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Computational Physics}
+      \field{title}{Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations}
+      \field{volume}{378}
+      \field{year}{2019}
+      \field{pages}{686\bibrangedash 707}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.1016/j.jcp.2018.10.045
+      \endverb
+    \endentry
+    \entry{fortuna2007}{book}{}
+      \list{publisher}{1}{%
+        {Springer London}%
+      }
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{series}{Advances in Industrial Control}
+      \field{title}{Soft Sensors for Monitoring and Control of Industrial Processes}
+      \field{year}{2007}
+      \verb{doi}
+      \verb 10.1007/978-1-84628-480-9
+      \endverb
+    \endentry
+    \entry{kadlec2009}{article}{}
+      \name{author}{3}{}{%
+        {{hash=7c8b520b425333d625879c1ff127fa80}{%
+           family={Kadlec},
+           familyi={K\bibinitperiod},
+           given={Petr},
+           giveni={P\bibinitperiod}}}%
+        {{hash=0c229a393a01c59213ce12b19d582c46}{%
+           family={Gabrys},
+           familyi={G\bibinitperiod},
+           given={Bogdan},
+           giveni={B\bibinitperiod}}}%
+        {{hash=3ac187bb656d42940141a6c65b8b49fa}{%
+           family={Strandt},
+           familyi={S\bibinitperiod},
+           given={Sibylle},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{b3f0af64160da863924a2a74bad0edb3}
+      \strng{fullhash}{b3f0af64160da863924a2a74bad0edb3}
+      \strng{bibnamehash}{b3f0af64160da863924a2a74bad0edb3}
+      \strng{authorbibnamehash}{b3f0af64160da863924a2a74bad0edb3}
+      \strng{authornamehash}{b3f0af64160da863924a2a74bad0edb3}
+      \strng{authorfullhash}{b3f0af64160da863924a2a74bad0edb3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Computers \& Chemical Engineering}
+      \field{number}{4}
+      \field{title}{Data-driven Soft Sensors in the process industry}
+      \field{volume}{33}
+      \field{year}{2009}
+      \field{pages}{795\bibrangedash 814}
+      \range{pages}{20}
+      \verb{doi}
+      \verb 10.1016/j.compchemeng.2008.12.012
+      \endverb
+    \endentry
+    \entry{sun2021}{article}{}
+      \name{author}{2}{}{%
+        {{hash=66ec2789a8ecf8b17d40c3bc55f87335}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Qingqiang},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=4f4532ee6de4f3ba2c956ed35061423d}{%
+           family={Ge},
+           familyi={G\bibinitperiod},
+           given={Zhiqiang},
+           giveni={Z\bibinitperiod}}}%
+      }
+      \strng{namehash}{76f172f1254167013550683b7d350ac8}
+      \strng{fullhash}{76f172f1254167013550683b7d350ac8}
+      \strng{bibnamehash}{76f172f1254167013550683b7d350ac8}
+      \strng{authorbibnamehash}{76f172f1254167013550683b7d350ac8}
+      \strng{authornamehash}{76f172f1254167013550683b7d350ac8}
+      \strng{authorfullhash}{76f172f1254167013550683b7d350ac8}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Industrial Informatics}
+      \field{number}{9}
+      \field{title}{A Survey on Deep Learning for Data-Driven Soft Sensors}
+      \field{volume}{17}
+      \field{year}{2021}
+      \field{pages}{5853\bibrangedash 5866}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1109/tii.2021.3053128
+      \endverb
+    \endentry
+    \entry{bakshi2001}{article}{}
+      \name{author}{4}{}{%
+        {{hash=1d168e859dce27fbd27c2c4accf6c95e}{%
+           family={Bakshi},
+           familyi={B\bibinitperiod},
+           given={Bhavik\bibnamedelima R.},
+           giveni={B\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=e1f7e67f904728b1618efb019679a390}{%
+           family={Nounou},
+           familyi={N\bibinitperiod},
+           given={Mohamed\bibnamedelima N.},
+           giveni={M\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+        {{hash=e5a64402e5bde9042fffe75f283fbb92}{%
+           family={Goel},
+           familyi={G\bibinitperiod},
+           given={Prem\bibnamedelima K.},
+           giveni={P\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=793dfea82e732dc974bf33f90b3a3b28}{%
+           family={Shen},
+           familyi={S\bibinitperiod},
+           given={Xiaotong},
+           giveni={X\bibinitperiod}}}%
+      }
+      \strng{namehash}{b1f624858a33e638db56675886e12b70}
+      \strng{fullhash}{e0e5f340539f448934788a49c8843e5f}
+      \strng{bibnamehash}{e0e5f340539f448934788a49c8843e5f}
+      \strng{authorbibnamehash}{e0e5f340539f448934788a49c8843e5f}
+      \strng{authornamehash}{b1f624858a33e638db56675886e12b70}
+      \strng{authorfullhash}{e0e5f340539f448934788a49c8843e5f}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Industrial \& Engineering Chemistry Research}
+      \field{number}{1}
+      \field{title}{Multiscale {Bayesian} rectification of data from linear steady-state and dynamic systems without accurate models}
+      \field{volume}{40}
+      \field{year}{2001}
+      \field{pages}{261\bibrangedash 274}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1021/ie990905p
+      \endverb
+    \endentry
+    \entry{koermer2022}{misc}{}
+      \name{author}{1}{}{%
+        {{hash=49bdb94bf8e4dc1f102b6f83592b1571}{%
+           family={Koermer},
+           familyi={K\bibinitperiod},
+           given={Scott},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{49bdb94bf8e4dc1f102b6f83592b1571}
+      \strng{fullhash}{49bdb94bf8e4dc1f102b6f83592b1571}
+      \strng{bibnamehash}{49bdb94bf8e4dc1f102b6f83592b1571}
+      \strng{authorbibnamehash}{49bdb94bf8e4dc1f102b6f83592b1571}
+      \strng{authornamehash}{49bdb94bf8e4dc1f102b6f83592b1571}
+      \strng{authorfullhash}{49bdb94bf8e4dc1f102b6f83592b1571}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{R package version 1.1.0, CRAN}
+      \field{title}{{BayesMassBal}: Bayesian Data Reconciliation of Separation Processes}
+      \field{year}{2022}
+      \verb{doi}
+      \verb 10.32614/CRAN.package.BayesMassBal
+      \endverb
+    \endentry
+    \entry{lupton2018}{article}{}
+      \name{author}{2}{}{%
+        {{hash=8ab927356e54d3e9acae1a4673de0df6}{%
+           family={Lupton},
+           familyi={L\bibinitperiod},
+           given={Richard\bibnamedelima C.},
+           giveni={R\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=5cedaa9c2fbc72ae5ec15711e1553a20}{%
+           family={Allwood},
+           familyi={A\bibinitperiod},
+           given={Julian\bibnamedelima M.},
+           giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{9e76c30a365a42776effb30f12b4606e}
+      \strng{fullhash}{9e76c30a365a42776effb30f12b4606e}
+      \strng{bibnamehash}{9e76c30a365a42776effb30f12b4606e}
+      \strng{authorbibnamehash}{9e76c30a365a42776effb30f12b4606e}
+      \strng{authornamehash}{9e76c30a365a42776effb30f12b4606e}
+      \strng{authorfullhash}{9e76c30a365a42776effb30f12b4606e}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Industrial Ecology}
+      \field{number}{6}
+      \field{title}{Incremental material flow analysis with {Bayesian} inference}
+      \field{volume}{22}
+      \field{year}{2018}
+      \field{pages}{1352\bibrangedash 1364}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.1111/jiec.12698
+      \endverb
+    \endentry
+    \entry{studer2021}{article}{}
+      \name{author}{7}{}{%
+        {{hash=d37b1def5524edc6edae1ef3e023066a}{%
+           family={Studer},
+           familyi={S\bibinitperiod},
+           given={Stefan},
+           giveni={S\bibinitperiod}}}%
+        {{hash=a0b5ec13aadbb878cead55b1a1f4e310}{%
+           family={Bui},
+           familyi={B\bibinitperiod},
+           given={Thanh\bibnamedelima Binh},
+           giveni={T\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=70c641c2950c60cc3f4cd6de2f3cb302}{%
+           family={Drescher},
+           familyi={D\bibinitperiod},
+           given={Christian},
+           giveni={C\bibinitperiod}}}%
+        {{hash=e023ce59b88afe67c01e92429f4e5095}{%
+           family={Hanuschkin},
+           familyi={H\bibinitperiod},
+           given={Alexander},
+           giveni={A\bibinitperiod}}}%
+        {{hash=779c61980bd5742318ce691f74269c5a}{%
+           family={Winkler},
+           familyi={W\bibinitperiod},
+           given={Ludwig},
+           giveni={L\bibinitperiod}}}%
+        {{hash=3056ae75062f09f639f9969672dd7ad2}{%
+           family={Peters},
+           familyi={P\bibinitperiod},
+           given={Steven},
+           giveni={S\bibinitperiod}}}%
+        {{hash=9f1b6144a45b1967e989e74552e37ada}{%
+           family={Müller},
+           familyi={M\bibinitperiod},
+           given={Klaus-Robert},
+           giveni={K\bibinithyphendelim R\bibinitperiod}}}%
+      }
+      \strng{namehash}{b4937c0ae23f90226b8b12e2f44e2dec}
+      \strng{fullhash}{f3e335d82f58a642dcca58bc5c3f8ee6}
+      \strng{bibnamehash}{b4937c0ae23f90226b8b12e2f44e2dec}
+      \strng{authorbibnamehash}{b4937c0ae23f90226b8b12e2f44e2dec}
+      \strng{authornamehash}{b4937c0ae23f90226b8b12e2f44e2dec}
+      \strng{authorfullhash}{f3e335d82f58a642dcca58bc5c3f8ee6}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Machine Learning and Knowledge Extraction}
+      \field{number}{2}
+      \field{title}{Towards CRISP-ML(Q): A Machine Learning Process Model with Quality Assurance Methodology}
+      \field{volume}{3}
+      \field{year}{2021}
+      \field{pages}{392\bibrangedash 413}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.3390/make3020020
+      \endverb
+    \endentry
+    \entry{kreuzberger2023}{article}{}
+      \name{author}{3}{}{%
+        {{hash=bf9dc8d7b183c9f2fe88309e7c8e33ae}{%
+           family={Kreuzberger},
+           familyi={K\bibinitperiod},
+           given={Dominik},
+           giveni={D\bibinitperiod}}}%
+        {{hash=03b52cf351599ddbce95b65d9a6ec57a}{%
+           family={Kühl},
+           familyi={K\bibinitperiod},
+           given={Niklas},
+           giveni={N\bibinitperiod}}}%
+        {{hash=6be27add3b78bbe2b7b07e740b32e23b}{%
+           family={Hirschl},
+           familyi={H\bibinitperiod},
+           given={Sebastian},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{e31a2d477d0b505e025333557edd0ca3}
+      \strng{fullhash}{e31a2d477d0b505e025333557edd0ca3}
+      \strng{bibnamehash}{e31a2d477d0b505e025333557edd0ca3}
+      \strng{authorbibnamehash}{e31a2d477d0b505e025333557edd0ca3}
+      \strng{authornamehash}{e31a2d477d0b505e025333557edd0ca3}
+      \strng{authorfullhash}{e31a2d477d0b505e025333557edd0ca3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Access}
+      \field{title}{Machine Learning Operations (MLOps): Overview, Definition, and Architecture}
+      \field{volume}{11}
+      \field{year}{2023}
+      \field{pages}{31866\bibrangedash 31879}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1109/access.2023.3262138
+      \endverb
+    \endentry
+    \entry{macgregor1995}{article}{}
+      \name{author}{2}{}{%
+        {{hash=d0cb59b81dbea1f27c61f7bf742d8cf5}{%
+           family={MacGregor},
+           familyi={M\bibinitperiod},
+           given={J.F.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=02762a5f0c3786253db35a169517059d}{%
+           family={Kourti},
+           familyi={K\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{c8402704c632310e56c82d02ade9b244}
+      \strng{fullhash}{c8402704c632310e56c82d02ade9b244}
+      \strng{bibnamehash}{c8402704c632310e56c82d02ade9b244}
+      \strng{authorbibnamehash}{c8402704c632310e56c82d02ade9b244}
+      \strng{authornamehash}{c8402704c632310e56c82d02ade9b244}
+      \strng{authorfullhash}{c8402704c632310e56c82d02ade9b244}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Control Engineering Practice}
+      \field{number}{3}
+      \field{title}{Statistical process control of multivariate processes}
+      \field{volume}{3}
+      \field{year}{1995}
+      \field{pages}{403\bibrangedash 414}
+      \range{pages}{12}
+      \verb{doi}
+      \verb 10.1016/0967-0661(95)00014-l
       \endverb
     \endentry
   \enddatalist

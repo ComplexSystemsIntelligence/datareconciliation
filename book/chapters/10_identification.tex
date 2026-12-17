@@ -14,9 +14,10 @@ So far the model was given and the measurements were the suspects. In practice m
 A model parameter $\theta$ enters the constraints $\vf(\vx,\vu,\vth)=\mathbf{0}$ in the same way as an unmeasured variable: it is not in the objective, and its value is whatever the constraints and the reconciled measurements require. All the machinery of the previous chapters applies. A parameter is \emph{observable} when the constraints determine it; estimating it consumes one degree of redundancy, exactly like an unmeasured flow; and its uncertainty follows from the linearised covariance~\eqref{eq:linear:unmeasured}. Reconciling the measurements and estimating the parameters in one problem is known as simultaneous data reconciliation and parameter estimation \cite{tjoa1991,ozyurt2004}. The extent of reaction $\xi$ of \cref{sec:nonlinear:bilinear} was already such a parameter.
 
 \paragraph{The heat exchanger.} The heat exchanger of \cref{sec:nonlinear:energy} has a parameter that no instrument measures: the product $UA$ of its heat-transfer coefficient and its area. It links the duty to the logarithmic mean temperature difference,
-\begin{equation}\label{eq:id:rate}
-m_h\bigl[h(T_{h,\mathrm{in}})-h(T_{h,\mathrm{out}})\bigr]=UA\cdot\Delta T_{\mathrm{lm}},\qquad \Delta T_{\mathrm{lm}}=\frac{(T_{h,\mathrm{in}}-T_{c,\mathrm{out}})-(T_{h,\mathrm{out}}-T_{c,\mathrm{in}})}{\ln\bigl[(T_{h,\mathrm{in}}-T_{c,\mathrm{out}})/(T_{h,\mathrm{out}}-T_{c,\mathrm{in}})\bigr]}.
-\end{equation}
+\begin{align}\label{eq:id:rate}
+m_h\bigl[h(T_{h,\mathrm{in}})-h(T_{h,\mathrm{out}})\bigr]&=UA\cdot\Delta T_{\mathrm{lm}},\\
+\Delta T_{\mathrm{lm}}&=\frac{(T_{h,\mathrm{in}}-T_{c,\mathrm{out}})-(T_{h,\mathrm{out}}-T_{c,\mathrm{in}})}{\ln\bigl[(T_{h,\mathrm{in}}-T_{c,\mathrm{out}})/(T_{h,\mathrm{out}}-T_{c,\mathrm{in}})\bigr]}.\nonumber
+\end{align}
 With the energy balance~\eqref{eq:nonlinear:hx}, two constraints link six measured variables and one parameter: $UA$ is observable, and one degree of redundancy remains to correct the measurements. The naive estimate divides the measured duty by the measured temperature difference. The reconciled estimate first makes the six measurements consistent with the energy balance and then reads off $UA$.
 
 \pysnippet{examples/10_identification/plot_01_drpe_ua.py}{drpe}
@@ -60,7 +61,7 @@ The example fouls the heat exchanger from 3.2 to 2.4\unit{kW/K} over four months
 Reconciliation needs a model, and model identification needs reconciled data. In practice the two are developed together, in a loop (\cref{fig:id:loop}).
 
 \begin{figure}[htbp]\centering
-\begin{tikzpicture}[font=\small, node distance=8mm and 10mm]
+\begin{tikzpicture}[font=\small, node distance=9mm and 14mm]
   \node[data, text width=30mm] (data) {plant data\\(steady windows)};
   \node[block, right=of data, text width=30mm] (rec) {reconcile with the current model};
   \node[block, right=of rec, text width=30mm] (est) {estimate parameters (EIV, DRPE)};
@@ -70,9 +71,9 @@ Reconciliation needs a model, and model identification needs reconciled data. In
   \draw[arrow] (data) -- (rec);
   \draw[arrow] (rec) -- (est);
   \draw[arrow] (est) -- (check);
-  \draw[arrow] (check) -- node[above, font=\scriptsize, text=fcgray] {tests pass} (ok);
-  \draw[arrow] (check) -- node[right, font=\scriptsize, text=fcgray] {systematic} (fix);
-  \draw[arrow] (fix.west) -| ([xshift=-4mm]rec.south west) -- ([xshift=-4mm]rec.south west |- rec.west) -- (rec.west);
+  \draw[arrow] (check) -- node[below, font=\scriptsize, text=fcgray, yshift=-1mm] {tests pass} (ok);
+  \draw[arrow] (check) -- node[right, font=\scriptsize, text=fcgray, xshift=1mm] {systematic adjustments} (fix);
+  \draw[arrow] (fix.west) -| (rec.south);
 \end{tikzpicture}
 \caption[Reconciliation and identification in a loop]{Reconciliation and model identification improve each other: the reconciled data give unbiased parameters, the updated model gives better reconciliation, and systematic adjustments point at what the model is still missing.}\label{fig:id:loop}
 \end{figure}
