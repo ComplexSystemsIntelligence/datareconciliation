@@ -24,7 +24,7 @@ import pandas as pd
 
 from .linear import project
 
-__all__ = ["evaluate_sensor_set", "enumerate_sensor_sets", "pareto_front", "greedy_placement"]
+__all__ = ["evaluate_sensor_set", "enumerate_sensor_sets", "pareto_front", "greedy_placement", "backward_elimination"]
 
 
 def _posterior_sd(A, measured, s_all, b=None):
@@ -149,4 +149,40 @@ def greedy_placement(A, sigma, key=None, cost=None, budget: float | None = None,
         steps.append({**current, "added": best})
         if target_sd is not None and current["max_sd_key"] <= target_sd:
             break
+    return pd.DataFrame(steps)
+
+
+def backward_elimination(A, sigma, key=None, cost=None, min_sensors: int | None = None, regimes=None,
+                         keep: Sequence[int] = ()) -> pd.DataFrame:
+    """Start from all meters and remove, one at a time, the one whose removal hurts least.
+
+    At every step the meter whose removal increases the mean standard deviation
+    of the key variables least (per unit of cost saved) is removed, as long as the
+    key variables stay observable. For precision objectives this often finds
+    better designs than forward selection, which has to choose meters before the
+    network is observable. Returns the sequence of designs from the full set down.
+    """
+    n = (regimes[0] if regimes is not None else np.asarray(A)).shape[1]
+    cost_v = np.ones(n) if cost is None else np.asarray(cost, float)
+    current = list(range(n))
+    steps = [evaluate_sensor_set(A, current, sigma, key, regimes, cost)]
+    while True:
+        best, best_score = None, np.inf
+        for j in current:
+            if j in keep:
+                continue
+            cand = [i for i in current if i != j]
+            if not cand:
+                continue
+            ev = evaluate_sensor_set(A, cand, sigma, key, regimes, cost)
+            if not np.isfinite(ev["mean_sd_key"]):
+                continue
+            score = (ev["mean_sd_key"] - steps[-1]["mean_sd_key"]) / cost_v[j]
+            if score < best_score:
+                best, best_score, best_ev = j, score, ev
+        if best is None or (min_sensors is not None and len(current) <= min_sensors):
+            break
+        current.remove(best)
+        best_ev["removed"] = int(best)
+        steps.append(best_ev)
     return pd.DataFrame(steps)

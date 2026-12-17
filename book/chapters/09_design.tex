@@ -1,1 +1,65 @@
 \chapter{Designing measurement networks}\label{ch:design}
+\begin{roadmap}
+Everything reconciliation can do is decided when the meters are placed: which variables are observable, which measurements are redundant, which gross errors can be detected and told apart, and how precise the results can be. Because all of these properties follow from the model and the error covariance alone, the meters can be chosen by computation before any of them is bought. This chapter states the criteria, solves the design problem exhaustively for the teaching plant and greedily for the steam network, and shows why a design must be checked in every operating regime the plant will see.
+\end{roadmap}
+
+\taskcard{Which variables should be measured, and with which instruments?}
+{The model; candidate meters with their uncertainty and cost; key variables}
+{The model and the meter uncertainties are known; costs are additive}
+{Pareto-optimal meter sets; the precision, redundancy and detectability of each}
+{\code{evaluate\_sensor\_set}, \code{enumerate\_sensor\_sets}, \code{pareto\_front}, \code{greedy\_placement}, \code{backward\_elimination}}
+
+\section{What makes a good measurement network}\label{sec:design:criteria}
+
+A measurement network is good when it serves the purpose of the data. Five criteria cover most purposes, and each has been met in an earlier chapter.
+\begin{description}[leftmargin=1.2em, style=nextline]
+\item[Observability] Every key variable --- a product flow for accounting, a loss for the environmental report, a yield for optimisation --- must be estimable (\cref{sec:models:partition}).
+\item[Precision] The key variables must be estimated precisely enough. Their covariance follows from~\eqref{eq:linear:cov} and~\eqref{eq:linear:unmeasured} with the model and $\Sig$ alone.
+\item[Redundancy] Only redundant measurements are corrected and tested; a nonredundant meter can fail without anyone noticing (\cref{sec:gross:identification}).
+\item[Detectability] Gross errors of a given size should be detected with a given probability and located; equivalent sets defeat location (\cref{sec:models:sequence}).
+\item[Reliability] Key variables should remain observable when one meter fails; this is redundancy viewed from the other side \cite{bagajewicz1997}.
+\end{description}
+Cost is the counterweight of all five. Bagajewicz formulated the classical design problem as the minimisation of the cost of the meters subject to precision constraints on the key variables \cite{bagajewicz1997,bagajewicz2010}; Madron and Veverka developed the same ideas for balancing systems \cite{veverka1997}. With binary decision variables $q_j\in\{0,1\}$ (meter on stream $j$ or not),
+\begin{equation}\label{eq:design:problem}
+\min_{\vq\in\{0,1\}^n}\;\sum_j c_jq_j\quad\text{subject to}\quad\hat\sigma_k(\vq)\le\sigma_k^{\max}\ \text{for every key variable }k,
+\end{equation}
+a nonlinear integer program, since $\hat\sigma_k$ depends on $\vq$ through the projection and the matrix inverse of \cref{ch:linear}. Variants add redundancy, detectability or reliability constraints, or choose among several instruments for each stream.
+
+\section{Exhaustive search on the teaching plant}\label{sec:design:pareto}
+
+The teaching plant has seven streams and therefore $2^7=128$ meter sets, few enough to evaluate them all. The key variables are the product F4 and the purge F7, the loss of the plant. A meter on a stream crossing the plant boundary costs one unit, a meter inside the recycle loop, which needs a larger and hotter installation, 1.5 units. Ninety of the 128 sets make both key variables observable.
+
+\pysnippet{examples/09_design/plot_01_pareto.py}{enumerate}
+
+\exf{09_design/plot_01_pareto_1}[Cost against precision]{All observable meter sets of the teaching plant: cost against the worst standard deviation of the product F4 and the purge F7 (grey), and the Pareto front (blue) of sets that no other set beats in both.}
+
+\Cref{fig:09_design/plot_01_pareto_1} shows the result, and the Pareto front reads like a design narrative. The cheapest observable design measures the two key variables directly: cost 2, worst standard deviation 1.2\unit{kg/h}, the uncertainty of the product meter, and no redundancy at all --- a failure of either meter goes unnoticed. Adding the fresh-feed meter for one more unit closes the overall balance F1 = F4 + F7: all three meters become redundant, the worst standard deviation drops to 0.95\unit{kg/h}, and gross errors become detectable, although not locatable, since the three meters form one equivalent set. Every further step costs more and gains less; the fully instrumented plant, at 4.5 times the cost of the cheapest design, improves the precision by only 27 percent, but it is the only design on the front without any equivalent set. Where to stop on the front is not a mathematical question but an engineering one, and the front is the information needed to answer it.
+
+\section{Greedy placement on the steam network}\label{sec:design:greedy}
+
+Exhaustive search grows as $2^n$. The steam network already has 65\,536 sets, and plant-wide networks have hundreds of streams. The integer program~\eqref{eq:design:problem} can be solved by branch and bound or by genetic algorithms \cite{bagajewicz2010}, but greedy heuristics are often good enough, and they come in two directions. \emph{Forward selection} starts from no meters and adds, one at a time, the meter that improves the design most per unit cost; while the key variables are not yet all observable it ranks candidates by the number of variables they make estimable. \emph{Backward elimination} starts from the fully instrumented network and removes, one at a time, the meter whose loss increases the uncertainty least.
+
+\pysnippet{examples/09_design/plot_02_greedy.py}{greedy}
+
+\exf{09_design/plot_02_greedy_1}[Forward and backward greedy placement]{Mean standard deviation of all sixteen steam flows for the designs of forward selection (orange) and backward elimination (blue), and for 300 random sets of each size (boxes). Seven meters are the minimum for observability.}
+
+The network has seven degrees of freedom, so seven meters are the minimum for observability. \Cref{fig:09_design/plot_02_greedy_1} shows that the two greedy directions are not equally good. Forward selection reaches observability with a poor design: its first six meters were chosen only to make variables estimable, and with seven meters its mean standard deviation is 1.95\unit{t/h}, worse than the best of the random sets (1.31\unit{t/h}). It catches up as meters are added, but stays above the best random set up to twelve meters. Backward elimination never leaves the region of good designs: at every size from 7 to 16 meters it is at least as good as the best of 300 random sets, and with seven meters it finds the same design as the best random one. The reason is structural. Precision is a smooth function of the meter set once the network is observable, and backward elimination stays in that region; observability is a threshold, and forward selection must cross it with a criterion that says nothing about precision. Neither direction guarantees optimality, and for networks of hundreds of streams the integer program with redundancy and reliability constraints is the rigorous route. The greedy sequences remain useful as starting points and as installation plans: they give the order in which to buy meters when the budget arrives in instalments.
+
+\section{Designing for several operating regimes}\label{sec:design:regimes}
+
+The precision of a meter set depends on the operating point whenever the uncertainty of the meters depends on their reading, as it does for most instruments, and whenever the model is nonlinear and its linearisation changes with the state. A design that is optimal in one regime can be poor in another. Dörgő, Haragovics and Abonyi proposed to evaluate each candidate set with the model of every operating regime and to optimise a multi-objective or worst-case criterion \cite{dorgo2019}.
+
+The teaching plant runs in two regimes: normal operation, with a recycle of 80\unit{kg/h} and a purge of 8\unit{kg/h}, and a high-recycle regime used for off-specification feed, with a recycle of 240\unit{kg/h} and a purge of 30\unit{kg/h}. All meters have a 2 percent uncertainty, and the purge itself cannot be metered: it must be computed from three meters on the other streams.
+
+\pysnippet{examples/09_design/plot_03_regimes.py}{regimes}
+
+In normal operation the best design computes the purge from the bottoms and the recycle, F7 = F5 $-$ F6, with a standard deviation of 2.4\unit{kg/h}. In the high-recycle regime the same design is three times worse, 7.2\unit{kg/h}, because the two large flows of the loop are subtracted and their 2-percent errors are large. Computing the purge from the plant boundary, F7 = F1 $-$ F4, is slightly worse in normal operation (2.7\unit{kg/h}) but stays good in the high-recycle regime (2.4\unit{kg/h}), and it is the worst-case optimum. The general lesson is that differences of large flows are poor estimates of small ones, and which flows are large depends on the regime.
+
+\begin{summarybox}{Designing measurement networks}
+\begin{enumerate}[leftmargin=1.4em]
+\item Fix the key variables, the candidate meters with their uncertainty and cost, and the operating regimes.
+\item Evaluate a candidate set by classification (observability, redundancy), the covariance~\eqref{eq:linear:cov} of the key variables, and the equivalent sets.
+\item Small networks: enumerate and extract the Pareto front of cost against precision. Large networks: backward elimination (more reliable than forward selection for precision objectives), or integer programming when constraints on redundancy and reliability must be met exactly.
+\item Evaluate every candidate in every regime and choose by the worst case or by a multi-objective front.
+\end{enumerate}
+\end{summarybox}

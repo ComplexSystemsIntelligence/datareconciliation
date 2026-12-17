@@ -19,7 +19,7 @@ from .gross import (global_test, glr_test, measurement_test, nodal_test, power_s
                     serial_elimination, sidak)
 from .dynamic import ExtendedKalmanFilter, KalmanFilter, MovingHorizonEstimator, augment_input_model, moving_window_reconciliation
 from .steady import r_statistic, steady_segments, steady_state_mask
-from .design import enumerate_sensor_sets, evaluate_sensor_set, greedy_placement, pareto_front
+from .design import backward_elimination, enumerate_sensor_sets, evaluate_sensor_set, greedy_placement, pareto_front
 from .monitor import BalanceMonitor, PageHinkley, PCAMonitor, cusum, ewma, population_stability_index, signal_quality
 from .classify import Classification, classify, classify_graph, equivalent_sets
 from .softsensor import (ConformalRegressor, LogRatioFeatures, pca_constraints, HybridRegressor, ReconcilingTransformer, estimate_delays,
