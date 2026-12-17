@@ -38,6 +38,7 @@ class Projection:
     Au_pinv: np.ndarray      # pseudo-inverse used to recover the unmeasured variables
     observable_u: np.ndarray  # boolean mask over the unmeasured variables
     redundant_m: np.ndarray   # boolean mask over the measured variables
+    P: np.ndarray = None      # projection matrix: rows span the left null space of A_u (G = P A_m)
 
 
 def _null_basis_rows_zero(M: np.ndarray, tol: float) -> np.ndarray:
@@ -67,20 +68,22 @@ def project(A: np.ndarray, measured: np.ndarray, b: np.ndarray | None = None,
     Am, Au = A[:, measured], A[:, ~measured]
     if Au.shape[1] == 0:
         G, c = Am, b
+        Pm = np.eye(A.shape[0])
         Au_pinv = np.zeros((0, A.shape[0]))
     else:
         Q, R, _ = linalg.qr(Au, pivoting=True)
         diag = np.abs(np.diag(R)) if R.size else np.zeros(0)
         rank = int(np.sum(diag > tol * max(1.0, diag.max() if diag.size else 1.0)))
         Q2 = Q[:, rank:]
+        Pm = Q2.T
         G, c = Q2.T @ Am, Q2.T @ b
         Au_pinv = linalg.pinv(Au)
     # drop numerically empty rows
     keep = np.linalg.norm(G, axis=1) > 1e-10 if G.size else np.zeros(0, dtype=bool)
-    G, c = G[keep], c[keep]
+    G, c, Pm = G[keep], c[keep], Pm[keep]
     redundant = np.linalg.norm(G, axis=0) > 1e-10 if G.size else np.zeros(int(measured.sum()), dtype=bool)
     observable = _null_basis_rows_zero(Au, tol)
-    return Projection(G=G, c=c, Au_pinv=Au_pinv, observable_u=observable, redundant_m=redundant)
+    return Projection(G=G, c=c, Au_pinv=Au_pinv, observable_u=observable, redundant_m=redundant, P=Pm)
 
 
 @dataclass
@@ -190,7 +193,8 @@ def _as_cov(sigma, n: int) -> np.ndarray:
     return s
 
 
-def reconcile_linear(A, y, sigma, measured=None, b=None, names=None, c=None, bounds=None) -> ReconciliationResult:
+def reconcile_linear(A, y, sigma, measured=None, b=None, names=None, c=None, bounds=None,
+                     model_cov=None) -> ReconciliationResult:
     """Reconcile measurements against linear constraints ``A x = c`` (or ``A x + b = 0``).
 
     Parameters
@@ -212,6 +216,12 @@ def reconcile_linear(A, y, sigma, measured=None, b=None, names=None, c=None, bou
           a bound, the bounded problem is solved as a quadratic program; the
           reported covariance is that of the unbounded estimate and
           ``info["active"]`` lists the variables at a bound.
+    model_cov : optional covariance (matrix) or standard deviations (vector) of
+          errors of the constraints themselves, ``A x = c + delta``. The model is
+          then not exact: the constraint errors compete with the measurement
+          errors, the reconciled values satisfy the constraints only up to the
+          estimated ``delta``, and the residual covariance becomes
+          ``V = G Sigma G^T + P Sigma_delta P^T``.
     """
     A = np.asarray(A, dtype=float)
     n = A.shape[1]
@@ -250,6 +260,10 @@ def reconcile_linear(A, y, sigma, measured=None, b=None, names=None, c=None, bou
     if G.size:
         r = G @ ym + c
         V = G @ S @ G.T
+        if model_cov is not None:
+            Sd = np.asarray(model_cov, float)
+            Sd = np.diag(Sd ** 2) if Sd.ndim == 1 else Sd
+            V = V + P.P @ Sd @ P.P.T
         Vi = linalg.pinv(V)
         K = S @ G.T @ Vi
         xm = ym - K @ r

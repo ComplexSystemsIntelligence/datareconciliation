@@ -1,3 +1,118 @@
-\chapter{When the assumptions fail}\label{ch:gross}
-\section{Model}\label{sec:gross:model}
-\section{Robust}\label{sec:gross:robust}
+\chapter{When the assumptions fail: gross errors, non-Gaussian errors and model errors}\label{ch:gross}
+\begin{roadmap}
+Weighted least squares is optimal when its assumptions hold, and it fails gracelessly when they do not: a single biased meter is spread over its neighbours, a few large errors pull the whole estimate, and an error of the model is silently charged to the instruments. This chapter treats the three failures in turn. It first shows the spreading, then the statistical tests that detect and locate gross errors and their limits, then the robust estimators that tolerate non-Gaussian errors, and finally the errors of the model itself: leaks, missing streams and wrong correlations.
+\end{roadmap}
+
+\taskcard{Are the measurements and the model consistent, and if not, which meter or which equation is wrong?}
+{A reconciliation result: residuals $\vr$, their covariance $\mV$, adjustments $\va$ and their covariance $\mW$}
+{Under the null hypothesis, the assumptions of \cref{tab:errors:assumptions}; under the alternatives, one or a few biases or leaks}
+{Test statistics, suspect meters and units, robust estimates, an estimate of the model error}
+{\code{global\_test}, \code{nodal\_test}, \code{measurement\_test}, \code{glr\_test}, \code{serial\_elimination}, \code{reconcile\_robust}, \code{model\_cov}}
+
+\section{Smearing: what a biased meter does to its neighbours}\label{sec:gross:smearing}
+
+Suppose meter $j$ has a bias $\beta$: $y_j=x_j+\beta+\varepsilon_j$. The reconciliation~\eqref{eq:linear:solution} is linear in $\vy$, so the bias enters the estimate through the gain,
+\begin{equation}
+\xh=\xh_0-\mK\mA\,\mathbf{e}_j\beta+\mathbf{e}_j\beta,\qquad\mK=\Sig\mA\T\mV\inv,
+\end{equation}
+where $\xh_0$ is the estimate without the bias and $\mathbf{e}_j$ the $j$-th unit vector. The bias is not removed; it is redistributed over every meter that shares a balance with meter $j$, weighted by their variances. This is called \emph{smearing}, and it is why reconciliation without a check for gross errors can make good meters look bad.
+
+The steam network of \cref{sec:models:steam} shows the effect. Its twelve meters have standard deviations of 2.5 percent of the flow; the boiler steam meter S3 reads 12\unit{t/h} too high, about four standard deviations. \Cref{fig:06_gross/plot_01_smearing_tests_1} shows the adjustments. S3 is adjusted most, by 3.9 standard deviations, but its bias leaks into the others: the deaerator outlet S2 is adjusted by 1.8 standard deviations and the LP and MP users by 0.6 to 0.8. Here the faulty meter still stands out; with a smaller bias or a less precise neighbour, an engineer looking only at the adjustments would suspect several meters.
+
+\exf{06_gross/plot_01_smearing_tests_1}[Smearing and the measurement test]{A bias of four standard deviations in the boiler steam meter S3 of the steam network. Left: adjustments in units of the meter's standard deviation; the bias is spread over the neighbouring meters. Right: the measurement test standardises the adjustments by their own standard deviation and points at S3 (dashed: the critical value).}
+
+\section{Statistical tests}\label{sec:gross:tests}
+
+Under the assumptions of \cref{ch:errors} the residuals $\vr=\mA\vy-\vc$ of the (projected) constraints are Gaussian with zero mean and covariance $\mV=\mA\Sig\mA\T$, and the adjustments $\va=\vy-\xh=\Sig\mA\T\mV\inv\vr$ are Gaussian with covariance $\mW=\Sig\mA\T\mV\inv\mA\Sig$. A gross error shifts their means. Three classical tests look for the shift at three levels of detail \cite{mah1982tests,tamhane1985,narasimhan1999}.
+
+\paragraph{The global test.} The statistic
+\begin{equation}
+\gamma=\vr\T\mV\inv\vr
+\end{equation}
+is the minimum of the reconciliation objective. Without gross errors it has a $\chi^2$ distribution with $\nu=\rank\mV$ degrees of freedom, the degree of redundancy; a value above the $(1-\alpha)$ quantile signals a gross error somewhere. The test is the most powerful single test for the presence of a gross error, but it says nothing about where.
+
+\paragraph{The nodal test.} Each standardised residual $z_{r,i}=r_i/\sqrt{V_{ii}}$ is standard normal; a large value points at the balance $i$. For projected constraints the balances are combinations of units, which makes the result harder to read.
+
+\paragraph{The measurement test.} Each standardised adjustment
+\begin{equation}
+z_{a,j}=\frac{a_j}{\sqrt{W_{jj}}}
+\end{equation}
+is standard normal for a meter without gross error \cite{mah1982tests}. It is the most natural test for an engineer, since it speaks of meters, and the largest $|z_{a,j}|$ is the maximum-power test for a single bias. With many meters tested at once, the level of each test is corrected (Šidák: $\alpha_1=1-(1-\alpha)^{1/p}$) so that the overall rate of false alarms stays at $\alpha$.
+
+\pysnippet{examples/06_gross/plot_01_smearing_tests.py}{bias}
+
+In the example the global statistic is 19.8 against a critical value of 11.1 for five degrees of freedom: a gross error is present. The measurement test of S3 is 4.18, clearly the largest, while the smeared neighbours S1 and S2 stay at 2.04, just above the uncorrected 5-percent level of 1.96 but well below the Šidák-corrected critical value (\cref{fig:06_gross/plot_01_smearing_tests_1}, right). Standardising by the standard deviation of the adjustment, rather than of the meter, undoes most of the smearing: a meter that is strongly checked by the network has a small $W_{jj}$, so a large adjustment of it is significant, while a neighbour that only absorbs part of the bias has a large $W_{jj}$.
+
+\paragraph{The generalised likelihood ratio.} The GLR test of Narasimhan and Mah \cite{narasimhan1987glr} formulates every possible gross error as an alternative hypothesis with a signature vector $\mathbf{f}$: a bias in meter $j$ shifts the residuals by $\mA\mathbf{e}_j\beta$, a leak of size $\ell$ in unit $i$ shifts them by $-\mathbf{e}_i\ell$ in the balance of that unit. For each hypothesis the magnitude and the likelihood ratio follow in closed form,
+\begin{equation}
+\hat\beta=\frac{\mathbf{f}\T\mV\inv\vr}{\mathbf{f}\T\mV\inv\mathbf{f}},\qquad T=\frac{(\mathbf{f}\T\mV\inv\vr)^2}{\mathbf{f}\T\mV\inv\mathbf{f}},
+\end{equation}
+and the hypothesis with the largest $T$ is the most likely explanation. For biases the GLR statistic is the square of the measurement test statistic; its strength is that leaks and other model errors enter the same comparison (\cref{sec:gross:model}).
+
+\section{Identification and its limits}\label{sec:gross:identification}
+
+A test detects; identification decides which meters to blame, and with several gross errors this is a combinatorial problem. \emph{Serial elimination} \cite{rosenberg1987} is the classical strategy: find the meter with the largest measurement-test statistic, remove its measurement (treat it as unmeasured), reconcile again, and repeat until the global test is passed. Collective strategies test combinations of suspects simultaneously \cite{keller1994}, and simultaneous strategies estimate the biases inside the reconciliation problem, at the cost of a mixed-integer or nonconvex program \cite{tjoa1991,ozyurt2004}.
+
+\pysnippet{examples/06_gross/plot_02_identification.py}{scenarios}
+
+On the steam network serial elimination finds a single bias in S3 at once. It also stops after one meter for a bias in the turbine inlet S5, but this answer deserves a closer look:
+
+\pysnippet{examples/06_gross/plot_02_identification.py}{tie}
+
+The measurement-test statistics of S5 and S9 are exactly equal in magnitude, because the two meters are in series around turbine T2 and form an equivalent set (\cref{sec:models:steam}). No test can tell which of the two is biased; the algorithm removes the first one it meets. The honest report is ``S5 or S9''. In the third scenario, with biases in S3 and in the MP user meter S12, serial elimination removes S3 and stops, because the global test is passed after the removal: the smaller second bias, about five standard deviations of S12, is masked. Masking and the opposite effect, swamping, where a good meter is blamed for the bias of its neighbour, are the main limits of all identification strategies.
+
+\paragraph{Power.} How large must a bias be to be found? \Cref{fig:06_gross/plot_03_power_1} answers by simulation for three meters of the steam network. A bias of four standard deviations in the boiler steam meter S3 is detected by the global test in 83 percent of the cases and correctly identified by the measurement test in 79 percent. The same relative bias in the LP user meter S14 is detected in 52 percent and identified in only 23 percent, because S14 is in an equivalent set with S15 and the test picks the wrong one half of the time. The let-down outlet S10 is nonredundant: its bias is invisible whatever its size, detected only at the false-alarm rate. Detectability is a property of the network, decided at design time; \cref{ch:design} uses it.
+
+\pysnippet{examples/06_gross/plot_03_power.py}{power}
+
+\exf{06_gross/plot_03_power_1}[Power of gross-error detection]{Share of 400 simulations in which a bias of the given size is detected by the global test (left) and correctly identified by the measurement test (right), for three meters of the steam network.}
+
+\section{Non-Gaussian errors: robust estimation}\label{sec:gross:robust}
+
+Tests treat gross errors as rare events to be found and removed. Robust estimation treats them as part of the error distribution and limits their influence instead \cite{huber1964}. The squared loss of least squares is replaced by a loss $\rho(u)$ of the standardised adjustment $u_j=(y_j-x_j)/\sigma_j$ that grows more slowly,
+\begin{equation}
+\min_{\vx,\vu}\sum_j\rho\!\left(\frac{y_j-x_j}{\sigma_j}\right)\quad\text{subject to}\quad\vf(\vx,\vu)=\mathbf{0}.
+\end{equation}
+The Huber loss is quadratic for $|u|<c$ and linear beyond; the Cauchy (Lorentzian) and the Tukey biweight losses flatten out and practically ignore large residuals; the latter are \emph{redescending}, their influence returns to zero \cite{arora2001,llanos2015}. Robust problems are solved by iteratively reweighted least squares: reconcile, give every meter the weight $w_j=\rho'(u_j)/u_j$, which shrinks for large adjustments, and reconcile again. The final weights are themselves a diagnostic: a weight near zero marks a meter whose measurement was effectively ignored.
+
+\pysnippet{examples/06_gross/plot_04_robust.py}{robust}
+
+The example draws the errors of the steam network from a contaminated distribution: with probability 0.9 a normal error with the meter's standard deviation, with probability 0.1 one ten times as large, the classic model of occasional outliers \cite{tjoa1991}. With the twelve meters of the previous examples the robust estimators reduce the mean squared error of the reconciled flows by only about ten percent. With all sixteen streams measured they halve it (\cref{fig:06_gross/plot_04_robust_1}). The difference is instructive: a robust estimator can only down-weight an outlier if the other meters can take over its role, so robustness, like detection, needs redundancy. The redescending Tukey loss is slightly worse than Huber and Cauchy here; its nonconvexity makes the result depend on the starting point, a known drawback that is managed by starting from a Huber solution.
+
+\exf{06_gross/plot_04_robust_1}[Robust reconciliation]{Left: the loss functions of least squares and three robust estimators. Right: mean squared error of the reconciled steam flows under contaminated errors, relative to least squares, with twelve and with sixteen meters.}
+
+\section{Errors of the model}\label{sec:gross:model}
+
+The last failure is the most dangerous because it looks like the first. A model error is a constraint that the true values do not satisfy: a leak or an unmetered drain, a stream missing from the model, an approximate reaction stoichiometry, a wrong thermodynamic correlation (\cref{sec:nonlinear:energy}). Writing the model as
+\begin{equation}
+\mA\vx=\vc+\boldsymbol{\delta}
+\end{equation}
+with a model error $\boldsymbol{\delta}$, three treatments are available.
+
+\paragraph{Test for it.} A leak in unit $i$ is a gross error with the signature $-\mathbf{e}_i$ and competes with the biases in the GLR test. In the example the separator of the teaching plant loses 6\unit{kg/h} through a relief valve that is not in the model, all seven flows are measured, and the exact model is used. The global test rejects in 151 of 200 samples, and on average every meter is adjusted, the fresh feed by $+2.0$ and the product by $-2.3$ standard deviations. The GLR test ranks the separator leak first --- tied exactly with a bias in the product meter F4:
+
+\pysnippet{examples/06_gross/plot_05_model_error.py}{glr}
+
+The tie is not a weakness of the test but a property of the plant. The product F4 leaves the separator and goes nowhere else, so ``the product meter reads 6\unit{kg/h} too high'' and ``6\unit{kg/h} leave the separator by another route'' change the balances in exactly the same way. A leak in a unit is indistinguishable from a bias in any meter whose stream connects the unit only with the environment; only a second, independent product measurement or a physical inspection can decide.
+
+\paragraph{Model it.} If the leak is known to exist, it is a stream: adding an unmeasured column from the separator to the environment restores an exact model, and reconciliation estimates the leak, here at 5.9 $\pm$ 1.8\unit{kg/h} on average. The same device covers unmetered drains, flare losses and accumulation in tanks.
+
+\paragraph{Give it an uncertainty.} When a balance is known to be approximate without a known cause, the model error can be treated as a random variable with covariance $\Sig_\delta$, so that it competes with the measurement errors on equal terms:
+\begin{equation}
+\min_{\vx,\boldsymbol{\delta}}\;(\vy-\vx)\T\Sig\inv(\vy-\vx)+\boldsymbol{\delta}\T\Sig_\delta\inv\boldsymbol{\delta}\quad\text{subject to}\quad\mA\vx=\vc+\boldsymbol{\delta}.
+\end{equation}
+The solution has the form~\eqref{eq:linear:solution} with $\mV=\mA\Sig\mA\T+\Sig_\delta$: the reconciled values satisfy the balances only up to the estimated model error, and the residual covariance includes it, so the tests no longer blame the meters for it. Giving the separator balance a standard deviation of 4\unit{kg/h} reduces the rejections of the global test from 151 to 17 of 200. The price is a weaker separator balance: what it can no longer check, it can no longer correct. In the material-flow-analysis community, where balances of whole economies are reconciled, such uncertain constraints are standard \cite{cencic2016}.
+
+\pysnippet{examples/06_gross/plot_05_model_error.py}{fix}
+
+The practical rule is to suspect the model whenever the adjustments are systematic: the same meters adjusted in the same direction sample after sample, as in \cref{fig:05_nonlinear/plot_03_heat_exchanger_1}. Random gross errors come and go; model errors stay.
+
+\begin{summarybox}{Gross errors, non-Gaussian errors and model errors}
+\begin{enumerate}[leftmargin=1.4em]
+\item Reconcile and compute the global test $\gamma=\vr\T\mV\inv\vr$ against $\chi^2_\nu$; if it passes, stop.
+\item Locate: measurement test $z_{a,j}=a_j/\sqrt{W_{jj}}$ with a Šidák-corrected level; GLR to compare biases with leaks.
+\item Identify by serial elimination; report equivalent sets as sets, and beware of masking.
+\item If outliers are frequent, reconcile robustly (Huber, Cauchy) by IRLS and read the final weights; robustness needs redundancy.
+\item If the adjustments are systematic, suspect the model: add the missing stream, or give the uncertain balance a covariance $\Sig_\delta$.
+\end{enumerate}
+\end{summarybox}
