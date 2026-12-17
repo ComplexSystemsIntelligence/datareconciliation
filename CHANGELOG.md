@@ -28,7 +28,7 @@ Corrections after an external review of 0.3.0.
   half and a corrected explanation of the tree ensembles (chapter 14); validation error
   from a separate sample and stable codes in the complete case (chapter 19); smaller
   corrections in chapters 1, 2, 7, 8, 9, 12, 15, 17 and 18; installation from a tagged
-  version on GitHub; Part IV on the back cover. 0 review tests in `tests/test_review.py`.
+  version on GitHub; Part IV on the back cover. 17 review tests in `tests/test_review.py`.
 
 ## 0.3.0 (December 2026)
 
