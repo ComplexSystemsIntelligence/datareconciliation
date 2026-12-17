@@ -22,8 +22,7 @@ from .steady import r_statistic, steady_segments, steady_state_mask
 from .design import backward_elimination, enumerate_sensor_sets, evaluate_sensor_set, greedy_placement, pareto_front
 from .monitor import BalanceMonitor, PageHinkley, PCAMonitor, cusum, ewma, population_stability_index, signal_quality
 from .classify import Classification, classify, classify_graph, equivalent_sets
-from .softsensor import (ConformalRegressor, LogRatioFeatures, pca_constraints, HybridRegressor, ReconcilingTransformer, estimate_delays,
-                         lagged_features, regression_report)
+from .learning import ConformalRegressor, ConstraintProjector, PCAConstraints, ReconcilingTransformer
 from .identification import EIVResult, errors_in_variables, profile_objective
 from .hierarchical import Hierarchy, error_weights, reconcile_hierarchy
 from .report import report_markdown, uncertainty_report

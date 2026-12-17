@@ -1,1 +1,86 @@
-\chapter{Learning from reconciled data}\label{ch:learning}
+\chapter{Learning models and constraints from reconciled data}\label{ch:learning}
+\begin{roadmap}
+Data-driven models and reconciliation meet in two directions. Reconciliation gives learning better data: inputs with less noise, labels that obey the laws of the plant, and a test of whether new data still look like the training data. Learning gives reconciliation models where first principles are missing: constraints estimated from data, and predictions that can themselves be reconciled. This chapter follows both directions. It learns the constraints and the error variances from data with iterative PCA, trains an inferential model on reconciled inputs, and makes the predictions of a multi-output model obey the balances. Soft sensors, the inferential models of process industry, appear as one application of this two-way relation.
+\end{roadmap}
+
+\taskcard{How do reconciliation and data-driven modelling help each other?}
+{Historical data; a (partial) model or none; a target quality measured in the laboratory}
+{The true values satisfy linear (or linearisable) constraints, known or to be learned}
+{Learned constraints and error variances; models trained on reconciled data; predictions that obey the balances}
+{\code{PCAConstraints}, \code{ReconcilingTransformer}, \code{ConstraintProjector}, \code{ConformalRegressor}}
+
+\section{Two directions}\label{sec:learn:two}
+
+\Cref{fig:learn:two} summarises the chapter. Reading it from left to right, reconciliation is a preprocessing and quality layer for learning: it reduces the noise of the inputs, removes the inconsistency of the labels, and provides test statistics that tell when the plant no longer looks like the data the model was trained on. Reading it from right to left, learning supplies what reconciliation needs: the constraints themselves when no balance model is available, the error variances, and models whose predictions enter reconciliation as additional, uncertain measurements, as in \cref{sec:hier:predictions}.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small, node distance=6mm and 14mm]
+  \node[block, text width=34mm, minimum height=24mm] (rec) {\textbf{Reconciliation}\\[2pt]constraints\\error covariance\\tests};
+  \node[block, right=40mm of rec, text width=34mm, minimum height=24mm] (ml) {\textbf{Learning}\\[2pt]regression, PCA,\\neural networks};
+  \draw[arrow, fcgreen!70!black, line width=1.2pt] ([yshift=6mm]rec.east) -- node[above, font=\scriptsize, text=fcink, align=center] {reconciled inputs and labels;\\drift and validity signals} ([yshift=6mm]ml.west);
+  \draw[arrow, fcverm!80!black, line width=1.2pt] ([yshift=-6mm]ml.west) -- node[below, font=\scriptsize, text=fcink, align=center] {learned constraints and variances;\\predictions as measurements} ([yshift=-6mm]rec.east);
+  \node[note, below=3mm of rec] {\cref{ch:linear,ch:gross,ch:hierarchical}};
+  \node[note, below=3mm of ml] {\cref{sec:learn:train,sec:learn:project}};
+\end{tikzpicture}
+\caption[Reconciliation and learning]{Reconciliation and learning help each other in two directions: reconciliation improves the data that models are learned from and checks their validity; learning provides constraints, variances and predictions to reconcile.}\label{fig:learn:two}
+\end{figure}
+
+\section{Learning the constraints and the variances}\label{sec:learn:ipca}
+
+\Cref{sec:linear:pca} showed that principal component analysis of data scaled by the error standard deviations finds the subspace of the constraints, and that projecting onto the complementary subspace is reconciliation. In practice the standard deviations are unknown as well, and the scaling matters: autoscaled PCA, which divides each variable by its total standard deviation, treats a large process variation and a large measurement error alike. Iterative PCA (IPCA) estimates the constraints and the variances together \cite{narasimhan2008}. Starting from some scaling, it alternates two steps until they agree:
+\begin{enumerate}[leftmargin=1.4em]
+\item scale the centred data by the current error standard deviations and take the eigenvectors of the $m$ smallest eigenvalues of their covariance as the constraints $\mA$;
+\item re-estimate the error variances from the residuals $\mA\vy$ of these constraints by the indirect method of \cref{sec:errors:variances}.
+\end{enumerate}
+Narasimhan and Bhatt showed that, with the error covariance estimated this way, PCA becomes a maximum-likelihood estimator of the constraint model and inherits the statistics of reconciliation \cite{narasimhan2015}. The number of constraints is read from the eigenvalues: those at the noise level, which in the scaled data is one.
+
+\pysnippet{examples/11_learning/plot_01_ipca.py}{ipca}
+
+The example measures the seven flows of the teaching plant for 4000 samples with very different meters: a precise feed meter ($\sigma=0.5$\unit{kg/h}) and a poor recycle meter ($\sigma=5$\unit{kg/h}). IPCA recovers the seven standard deviations within about 15 percent (\cref{fig:11_learning/plot_01_ipca_1}), and its learned constraints are within 6 degrees of the true balances; autoscaled PCA misses them by almost 10 degrees. The decisive number is the error of the reconciled flows. Reconciling with the true balances and the true variances leaves a root-mean-square error of 1.01\unit{kg/h} from the 2.47 of the raw data; IPCA, which knew neither the balances nor the variances, reaches 1.03; autoscaled PCA only 1.52. Learned constraints are almost as good as known ones when the scaling is right.
+
+\exf{11_learning/plot_01_ipca_1}[Error variances estimated by IPCA]{True standard deviations of the seven flow meters (grey) and their estimates by iterative PCA (blue), from 4000 samples and no model.}
+
+IPCA has the limits of the indirect method on which it rests: a variance that is small compared with the others in the same constraint cannot be resolved from a finite sample, and the package keeps such estimates at a floor rather than letting them collapse to zero. With the number of constraints chosen correctly, the learned model is linear and of the same form as a balance model; Farsang et al.\ used such PCA-based constraints to reconcile the inputs of a melt-index soft sensor of a polymerisation plant \cite{farsang2015mfi}.
+
+\section{Training on reconciled data}\label{sec:learn:train}
+
+An inferential model predicts a quality that is measured only in the laboratory, from process variables measured online. Its inputs are noisy, and \cref{sec:id:eiv} showed what noisy inputs do to a fitted relation: they flatten it. Reconciling the inputs before they enter the model, in training and in operation, attacks the problem at its source. In scikit-learn this is one more step of a pipeline: \code{ReconcilingTransformer} reconciles the measured columns against the balances and passes them on.
+
+\pysnippet{examples/11_learning/plot_02_training_data.py}{pipelines}
+
+In the example the purity of the product of the teaching plant depends on the recycle ratio $R=F_6/F_1$; the relation is illustrative, chosen so that more recycle means more complete conversion. The ratio of two noisy flows is a noisy input. The same cubic regression is trained on 400 samples with laboratory purities, once on raw and once on reconciled flows, and tested on another 400. With raw flows the test error is 0.164 percentage points; with reconciled flows 0.116, 29 percent lower. \Cref{fig:11_learning/plot_02_training_data_1} shows why: the model trained on raw flows learns a relation that is too flat at the ends of the range, the model trained on reconciled flows follows the true curve more closely.
+
+\exf{11_learning/plot_02_training_data_1}[A model trained on reconciled data]{Product purity against the recycle ratio: the true relation (dashed), test samples with the raw ratio (grey), and the relations learned from raw (orange) and from reconciled flows (blue).}
+
+Reconciliation also improves the labels when they are part of a balance, and it supplies two signals that a data-driven model cannot produce for itself: the global test statistic and the standardised adjustments. Appended as features or monitored beside the model, they tell when the inputs are inconsistent with the plant --- a failing meter, a new operating regime --- and the prediction should not be trusted. \Cref{ch:operation} builds on them.
+
+\section{Predictions that obey the balances}\label{sec:learn:project}
+
+A multi-output model that predicts several flows, compositions or energies of a plant knows nothing about the balances that link them, and its predictions do not close them. The cure is reconciliation with the predictions as measurements: project the predictions $\hat\vy$ onto the constraint set $\mA\vy=\vc$ in the metric of a weight matrix $\mW$,
+\begin{equation}\label{eq:learn:project}
+\tilde\vy=\hat\vy-\mW\mA\T(\mA\mW\mA\T)\inv(\mA\hat\vy-\vc).
+\end{equation}
+Chen, Constante Flores and Li built exactly this projection, derived from the optimality conditions of the constrained problem, into the last layer of a neural network, which then satisfies linear constraints by construction \cite{chen2024hpinn}. Physics-informed neural networks that add the balances to the loss as a penalty satisfy them only approximately \cite{raissi2019}. The projection has a property worth stating: if the true values satisfy the constraints, then for every single prediction
+\begin{equation}
+\norm{\tilde\vy-\vy}_{\mW\inv}\le\norm{\hat\vy-\vy}_{\mW\inv},
+\end{equation}
+because~\eqref{eq:learn:project} is an orthogonal projection in the $\mW\inv$ metric onto a set that contains the truth. The projection never makes a prediction worse in this metric.
+
+\pysnippet{examples/11_learning/plot_03_projection.py}{project}
+
+\exf{11_learning/plot_03_projection_1}[Projecting predictions onto the balances]{Test errors of a $k$-nearest-neighbour model predicting the seven flows of the teaching plant, before (grey) and after (blue) projection onto the balances.}
+
+The example trains a $k$-nearest-neighbour model to predict the seven flows from three setpoints, with noisy measured flows as targets. Its predictions violate the balances by up to 3\unit{kg/h}. After the projection with the meter variances as weights the balances close exactly, the errors of the fresh feed, the reactor flows and the recycle drop by 7 to 15 percent, and the weighted error increases for none of the 300 test points (\cref{fig:11_learning/plot_03_projection_1}). Flows that the model already predicts well, or that the balances do not link to better-predicted ones, are hardly changed, as the redundancy rules of \cref{ch:models} predict.
+
+\section{Soft sensors in this picture}\label{sec:learn:softsensors}
+
+A soft sensor is an inferential model run online to estimate a quality that is measured rarely or not at all \cite{fortuna2007,kadlec2009}. In the picture of this chapter it is a data-driven model whose inputs and training labels pass through reconciliation, whose predictions can be projected onto the balances or reconciled with other predictions in a hierarchy (\cref{sec:hier:predictions}), and whose validity is checked by the test statistics of reconciliation. Hanzelik and co-authors developed this combination for industrial soft sensors, from the reconciliation of hierarchical predictions to the lifecycle of the models in operation \cite{hanzelik2026thesis}. What a soft sensor needs beyond the methods of this book --- the choice of the model class, time delays, spectroscopic inputs --- is covered by the soft-sensor literature \cite{kadlec2009,sun2021}; what reconciliation adds is a physical anchor that a purely data-driven model does not have.
+
+\begin{summarybox}{Learning and reconciliation}
+\begin{enumerate}[leftmargin=1.4em]
+\item No model: learn the constraints and the error variances together with iterative PCA; choose the number of constraints from the eigenvalues at the noise level.
+\item Train data-driven models on reconciled inputs (and labels), and reconcile the inputs in operation with the same transformer.
+\item Use the global statistic and the standardised adjustments as validity signals of the model.
+\item Project multi-output predictions onto the balances; with the truth in the constraint set, the projection never increases the weighted error.
+\end{enumerate}
+\end{summarybox}

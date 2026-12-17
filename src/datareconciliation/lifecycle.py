@@ -204,10 +204,10 @@ class SoftSensorService:
     """Online operation of a soft sensor: reconcile, predict, monitor, decide.
 
     ``model`` must implement ``predict``; if it also has ``predict_interval``
-    (see :class:`~datareconciliation.softsensor.ConformalRegressor`) the
+    (see :class:`~datareconciliation.learning.ConformalRegressor`) the
     intervals are recorded. ``reconciler`` is any object with a
     ``transform(X)`` method (e.g. a fitted
-    :class:`~datareconciliation.softsensor.ReconcilingTransformer`) and
+    :class:`~datareconciliation.learning.ReconcilingTransformer`) and
     ``balance_check(x) -> bool`` reports a balance violation for a raw sample.
     """
 
