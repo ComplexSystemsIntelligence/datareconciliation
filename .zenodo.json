@@ -1,5 +1,5 @@
 {
-  "title": "Data Reconciliation in Python: Where Models Meet Measurements",
+  "title": "Data Reconciliation in Python: Where Models Meet Measurements (book and datareconciliation package)",
   "upload_type": "publication",
   "publication_type": "book",
   "language": "eng",
@@ -7,7 +7,8 @@
   "creators": [
     {
       "name": "Abonyi, János",
-      "affiliation": "University of Pannonia"
+      "affiliation": "University of Pannonia, Veszprém, Hungary",
+      "orcid": "0000-0001-8593-1493"
     }
   ],
   "keywords": [
@@ -21,13 +22,21 @@
     "open textbook",
     "soft sensors",
     "hybrid modelling",
-    "process monitoring"
+    "process monitoring",
+    "multi-objective sensor placement",
+    "Python",
+    "Kalman filter"
   ],
-  "description": "Open book with the datareconciliation Python package: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors, robust and Bayesian estimation, measurement network design, parameter estimation, learning constraints and models from reconciled data, and reconciliation in operation, and soft sensors built on reconciled data: data-driven and hybrid inferential models, monitoring and the applicability domain, adaptation, lifecycle and deployment.",
+  "description": "<p>Open book and the <em>datareconciliation</em> Python package (pip install datareconciliation): error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross error detection (global, nodal and measurement tests, GLR with leaks, serial elimination and compensation), robust and Bayesian estimation, multi-objective measurement network design (QR structure, information-matrix criteria, detection power, NSGA-II, MOGA, simulated annealing), parameter estimation with reconciled data, learning constraints from data, reconciliation in operation, and soft sensors built on reconciled data. Classical examples of Narasimhan and Jordache (1999) and Crowe et al. (1983) are reproduced with their published data. Book: CC BY-NC-SA 4.0; code: MIT.</p>",
   "related_identifiers": [
     {
       "identifier": "https://complexsystemsintelligence.github.io/datareconciliation/",
       "relation": "isDocumentedBy"
+    },
+    {
+      "identifier": "https://complexsystemsintelligence.github.io/datareconciliation/book/",
+      "relation": "isSupplementedBy"
     }
-  ]
+  ],
+  "notes": "Book: CC BY-NC-SA 4.0; code: MIT License. Supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through project OTKA 143482."
 }

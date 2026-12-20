@@ -142,3 +142,6 @@ import sys as _sys  # noqa: E402
 
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "_ext"))
 extensions = list(extensions) + ["csi_seo"]
+
+# robots.txt (with the sitemap written by docs/_ext/csi_seo.py)
+html_extra_path = ["_extra"]

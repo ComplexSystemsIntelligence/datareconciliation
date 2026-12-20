@@ -26,8 +26,9 @@ reconciliation in operation.
    print(res.to_frame())
    print(dr.global_test(res))
 
-The package is the companion of the open book *Data Reconciliation in Python:
-Where models meet measurements*. The :doc:`example gallery <auto_examples/index>`
+Install it from PyPI with ``pip install datareconciliation``. The package is the
+companion of the open book *Data Reconciliation in Python: Where models meet
+measurements*. The :doc:`example gallery <auto_examples/index>`
 reproduces every computed figure of the :doc:`book <book>`.
 
 .. toctree::
@@ -49,7 +50,7 @@ reproduces every computed figure of the :doc:`book <book>`.
       :link: installation
       :link-type: doc
 
-      ``pip install "datareconciliation @ git+https://github.com/ComplexSystemsIntelligence/datareconciliation@399b585dd690d51fcf38f197da7482ca436e8f53"``
+      ``pip install datareconciliation``
 
    .. grid-item-card:: Example gallery
       :link: auto_examples/index

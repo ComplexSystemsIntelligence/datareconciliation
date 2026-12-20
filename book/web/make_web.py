@@ -135,7 +135,7 @@ FOOTER = ("<footer class='foot'>© 2026 János Abonyi, University of Pannonia ·
 BASE = "https://complexsystemsintelligence.github.io/datareconciliation/book/"
 DESCRIPTION = ("Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, "
                "process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical "
-               "reconciliation, gross errors and robust estimation, sensor network design, parameter estimation, learning "
+               "reconciliation, gross errors and robust estimation, multi-objective sensor placement, parameter estimation, learning "
                "constraints from data, Bayesian reconciliation and operation, with runnable examples.")
 
 # Bibliographic metadata of the book (Google Scholar inclusion guidelines: citation_* tags on the
@@ -155,7 +155,7 @@ SCHOLAR_META = f"""<meta name="citation_title" content="{TITLE}: {SUBTITLE}" />
 {{"@context": "https://schema.org", "@type": "Book", "name": "{TITLE}", "alternativeHeadline": "{SUBTITLE}",
  "author": [{{"@type": "Person", "name": "János Abonyi", "sameAs": "https://orcid.org/0000-0001-8593-1493",
    "affiliation": {{"@type": "CollegeOrUniversity", "name": "University of Pannonia"}}}}],
- "datePublished": "2026-12-17", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "numberOfPages": 150,
+ "datePublished": "2026-12-17", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "numberOfPages": 278,
  "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
  "url": "{BASE}",
  "publisher": {{"@type": "Organization", "name": "University of Pannonia, Complex Systems Intelligence"}},
