@@ -6,6 +6,8 @@
 
 **Where models meet measurements**
 
+How does datareconciliation compare with other packages for data reconciliation? See [choosing a package](https://complexsystemsintelligence.github.io/datareconciliation/choosing.html).
+
 An open book and a Python package by János Abonyi (University of Pannonia, HUN-REN-PE Complex
 Systems Research Group, [abonyilab.com](https://www.abonyilab.com)). Every measurement is wrong
 and every model is incomplete; where the two meet they disagree, and the disagreement is

@@ -38,6 +38,7 @@ reproduces every computed figure of the :doc:`book <book>`.
    auto_examples/index
    api/index
    book
+   choosing
    citing
    changelog
 

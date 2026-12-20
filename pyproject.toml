@@ -39,6 +39,9 @@ Documentation = "https://complexsystemsintelligence.github.io/datareconciliation
 Repository = "https://github.com/ComplexSystemsIntelligence/datareconciliation"
 Issues = "https://github.com/ComplexSystemsIntelligence/datareconciliation/issues"
 "Book (PDF)" = "https://complexsystemsintelligence.github.io/datareconciliation/datareconciliation-book.pdf"
+"Book (online)" = "https://complexsystemsintelligence.github.io/datareconciliation/book/"
+Citation = "https://complexsystemsintelligence.github.io/datareconciliation/citing.html"
+"Choosing a package" = "https://complexsystemsintelligence.github.io/datareconciliation/choosing.html"
 
 [tool.setuptools.packages.find]
 where = ["src"]
