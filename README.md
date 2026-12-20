@@ -4,6 +4,8 @@
 
 # Data Reconciliation in Python
 
+[![PyPI](https://img.shields.io/pypi/v/datareconciliation.svg)](https://pypi.org/project/datareconciliation/) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25445522.svg)](https://doi.org/10.5281/zenodo.25445522)
+
 **Where models meet measurements**
 
 How does datareconciliation compare with other packages for data reconciliation? See [choosing a package](https://complexsystemsintelligence.github.io/datareconciliation/choosing.html).
@@ -33,6 +35,8 @@ and Tennessee Eastman benchmarks.
 ```bash
 pip install datareconciliation
 ```
+
+Every release is archived on Zenodo: DOI [10.5281/zenodo.25445522](https://doi.org/10.5281/zenodo.25445522).
 
 ## A first session
 

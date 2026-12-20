@@ -8,7 +8,8 @@ pandas, scikit-learn, NetworkX and matplotlib.
 
    pip install datareconciliation
 
-The package is on PyPI (https://pypi.org/project/datareconciliation/).
+The package is on PyPI (https://pypi.org/project/datareconciliation/); every release is archived
+on Zenodo under the DOI `10.5281/zenodo.25445522 <https://doi.org/10.5281/zenodo.25445522>`_.
 
 Optional extras
 ---------------

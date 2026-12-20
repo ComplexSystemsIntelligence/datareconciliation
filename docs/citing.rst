@@ -9,6 +9,20 @@ toolbox:
    J. Abonyi, Data Reconciliation in Python: Where models meet measurements.
    University of Pannonia, Veszprém, 2026.
    https://complexsystemsintelligence.github.io/datareconciliation/
+   DOI: 10.5281/zenodo.25445522
+
+.. code-block:: bibtex
+
+   @book{abonyi2026datareconciliation,
+     author    = {Abonyi, J{\'a}nos},
+     title     = {Data Reconciliation in {Python}: Where models meet measurements},
+     publisher = {University of Pannonia},
+     address   = {Veszpr{\'e}m},
+     year      = {2026},
+     doi       = {10.5281/zenodo.25445522},
+     url       = {https://complexsystemsintelligence.github.io/datareconciliation/},
+     note      = {Python package: pip install datareconciliation}
+   }
 
 and, where the methods are used, the original publications cited in the book,
 in particular Farsang et al. on reconciliation in industrial practice, Dörgő,

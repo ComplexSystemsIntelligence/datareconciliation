@@ -26,7 +26,8 @@ reconciliation in operation.
    print(res.to_frame())
    print(dr.global_test(res))
 
-Install it from PyPI with ``pip install datareconciliation``. The package is the
+Install it from PyPI with ``pip install datareconciliation``; cite it with the DOI
+`10.5281/zenodo.25445522 <https://doi.org/10.5281/zenodo.25445522>`_ (see :doc:`citing`). The package is the
 companion of the open book *Data Reconciliation in Python: Where models meet
 measurements*. The :doc:`example gallery <auto_examples/index>`
 reproduces every computed figure of the :doc:`book <book>`.

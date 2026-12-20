@@ -129,7 +129,7 @@ FOOTER = ("<footer class='foot'>© 2026 János Abonyi, University of Pannonia ·
           "web edition of the book, generated from the same LaTeX source as the "
           "<a href='../datareconciliation-book.pdf'>PDF</a> · software: "
           f"<a href='https://github.com/{REPO}'>datareconciliation</a> (MIT) · "
-          "<code>pip install datareconciliation</code></footer>")
+          "<code>pip install datareconciliation</code> · DOI <a href='https://doi.org/10.5281/zenodo.25445522'>10.5281/zenodo.25445522</a></footer>")
 
 
 BASE = "https://complexsystemsintelligence.github.io/datareconciliation/book/"
@@ -150,14 +150,16 @@ SCHOLAR_META = f"""<meta name="citation_title" content="{TITLE}: {SUBTITLE}" />
 <meta name="citation_pdf_url" content="https://complexsystemsintelligence.github.io/datareconciliation/datareconciliation-book.pdf" />
 <meta name="citation_abstract_html_url" content="{BASE}" />
 <meta name="citation_keywords" content="data reconciliation; gross error detection; observability; redundancy; state estimation; moving horizon estimation; sensor network design; Python" />
+<meta name="citation_doi" content="10.5281/zenodo.25445522" />
+<meta name="DC.identifier" content="https://doi.org/10.5281/zenodo.25445522" />
 <meta name="DC.rights" content="CC BY-NC-SA 4.0" />
 <script type="application/ld+json">
 {{"@context": "https://schema.org", "@type": "Book", "name": "{TITLE}", "alternativeHeadline": "{SUBTITLE}",
  "author": [{{"@type": "Person", "name": "János Abonyi", "sameAs": "https://orcid.org/0000-0001-8593-1493",
    "affiliation": {{"@type": "CollegeOrUniversity", "name": "University of Pannonia"}}}}],
- "datePublished": "2026-12-17", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "numberOfPages": 278,
+ "datePublished": "2026-12-17", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "numberOfPages": 270,
  "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
- "url": "{BASE}",
+ "url": "{BASE}", "identifier": "https://doi.org/10.5281/zenodo.25445522", "sameAs": "https://doi.org/10.5281/zenodo.25445522",
  "publisher": {{"@type": "Organization", "name": "University of Pannonia, Complex Systems Intelligence"}},
  "description": "{DESCRIPTION}",
  "encoding": [{{"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://complexsystemsintelligence.github.io/datareconciliation/datareconciliation-book.pdf"}},

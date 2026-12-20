@@ -10,6 +10,11 @@ authors:
     email: janos@abonyilab.com
     affiliation: University of Pannonia
 license: CC-BY-NC-SA-4.0
+doi: 10.5281/zenodo.25445522
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25445522
+    description: Concept DOI of all versions (Zenodo)
 repository-code: "https://github.com/ComplexSystemsIntelligence/datareconciliation"
 url: "https://complexsystemsintelligence.github.io/datareconciliation/"
 keywords: [data reconciliation, gross error detection, observability, redundancy, state estimation, sensor network design, process systems engineering]
