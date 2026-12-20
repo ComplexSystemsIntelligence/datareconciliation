@@ -135,3 +135,6 @@ footer.foot { max-width: 1420px; margin: 40px auto 0; padding: 22px 24px 40px; b
   body { font-size: 16.5px; }
   .chapterHead, .likechapterHead { font-size: 28px; }
 }
+
+div.exbox { border-left: 3px solid var(--blue, #285780); background: #eef3f8; padding: 0.6em 0.9em; margin: 1em 0; }
+div.exbox pre, div.exbox .lstlisting { font-size: 0.85em; }

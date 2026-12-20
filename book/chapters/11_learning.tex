@@ -34,11 +34,20 @@ Data-driven models and reconciliation meet in two directions. Reconciliation giv
 \end{enumerate}
 Narasimhan and Bhatt showed that, with the error covariance estimated this way, PCA becomes a maximum-likelihood estimator of the constraint model and inherits the statistics of reconciliation \cite{narasimhan2015}. The number of constraints is read from the eigenvalues: those at the noise level, which in the scaled data is one.
 
+\begin{exbox}{learn:ipca}{Learning balances and variances with IPCA}
+
+\exstep{Task} Measure the seven flows of the teaching plant for 4000 simulated samples with very different meters --- a precise feed meter ($\sigma=0.5$\unit{kg/h}) and a poor recycle meter ($\sigma=5$\unit{kg/h}) --- and learn the constraints and the error variances with IPCA, without knowing either.
+
+\exstep{Computation}
 \pysnippet{examples/11_learning/plot_01_ipca.py}{ipca}
 
-The example measures the seven flows of the teaching plant for 4000 samples with very different meters: a precise feed meter ($\sigma=0.5$\unit{kg/h}) and a poor recycle meter ($\sigma=5$\unit{kg/h}). IPCA recovers the seven standard deviations within about 15 percent (\cref{fig:11_learning/plot_01_ipca_1}), and its learned constraints are within 6 degrees of the true balances; autoscaled PCA misses them by almost 10 degrees. The decisive number is the error of the reconciled flows. Reconciling with the true balances and the true variances leaves a root-mean-square error of 1.01\unit{kg/h} from the 2.47 of the raw data; IPCA, which knew neither the balances nor the variances, reaches 1.03; autoscaled PCA only 1.52. Learned constraints are almost as good as known ones when the scaling is right.
+\exstep{What we see} IPCA recovers the seven standard deviations within about 15 percent (\cref{fig:11_learning/plot_01_ipca_1}), and its learned constraints are within 6 degrees of the true balances; autoscaled PCA misses them by almost 10 degrees. The decisive number is the error of the reconciled flows. Reconciling with the true balances and the true variances leaves a root-mean-square error of 1.01\unit{kg/h} from the 2.47 of the raw data; IPCA, which knew neither the balances nor the variances, reaches 1.03; autoscaled PCA only 1.52. Learned constraints are almost as good as known ones when the scaling is right.
 
-\exf{11_learning/plot_01_ipca_1}[Error variances estimated by IPCA]{True standard deviations of the seven flow meters (grey) and their estimates by iterative PCA (blue), from 4000 samples and no model.}
+\exfhere{11_learning/plot_01_ipca_1}[Error variances estimated by IPCA]{True standard deviations of the seven flow meters (grey) and their estimates by iterative PCA (blue), from 4000 samples and no model.}
+
+\exstep{Lesson} Data can replace the model, but only if the error variances are estimated with it; scaled correctly, learned balances reconcile almost as well as the true ones.
+
+\end{exbox}
 
 IPCA has the limits of the indirect method on which it rests: a variance that is small compared with the others in the same constraint cannot be resolved from a finite sample, and the package keeps such estimates at a floor rather than letting them collapse to zero. With the number of constraints chosen correctly, the learned model is linear and of the same form as a balance model; Farsang et al.\ used such PCA-based constraints to reconcile the inputs of a melt-index soft sensor of a polymerisation plant \cite{farsang2015mfi}.
 
@@ -46,11 +55,20 @@ IPCA has the limits of the indirect method on which it rests: a variance that is
 
 An inferential model predicts a quality that is measured only in the laboratory, from process variables measured online. Its inputs are noisy, and \cref{sec:id:eiv} showed what noisy inputs do to a fitted relation: they flatten it. Reconciling the inputs before they enter the model, in training and in operation, attacks the problem at its source. In scikit-learn this is one more step of a pipeline: \code{ReconcilingTransformer} reconciles the measured columns against the balances and passes them on.
 
+\begin{exbox}{learn:train}{A purity model trained on reconciled flows}
+
+\exstep{Task} The purity of the product of the teaching plant depends on the recycle ratio $R=F_6/F_1$ (an illustrative, simulated relation). Train the same cubic regression on 400 samples with laboratory purities, once on raw and once on reconciled flows, and test both on another 400.
+
+\exstep{Computation}
 \pysnippet{examples/11_learning/plot_02_training_data.py}{pipelines}
 
-In the example the purity of the product of the teaching plant depends on the recycle ratio $R=F_6/F_1$; the relation is illustrative, chosen so that more recycle means more complete conversion. The ratio of two noisy flows is a noisy input. The same cubic regression is trained on 400 samples with laboratory purities, once on raw and once on reconciled flows, and tested on another 400. With raw flows the test error is 0.164 percentage points; with reconciled flows 0.116, 29 percent lower. \Cref{fig:11_learning/plot_02_training_data_1} shows why: the model trained on raw flows learns a relation that is too flat at the ends of the range, the model trained on reconciled flows follows the true curve more closely.
+\exstep{What we see} The ratio of two noisy flows is a noisy input. The same cubic regression is trained on 400 samples with laboratory purities, once on raw and once on reconciled flows, and tested on another 400. With raw flows the test error is 0.164 percentage points; with reconciled flows 0.116, 29 percent lower. \Cref{fig:11_learning/plot_02_training_data_1} shows why: the model trained on raw flows learns a relation that is too flat at the ends of the range, the model trained on reconciled flows follows the true curve more closely.
 
-\exf{11_learning/plot_02_training_data_1}[A model trained on reconciled data]{Product purity against the recycle ratio: the true relation (dashed), test samples with the raw ratio (grey), and the relations learned from raw (orange) and from reconciled flows (blue).}
+\exfhere{11_learning/plot_02_training_data_1}[A model trained on reconciled data]{Product purity against the recycle ratio: the true relation (dashed), test samples with the raw ratio (grey), and the relations learned from raw (orange) and from reconciled flows (blue).}
+
+\exstep{Lesson} Noisy inputs flatten a learned relation (the attenuation of \cref{sec:id:eiv}); reconciled inputs restore it, without any change of the model.
+
+\end{exbox}
 
 Reconciliation also improves the labels when they are part of a balance, and it supplies two signals that a data-driven model cannot produce for itself: the global test statistic and the standardised adjustments. Appended as features or monitored beside the model, they tell when the inputs are inconsistent with the plant --- a failing meter, a new operating regime --- and the prediction should not be trusted. \Cref{ch:operation} builds on them.
 
@@ -66,11 +84,20 @@ Chen, Constante Flores and Li built exactly this projection, derived from the op
 \end{equation}
 because~\eqref{eq:learn:project} is an orthogonal projection in the $\mW\inv$ metric onto a set that contains the truth. The projection never makes a prediction worse in this metric.
 
+\begin{exbox}{learn:project}{Projecting predictions onto the balances}
+
+\exstep{Task} Train a $k$-nearest-neighbour model to predict the seven flows of the teaching plant from three setpoints, with noisy measured flows as targets (simulated), and project its predictions onto the balances with~\eqref{eq:learn:project}, using the meter variances as weights.
+
+\exstep{Computation}
 \pysnippet{examples/11_learning/plot_03_projection.py}{project}
 
-\exf{11_learning/plot_03_projection_1}[Projecting predictions onto the balances]{Test errors of a $k$-nearest-neighbour model predicting the seven flows of the teaching plant, before (grey) and after (blue) projection onto the balances.}
+\exfhere{11_learning/plot_03_projection_1}[Projecting predictions onto the balances]{Test errors of a $k$-nearest-neighbour model predicting the seven flows of the teaching plant, before (grey) and after (blue) projection onto the balances.}
 
-The example trains a $k$-nearest-neighbour model to predict the seven flows from three setpoints, with noisy measured flows as targets. Its predictions violate the balances by up to 3\unit{kg/h}. After the projection with the meter variances as weights the balances close exactly, the errors of the fresh feed, the reactor flows and the recycle drop by 7 to 15 percent, and the weighted error increases for none of the 300 test points (\cref{fig:11_learning/plot_03_projection_1}). Flows that the model already predicts well, or that the balances do not link to better-predicted ones, are hardly changed, as the redundancy rules of \cref{ch:models} predict.
+\exstep{What we see} Its predictions violate the balances by up to 3\unit{kg/h}. After the projection with the meter variances as weights the balances close exactly, the errors of the fresh feed, the reactor flows and the recycle drop by 7 to 15 percent, and the weighted error increases for none of the 300 test points (\cref{fig:11_learning/plot_03_projection_1}). Flows that the model already predicts well, or that the balances do not link to better-predicted ones, are hardly changed, as the redundancy rules of \cref{ch:models} predict.
+
+\exstep{Lesson} Projection makes predictions physically consistent at no cost to accuracy: with the truth inside the constraint set, the weighted error cannot increase.
+
+\end{exbox}
 
 \section{Soft sensors in this picture}\label{sec:learn:softsensors}
 
@@ -84,3 +111,5 @@ A soft sensor is an inferential model run online to estimate a quality that is m
 \item Project multi-output predictions onto the balances; with the truth in the constraint set, the projection never increases the weighted error.
 \end{enumerate}
 \end{summarybox}
+
+\transition{Learned models come with uncertainty of their own, and bounds and prior knowledge are naturally expressed as distributions. \Cref{ch:modern} recasts reconciliation in Bayesian terms and surveys the recent learning-based variants of the estimator.}

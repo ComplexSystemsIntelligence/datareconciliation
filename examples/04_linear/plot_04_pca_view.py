@@ -40,33 +40,54 @@ feed = 100 + 8 * rng.standard_normal(N)
 recycle = 80 + 6 * rng.standard_normal(N)
 split = 0.08 + 0.01 * rng.standard_normal(N)
 purge = split * feed
-X = np.column_stack([feed, feed + recycle, feed + recycle, feed - purge, recycle + purge, recycle, purge])
+X = np.column_stack(
+    [
+        feed,
+        feed + recycle,
+        feed + recycle,
+        feed - purge,
+        recycle + purge,
+        recycle,
+        purge,
+    ]
+)
 sigma = np.array([1.5, 2.5, 2.5, 1.2, 1.8, 1.6, 0.4])
 Y = X + rng.normal(0, sigma, X.shape)
 # [/snippet:data]
 
 # [snippet:pca]
-Z = (Y - Y.mean(0)) / sigma                      # scale by the error standard deviations
+Z = (Y - Y.mean(0)) / sigma  # scale by the error standard deviations
 evals, evecs = np.linalg.eigh(np.cov(Z, rowvar=False))
 evals, evecs = evals[::-1], evecs[:, ::-1]
 print("eigenvalues:", evals.round(2))
-W_res = evecs[:, 3:]                              # four smallest: the learned constraints (scaled space)
-A_learned = (W_res / sigma[:, None]).T            # back to the original variables: A_learned @ x = const
+W_res = evecs[
+    :, 3:
+]  # four smallest: the learned constraints (scaled space)
+A_learned = (
+    W_res / sigma[:, None]
+).T  # back to the original variables: A_learned @ x = const
 angles = np.degrees(subspace_angles(A_learned.T, B.T))
-print("largest angle between learned and true constraint spaces: %.2f degrees" % angles.max())
+print(
+    "largest angle between learned and true constraint spaces: %.2f degrees"
+    % angles.max()
+)
 # [/snippet:pca]
 
 # [snippet:compare]
 W = evecs[:, :3]
-Zhat = Z @ W @ W.T                                # projection onto the principal subspace
+Zhat = Z @ W @ W.T  # projection onto the principal subspace
 X_pca = Zhat * sigma + Y.mean(0)
 X_dr = np.array([reconcile_linear(B, y, sigma).x_hat for y in Y[:200]])
-print("largest difference PCA vs reconciliation (first 200 samples): %.3f kg/h"
-      % np.abs(X_pca[:200] - X_dr).max())
+print(
+    "largest difference PCA vs reconciliation (first 200 samples): %.3f kg/h"
+    % np.abs(X_pca[:200] - X_dr).max()
+)
 # [/snippet:compare]
 
 fig, axs = plt.subplots(1, 2, figsize=(6.4, 2.6))
-axs[0].bar(range(1, 8), evals, color=[PALETTE["blue"]] * 3 + [PALETTE["gray"]] * 4)
+axs[0].bar(
+    range(1, 8), evals, color=[PALETTE["blue"]] * 3 + [PALETTE["gray"]] * 4
+)
 axs[0].axhline(1, color=PALETTE["verm"], ls="--", lw=1)
 axs[0].set_yscale("log")
 axs[0].set_xlabel("principal component")

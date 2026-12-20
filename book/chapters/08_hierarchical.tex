@@ -43,11 +43,20 @@ which collected for all parents gives a constraint matrix $\mA$ with $\mA\mS=\ma
 \caption[A metering hierarchy]{The electricity metering of a site: a fiscal meter, two plant meters and sub-meters on four of five units, with their relative uncertainties. Every parent is the sum of its children.}\label{fig:hier:tree}
 \end{figure}
 
+\begin{exbox}{hier:submetering}{The electricity metering of a site}
+
+\exstep{Task} Reconcile the readings of the site of \cref{fig:hier:tree} on one day (simulated), estimate the unmetered unit U5, and compare the relative standard deviations before and after.
+
+\exstep{Computation}
 \pysnippet{examples/08_hierarchical/plot_01_submetering.py}{hierarchy}
 
-Reconciliation makes the readings coherent and sharpens them (\cref{fig:08_hierarchical/plot_01_submetering_1}). The plant meters gain most, from 1.0 to 0.7--0.8 percent, because each is checked from above by the site meter and, for P1, from below by the sum of its sub-meters. The structure also shows a limitation that is easy to overlook. Because U5 has no meter, the balance of P2 is used up to compute it, and the sub-meter of U4 becomes nonredundant: it is not corrected at all, and its error passes unchecked into the estimate of U5. In this sample U4 reads 3.7\unit{MWh} too low, and U5 is estimated at 19.1 instead of 14.0\unit{MWh}. A missing sub-meter makes its sibling uncheckable, which is the graph rule of \cref{sec:models:rules} in a new setting.
+\exstep{What we see} Reconciliation makes the readings coherent and sharpens them (\cref{fig:08_hierarchical/plot_01_submetering_1}). The plant meters gain most, from 1.0 to 0.7--0.8 percent, because each is checked from above by the site meter and, for P1, from below by the sum of its sub-meters. The structure also shows a limitation that is easy to overlook. Because U5 has no meter, the balance of P2 is used up to compute it, and the sub-meter of U4 becomes nonredundant: it is not corrected at all, and its error passes unchecked into the estimate of U5. In this sample U4 reads 3.7\unit{MWh} too low, and U5 is estimated at 19.1 instead of 14.0\unit{MWh}. A missing sub-meter makes its sibling uncheckable, which is the graph rule of \cref{sec:models:rules} in a new setting.
 
-\exf{08_hierarchical/plot_01_submetering_1}[Reconciled metering hierarchy]{Relative standard deviations of the site, plant and unit meters (grey) and of the reconciled values (blue). U5 is computed; U4 is nonredundant because its sibling has no meter.}
+\exfhere{08_hierarchical/plot_01_submetering_1}[Reconciled metering hierarchy]{Relative standard deviations of the site, plant and unit meters (grey) and of the reconciled values (blue). U5 is computed; U4 is nonredundant because its sibling has no meter.}
+
+\exstep{Lesson} Metering hierarchies are balances, and the graph rules apply: a missing sub-meter makes its sibling nonredundant, and the sibling's error passes unchecked into the estimate.
+
+\end{exbox}
 
 \section{Temporal hierarchies}\label{sec:hier:temporal}
 
@@ -64,11 +73,20 @@ Aggregation also happens in time. An online meter reports hourly quantities; a f
 \caption[A temporal hierarchy]{A temporal hierarchy: the hourly values of a day must add up to the daily total.}\label{fig:hier:temporal}
 \end{figure}
 
+\begin{exbox}{hier:temporal}{Hourly readings and daily fiscal totals}
+
+\exstep{Task} An online meter reports hourly quantities with a 3 percent random error and reads 1.5\unit{t/h} too high on average; a fiscal meter reports precise daily totals. Reconcile every day of simulated data against its fiscal total.
+
+\exstep{Computation}
 \pysnippet{examples/08_hierarchical/plot_02_temporal.py}{temporal}
 
-In the example the hourly meter has a 3 percent random error and reads 1.5\unit{t/h} too high on average. Reconciling every day against its fiscal total removes most of the offset, the mean error drops from 1.33 to 0.28\unit{t/h}, and the root-mean-square error from 3.35 to 2.97\unit{t/h} (\cref{fig:08_hierarchical/plot_02_temporal_1}). The random hourly errors remain: one constraint per day cannot correct 24 independent errors, it can only correct their sum. A temporal hierarchy is therefore most useful against systematic errors of the fine scale, which it removes almost completely, and the reconciled hourly series is consistent with the invoice, which is often the requirement that matters.
+\exstep{What we see} Reconciling every day against its fiscal total removes most of the offset, the mean error drops from 1.33 to 0.28\unit{t/h}, and the root-mean-square error from 3.35 to 2.97\unit{t/h} (\cref{fig:08_hierarchical/plot_02_temporal_1}). The random hourly errors remain: one constraint per day cannot correct 24 independent errors, it can only correct their sum. A temporal hierarchy is therefore most useful against systematic errors of the fine scale, which it removes almost completely, and the reconciled hourly series is consistent with the invoice, which is often the requirement that matters.
 
-\exf{08_hierarchical/plot_02_temporal_1}[Hourly readings reconciled with daily totals]{Three days of hourly readings of an online meter (grey), the same readings reconciled with the daily totals of a fiscal meter (blue), and the true values (dashed).}
+\exfhere{08_hierarchical/plot_02_temporal_1}[Hourly readings reconciled with daily totals]{Three days of hourly readings of an online meter (grey), the same readings reconciled with the daily totals of a fiscal meter (blue), and the true values (dashed).}
+
+\exstep{Lesson} One constraint per day corrects the sum of 24 errors, not each of them: temporal hierarchies remove systematic errors of the fine scale and make the series consistent with the trusted total.
+
+\end{exbox}
 
 \section{Reconciling the predictions of models}\label{sec:hier:predictions}
 
@@ -80,11 +98,20 @@ The forecasting literature arrived at the same estimator from the other side. Fo
 \end{equation}
 are the minimum-trace (MinT) or weighted-least-squares reconciliation of Hyndman et al.\ \cite{hyndman2011} and Wickramasuriya, Athanasopoulos and Hyndman \cite{wickramasuriya2019}; Athanasopoulos et al.\ review its many variants \cite{athanasopoulos2024}. Equation~\eqref{eq:hier:mint} is the data-reconciliation estimator~\eqref{eq:linear:solution} written in terms of the summing matrix: minimising $(\hat\vy-\vy)\T\mW\inv(\hat\vy-\vy)$ subject to $\mA\vy=\mathbf{0}$ gives the same $\tilde\vy$, because the columns of $\mS$ are linearly independent and span the whole null space of $\mA$: $\mA\mS=\mathbf{0}$ alone would not suffice, every coherent vector must also be a combination of the columns of $\mS$. With $\mW=\mI$ it is ordinary least squares (OLS) reconciliation; with the diagonal of the validation error covariance it is WLS; with the full, shrunk covariance it is MinT-shrink.
 
+\begin{exbox}{hier:predictions}{Reconciling the predictions of models on three levels}
+
+\exstep{Task} Produce simulated base predictions for the eight series of the site hierarchy with errors that differ by level --- 2 percent for the site, 3 percent for the plants, 6 to 12 percent for the units --- and compare bottom-up summation, OLS and WLS reconciliation on a test period.
+
+\exstep{Computation}
 \pysnippet{examples/08_hierarchical/plot_03_predictions.py}{predict}
 
-The example produces base predictions for the eight series of the site hierarchy with errors that differ by level: 2 percent for the site, 3 percent for the plants, 6 to 12 percent for the units. \Cref{fig:08_hierarchical/plot_03_predictions_1} compares four strategies on a test period. Summing the unit predictions (bottom-up) is coherent by construction, but at the upper levels it is almost twice as bad as the base models, because it throws away the good site and plant models. OLS reconciliation improves the upper levels but makes the two best unit predictions worse, because it weights a 12-percent model like a 2-percent one. WLS reconciliation with weights from the validation errors is the best at every level: it reduces the error of the site prediction by 30 percent and of the worst unit prediction by 47 percent, and it never makes a series worse. The lesson is the one of \cref{ch:linear}: coherence is easy, the weights are what make it useful.
+\exstep{What we see} \Cref{fig:08_hierarchical/plot_03_predictions_1} compares four strategies on a test period. Summing the unit predictions (bottom-up) is coherent by construction, but at the upper levels it is almost twice as bad as the base models, because it throws away the good site and plant models. OLS reconciliation improves the upper levels but makes the two best unit predictions worse, because it weights a 12-percent model like a 2-percent one. WLS reconciliation with weights from the validation errors is the best at every level: it reduces the error of the site prediction by 30 percent and of the worst unit prediction by 47 percent, and it never makes a series worse.
 
-\exf{08_hierarchical/plot_03_predictions_1}[Reconciling hierarchical predictions]{Root-mean-square error of four strategies on a test period, relative to the base predictions, for the eight series of the site hierarchy. WLS reconciliation (blue) with weights from validation errors improves every level.}
+\exfhere{08_hierarchical/plot_03_predictions_1}[Reconciling hierarchical predictions]{Root-mean-square error of four strategies on a test period, relative to the base predictions, for the eight series of the site hierarchy. WLS reconciliation (blue) with weights from validation errors improves every level.}
+
+\exstep{Lesson} Coherence is easy; the weights are what make it useful --- the lesson of \cref{ch:linear} in a new setting.
+
+\end{exbox}
 
 \begin{summarybox}{Hierarchical reconciliation}
 \begin{enumerate}[leftmargin=1.4em]
@@ -94,3 +121,5 @@ The example produces base predictions for the eight series of the site hierarchy
 \item Prefer WLS or MinT weights to equal weights; bottom-up and top-down are coherent but waste information.
 \end{enumerate}
 \end{summarybox}
+
+\transition{Part~II has so far taken the measurements as given. \Cref{ch:design} turns the question around and closes the part: which variables should be measured, so that reconciliation can deliver the precision, the redundancy and the fault detection that the plant needs at an acceptable cost.}

@@ -30,7 +30,9 @@ use_style()
 net, x_true = teaching_plant()
 meters = ["F1", "F2", "F3", "F4", "F6"]
 sigma = {"F1": 1.5, "F2": 2.5, "F3": 2.5, "F4": 1.2, "F6": 1.6}
-y = make_measurements(x_true, [sigma.get(s, 1.0) for s in net.stream_names], seed=4).iloc[0]
+y = make_measurements(
+    x_true, [sigma.get(s, 1.0) for s in net.stream_names], seed=4
+).iloc[0]
 print(y[meters].round(2).to_dict())
 # [/snippet:setup]
 
@@ -49,9 +51,19 @@ print(pd.DataFrame(P.G, columns=meters).round(3))
 
 # [snippet:reconcile]
 res = reconcile(net, {s: y[s] for s in meters}, sigma)
-print(res.to_frame()[["measured", "sigma", "reconciled", "sigma_hat", "status"]].round(2))
+print(
+    res.to_frame()[
+        ["measured", "sigma", "reconciled", "sigma_hat", "status"]
+    ].round(2)
+)
 print("balances closed:", np.allclose(net.incidence() @ res.x_hat, 0))
 # [/snippet:reconcile]
 
 fig, ax = plt.subplots(figsize=(6.4, 3.0))
-plot_network(net, values=pd.Series(res.x_hat, index=net.stream_names), fmt="{:.1f}", measured=meters, ax=ax)
+plot_network(
+    net,
+    values=pd.Series(res.x_hat, index=net.stream_names),
+    fmt="{:.1f}",
+    measured=meters,
+    ax=ax,
+)

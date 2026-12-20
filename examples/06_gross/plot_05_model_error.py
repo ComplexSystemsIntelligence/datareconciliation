@@ -29,14 +29,26 @@ net, x_true = teaching_plant()
 B = net.incidence()
 sigma = np.array([1.5, 2.5, 2.5, 1.2, 1.8, 1.6, 0.4])
 x_leak = x_true.copy()
-x_leak["F4"] -= 6.0                     # 6 kg/h leave the separator through a leak, not as product
-x_leak["F1"] += 0.0                     # fresh feed unchanged; product is 6 kg/h lower
+x_leak["F4"] -= (
+    6.0  # 6 kg/h leave the separator through a leak, not as product
+)
+x_leak["F1"] += 0.0  # fresh feed unchanged; product is 6 kg/h lower
 rng = np.random.default_rng(2)
 Y = x_leak.to_numpy() + rng.normal(0, sigma, (200, 7))
 exact = [reconcile_linear(B, y, sigma, names=net.stream_names) for y in Y]
-print("global test rejects in %d of 200 samples" % sum(global_test(r)["gross_error"] for r in exact))
-print("mean adjustment / sigma:", pd.Series(np.mean([r.adjustment for r in exact], 0) / sigma,
-                                             index=net.stream_names).round(2).to_dict())
+print(
+    "global test rejects in %d of 200 samples"
+    % sum(global_test(r)["gross_error"] for r in exact)
+)
+print(
+    "mean adjustment / sigma:",
+    pd.Series(
+        np.mean([r.adjustment for r in exact], 0) / sigma,
+        index=net.stream_names,
+    )
+    .round(2)
+    .to_dict(),
+)
 # [/snippet:leak]
 
 # [snippet:glr]
@@ -45,10 +57,28 @@ print(g.head(4).to_string(index=False))
 # [/snippet:glr]
 
 # [snippet:fix]
-B_leak = np.column_stack([B, [0, 0, -1, 0]])            # unmeasured leak stream from S1 to the environment
-r_leak = [reconcile_linear(B_leak, np.r_[y, np.nan], np.r_[sigma, 1.0], np.r_[np.ones(7, bool), False]) for y in Y]
-print("leak estimate: %.2f +- %.2f kg/h" % (np.mean([r.x_hat[-1] for r in r_leak]), r_leak[0].std_hat[-1]))
-r_soft = [reconcile_linear(B, y, sigma, model_cov=[0.0, 0.0, 4.0, 0.0]) for y in Y]
-print("global test with model uncertainty rejects in %d of 200 samples"
-      % sum(global_test(r)["gross_error"] for r in r_soft))
+B_leak = np.column_stack(
+    [B, [0, 0, -1, 0]]
+)  # unmeasured leak stream from S1 to the environment
+r_leak = [
+    reconcile_linear(
+        B_leak,
+        np.r_[y, np.nan],
+        np.r_[sigma, 1.0],
+        np.r_[np.ones(7, bool), False],
+    )
+    for y in Y
+]
+print(
+    "leak estimate: %.2f +- %.2f kg/h"
+    % (np.mean([r.x_hat[-1] for r in r_leak]), r_leak[0].std_hat[-1])
+)
+r_soft = [
+    reconcile_linear(B, y, sigma, model_cov=[0.0, 0.0, 4.0, 0.0])
+    for y in Y
+]
+print(
+    "global test with model uncertainty rejects in %d of 200 samples"
+    % sum(global_test(r)["gross_error"] for r in r_soft)
+)
 # [/snippet:fix]

@@ -31,12 +31,25 @@ net, x0 = teaching_plant()
 A = net.incidence()
 N = 500
 k = np.arange(N)
-feed = 100 + 6 * np.sin(2 * np.pi * k / 250)              # fresh feed varies +-6 %
-recycle = 80 + 5 * np.sin(2 * np.pi * k / 170 + 1.0)      # recycle varies independently
-purge = 0.08 * feed                                       # 8 % of the feed is purged
-X = np.column_stack([feed, feed + recycle, feed + recycle, feed - purge,
-                     recycle + purge, recycle, purge])    # F1..F7, every balance closes
-sigma = np.array([1.5, 2.5, 2.5, 1.2, 1.8, 1.6, 0.4])    # true standard deviations
+feed = 100 + 6 * np.sin(2 * np.pi * k / 250)  # fresh feed varies +-6 %
+recycle = 80 + 5 * np.sin(
+    2 * np.pi * k / 170 + 1.0
+)  # recycle varies independently
+purge = 0.08 * feed  # 8 % of the feed is purged
+X = np.column_stack(
+    [
+        feed,
+        feed + recycle,
+        feed + recycle,
+        feed - purge,
+        recycle + purge,
+        recycle,
+        purge,
+    ]
+)  # F1..F7, every balance closes
+sigma = np.array(
+    [1.5, 2.5, 2.5, 1.2, 1.8, 1.6, 0.4]
+)  # true standard deviations
 Y = X + rng.normal(0, sigma, X.shape)
 assert np.allclose(X @ A.T, 0)
 # [/snippet:data]
@@ -54,8 +67,20 @@ for name, s, d, i in zip(net.stream_names, sigma, direct, indirect):
 
 fig, ax = plt.subplots(figsize=(6.0, 2.8))
 pos = np.arange(len(sigma))
-ax.bar(pos - 0.2, direct / sigma, 0.4, color=PALETTE["gray"], label="direct (sample standard deviation)")
-ax.bar(pos + 0.2, indirect / sigma, 0.4, color=PALETTE["blue"], label="indirect (balance residuals)")
+ax.bar(
+    pos - 0.2,
+    direct / sigma,
+    0.4,
+    color=PALETTE["gray"],
+    label="direct (sample standard deviation)",
+)
+ax.bar(
+    pos + 0.2,
+    indirect / sigma,
+    0.4,
+    color=PALETTE["blue"],
+    label="indirect (balance residuals)",
+)
 ax.axhline(1, color=PALETTE["verm"], lw=1, ls="--")
 ax.set_xticks(pos, net.stream_names)
 ax.set_ylabel("estimate / true σ")

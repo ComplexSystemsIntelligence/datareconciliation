@@ -38,13 +38,29 @@ The vector $\vr=\mA\vy-\vc$ is the \emph{constraint residual} or imbalance of th
 and the subtracted term, which is the covariance $\mW$ of the adjustments $\va=\vy-\xh$, is positive semidefinite.
 \end{itemize}
 
-\paragraph{Geometry.} (The two figures are drawn by \exlink{04_linear/plot_01_geometry}.) \Cref{fig:04_linear/plot_01_geometry_1} shows the simplest case: two meters on the same flow, so that the true values lie on the line $x_1=x_2$. The measurement (101.5, 97.0) is off the line. Reconciliation moves it onto the line along the shortest path in the metric of $\Sig\inv$: the reconciled point is where the smallest uncertainty ellipse centred at the measurement touches the line. With equal uncertainties the path is perpendicular to the line. When the second meter is half as precise ($\sigma_2=2\sigma_1$), the ellipse is stretched along $x_2$ and the path tilts: both meters are corrected to 100.6\unit{kg/h}, the precise one by 0.9 and the imprecise one by 3.6, four times as much, because its variance is four times as large. Every reconciliation in this book, however many variables it has, is this picture in more dimensions: an orthogonal projection onto the constraint surface in the metric defined by the inverse covariance.
+\paragraph{Geometry.} Every reconciliation has a simple geometric picture, seen best with two meters.
 
-\exf{04_linear/plot_01_geometry_1}[The geometry of reconciliation]{Two meters of the same flow. The measurement (vermilion) is projected onto the model line $x_1=x_2$ along the shortest path in units of uncertainty; the reconciled point (blue) is where the uncertainty ellipse touches the line. Left: equal uncertainties; right: the second meter is half as precise and is corrected four times as much.}
+\begin{exbox}{linear:geometry}{The geometry of reconciliation}
 
-\Cref{fig:04_linear/plot_01_geometry_2} adds the statistical view. Two hundred measurement pairs scatter in an ellipse around the true value; after reconciliation all of them lie on the line, and their spread along it is 0.91\unit{kg/h}, smaller than the 1.0 and 2.0\unit{kg/h} of the two meters. This is the weighted mean of \cref{sec:errors:redundancy}: for two measurements of one quantity, reconciliation and inverse-variance weighting coincide.
+\exstep{Task} Two meters measure the same flow, so the true values lie on the line $x_1=x_2$. Reconcile the measurement (101.5, 97.0), first with equal uncertainties and then with a second meter half as precise; then reconcile two hundred simulated measurement pairs and compare the spread before and after.
 
-\exf[0.55\textwidth]{04_linear/plot_01_geometry_2}[Many measurements reconciled]{Two hundred measurement pairs (vermilion) and their reconciled values (blue), with the projection paths of sixty of them. Reconciliation collapses the two-dimensional cloud onto the line and reduces the spread along it.}
+\exstep{Computation}
+\pysnippet{examples/04_linear/plot_01_geometry.py}{one}
+
+\exstep{What we see} \Cref{fig:04_linear/plot_01_geometry_1} shows the simplest case: two meters on the same flow, so that the true values lie on the line $x_1=x_2$. The measurement (101.5, 97.0) is off the line. Reconciliation moves it onto the line along the shortest path in the metric of $\Sig\inv$: the reconciled point is where the smallest uncertainty ellipse centred at the measurement touches the line. With equal uncertainties the path is perpendicular to the line. When the second meter is half as precise ($\sigma_2=2\sigma_1$), the ellipse is stretched along $x_2$ and the path tilts: both meters are corrected to 100.6\unit{kg/h}, the precise one by 0.9 and the imprecise one by 3.6, four times as much, because its variance is four times as large. Every reconciliation in this book, however many variables it has, is this picture in more dimensions: an orthogonal projection onto the constraint surface in the metric defined by the inverse covariance.
+
+\exfhere{04_linear/plot_01_geometry_1}[The geometry of reconciliation]{Two meters of the same flow. The measurement (vermilion) is projected onto the model line $x_1=x_2$ along the shortest path in units of uncertainty; the reconciled point (blue) is where the uncertainty ellipse touches the line. Left: equal uncertainties; right: the second meter is half as precise and is corrected four times as much.}
+
+\exstep{Computation}
+\pysnippet{examples/04_linear/plot_01_geometry.py}{many}
+
+\exstep{What we see} \Cref{fig:04_linear/plot_01_geometry_2} adds the statistical view. Two hundred measurement pairs scatter in an ellipse around the true value; after reconciliation all of them lie on the line, and their spread along it is 0.91\unit{kg/h}, smaller than the 1.0 and 2.0\unit{kg/h} of the two meters. This is the weighted mean of \cref{sec:errors:redundancy}: for two measurements of one quantity, reconciliation and inverse-variance weighting coincide.
+
+\exfhere[0.55\linewidth]{04_linear/plot_01_geometry_2}[Many measurements reconciled]{Two hundred measurement pairs (vermilion) and their reconciled values (blue), with the projection paths of sixty of them. Reconciliation collapses the two-dimensional cloud onto the line and reduces the spread along it.}
+
+\exstep{Lesson} Reconciliation is a projection onto the model in the metric of the measurement uncertainty: the less precise meter travels farther, and the projected cloud is narrower than the original in every direction the model allows.
+
+\end{exbox}
 
 \section{Unmeasured variables: the projection method}\label{sec:linear:projection}
 
@@ -76,16 +92,22 @@ where $\mAu^{+}$ is the pseudo-inverse. The estimate is unique for the observabl
 \caption[Linear reconciliation with unmeasured variables]{Linear reconciliation with unmeasured variables. The projection eliminates the unmeasured variables and yields the classification as a by-product; the measured variables are reconciled against the projected constraints and the observable unmeasured variables computed from the result.}\label{fig:linear:workflow}
 \end{figure}
 
-\paragraph{The teaching plant.} Five meters, on F1, F2, F3, F4 and F6, measure the plant; the bottoms F5 and the purge F7 are not measured. This is meter set (d) of \cref{fig:models:sequence}: F5 and F7 are observable, F4 is nonredundant, the other four meters are redundant. The projection leaves two constraints in five measured flows:
+\paragraph{The teaching plant.} The projection method is now applied to the running example.
 
+\begin{exbox}{linear:plant}{The teaching plant with five meters}
+
+\exstep{Task} Five meters, on F1, F2, F3, F4 and F6, measure the plant; the bottoms F5 and the purge F7 are not measured. This is meter set (d) of \cref{fig:models:sequence}: F5 and F7 are observable, F4 is nonredundant, the other four meters are redundant. Project the balances, reconcile one simulated set of measurements and estimate the unmeasured flows.
+
+\exstep{Computation}
 \pysnippet{examples/04_linear/plot_02_partially_measured.py}{project}
 
-The QR decomposition returns an orthonormal basis of the space spanned by the mixer balance $F_1+F_6-F_2=0$ and the reactor balance $F_2-F_3=0$; its first row is their sum, its second a combination as well. The basis is not unique, but the space is, and so is the reconciled result. The separator and splitter balances contain the unmeasured flows and drop out. The column of F4 is zero: the product meter is nonredundant. One set of measurements and its reconciliation:
+\exstep{What we see} The QR decomposition returns an orthonormal basis of the space spanned by the mixer balance $F_1+F_6-F_2=0$ and the reactor balance $F_2-F_3=0$; its first row is their sum, its second a combination as well. The basis is not unique, but the space is, and so is the reconciled result. The separator and splitter balances contain the unmeasured flows and drop out. The column of F4 is zero: the product meter is nonredundant. One set of measurements and its reconciliation:
 
+\exstep{Computation}
 \pysnippet{examples/04_linear/plot_02_partially_measured.py}{reconcile}
 
-\begin{table}[htbp]\centering\small
-\caption[Reconciliation of the teaching plant]{One reconciliation of the teaching plant with five meters (kg/h). The reconciled values close every balance; the redundant meters are corrected and gain precision, the nonredundant F4 is not touched, F5 and F7 are computed.}\label{tab:linear:plant}
+\par\smallskip{\centering\small
+\captionof{table}[Reconciliation of the teaching plant]{One reconciliation of the teaching plant with five meters (kg/h). The reconciled values close every balance; the redundant meters are corrected and gain precision, the nonredundant F4 is not touched, F5 and F7 are computed.}\label{tab:linear:plant}
 \begin{tabular}{@{}lrrrrl@{}}
 \toprule
 Stream & Measured & $\sigma$ & Reconciled & $\hat\sigma$ & Class\\
@@ -99,21 +121,51 @@ F6 recycle & 79.99 & 1.6 & 80.91 & 1.32 & redundant\\
 F7 purge & --- & --- & 7.04 & 1.75 & observable\\
 \bottomrule
 \end{tabular}
-\end{table}
+\par}\par\smallskip
 
-\Cref{tab:linear:plant} and \cref{fig:04_linear/plot_02_partially_measured_1} show the result. The two reactor meters disagreed by 4.6\unit{kg/h}; the reconciled values agree, at 180.74, and the disagreement has been shared between them and passed on, through the mixer balance, to F1 and F6. The product meter F4 is unchanged, as a nonredundant measurement must be. The purge is estimated at 7.04\unit{kg/h} with a standard deviation of 1.75: it is computed as the small difference F1 $-$ F4 of two large flows, and inherits their uncertainty.
+\exstep{What we see} \Cref{tab:linear:plant} and \cref{fig:04_linear/plot_02_partially_measured_1} show the result. The two reactor meters disagreed by 4.6\unit{kg/h}; the reconciled values agree, at 180.74, and the disagreement has been shared between them and passed on, through the mixer balance, to F1 and F6. The product meter F4 is unchanged, as a nonredundant measurement must be. The purge is estimated at 7.04\unit{kg/h} with a standard deviation of 1.75: it is computed as the small difference F1 $-$ F4 of two large flows, and inherits their uncertainty.
 
-\exf{04_linear/plot_02_partially_measured_1}[Reconciled flows of the teaching plant]{The reconciled and estimated flows of the teaching plant (kg/h). Instrument bubbles mark the five measured streams; F5 and F7 are computed from the reconciled measurements.}
+\exfhere{04_linear/plot_02_partially_measured_1}[Reconciled flows of the teaching plant]{The reconciled and estimated flows of the teaching plant (kg/h). Instrument bubbles mark the five measured streams; F5 and F7 are computed from the reconciled measurements.}
+
+\exstep{Lesson} The projection splits the work: the reduced constraints correct the redundant meters, the remaining balances compute the unmeasured flows, and a nonredundant meter passes through unchanged. A small flow computed from large ones inherits their uncertainty.
+
+\end{exbox}
+
+\paragraph{Two classical examples.} The projection method of this section was introduced by Crowe, Garcia Campos and Hrymak \cite{crowe1983}, who tested it on an example of Ripps; Narasimhan and Jordache use the heat exchanger with a bypass of \cref{ex:models:bypass} as the running example of their book \cite{narasimhan1999}. Both are reproduced here with the published data, so that the package can be checked against the originals.
+
+\begin{exbox}{linear:classics}{The bypass process and Ripps' example}
+\exstep{Task} Reconcile the six measured flows of the bypass process with unit variances (Table 1-1 of Narasimhan and Jordache). Then reconcile the example of Ripps as Crowe and co-workers did: one unit with four streams of known composition, three component balances $\mathbf B\vx=\mathbf 0$ whose coefficients are the mass fractions, measurements 0.1850, 4.7935, 1.2295 and 3.8800 with variances $2.89\cdot10^{-4}$, $2.50\cdot10^{-3}$, $5.76\cdot10^{-4}$ and $4.0\cdot10^{-2}$; test the result and, if the test fails, delete one measurement at a time.
+
+\exstep{Computation} The bypass process:
+\pysnippet{examples/04_linear/plot_06_classics.py}{bypass}
+Ripps' example, with deletion of one measurement at a time:
+\pysnippet{examples/04_linear/plot_06_classics.py}{ripps}
+
+\exstep{What we see} The bypass flows are reconciled to 100.22, 64.50, 35.72, 64.50, 35.72 and 100.22, exactly Table 1-1 of the book; every reconciled flow has a standard deviation of 0.58 instead of 1. In Ripps' example the global test rejects (8.36 against 7.81 with three degrees of freedom, as in Crowe's Table 1). The measurement tests of x2 and x3 are both large, 2.73 and 2.63, and do not decide; deleting the measurements in turn does. Without x2 the remaining three pass easily (0.91 against 5.99), without x3 they pass less convincingly (1.46), without x1 or x4 they still fail. With x2 deleted the estimates are 0.1751, 5.0767, 1.2254 and 4.0263, within 0.7 percent of the true values of Ripps' simulation (\cref{fig:04_linear/plot_06_classics_1}); Crowe reports 5.0766 for x2, a difference in the last digit that he attributes to the ill-conditioning of the problem.
+
+\exfhere{04_linear/plot_06_classics_1}[Ripps' example reconciled]{Deviation from Ripps' true values of the measurements (grey), of the estimates with all four measurements (orange) and with the biased x2 deleted (blue). With one degree of freedom left, the reconciled values are proportional to each other, so all four estimates share the error of the one bad measurement.}
+
+\exstep{Lesson} A gross error in one measurement spoils every estimate when the problem has few degrees of freedom: with three balances in four variables all reconciled values are proportional, and the 5-percent error of x2 is passed on to all four. Comparing the global test after deleting each candidate is a sharper tool than comparing the measurement tests, a strategy developed in \cref{ch:gross}.
+\end{exbox}
 
 \section{How much precision is gained}\label{sec:linear:precision}
 
-Equation~\eqref{eq:linear:cov} predicts the precision of every reconciled value from the model and $\Sig$ alone, before any data arrive, which is why it is the basis of sensor-network design in \cref{ch:design}. \Cref{fig:04_linear/plot_03_precision_1} checks the prediction by reconciling five thousand independent measurement sets: the simulated standard deviations agree with the theoretical ones to within one percent, and the means agree with the true values to within 0.02\unit{kg/h}, as unbiasedness requires.
+\begin{exbox}{linear:precision}{Predicted and simulated precision}
 
+\exstep{Task} Predict the standard deviations of the reconciled and estimated flows of the teaching plant with five meters from equation~\eqref{eq:linear:cov}, and check the prediction by reconciling 5000 simulated measurement sets.
+
+\exstep{Computation}
 \pysnippet{examples/04_linear/plot_03_precision.py}{mc}
 
-\exf{04_linear/plot_03_precision_1}[Precision of reconciled values]{Standard deviations of the measured flows (grey), of the reconciled and estimated flows predicted by equation~\eqref{eq:linear:cov} (blue) and found in 5000 simulations (vermilion). The redundant meters gain 15 to 45 percent; the nonredundant F4 gains nothing.}
+\exstep{What we see} Equation~\eqref{eq:linear:cov} predicts the precision of every reconciled value from the model and $\Sig$ alone, before any data arrive, which is why it is the basis of sensor-network design in \cref{ch:design}. \Cref{fig:04_linear/plot_03_precision_1} checks the prediction by reconciling five thousand independent measurement sets: the simulated standard deviations agree with the theoretical ones to within one percent, and the means agree with the true values to within 0.02\unit{kg/h}, as unbiasedness requires.
 
-The gain is not uniform, and the pattern explains what redundancy buys. The two reactor meters have the largest variance and gain the most, 45 percent, because each is checked by the other and by the mixer balance. The fresh-feed and recycle meters gain 15 and 18 percent. The product meter gains nothing. The unmeasured purge has a standard deviation of 1.75\unit{kg/h}, a quarter of its value; a direct purge meter, even a poor one, would make the purge redundant with F1 and F4 and improve all three. The general rule is that reconciliation improves a variable in proportion to how much independent information the rest of the system carries about it.
+\exfhere{04_linear/plot_03_precision_1}[Precision of reconciled values]{Standard deviations of the measured flows (grey), of the reconciled and estimated flows predicted by equation~\eqref{eq:linear:cov} (blue) and found in 5000 simulations (vermilion). The redundant meters gain 15 to 45 percent; the nonredundant F4 gains nothing.}
+
+\exstep{What we see} The gain is not uniform, and the pattern explains what redundancy buys. The two reactor meters have the largest variance and gain the most, 45 percent, because each is checked by the other and by the mixer balance. The fresh-feed and recycle meters gain 15 and 18 percent. The product meter gains nothing. The unmeasured purge has a standard deviation of 1.75\unit{kg/h}, a quarter of its value; a direct purge meter, even a poor one, would make the purge redundant with F1 and F4 and improve all three. The general rule is that reconciliation improves a variable in proportion to how much independent information the rest of the system carries about it.
+
+\exstep{Lesson} The precision of a reconciliation is known before the first measurement arrives; this is what makes the design of measurement networks in \cref{ch:design} possible.
+
+\end{exbox}
 
 \paragraph{Correlated errors and wrong weights.} Equation~\eqref{eq:linear:solution} holds for any positive definite $\Sig$, including correlated errors. Correlation changes which meters move: in the balance $x_1=x_2$ with a third meter $x_3$ that appears in no constraint, $\vy=(4,2,0)$, unit variances and a covariance of 0.5 between the errors of meters 1 and 3, the reconciled $\hat x_3=-0.5$. The third meter is structurally nonredundant, yet its value changes, because the adjustment of meter 1 tells something about its error. The solver checks that $\Sig$ is finite, symmetric and positive semidefinite and refuses it otherwise. If $\Sig$ is wrong, the estimate remains unbiased, since the constraints are still satisfied by the truth, but it is no longer the most precise, and the covariance~\eqref{eq:linear:cov} computed with the wrong $\Sig$ is no longer the true covariance. The tests of \cref{ch:gross} rely on that covariance, so a wrong $\Sig$ shows up first as a wrong rate of alarms; the variance estimation of \cref{sec:errors:variances} is the remedy.
 
@@ -125,11 +177,20 @@ Principal component analysis (PCA) approaches the same problem from the data sid
 \end{equation}
 is then exactly the reconciliation~\eqref{eq:linear:solution} with the learned constraints: PCA with the right scaling \emph{is} reconciliation with a model estimated from data \cite{narasimhan2008,narasimhan2015}.
 
+\begin{exbox}{linear:pca}{PCA finds the balances of the teaching plant}
+
+\exstep{Task} Simulate 1000 samples of the teaching plant with varying feed, recycle and purge fraction, scale them by the error standard deviations, and compare the subspace of the four smallest eigenvalues with the true balances; reconstruct the purge by PCA and compare it with its reconciled value.
+
+\exstep{Computation}
 \pysnippet{examples/04_linear/plot_04_pca_view.py}{pca}
 
-\Cref{fig:04_linear/plot_04_pca_view_1} confirms this on 1000 samples of the teaching plant with varying feed, recycle and purge fraction. The eigenvalues of the scaled covariance are 91.4, 32.1 and 8.6 for the three process directions and 1.12, 1.04, 1.00 and 0.94 for the four noise directions. The constraint space learned from the four small eigenvectors differs from the row space of the true incidence matrix by at most 3.2 degrees, and the PCA reconstruction of the purge agrees with its reconciled value to within 0.45\unit{kg/h} over 200 samples; the remaining difference is the estimation error of the learned subspace, which shrinks as the data grow.
+\exstep{What we see} \Cref{fig:04_linear/plot_04_pca_view_1} confirms this on 1000 samples of the teaching plant with varying feed, recycle and purge fraction. The eigenvalues of the scaled covariance are 91.4, 32.1 and 8.6 for the three process directions and 1.12, 1.04, 1.00 and 0.94 for the four noise directions. The constraint space learned from the four small eigenvectors differs from the row space of the true incidence matrix by at most 3.2 degrees, and the PCA reconstruction of the purge agrees with its reconciled value to within 0.45\unit{kg/h} over 200 samples; the remaining difference is the estimation error of the learned subspace, which shrinks as the data grow.
 
-\exf{04_linear/plot_04_pca_view_1}[PCA and reconciliation]{Left: eigenvalues of the covariance of the scaled plant data; three process directions stand out above the unit noise level, four do not. Right: the purge F7 reconstructed by PCA against the value reconciled with the true balances, for 200 samples.}
+\exfhere{04_linear/plot_04_pca_view_1}[PCA and reconciliation]{Left: eigenvalues of the covariance of the scaled plant data; three process directions stand out above the unit noise level, four do not. Right: the purge F7 reconstructed by PCA against the value reconciled with the true balances, for 200 samples.}
+
+\exstep{Lesson} With correctly scaled data, PCA and reconciliation see the same geometry: the small eigenvalues are the balances. Without the error variances the scaling is wrong, and so are the learned balances.
+
+\end{exbox}
 
 The correspondence has two practical consequences, developed in \cref{ch:learning}. It gives a way to learn balances from data when the model is unknown or uncertain, and it shows what PCA needs to do this correctly: the error variances, because unscaled PCA treats a large true variation and a large measurement error alike. The iterative PCA of Narasimhan and Shah estimates the variances and the constraints together \cite{narasimhan2008}.
 
@@ -154,13 +215,24 @@ The closed-form solution~\eqref{eq:linear:solution} exists because the problem h
 \caption[The ladder of reconciliation problems]{The ladder of reconciliation problems and the Python tools that solve them. Each step adds a feature of real plants and costs the closed form of the step above.}\label{fig:linear:ladder}
 \end{figure}
 
-The first step is already needed for linear balances. Nothing in~\eqref{eq:linear:solution} prevents a negative flow, and a small flow computed as the difference of large ones is often estimated negative. The example runs the teaching plant with a purge of 0.8\unit{kg/h} instead of 8; the purge is computed as F1 $-$ F4 with a standard deviation of 1.75\unit{kg/h}, and in 127 of 400 samples, about a third, its closed-form estimate is negative. Adding the bounds $\vx\ge\mathbf{0}$, $\vu\ge\mathbf{0}$ turns the problem into a quadratic program with inequality constraints, which the package solves only when the closed-form solution violates a bound:
+The first step is already needed for linear balances. Nothing in~\eqref{eq:linear:solution} prevents a negative flow, and a small flow computed as the difference of large ones is often estimated negative.
 
+\begin{exbox}{linear:bounds}{A small purge near its bound}
+
+\exstep{Task} Run the teaching plant with a purge of 0.8\unit{kg/h} instead of 8; the purge is computed as F1 $-$ F4 with a standard deviation of 1.75\unit{kg/h}, and in 127 of 400 samples, about a third, its closed-form estimate is negative. Adding the bounds $\vx\ge\mathbf{0}$, $\vu\ge\mathbf{0}$ turns the problem into a quadratic program with inequality constraints, which the package solves only when the closed-form solution violates a bound:
+
+\exstep{Computation}
 \pysnippet{examples/04_linear/plot_05_bounds.py}{bounds}
 
-\exf{04_linear/plot_05_bounds_1}[Reconciliation with bounds]{Estimates of a small purge flow (true value 0.8\unit{kg/h}, dashed) in 400 samples. The closed-form estimate (grey) is negative in about a third of the samples; with non-negativity bounds (blue) these samples are put on the bound.}
+\exfhere{04_linear/plot_05_bounds_1}[Reconciliation with bounds]{Estimates of a small purge flow (true value 0.8\unit{kg/h}, dashed) in 400 samples. The closed-form estimate (grey) is negative in about a third of the samples; with non-negativity bounds (blue) these samples are put on the bound.}
 
-Bounds make the estimates physically meaningful, but they have a price that \cref{fig:04_linear/plot_05_bounds_1} makes visible: the bounded estimator piles the negative estimates up at zero and is therefore biased upwards for flows near their bound, and its covariance is no longer given by~\eqref{eq:linear:cov}. A bound that is active often is a sign that the variable is poorly determined, and the better remedy is a meter. The general tools for the higher steps of the ladder are the sequential quadratic programming (SQP) and the interior-point methods; SciPy provides both for problems of moderate size \cite{virtanen2020}, and IPOPT \cite{wachter2006}, accessible through Pyomo \cite{hart2011} or CasADi \cite{andersson2019}, solves large sparse problems with exact derivatives. \Cref{ch:nonlinear} uses them.
+\exstep{What we see} The bounds make every estimate physically meaningful, but \cref{fig:04_linear/plot_05_bounds_1} shows their price: the bounded estimator piles the negative estimates up at zero and is therefore biased upwards for flows near their bound, and its covariance is no longer given by~\eqref{eq:linear:cov}. A bound that is active often is a sign that the variable is poorly determined, and the better remedy is a meter.
+
+\exstep{Lesson} A bound that is active often signals a poorly determined variable; the better remedy is a meter.
+
+\end{exbox}
+
+The general tools for the higher steps of the ladder are the sequential quadratic programming (SQP) and the interior-point methods; SciPy provides both for problems of moderate size \cite{virtanen2020}, and IPOPT \cite{wachter2006}, accessible through Pyomo \cite{hart2011} or CasADi \cite{andersson2019}, solves large sparse problems with exact derivatives. \Cref{ch:nonlinear} uses them.
 
 \begin{summarybox}{Linear reconciliation}
 \begin{enumerate}[leftmargin=1.4em]
@@ -172,3 +244,5 @@ Bounds make the estimates physically meaningful, but they have a price that \cre
 \item If a bound is violated, solve the bounded quadratic program instead.
 \end{enumerate}
 \end{summarybox}
+
+\transition{The estimator of this chapter assumed linear constraints. Component and energy balances multiply flows by compositions and temperatures, and equilibria are nonlinear by nature; \cref{ch:nonlinear} solves these problems as sequences of the linear problem derived here.}

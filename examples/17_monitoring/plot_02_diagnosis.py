@@ -33,7 +33,10 @@ s = monitor.statistics(fault.to_numpy())
 cq = monitor.q_contributions(fault.to_numpy())[160:].mean(0)
 ct = monitor.t2_contributions(fault.to_numpy())[160:].mean(0)
 top = np.argsort(cq)[::-1][:3]
-print("largest Q contributions:", ", ".join(f"{fault.columns[i]} ({cq[i] / cq.sum():.0%})" for i in top))
+print(
+    "largest Q contributions:",
+    ", ".join(f"{fault.columns[i]} ({cq[i] / cq.sum():.0%})" for i in top),
+)
 print("largest T2 contribution:", fault.columns[np.argmax(np.abs(ct))])
 # [/snippet:contrib]
 
@@ -41,7 +44,10 @@ print("largest T2 contribution:", fault.columns[np.argmax(np.abs(ct))])
 fig = plt.figure(figsize=(6.2, 4.2))
 gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.1])
 a1, a2 = fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 1])
-for a, col, lim, lab in [(a1, "T2", "T2_limit", r"$T^2$"), (a2, "Q", "Q_limit", "Q")]:
+for a, col, lim, lab in [
+    (a1, "T2", "T2_limit", r"$T^2$"),
+    (a2, "Q", "Q_limit", "Q"),
+]:
     a.semilogy(s[col], color=PALETTE["gray"], lw=0.7)
     a.axhline(s[lim].iloc[0], color=PALETTE["verm"], ls="--", lw=0.9)
     a.axvline(160, color="#111827", ls=":", lw=0.9)
@@ -52,7 +58,13 @@ x = np.arange(len(cq))
 colors = [PALETTE["verm"] if i in top else PALETTE["sky"] for i in x]
 a3.bar(x, cq / cq.sum(), color=colors)
 for i in top:
-    a3.annotate(fault.columns[i], (i, cq[i] / cq.sum()), xytext=(4, 0), textcoords="offset points", fontsize=7.5)
+    a3.annotate(
+        fault.columns[i],
+        (i, cq[i] / cq.sum()),
+        xytext=(4, 0),
+        textcoords="offset points",
+        fontsize=7.5,
+    )
 a3.set_xlabel("variable (1-41: XMEAS, 42-52: XMV)")
 a3.set_ylabel("share of Q")
 a3.set_xticks([0, 10, 20, 30, 40, 50], ["1", "11", "21", "31", "41", "51"])

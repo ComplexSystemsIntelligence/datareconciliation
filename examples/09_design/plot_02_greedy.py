@@ -15,7 +15,11 @@ deviation of all sixteen flows, with 300 random sets of each size.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from datareconciliation import backward_elimination, evaluate_sensor_set, greedy_placement
+from datareconciliation import (
+    backward_elimination,
+    evaluate_sensor_set,
+    greedy_placement,
+)
 from datareconciliation.benchmarks import steam_network
 from datareconciliation.plotting import PALETTE, use_style
 
@@ -49,10 +53,29 @@ for k in range(7, 17):
     best_random[k] = min(vals)
 print("best random:", {k: round(v, 3) for k, v in best_random.items()})
 fig, ax = plt.subplots(figsize=(6.0, 2.8))
-ax.boxplot([rand[k] for k in rand], positions=list(rand), widths=0.5, showfliers=False)
+ax.boxplot(
+    [rand[k] for k in rand],
+    positions=list(rand),
+    widths=0.5,
+    showfliers=False,
+)
 ok = np.isfinite(steps["mean_sd_key"])
-ax.plot(steps["n_sensors"][ok], steps["mean_sd_key"][ok], "-o", color=PALETTE["orange"], ms=4, label="forward")
-ax.plot(back["n_sensors"], back["mean_sd_key"], "-s", color=PALETTE["blue"], ms=4, label="backward")
+ax.plot(
+    steps["n_sensors"][ok],
+    steps["mean_sd_key"][ok],
+    "-o",
+    color=PALETTE["orange"],
+    ms=4,
+    label="forward",
+)
+ax.plot(
+    back["n_sensors"],
+    back["mean_sd_key"],
+    "-s",
+    color=PALETTE["blue"],
+    ms=4,
+    label="backward",
+)
 ax.set_xlabel("number of meters")
 ax.set_ylabel("mean σ of all flows (t/h)")
 ax.legend(loc="upper right")

@@ -31,10 +31,13 @@ net, x = teaching_plant()
 meters = ["F1", "F2", "F3", "F4", "F6"]
 sig = {"F1": 1.5, "F2": 2.5, "F3": 2.5, "F4": 1.2, "F6": 1.6}
 hours = np.arange(30 * 24)
-drift = np.clip(hours / 24 - 10, 0, None) * 0.3                 # kg/h, from day 10
+drift = np.clip(hours / 24 - 10, 0, None) * 0.3  # kg/h, from day 10
 z, flagged = [], []
 for h, d in zip(hours, drift):
-    y = {s: x[s] + rng.normal(0, sig[s]) + (d if s == "F2" else 0.0) for s in meters}
+    y = {
+        s: x[s] + rng.normal(0, sig[s]) + (d if s == "F2" else 0.0)
+        for s in meters
+    }
     mt = measurement_test(reconcile(net, y, sig))
     mt.index = meters
     z.append(mt.loc["F2", "z"])
@@ -42,17 +45,31 @@ for h, d in zip(hours, drift):
 z = np.array(z)
 chart = cusum(z, mu0=0.0, sigma=1.0, k=0.5, h=5.0)
 first = hours[chart["alarm"].to_numpy()][0] / 24
-print("per-sample test flags F2 in %.1f %% of the hours after day 10" % (100 * np.mean(np.array(flagged)[hours >= 240])))
-print("CUSUM alarm on day %.1f, when the drift was %.2f kg/h (%.2f sigma of the meter)"
-      % (first, (first - 10) * 0.3, (first - 10) * 0.3 / 2.5))
+print(
+    "per-sample test flags F2 in %.1f %% of the hours after day 10"
+    % (100 * np.mean(np.array(flagged)[hours >= 240]))
+)
+print(
+    "CUSUM alarm on day %.1f, when the drift was %.2f kg/h (%.2f sigma of "
+    "the meter)"
+    % (first, (first - 10) * 0.3, (first - 10) * 0.3 / 2.5)
+)
 # [/snippet:drift]
 
 fig, axs = plt.subplots(2, 1, figsize=(6.2, 3.6), sharex=True)
 axs[0].plot(hours / 24, z, ".", ms=2, color=PALETTE["gray"])
 axs[0].axhline(0, color=PALETTE["ink"], lw=0.6)
 axs[0].set_ylabel("measurement test z(F2)")
-axs[1].plot(hours / 24, chart["c_plus"], color=PALETTE["blue"], lw=1.2, label="CUSUM C+")
-axs[1].axhline(5.0, color=PALETTE["verm"], ls="--", lw=1, label="limit h = 5")
+axs[1].plot(
+    hours / 24,
+    chart["c_plus"],
+    color=PALETTE["blue"],
+    lw=1.2,
+    label="CUSUM C+",
+)
+axs[1].axhline(
+    5.0, color=PALETTE["verm"], ls="--", lw=1, label="limit h = 5"
+)
 axs[1].axvline(10, color=PALETTE["gray"], ls=":", lw=1)
 axs[1].set_ylabel("CUSUM")
 axs[1].set_xlabel("day")

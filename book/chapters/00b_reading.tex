@@ -1,0 +1,64 @@
+\chapter*{How to read this book}\addcontentsline{toc}{chapter}{How to read this book}\markboth{How to read this book}{How to read this book}
+
+The book is written to be read in order, but not every reader needs every chapter. This guide shows how the parts depend on each other, suggests routes for different readers, and explains how the worked examples, the code and the data are organised.
+
+\section*{The structure}
+
+\Cref{fig:intro:map} shows the four parts. \emph{Part I} is the common ground: it introduces the idea with an everyday example, states the error model and its assumptions, and turns a flowsheet into equations whose structure decides what can be computed and checked. \emph{Part II} develops reconciliation: the linear case, nonlinear and bilinear balances, gross errors and model errors, dynamic and hierarchical systems, and the design of measurement networks. \emph{Part III} connects reconciliation with modelling: parameter estimation, learning constraints and models from reconciled data, Bayesian and learning-based variants, and operation over years. \emph{Part IV} builds soft sensors on reconciled data, from data-driven and hybrid models to monitoring, adaptation and deployment.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small, node distance=2.5mm]
+  \tikzset{ch/.style={block, text width=24mm, minimum width=26.5mm, minimum height=7mm, font=\footnotesize, inner sep=2pt},
+           ptitle/.style={font=\small\fcbold, text=fcbrand}}
+  \node[ptitle] (p1) at (0,0) {I Foundations};
+  \node[ch, below=of p1] (c1) {1 Models meet measurements};
+  \node[ch, below=of c1] (c2) {2 Errors and assumptions};
+  \node[ch, below=of c2] (c3) {3 Flowsheet to equations};
+  \node[ptitle] (p2) at (3.25,0) {II Reconciliation};
+  \node[ch, below=of p2] (c4) {4 Linear};
+  \node[ch, below=of c4] (c5) {5 Nonlinear};
+  \node[ch, below=of c5] (c6) {6 Gross and model errors};
+  \node[ch, below=of c6] (c7) {7 Dynamic};
+  \node[ch, below=of c7] (c8) {8 Hierarchical};
+  \node[ch, below=of c8] (c9) {9 Network design};
+  \node[ptitle] (p3) at (6.5,0) {III Modelling};
+  \node[ch, below=of p3] (c10) {10 Parameter estimation};
+  \node[ch, below=of c10] (c11) {11 Learning};
+  \node[ch, below=of c11] (c12) {12 Bayesian, learning-based};
+  \node[ch, below=of c12] (c13) {13 Operation};
+  \node[ptitle] (p4) at (9.75,0) {IV Soft sensors};
+  \node[ch, below=of p4] (c14) {14 Data-driven};
+  \node[ch, below=of c14] (c15) {15 Before and beside};
+  \node[ch, below=of c15] (c16) {16 Hybrid};
+  \node[ch, below=of c16] (c17) {17 Monitoring, domain};
+  \node[ch, below=of c17] (c18) {18 Adaptation, lifecycle};
+  \node[ch, below=of c18] (c19) {19 Deployment, case};
+  \draw[arrow] (c3.east) -- ++(2.5mm,0) |- (c4.west);
+  \draw[arrow] (c9.east) -- ++(2.5mm,0) |- (c10.west);
+  \draw[arrow] (c13.east) -- ++(2.5mm,0) |- (c14.west);
+  \begin{scope}[on background layer]
+    \node[fill=fcpaper, rounded corners=3pt, fit=(p1)(c3), inner sep=2mm] {};
+    \node[fill=fcpaper, rounded corners=3pt, fit=(p2)(c9), inner sep=2mm] {};
+    \node[fill=fcpaper, rounded corners=3pt, fit=(p3)(c13), inner sep=2mm] {};
+    \node[fill=fcpaper, rounded corners=3pt, fit=(p4)(c19), inner sep=2mm] {};
+  \end{scope}
+\end{tikzpicture}
+\caption[The structure of the book]{The structure of the book. Part~I is needed by everything that follows; Part~II can be read selectively after \cref{ch:linear}; Parts~III and~IV build on the linear and gross-error chapters (\cref{ch:linear,ch:gross}).}\label{fig:intro:map}
+\end{figure}
+
+\section*{Routes through the book}
+
+\begin{description}[leftmargin=1.2em, style=nextline]
+\item[A first course.] \Cref{ch:introduction,ch:errors,ch:models,ch:linear,ch:gross} contain the core of the method: reconciliation of linear balances, observability and redundancy, and the detection of gross errors. With \cref{ch:nonlinear} they make a one-semester graduate course.
+\item[Process engineers in a plant.] After the core chapters, \cref{ch:design} (where to put the meters), \cref{ch:operation} (running reconciliation for years) and the complete case of \cref{ch:deployment}.
+\item[Data scientists.] \Cref{ch:introduction,ch:errors,ch:linear} for the idea and the estimator, then \cref{ch:learning,ch:modern} and Part~IV; \cref{ch:models} explains the structural questions that data alone do not answer.
+\item[Soft-sensor developers.] Part~IV, after \cref{ch:linear,ch:gross}. The companion book \emph{Soft Sensors in Python} develops the soft-sensor side in full; the two books refer to each other where their subjects meet.
+\end{description}
+
+\section*{Worked examples, code and data}
+
+Every important concept is introduced together with a worked example in a numbered, coloured box (Example~4.2 is the second example of \cref{ch:linear}). Each box states the \emph{task}, shows the \emph{computation} as an excerpt of a runnable script, describes \emph{what we see} in the printed results and the figure, and ends with the \emph{lesson}. The scripts are part of the package: every listing carries a link to its page in the online gallery and to a notebook that runs in Google Colab, and every number quoted in the text is printed by the script that the box shows. The first examples are everyday ones; the later ones use a small set of benchmarks that run through the book.
+
+Most benchmarks are \emph{simulated}: the true values are known, so the errors of every estimate can be computed, and the text says so wherever it uses them. Several classical examples of the literature --- the heat exchanger with a bypass and the ammonia plant of Narasimhan and Jordache \cite{narasimhan1999}, and the examples of Ripps and of Crowe and co-workers \cite{crowe1983} --- are reproduced with their published data, so that the numbers can be compared with the originals. Part~IV adds three industrial data sets of soft-sensor research, which the package downloads on first use.
+
+Boxes of other colours mark the \emph{algorithms} (blue-grey), the summaries of a method at the end of a section (\emph{In a nutshell}, green) and practical hints (orange). Each chapter opens with a short road map and a card that states its question, what is given, what is assumed and what results, and closes with a summary and the transition to the next chapter. The notation is listed on the next pages and is the same in the text, the code and the documentation.

@@ -21,13 +21,22 @@ use_style()
 # [snippet:session]
 from datareconciliation import FlowNetwork, global_test, reconcile
 
-net = FlowNetwork({"F1": ("ENV", "M"), "F2": ("ENV", "M"), "F3": ("M", "ENV")})
+net = FlowNetwork(
+    {"F1": ("ENV", "M"), "F2": ("ENV", "M"), "F3": ("M", "ENV")}
+)
 y = {"F1": 61.2, "F2": 39.1, "F3": 103.0}
 sigma = {"F1": 1.0, "F2": 1.0, "F3": 1.5}
 res = reconcile(net, y, sigma)
-print(res.to_frame()[["measured", "sigma", "reconciled", "sigma_hat", "adjustment"]].round(4))
+print(
+    res.to_frame()[
+        ["measured", "sigma", "reconciled", "sigma_hat", "adjustment"]
+    ].round(4)
+)
 x = res.x_hat
-print(f"balance before rounding: {x[0]:.4f} + {x[1]:.4f} - {x[2]:.4f} = {x[0] + x[1] - x[2]:.1e}")
+print(
+    f"balance before rounding: {x[0]:.4f} + {x[1]:.4f} - {x[2]:.4f} = "
+    f"{x[0] + x[1] - x[2]:.1e}"
+)
 print(global_test(res))
 # [/snippet:session]
 

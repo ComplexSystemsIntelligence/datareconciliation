@@ -31,13 +31,22 @@ use_style()
 # [snippet:sequence]
 net, _ = teaching_plant()
 B, names = net.incidence(), net.stream_names
-steps = [["F1", "F4"], ["F1", "F4", "F6"], ["F1", "F4", "F6", "F2"], ["F1", "F4", "F6", "F2", "F3"]]
+steps = [
+    ["F1", "F4"],
+    ["F1", "F4", "F6"],
+    ["F1", "F4", "F6", "F2"],
+    ["F1", "F4", "F6", "F2", "F3"],
+]
 table = {}
 for meters in steps:
     c = classify(B, meters, names)
     assert c.to_dict() == classify_graph(net, meters).to_dict()
     table["+".join(meters)] = c.to_dict()
-    print(", ".join(meters), "-> equivalent sets:", equivalent_sets(B, meters, names))
+    print(
+        ", ".join(meters),
+        "-> equivalent sets:",
+        equivalent_sets(B, meters, names),
+    )
 print(pd.DataFrame(table))
 # [/snippet:sequence]
 

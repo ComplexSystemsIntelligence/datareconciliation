@@ -23,21 +23,39 @@ Bakshi and co-workers developed Bayesian rectification for process data with pri
 
 With a Gaussian prior $\N(\vmu_0,\mP_0)$ on all variables, Gaussian measurement errors and exact linear constraints, the posterior is Gaussian and available in closed form: a Kalman update with the measurements followed by the projection onto the constraints, the same two operations as in \cref{ch:dynamic}. The interesting case is a variable that the measurements do not determine. Classical reconciliation calls it unobservable and gives no estimate. The Bayesian posterior of such a variable is its prior, updated by whatever the measurements and the constraints say about it.
 
+\begin{exbox}{modern:prior}{A prior from a past measurement campaign}
+
+\exstep{Task} Return to meter set (a) of \cref{fig:models:sequence}, with only the fresh feed and the product measured, and use as prior a past campaign in which all seven flows were metered: the recycle varied around 80\unit{kg/h} with a standard deviation of 5\unit{kg/h}, and the purge was always 8 percent of the feed. Compare prior and posterior standard deviations.
+
+\exstep{Computation}
 \pysnippet{examples/12_modern/plot_01_prior.py}{prior}
 
-The example returns to meter set (a) of \cref{fig:models:sequence}: only the fresh feed and the product are measured, and the four flows of the recycle loop are unobservable. The prior comes from a past measurement campaign in which all seven flows were metered and reconciled: the recycle varied around 80\unit{kg/h} with a standard deviation of 5\unit{kg/h}, and the purge was always 8 percent of the feed. \Cref{fig:12_modern/plot_01_prior_1} compares prior and posterior standard deviations. The loop flows stay uncertain --- 5.1\unit{kg/h} for the recycle, essentially the prior --- because today's measurements say almost nothing about them; the reactor flows become a little sharper because their feed share is now measured. The measured flows are sharper than their meters, 0.98 instead of 1.5\unit{kg/h} for the feed: the prior carries the knowledge that the purge is a fixed fraction of the feed, which turns the overall balance into a second, independent piece of information. This is the strength of priors and their risk. A prior that encodes a relation that no longer holds --- a new purge policy --- would pull today's estimates towards an outdated plant; priors need the same validation as models.
+\exstep{What we see} \Cref{fig:12_modern/plot_01_prior_1} compares prior and posterior standard deviations. The loop flows stay uncertain --- 5.1\unit{kg/h} for the recycle, essentially the prior --- because today's measurements say almost nothing about them; the reactor flows become a little sharper because their feed share is now measured. The measured flows are sharper than their meters, 0.98 instead of 1.5\unit{kg/h} for the feed: the prior carries the knowledge that the purge is a fixed fraction of the feed, which turns the overall balance into a second, independent piece of information. This is the strength of priors and their risk. A prior that encodes a relation that no longer holds --- a new purge policy --- would pull today's estimates towards an outdated plant; priors need the same validation as models.
 
-\exf{12_modern/plot_01_prior_1}[Prior and posterior uncertainty]{Standard deviations of the seven flows of the teaching plant: prior from a past campaign (grey) and posterior after measuring only the feed and the product (blue). The loop flows, unobservable from the two meters, keep their prior uncertainty.}
+\exfhere{12_modern/plot_01_prior_1}[Prior and posterior uncertainty]{Standard deviations of the seven flows of the teaching plant: prior from a past campaign (grey) and posterior after measuring only the feed and the product (blue). The loop flows, unobservable from the two meters, keep their prior uncertainty.}
+
+\exstep{Lesson} A prior makes unobservable variables estimable, but only as well as the prior knows them; the posterior shows honestly how much today's measurements add.
+
+\end{exbox}
 
 \section{Posteriors near bounds}\label{sec:modern:bounds}
 
 \Cref{sec:linear:optimisation} reconciled a purge of 0.8\unit{kg/h} that the closed form estimates negative in a third of the samples, and put those estimates on the bound zero. The bounded estimate is physically meaningful, but it carries no information about its own uncertainty, and the covariance of the unbounded problem no longer applies. The Bayesian answer is the posterior truncated to the feasible region. It has no closed form, but it is easy to sample: the Gaussian posterior lives on the affine subspace of the constraints, which the package parametrises by a basis of its null space; the bounds become linear inequalities on the coordinates, and a Gibbs sampler draws one coordinate at a time from a one-dimensional truncated normal distribution.
 
+\begin{exbox}{modern:bounds}{The posterior of a small purge}
+
+\exstep{Task} Sample the posterior of the small purge of \cref{ex:linear:bounds}, truncated to non-negative flows, and check the calibration of its 90-percent intervals over 100 simulated sets of measurements.
+
+\exstep{Computation}
 \pysnippet{examples/12_modern/plot_02_bounded_posterior.py}{posterior}
 
-\exf{12_modern/plot_02_bounded_posterior_1}[A posterior near a bound]{Posterior distribution of a small purge flow, truncated to non-negative values, for one set of measurements, with the closed-form and the bounded least-squares estimates and the true value.}
+\exfhere{12_modern/plot_02_bounded_posterior_1}[A posterior near a bound]{Posterior distribution of a small purge flow, truncated to non-negative values, for one set of measurements, with the closed-form and the bounded least-squares estimates and the true value.}
 
-For the set of measurements in \cref{fig:12_modern/plot_02_bounded_posterior_1} the closed form and the bounded estimate both give 0.08\unit{kg/h}; the posterior says that the purge lies between 0.12 and 3.45\unit{kg/h} with 90 percent probability, and the true 0.8 is inside. Over 100 sets of measurements, the 90-percent intervals contain the true value 89 times. The 95-percent Wilson interval of that rate, 81.4 to 93.7 percent, contains 90 percent: the uncertainty statement is consistent with calibration at this true value, though 100 sets cannot show more, and a full check would repeat it for several true values, including some on the bound. As a point estimate, however, the posterior mean is not better: with a flat prior the truncation pushes it upwards, to 2.0\unit{kg/h} on average, and its root-mean-square error (1.54) lies between those of the closed form (1.64) and of the bounded least-squares estimate (1.38). The lesson is a precise one. Near a bound a point estimate cannot be both unbiased and physical; the posterior does not resolve this, it makes it visible. When the decision needs a number, the bounded estimate is the better number; when it needs to know how far to trust the number, the posterior is the answer.
+\exstep{What we see} For the set of measurements in \cref{fig:12_modern/plot_02_bounded_posterior_1} the closed form and the bounded estimate both give 0.08\unit{kg/h}; the posterior says that the purge lies between 0.12 and 3.45\unit{kg/h} with 90 percent probability, and the true 0.8 is inside. Over 100 sets of measurements, the 90-percent intervals contain the true value 89 times. The 95-percent Wilson interval of that rate, 81.4 to 93.7 percent, contains 90 percent: the uncertainty statement is consistent with calibration at this true value, though 100 sets cannot show more, and a full check would repeat it for several true values, including some on the bound. As a point estimate, however, the posterior mean is not better: with a flat prior the truncation pushes it upwards, to 2.0\unit{kg/h} on average, and its root-mean-square error (1.54) lies between those of the closed form (1.64) and of the bounded least-squares estimate (1.38). The lesson is a precise one. Near a bound a point estimate cannot be both unbiased and physical; the posterior does not resolve this, it makes it visible. When the decision needs a number, the bounded estimate is the better number; when it needs to know how far to trust the number, the posterior is the answer.
+
+\exstep{Lesson} Near a bound, the posterior gives the honest uncertainty that the bounded point estimate cannot; the point estimate and the interval answer different questions.
+
+\end{exbox}
 
 \section{Learning-based reconciliation}\label{sec:modern:learning}
 
@@ -82,3 +100,5 @@ Useful history, unobservable variables & Bayesian reconciliation with an informa
 \item Learned constraints, constrained learning and learned components of the estimator all reduce to the same problem: information with uncertainty, reconciled.
 \end{enumerate}
 \end{summarybox}
+
+\transition{The methods of Part~III are only useful if they keep working for years. \Cref{ch:operation} closes the part with reconciliation in operation: drifting meters, changing models, versioned configurations and the decisions taken on the basis of the balances.}

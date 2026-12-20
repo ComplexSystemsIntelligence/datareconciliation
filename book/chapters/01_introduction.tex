@@ -11,6 +11,23 @@ The reason is simple. Every measurement has an error, and the true values obey l
 
 \section{The idea in one example}\label{sec:intro:example}
 
+Before a trip you weigh yourself on the bathroom scale, weigh the suitcase on a hand-held luggage scale, and finally step on the bathroom scale again with the suitcase in your hand. Nobody needs a model to know what the three numbers should satisfy: you and the suitcase together weigh as much as the two separately. The readings, of course, do not obey this rule exactly, and the question of this book is already here in full: what are the best values of the three weights, and how much can we trust them?
+
+\begin{exbox}{intro:scale}{A bathroom scale and a suitcase}
+\exstep{Task} The bathroom scale reads 72.4\unit{kg} for you and 90.1\unit{kg} for you with the suitcase; the luggage scale reads 18.9\unit{kg} for the suitcase. The readings imply an imbalance of $72.4+18.9-90.1=1.2$\unit{kg}. The bathroom scale is known to be repeatable within about 0.3\unit{kg} (one standard deviation), the cheap luggage scale within 0.6\unit{kg}. The numbers are invented for the example.
+
+\exstep{Computation} The law $m_\text{you}+m_\text{case}-m_\text{both}=0$ is a single linear constraint with the row $(1,1,-1)$. We look for three weights that satisfy it and stay as close to the readings as possible, a deviation being counted in units of the scale's standard deviation:
+\pysnippet{examples/01_introduction/plot_00_scale.py}{scale}
+
+\exstep{What we see} The reconciled weights, 72.2, 18.1 and 90.3\unit{kg}, add up exactly. The imbalance of 1.2\unit{kg} was not split equally: the luggage scale, whose variance is four times larger, absorbs two thirds of it (0.8\unit{kg}), each reading of the bathroom scale one sixth (0.2\unit{kg}). The standard deviations of the estimates are smaller than those of the scales (0.27 and 0.35 instead of 0.3 and 0.6\unit{kg}): every weight is now known both directly and through the two others. The global test statistic, 2.67, is below the 5\,\% critical value 3.84 of a $\chi^2$ variable with one degree of freedom, so an imbalance of 1.2\unit{kg} is in line with the stated precision of the scales (\cref{fig:01_introduction/plot_00_scale_1}).
+
+\exfhere[0.95\linewidth]{01_introduction/plot_00_scale_1}[Reconciled weights of a person and a suitcase]{Readings (grey) and reconciled weights (blue) with one standard deviation. The luggage scale, the least precise instrument, is corrected most, and all three estimates are more precise than the readings.}
+
+\exstep{Lesson} Reconciliation needs three things: measurements, their uncertainty, and a law the true values obey. It returns values that obey the law, moves the least reliable readings most, makes every value more precise, and tells whether the disagreement is plausible at all. If the global test had rejected, a scale would have been suspect --- the subject of \cref{ch:gross}.
+\end{exbox}
+
+The same reasoning, with a flow meter in place of the scales and a mass balance in place of the obvious law, is the everyday work of reconciliation in a process plant.
+
 Two feeds are mixed, and three flow meters measure the two feeds and the mixed stream (\cref{fig:intro:mixer}). The meters read 61.2, 39.1 and 103.0\unit{kg/h}: taken at face value, the mixer creates 2.7\unit{kg/h} out of nothing. The balance $F_1+F_2=F_3$ is certainly true, and the meters certainly have errors, with standard deviations of 1.0, 1.0 and 1.5\unit{kg/h}.
 
 \begin{figure}[htbp]\centering
@@ -33,13 +50,20 @@ Reconciliation looks for the flows that satisfy the balance and are closest to t
 \begin{equation}
 \hat x_j=y_j-\frac{\sigma_j^2\,a_j}{\sum_k a_k^2\sigma_k^2}\,r,\qquad a=(1,1,-1),
 \end{equation}
-which gives 61.8353, 39.7353 and 101.5706\unit{kg/h}. The reconciled flows close the balance exactly --- to be checked before rounding, since the values rounded to one decimal, 61.8 and 39.7, add up to 101.5 --- and the least precise meter, F3, is corrected most. With the package the same takes a few lines, imports included:
+which gives 61.8353, 39.7353 and 101.5706\unit{kg/h}. The reconciled flows close the balance exactly --- to be checked before rounding, since the values rounded to one decimal, 61.8 and 39.7, add up to 101.5 --- and the least precise meter, F3, is corrected most.
 
+\begin{exbox}{intro:mixer}{Three flow meters around a mixer}
+\exstep{Task} Reconcile the readings of \cref{fig:intro:mixer} with the package, and see what the result contains besides the corrected flows. The readings are invented for the illustration.
+
+\exstep{Computation} A flowsheet is described by its units and streams; the package builds the balance from it, so the incidence row $(1,1,-1)$ never has to be written by hand:
 \pysnippet{examples/01_introduction/plot_01_first_session.py}{session}
 
-The output contains more than the corrected values. Each reconciled flow is more precise than its meter: the standard deviations drop from 1.0 to 0.87\unit{kg/h} for the feeds and from 1.5 to 1.03\unit{kg/h} for the mixed stream, because each flow is now known twice, from its own meter and from the two others through the balance (\cref{fig:01_introduction/plot_01_first_session_1}). And the size of the imbalance can be judged: its standard deviation is $\sqrt{1.0^2+1.0^2+1.5^2}=2.06$\unit{kg/h}, so an imbalance of 2.7\unit{kg/h} is 1.3 standard deviations, well within what random errors explain. Had the meters disagreed by 8\unit{kg/h}, the same test would have declared that one of them, or the balance, is wrong.
+\exstep{What we see} The flows agree with the formula above to all printed digits. Each reconciled flow is more precise than its meter: the standard deviations drop from 1.0 to 0.87\unit{kg/h} for the feeds and from 1.5 to 1.03\unit{kg/h} for the mixed stream, because each flow is now known twice, from its own meter and from the two others through the balance (\cref{fig:01_introduction/plot_01_first_session_1}). The global test statistic is $\gamma=1.7153$; with one degree of freedom its 5\,\% critical value is 3.84, so the imbalance of 2.7\unit{kg/h} is plausible for meters of this precision.
 
-\exf[0.62\textwidth]{01_introduction/plot_01_first_session_1}[A first reconciliation]{Measured (grey) and reconciled (blue) flows of the mixer with their standard deviations. The reconciled values close the balance and are more precise than the meters.}
+\exfhere[0.66\linewidth]{01_introduction/plot_01_first_session_1}[A first reconciliation]{Measured (grey) and reconciled (blue) flows of the mixer with their standard deviations. The reconciled values close the balance and are more precise than the meters.}
+
+\exstep{Lesson} The package turns a flowsheet and the precision of its meters into the reconciled flows, their uncertainty and a test of the whole --- the three outputs that the rest of the book develops for larger and harder problems.
+\end{exbox}
 
 The rest of the book generalises this example in every direction: to networks with hundreds of streams and unmeasured flows, to nonlinear models, to moving systems, to biased meters and wrong models, to the choice of the meters, and to the models that are built from the reconciled data.
 
@@ -76,50 +100,18 @@ Reconciliation also has hard limits, set by the structure of the problem. It can
 
 The book ends where the work of an engineer in a plant begins. Its last chapter replays a month of operation of a soft sensor on the plant of \cref{ch:models}: a meter fails, the catalyst is changed, the plant moves into a region it has never been in, and each time the question is the one of the mixer above, asked every day --- do the model and the measurements still agree, and if not, is it the instrument, the model or the process that changed? The reader who has worked through the chapters can answer it without help, and \cref{ch:deployment} checks the answers.
 
-\Cref{fig:intro:map} shows the structure of the book. \emph{Part I} lays the foundations: how measurements go wrong and what reconciliation assumes about it (\cref{ch:errors}), and how a flowsheet becomes a set of equations whose structure decides what can be computed and checked (\cref{ch:models}). \emph{Part II} develops reconciliation itself: linear (\cref{ch:linear}), nonlinear (\cref{ch:nonlinear}) and dynamic (\cref{ch:dynamic}), the treatment of gross errors, non-Gaussian errors and model errors (\cref{ch:gross}), hierarchies across structure and time (\cref{ch:hierarchical}), and the design of measurement networks (\cref{ch:design}). \emph{Part III} connects reconciliation with modelling: parameter estimation (\cref{ch:identification}), learning models and constraints from reconciled data (\cref{ch:learning}), Bayesian and learning-based variants (\cref{ch:modern}), and operation over the long run (\cref{ch:operation}). \emph{Part IV} builds soft sensors on reconciled data: data-driven sensors and their validation (\cref{ch:datadriven}), reconciliation in front of and beside the model (\cref{ch:beside}), hybrid sensors (\cref{ch:hybrid}), monitoring and the applicability domain (\cref{ch:monitoring}), adaptation and the lifecycle of model versions (\cref{ch:adaptation}), and deployment with a complete case (\cref{ch:deployment}).
-
-\begin{figure}[htbp]\centering
-\begin{tikzpicture}[font=\small, node distance=2.5mm]
-  \tikzset{ch/.style={block, text width=24mm, minimum width=26.5mm, minimum height=7mm, font=\footnotesize, inner sep=2pt},
-           ptitle/.style={font=\small\fcbold, text=fcbrand}}
-  \node[ptitle] (p1) at (0,0) {I Foundations};
-  \node[ch, below=of p1] (c1) {1 Models meet measurements};
-  \node[ch, below=of c1] (c2) {2 Errors and assumptions};
-  \node[ch, below=of c2] (c3) {3 Flowsheet to equations};
-  \node[ptitle] (p2) at (3.25,0) {II Reconciliation};
-  \node[ch, below=of p2] (c4) {4 Linear};
-  \node[ch, below=of c4] (c5) {5 Nonlinear};
-  \node[ch, below=of c5] (c6) {6 Gross and model errors};
-  \node[ch, below=of c6] (c7) {7 Dynamic};
-  \node[ch, below=of c7] (c8) {8 Hierarchical};
-  \node[ch, below=of c8] (c9) {9 Network design};
-  \node[ptitle] (p3) at (6.5,0) {III Modelling};
-  \node[ch, below=of p3] (c10) {10 Parameter estimation};
-  \node[ch, below=of c10] (c11) {11 Learning};
-  \node[ch, below=of c11] (c12) {12 Bayesian, learning-based};
-  \node[ch, below=of c12] (c13) {13 Operation};
-  \node[ptitle] (p4) at (9.75,0) {IV Soft sensors};
-  \node[ch, below=of p4] (c14) {14 Data-driven};
-  \node[ch, below=of c14] (c15) {15 Before and beside};
-  \node[ch, below=of c15] (c16) {16 Hybrid};
-  \node[ch, below=of c16] (c17) {17 Monitoring, domain};
-  \node[ch, below=of c17] (c18) {18 Adaptation, lifecycle};
-  \node[ch, below=of c18] (c19) {19 Deployment, case};
-  \draw[arrow] (c3.east) -- ++(2.5mm,0) |- (c4.west);
-  \draw[arrow] (c9.east) -- ++(2.5mm,0) |- (c10.west);
-  \draw[arrow] (c13.east) -- ++(2.5mm,0) |- (c14.west);
-  \begin{scope}[on background layer]
-    \node[fill=fcpaper, rounded corners=3pt, fit=(p1)(c3), inner sep=2mm] {};
-    \node[fill=fcpaper, rounded corners=3pt, fit=(p2)(c9), inner sep=2mm] {};
-    \node[fill=fcpaper, rounded corners=3pt, fit=(p3)(c13), inner sep=2mm] {};
-    \node[fill=fcpaper, rounded corners=3pt, fit=(p4)(c19), inner sep=2mm] {};
-  \end{scope}
-\end{tikzpicture}
-\caption[The structure of the book]{The structure of the book: foundations, reconciliation, its connection with modelling, and soft sensors built on reconciled data.}\label{fig:intro:map}
-\end{figure}
+The structure of the book is drawn in \cref{fig:intro:map} of the reading guide. \emph{Part I} lays the foundations: how measurements go wrong and what reconciliation assumes about it (\cref{ch:errors}), and how a flowsheet becomes a set of equations whose structure decides what can be computed and checked (\cref{ch:models}). \emph{Part II} develops reconciliation itself: linear (\cref{ch:linear}), nonlinear (\cref{ch:nonlinear}) and dynamic (\cref{ch:dynamic}), the treatment of gross errors, non-Gaussian errors and model errors (\cref{ch:gross}), hierarchies across structure and time (\cref{ch:hierarchical}), and the design of measurement networks (\cref{ch:design}). \emph{Part III} connects reconciliation with modelling: parameter estimation (\cref{ch:identification}), learning models and constraints from reconciled data (\cref{ch:learning}), Bayesian and learning-based variants (\cref{ch:modern}), and operation over the long run (\cref{ch:operation}). \emph{Part IV} builds soft sensors on reconciled data: data-driven sensors and their validation (\cref{ch:datadriven}), reconciliation in front of and beside the model (\cref{ch:beside}), hybrid sensors (\cref{ch:hybrid}), monitoring and the applicability domain (\cref{ch:monitoring}), adaptation and the lifecycle of model versions (\cref{ch:adaptation}), and deployment with a complete case (\cref{ch:deployment}).
 
 Every method of the book is implemented in the Python package \drpkg{}, released under the MIT license and installed from a tagged version on GitHub (the installation page of the documentation gives the command for the current version). The package builds on NumPy, SciPy, pandas, scikit-learn and NetworkX; its estimators that learn from data follow the scikit-learn conventions, so they compose with the rest of the Python ecosystem. Every figure of the book that shows a computed result is produced by an example script of the package, and every code listing is an excerpt of such a script, marked with links to its page in the online gallery and to a notebook that runs in Google Colab. The examples use a small set of benchmarks that run through the book: the teaching plant introduced in \cref{ch:models}, a steam network of the size of the classical gross-error studies, a heat exchanger, a flash drum, an exothermic reactor, a warehouse positioning system, a metering hierarchy and a polymerisation reactor with grade changes. All are simulated with known true values, so every number can be checked against the truth. Part~IV adds three industrial benchmarks of soft-sensor research: the debutanizer column and the sulphur recovery unit of Fortuna and co-workers \cite{fortuna2007}, and the Tennessee Eastman process \cite{downs1993}.
 
-\section*{Further reading}
+The book stands on a tradition of half a century. The monographs of Narasimhan and Jordache \cite{narasimhan1999}, Romagnoli and Sánchez \cite{romagnoli2000}, Veverka and Madron \cite{veverka1997} and Bagajewicz \cite{bagajewicz2010} cover the process-engineering side in depth, and VDI~2048 states it as an engineering guideline \cite{vdi2048}; several of their worked examples are reproduced in the following chapters with the package, so that the reader can compare the numbers with the originals. The same mathematics appears as state estimation in power systems, presented by Abur and Expósito \cite{abur2004}, and as forecast reconciliation in statistics, reviewed by Athanasopoulos and co-workers \cite{athanasopoulos2024}.
 
-The monographs of Narasimhan and Jordache \cite{narasimhan1999}, Romagnoli and Sánchez \cite{romagnoli2000}, Veverka and Madron \cite{veverka1997} and Bagajewicz \cite{bagajewicz2010} cover the process-engineering tradition in depth; VDI~2048 states it as an engineering guideline \cite{vdi2048}. For state estimation in power systems see Abur and Expósito \cite{abur2004}, for forecast reconciliation the review of Athanasopoulos et al.\ \cite{athanasopoulos2024}.
+\begin{summarybox}{Where models meet measurements}
+\begin{enumerate}[leftmargin=*, itemsep=1pt]
+\item Measurements disagree with each other and with the laws they should obey; when more is measured than the laws need, the disagreement is information.
+\item Reconciliation finds the values that obey the laws and are closest to the measurements in units of their uncertainty; it moves the least reliable readings most, makes every value more precise and tests whether the disagreement is plausible.
+\item The same problem appears as state estimation, mass balancing, national-accounts balancing and forecast reconciliation; reconciliation is not filtering, not fitting and not a substitute for calibration.
+\item It is limited by structure: it cannot check a measurement that nothing else checks, nor compute what the measurements do not determine.
+\end{enumerate}
+\end{summarybox}
+\transition{Both examples of this chapter rested on assumptions that were stated in one sentence: the errors are random, unbiased and of known variance, and the law is exact. \Cref{ch:errors} takes these assumptions apart, shows how real measurements violate them, and explains where the variances come from.}

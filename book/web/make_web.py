@@ -293,7 +293,7 @@ def build_site() -> None:
     index = f"""<section class="hero">
 <img class="cover" src="cover.png" alt="Cover of {TITLE}" width="260" />
 <div>
-<p class="kicker">Open book · version 0.3 · December 2026</p>
+<p class="kicker">Open book · version 0.4 · December 2026</p>
 <h1>{TITLE}</h1>
 <p class="sub">{SUBTITLE}</p>
 <p class="author">János Abonyi · University of Pannonia, Veszprém</p>

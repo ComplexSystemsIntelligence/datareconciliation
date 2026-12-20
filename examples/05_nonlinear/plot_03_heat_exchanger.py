@@ -48,7 +48,7 @@ def energy_constant_cp(v):
     return energy(v, h=lambda T: (1.80 + 0.0036 * 25.0) * T)
 
 
-Q = 2.0 * (h_oil(150.0) - h_oil(90.0))                       # kW
+Q = 2.0 * (h_oil(150.0) - h_oil(90.0))  # kW
 truth = np.array([2.0, 150.0, 90.0, 2.0, 20.0, 20.0 + Q / (2.0 * CW)])
 print("duty %.1f kW, cold outlet %.2f degC" % (Q, truth[-1]))
 # [/snippet:model]
@@ -56,18 +56,43 @@ print("duty %.1f kW, cold outlet %.2f degC" % (Q, truth[-1]))
 # [snippet:reconcile]
 sigma = np.array([0.04, 0.5, 0.5, 0.04, 0.5, 0.5])
 Y = truth + rng.normal(0, sigma, (300, 6))
-adj_ok = np.array([(y - reconcile_nonlinear(energy, y, sigma, y).x_hat) / sigma for y in Y])
-adj_bad = np.array([(y - reconcile_nonlinear(energy_constant_cp, y, sigma, y).x_hat) / sigma for y in Y])
+adj_ok = np.array(
+    [
+        (y - reconcile_nonlinear(energy, y, sigma, y).x_hat) / sigma
+        for y in Y
+    ]
+)
+adj_bad = np.array(
+    [
+        (y - reconcile_nonlinear(energy_constant_cp, y, sigma, y).x_hat)
+        / sigma
+        for y in Y
+    ]
+)
 print("mean adjustment / sigma, correct cp(T): ", adj_ok.mean(0).round(2))
 print("mean adjustment / sigma, constant cp:   ", adj_bad.mean(0).round(2))
 # [/snippet:reconcile]
 
 fig, ax = plt.subplots(figsize=(6.0, 2.7))
 pos = np.arange(6)
-ax.boxplot([adj_ok[:, j] for j in range(6)], positions=pos - 0.18, widths=0.3, showfliers=False,
-           patch_artist=True, boxprops=dict(facecolor=PALETTE["sky"], lw=0.8), medianprops=dict(color="k"))
-ax.boxplot([adj_bad[:, j] for j in range(6)], positions=pos + 0.18, widths=0.3, showfliers=False,
-           patch_artist=True, boxprops=dict(facecolor=PALETTE["orange"], lw=0.8), medianprops=dict(color="k"))
+ax.boxplot(
+    [adj_ok[:, j] for j in range(6)],
+    positions=pos - 0.18,
+    widths=0.3,
+    showfliers=False,
+    patch_artist=True,
+    boxprops=dict(facecolor=PALETTE["sky"], lw=0.8),
+    medianprops=dict(color="k"),
+)
+ax.boxplot(
+    [adj_bad[:, j] for j in range(6)],
+    positions=pos + 0.18,
+    widths=0.3,
+    showfliers=False,
+    patch_artist=True,
+    boxprops=dict(facecolor=PALETTE["orange"], lw=0.8),
+    medianprops=dict(color="k"),
+)
 ax.axhline(0, color=PALETTE["gray"], lw=0.8)
 ax.set_xticks(pos, names)
 ax.set_ylabel("adjustment / σ")

@@ -20,12 +20,24 @@ use_style()
 
 # [snippet:classify]
 net, x_true = steam_network()
-meters = [s for s in net.stream_names if s not in ("S4", "S6", "S8", "S16")]
+meters = [
+    s for s in net.stream_names if s not in ("S4", "S6", "S8", "S16")
+]
 c = classify(net.incidence(), meters, net.stream_names)
 print(c.counts())
-print("unobservable:", c.of("unobservable"), " nonredundant:", c.of("nonredundant"))
-print("equivalent sets:", equivalent_sets(net.incidence(), meters, net.stream_names))
+print(
+    "unobservable:",
+    c.of("unobservable"),
+    " nonredundant:",
+    c.of("nonredundant"),
+)
+print(
+    "equivalent sets:",
+    equivalent_sets(net.incidence(), meters, net.stream_names),
+)
 # [/snippet:classify]
 
 fig, ax = plt.subplots(figsize=(7.4, 3.6))
-plot_network(net, measured=meters, classes=c.to_dict(), ax=ax, fontsize=8.5)
+plot_network(
+    net, measured=meters, classes=c.to_dict(), ax=ax, fontsize=8.5
+)

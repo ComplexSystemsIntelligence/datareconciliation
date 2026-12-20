@@ -26,26 +26,34 @@ use_style()
 rng = np.random.default_rng(1)
 
 # [snippet:signal]
-t = np.arange(0, 48, 0.1)                      # hours
-x = np.where(t < 20, 100.0, 108.0)             # true flow, kg/h: a load change at 20 h
-random = rng.normal(0, 1.5, t.size)            # sigma = 1.5 kg/h
-bias = 3.0                                     # calibration offset
-drift = np.clip(t - 30, 0, None) * 0.25        # drift of 0.25 kg/h per hour after 30 h
+t = np.arange(0, 48, 0.1)  # hours
+x = np.where(
+    t < 20, 100.0, 108.0
+)  # true flow, kg/h: a load change at 20 h
+random = rng.normal(0, 1.5, t.size)  # sigma = 1.5 kg/h
+bias = 3.0  # calibration offset
+drift = (
+    np.clip(t - 30, 0, None) * 0.25
+)  # drift of 0.25 kg/h per hour after 30 h
 gross = np.zeros_like(t)
-gross[[60, 61, 250]] = [14.0, 11.0, -16.0]     # spikes
+gross[[60, 61, 250]] = [14.0, 11.0, -16.0]  # spikes
 y = x + random + bias + drift + gross
 frozen = (t > 38) & (t < 42)
-y[frozen] = y[np.argmax(frozen) - 1]          # the transmitter freezes for four hours
+y[frozen] = y[
+    np.argmax(frozen) - 1
+]  # the transmitter freezes for four hours
 # [/snippet:signal]
 
 # %%
 # The four panels show the signal as the components are added.
 
 fig, axs = plt.subplots(4, 1, figsize=(6.2, 6.2), sharex=True)
-steps = [("random error only", x + random),
-         ("+ constant bias", x + random + bias),
-         ("+ drift after 30 h", x + random + bias + drift),
-         ("+ spikes and a frozen signal (gross errors)", y)]
+steps = [
+    ("random error only", x + random),
+    ("+ constant bias", x + random + bias),
+    ("+ drift after 30 h", x + random + bias + drift),
+    ("+ spikes and a frozen signal (gross errors)", y),
+]
 for ax, (title, sig) in zip(axs, steps):
     ax.plot(t, sig, color=PALETTE["gray"], lw=0.7, label="measured")
     ax.plot(t, x, color=PALETTE["verm"], lw=1.4, label="true value")
@@ -70,15 +78,33 @@ axs[-1].set_xlabel("time (h)")
 n = 100_000
 e_norm = rng.normal(0, 1, n)
 nu = 3
-e_t = rng.standard_t(nu, n) / np.sqrt(nu / (nu - 2))   # unit variance
-print("share beyond 3 sigma: normal %.4f, Student-t(3) %.4f"
-      % (np.mean(np.abs(e_norm) > 3), np.mean(np.abs(e_t) > 3)))
+e_t = rng.standard_t(nu, n) / np.sqrt(nu / (nu - 2))  # unit variance
+print(
+    "share beyond 3 sigma: normal %.4f, Student-t(3) %.4f"
+    % (np.mean(np.abs(e_norm) > 3), np.mean(np.abs(e_t) > 3))
+)
 # [/snippet:tails]
 
 fig, ax = plt.subplots(figsize=(6.0, 2.6))
 bins = np.linspace(-6, 6, 121)
-ax.hist(e_norm, bins, density=True, histtype="step", lw=1.5, color=PALETTE["blue"], label="normal")
-ax.hist(e_t, bins, density=True, histtype="step", lw=1.5, color=PALETTE["verm"], label="Student-t, 3 d.o.f.")
+ax.hist(
+    e_norm,
+    bins,
+    density=True,
+    histtype="step",
+    lw=1.5,
+    color=PALETTE["blue"],
+    label="normal",
+)
+ax.hist(
+    e_t,
+    bins,
+    density=True,
+    histtype="step",
+    lw=1.5,
+    color=PALETTE["verm"],
+    label="Student-t, 3 d.o.f.",
+)
 ax.set_yscale("log")
 ax.set_ylim(1e-5, 1)
 ax.set_xlabel("error / standard deviation")

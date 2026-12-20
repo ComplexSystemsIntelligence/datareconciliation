@@ -38,21 +38,39 @@ The cycle is the reconciliation counterpart of the lifecycle that the machine-le
 
 The tests of \cref{ch:gross} judge one sample at a time. They catch a meter that jumps; they miss a meter that drifts, because at every instant the drift is small compared with the noise. Over many samples the standardised adjustment of the drifting meter acquires a mean that moves away from zero, and the classical charts of statistical process control detect such a shift: the exponentially weighted moving average (EWMA) and the cumulative sum (CUSUM) \cite{macgregor1995}. Applied to the measurement-test statistics of a reconciliation service, they turn the residuals into an early warning of calibration drift.
 
+\begin{exbox}{op:drift}{A slowly drifting meter}
+
+\exstep{Task} Reconcile the teaching plant every hour for thirty simulated days; from day 10 the reactor-feed meter F2 drifts upwards by 0.3\unit{kg/h} per day. Compare the per-sample measurement test with a CUSUM chart of the same statistic.
+
+\exstep{Computation}
 \pysnippet{examples/13_operation/plot_01_drift.py}{drift}
 
-\exf{13_operation/plot_01_drift_1}[Detecting a slow drift]{Hourly reconciliation of the teaching plant for 30 days; from day 10 (dotted) the reactor-feed meter drifts. Top: the measurement-test statistic of the meter, sample by sample. Bottom: its CUSUM chart, which crosses the limit five days into the drift.}
+\exfhere{13_operation/plot_01_drift_1}[Detecting a slow drift]{Hourly reconciliation of the teaching plant for 30 days; from day 10 (dotted) the reactor-feed meter drifts. Top: the measurement-test statistic of the meter, sample by sample. Bottom: its CUSUM chart, which crosses the limit five days into the drift.}
 
-The teaching plant is reconciled every hour for thirty days; from day 10 the reactor-feed meter F2 drifts upwards by 0.3\unit{kg/h} per day. After the onset the per-sample measurement test flags the meter in only 10 percent of the hours, too rarely and too irregularly to act on. A CUSUM chart of the same statistic, with a reference value of half a standard deviation and a limit of five, raises an alarm on day 15.3, when the drift has reached 1.6\unit{kg/h}, two thirds of the meter's standard deviation (\cref{fig:13_operation/plot_01_drift_1}). The meter can be recalibrated long before its error matters for the balances, and the equivalent sets of \cref{sec:models:sequence} tell in advance which drifts such a chart can attribute to a single meter.
+\exstep{What we see} After the onset the per-sample measurement test flags the meter in only 10 percent of the hours, too rarely and too irregularly to act on. A CUSUM chart of the same statistic, with a reference value of half a standard deviation and a limit of five, raises an alarm on day 15.3, when the drift has reached 1.6\unit{kg/h}, two thirds of the meter's standard deviation (\cref{fig:13_operation/plot_01_drift_1}). The meter can be recalibrated long before its error matters for the balances, and the equivalent sets of \cref{sec:models:sequence} tell in advance which drifts such a chart can attribute to a single meter.
+
+\exstep{Lesson} Slow faults need memory: a CUSUM of the measurement test accumulates evidence that a single sample cannot provide.
+
+\end{exbox}
 
 \section{Instruments first: deciding what to fix}\label{sec:op:policy}
 
 Models built on reconciled data need maintenance decisions, and the most common error is to retrain a model when its inputs are at fault. A model retrained on data from a failed meter learns the failure. Reconciliation separates the two cases, because an instrument fault violates the balances and a process change does not. A simple policy uses two indicators: the share of recent samples that fail the global test, and the bias of the model against the laboratory relative to its validation error. Balance violations call for an instrument check and postpone any retraining, since inputs that violate the balances are not trustworthy training data; a laboratory bias with clean balances calls for retraining.
 
+\begin{exbox}{op:policy}{A maintenance policy in operation}
+
+\exstep{Task} Run the purity model of \cref{ex:learn:train} for sixty simulated days. On day 20 the recycle meter starts to read 8\unit{kg/h} too high and is repaired on day 30; on day 40 the catalyst is replaced, which lowers the purity by 0.6 percentage points at the same recycle ratio. Evaluate the policy once a day.
+
+\exstep{Computation}
 \pysnippet{examples/13_operation/plot_02_policy.py}{service}
 
-\exf{13_operation/plot_02_policy_1}[A maintenance policy in operation]{Sixty days of the inferential purity model of \cref{sec:learn:train} in operation. Top: share of hourly samples of the last two days failing the global balance test. Bottom: mean laboratory error of the last eight days in units of the validation error. Shaded: days with an instrument check (orange) and with retraining (green).}
+\exfhere{13_operation/plot_02_policy_1}[A maintenance policy in operation]{Sixty days of the inferential purity model of \cref{sec:learn:train} in operation. Top: share of hourly samples of the last two days failing the global balance test. Bottom: mean laboratory error of the last eight days in units of the validation error. Shaded: days with an instrument check (orange) and with retraining (green).}
 
-The example runs the purity model of \cref{sec:learn:train} for sixty days. On day 20 the recycle meter starts to read 8\unit{kg/h} too high and is repaired on day 30; on day 40 the catalyst is replaced, which lowers the purity by 0.6 percentage points at the same recycle ratio. The policy, evaluated once a day, asks for an instrument check from day 20 to day 30: the balance violations jump from a few percent to 80--95 percent. During the fault the model's predictions also drift away from the laboratory, because they are computed from the faulty recycle meter, but the policy does not retrain: the inputs, not the model, are wrong. After the catalyst change the balances stay clean and the laboratory bias grows; the policy asks for retraining from day 44, four days after the change, when eight daily laboratory results have accumulated enough evidence (\cref{fig:13_operation/plot_02_policy_1}). There are no false actions in the forty days without a fault.
+\exstep{What we see} The policy, evaluated once a day, asks for an instrument check from day 20 to day 30: the balance violations jump from a few percent to 80--95 percent. During the fault the model's predictions also drift away from the laboratory, because they are computed from the faulty recycle meter, but the policy does not retrain: the inputs, not the model, are wrong. After the catalyst change the balances stay clean and the laboratory bias grows; the policy asks for retraining from day 44, four days after the change, when eight daily laboratory results have accumulated enough evidence (\cref{fig:13_operation/plot_02_policy_1}). There are no false actions in the forty days without a fault.
+
+\exstep{Lesson} Balances tell an instrument fault from a process change: fix the instrument when the balances fail, retrain the model when they hold and the laboratory disagrees.
+
+\end{exbox}
 
 The thresholds of such a policy are tuning parameters that trade the delay of a decision against false actions, exactly like the level of a statistical test. Their values should be chosen on historical data with known events, and revised as the plant and its instruments age.
 
@@ -74,3 +92,5 @@ A reconciled value is the output of a model --- a graph, a set of balances and c
 \item Version the reconciliation model, keep the raw data, document models with cards, record every decision.
 \end{enumerate}
 \end{summarybox}
+
+\transition{Part~IV turns to the most common consumer of reconciled data in a plant: the soft sensor, which predicts a quality that is measured rarely or late. \Cref{ch:datadriven} builds data-driven soft sensors on classical benchmarks and sets the standards against which the later chapters are judged.}

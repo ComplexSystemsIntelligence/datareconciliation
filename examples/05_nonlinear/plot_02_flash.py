@@ -39,6 +39,7 @@ truth = np.array([F0, V0, F0 - V0, z0, y0_, x0_, T0, P0])
 print(dict(zip(names, truth.round(4))))
 # [/snippet:truth]
 
+
 # [snippet:model]
 def mass(v):
     F, V, L, z, y, x, T, P = v
@@ -47,25 +48,67 @@ def mass(v):
 
 def mass_and_vle(v):
     F, V, L, z, y, x, T, P = v
-    return np.concatenate([mass(v), [y * P - x * antoine(T, "benzene"),
-                                     (1 - y) * P - (1 - x) * antoine(T, "toluene")]])
+    return np.concatenate(
+        [
+            mass(v),
+            [
+                y * P - x * antoine(T, "benzene"),
+                (1 - y) * P - (1 - x) * antoine(T, "toluene"),
+            ],
+        ]
+    )
+
+
 # [/snippet:model]
 
 # [snippet:reconcile]
 sigma = np.array([1.0, 1.0, 1.0, 0.01, 0.01, 0.01, 0.5, 2.0])
 y_meas = truth + rng.normal(0, sigma)
 bnds = [(0, None)] * 3 + [(0, 1)] * 3 + [(None, None)] * 2
-r_mass = reconcile_nonlinear(mass, y_meas, sigma, y_meas, bounds=bnds, names=names)
-r_vle = reconcile_nonlinear(mass_and_vle, y_meas, sigma, y_meas, bounds=bnds, names=names)
-for nm, t, m, a, sa, b, sb in zip(names, truth, y_meas, r_mass.x_hat, r_mass.std_hat, r_vle.x_hat, r_vle.std_hat):
-    print(f"{nm}: true {t:8.3f} meas {m:8.3f} | mass {a:8.3f} ({sa:.3f}) | +VLE {b:8.3f} ({sb:.3f})")
+r_mass = reconcile_nonlinear(
+    mass, y_meas, sigma, y_meas, bounds=bnds, names=names
+)
+r_vle = reconcile_nonlinear(
+    mass_and_vle, y_meas, sigma, y_meas, bounds=bnds, names=names
+)
+for nm, t, m, a, sa, b, sb in zip(
+    names,
+    truth,
+    y_meas,
+    r_mass.x_hat,
+    r_mass.std_hat,
+    r_vle.x_hat,
+    r_vle.std_hat,
+):
+    print(
+        f"{nm}: true {t:8.3f} meas {m:8.3f} | mass {a:8.3f} ({sa:.3f}) | "
+        f"+VLE {b:8.3f} ({sb:.3f})"
+    )
 # [/snippet:reconcile]
 
 fig, ax = plt.subplots(figsize=(6.0, 2.7))
 pos = np.arange(len(names))
-ax.bar(pos - 0.25, np.ones(len(names)), 0.25, color=PALETTE["gray"], label="measured")
-ax.bar(pos, r_mass.std_hat / sigma, 0.25, color=PALETTE["sky"], label="mass balances")
-ax.bar(pos + 0.25, r_vle.std_hat / sigma, 0.25, color=PALETTE["blue"], label="+ equilibrium")
+ax.bar(
+    pos - 0.25,
+    np.ones(len(names)),
+    0.25,
+    color=PALETTE["gray"],
+    label="measured",
+)
+ax.bar(
+    pos,
+    r_mass.std_hat / sigma,
+    0.25,
+    color=PALETTE["sky"],
+    label="mass balances",
+)
+ax.bar(
+    pos + 0.25,
+    r_vle.std_hat / sigma,
+    0.25,
+    color=PALETTE["blue"],
+    label="+ equilibrium",
+)
 ax.set_xticks(pos, names)
 ax.set_ylabel("σ / σ of measurement")
 ax.legend(loc="lower left", ncols=3)

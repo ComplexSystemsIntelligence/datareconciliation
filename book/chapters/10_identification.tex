@@ -20,11 +20,20 @@ m_h\bigl[h(T_{h,\mathrm{in}})-h(T_{h,\mathrm{out}})\bigr]&=UA\cdot\Delta T_{\mat
 \end{align}
 With the energy balance~\eqref{eq:nonlinear:hx}, two constraints link six measured variables and one parameter: $UA$ is observable, and one degree of redundancy remains to correct the measurements. The naive estimate divides the measured duty by the measured temperature difference. The reconciled estimate first makes the six measurements consistent with the energy balance and then reads off $UA$.
 
+\begin{exbox}{id:ua}{Estimating UA with reconciliation}
+
+\exstep{Task} Estimate the $UA$ of the heat exchanger from 300 simulated samples of one steady state, once naively from the oil-side duty and the measured temperatures, and once by reconciling the six measurements with the energy balance and the rate equation~\eqref{eq:id:rate} together.
+
+\exstep{Computation}
 \pysnippet{examples/10_identification/plot_01_drpe_ua.py}{drpe}
 
-Over 300 samples of one steady state, both estimates are unbiased, with means of 3.20\unit{kW/K}, but the reconciled one has a standard deviation of 0.062\unit{kW/K} against 0.077 for the naive one, 20 percent smaller, and the linearised covariance predicts its precision correctly (\cref{fig:10_identification/plot_01_drpe_ua_1}). The gain comes from the water side: the naive estimate uses only the oil-side duty, while reconciliation combines it with the independent water-side duty through the energy balance.
+\exstep{What we see} Over 300 samples of one steady state, both estimates are unbiased, with means of 3.20\unit{kW/K}, but the reconciled one has a standard deviation of 0.062\unit{kW/K} against 0.077 for the naive one, 20 percent smaller, and the linearised covariance predicts its precision correctly (\cref{fig:10_identification/plot_01_drpe_ua_1}). The gain comes from the water side: the naive estimate uses only the oil-side duty, while reconciliation combines it with the independent water-side duty through the energy balance.
 
-\exf{10_identification/plot_01_drpe_ua_1}[Estimating UA with reconciliation]{Estimates of the $UA$ of the heat exchanger from 300 samples of one steady state: naive (measured duty divided by measured temperature difference, grey) and reconciled with $UA$ as an unknown of the problem (blue). True value dashed.}
+\exfhere{10_identification/plot_01_drpe_ua_1}[Estimating UA with reconciliation]{Estimates of the $UA$ of the heat exchanger from 300 samples of one steady state: naive (measured duty divided by measured temperature difference, grey) and reconciled with $UA$ as an unknown of the problem (blue). True value dashed.}
+
+\exstep{Lesson} A parameter is estimated best inside the reconciliation, where every redundant measurement contributes to it, and the linearised covariance tells how precise it is.
+
+\end{exbox}
 
 \section{Errors in variables}\label{sec:id:eiv}
 
@@ -38,23 +47,39 @@ the attenuation or regression-dilution bias. The \emph{errors-in-variables} (EIV
 \end{equation}
 This is data reconciliation of all $N$ samples at once, with the parameters as unmeasured variables shared by every sample \cite{kim1990}. For a straight line with known error variances it reduces to Deming regression. The package solves~\eqref{eq:id:eiv} by profiling: for a given $\vth$ every sample is reconciled on its own, and the sum of the objectives is minimised over $\vth$; the curvature of this profile gives the uncertainty of the parameters.
 
+\begin{exbox}{id:eiv}{Attenuation bias and errors in variables}
+
+\exstep{Task} Estimate the slope of the yield of a reactor against its temperature from fifty simulated steady states in an operating window of six kelvins, with a thermocouple of 1.5\unit{K} standard deviation and a laboratory yield measured within 0.5 percentage points; compare least squares with the errors-in-variables estimate over 100 data sets.
+
+\exstep{Computation}
 \pysnippet{examples/10_identification/plot_02_eiv.py}{eiv}
 
-The example asks for the slope of the yield of a reactor against its temperature, from fifty steady states in an operating window of six kelvins. The thermocouple has a standard deviation of 1.5\unit{K}, comparable with the spread of the temperatures, and the laboratory measures the yield with 0.5 percentage points. The true slope is 0.50 percent per kelvin. Least squares returns 0.28 on average over 100 data sets, a bias of more than 40 percent, close to the predicted attenuation factor of 0.57. The EIV estimate is 0.51, unbiased within its scatter (\cref{fig:10_identification/plot_02_eiv_1}). A reactor optimised with the regression slope would be pushed to temperatures where the yield gain is only half of what the model promises.
+\exstep{What we see} The true slope is 0.50 percent per kelvin. Least squares returns 0.28 on average over 100 data sets, a bias of more than 40 percent, close to the predicted attenuation factor of 0.57. The EIV estimate is 0.51, unbiased within its scatter (\cref{fig:10_identification/plot_02_eiv_1}). A reactor optimised with the regression slope would be pushed to temperatures where the yield gain is only half of what the model promises.
 
-\exf{10_identification/plot_02_eiv_1}[Attenuation bias and errors in variables]{Slopes of the yield--temperature relation estimated from data sets of fifty steady states with a noisy thermocouple: ordinary least squares (grey) is biased towards zero; errors in variables (blue) is not. True slope dashed.}
+\exfhere{10_identification/plot_02_eiv_1}[Attenuation bias and errors in variables]{Slopes of the yield--temperature relation estimated from data sets of fifty steady states with a noisy thermocouple: ordinary least squares (grey) is biased towards zero; errors in variables (blue) is not. True slope dashed.}
 
-The narrow operating window of the example is typical of plants, which are run close to their optimum and rarely explore their range. This is exactly where the attenuation bias is largest, and where models identified from plant data without reconciliation go wrong.
+\exstep{Lesson} The narrow operating window of the example is typical of plants, which are run close to their optimum and rarely explore their range. This is exactly where the attenuation bias is largest, and where models identified from plant data without reconciliation go wrong.
+
+\end{exbox}
 
 \section{Tracking a drifting parameter}\label{sec:id:tracking}
 
 Parameters are constant only over a limited time. Deposits build up on the tubes of a heat exchanger, a catalyst loses activity, a pump wears. Estimating the parameter repeatedly turns reconciliation into a monitoring tool: Farsang, Németh and Abonyi followed the deactivation of a catalyst by reconciling the data of an industrial reactor with its flowsheeting model over many months \cite{farsang2015catalyst}.
 
+\begin{exbox}{id:fouling}{Tracking the fouling of a heat exchanger}
+
+\exstep{Task} Foul the heat exchanger from 3.2 to 2.4\unit{kW/K} over four months of simulated operation, with the oil flow varying by 10 percent from day to day, and estimate $UA$ once a day, naively and by reconciliation.
+
+\exstep{Computation}
 \pysnippet{examples/10_identification/plot_03_fouling.py}{track}
 
-\exf{10_identification/plot_03_fouling_1}[Tracking fouling]{The $UA$ of the heat exchanger over four months of fouling, estimated once a day: naive (grey) and reconciled with its standard deviation (blue). The true value is the vermilion line.}
+\exfhere{10_identification/plot_03_fouling_1}[Tracking fouling]{The $UA$ of the heat exchanger over four months of fouling, estimated once a day: naive (grey) and reconciled with its standard deviation (blue). The true value is the vermilion line.}
 
-The example fouls the heat exchanger from 3.2 to 2.4\unit{kW/K} over four months, with the oil flow varying by 10 percent from day to day, and estimates $UA$ once a day (\cref{fig:10_identification/plot_03_fouling_1}). The reconciled daily estimates have a root-mean-square error of 0.055\unit{kW/K}, against 0.074 for the naive ones, and every reconciled estimate comes with its standard deviation, which tells how much a single day's value can be trusted before a cleaning is scheduled. When the parameter drifts continuously, it can also be estimated recursively as a random-walk state of a Kalman filter or of moving-horizon estimation, as the feed concentration was in \cref{sec:dynamic:mhe}; the window of the estimator then sets the trade-off between noise and lag.
+\exstep{What we see} The reconciled daily estimates have a root-mean-square error of 0.055\unit{kW/K}, against 0.074 for the naive ones, and every reconciled estimate comes with its standard deviation, which tells how much a single day's value can be trusted before a cleaning is scheduled. When the parameter drifts continuously, it can also be estimated recursively as a random-walk state of a Kalman filter or of moving-horizon estimation, as the feed concentration was in \cref{sec:dynamic:mhe}; the window of the estimator then sets the trade-off between noise and lag.
+
+\exstep{Lesson} Repeated reconciliation turns a model parameter into a monitored quantity with an uncertainty attached --- the basis of decisions such as when to clean.
+
+\end{exbox}
 
 \section{The identification loop}\label{sec:id:loop}
 
@@ -89,3 +114,5 @@ The decisive step is the check. After the parameters have been estimated, the re
 \item Close the loop: test the residuals with the identified model; systematic adjustments call for a change of structure.
 \end{enumerate}
 \end{summarybox}
+
+\transition{Parameter estimation assumed that the structure of the model is known. \Cref{ch:learning} goes one step further and learns the constraints themselves from data, and shows how reconciled data make the learned models better.}

@@ -1,191 +1,201 @@
 \chapter{The example gallery}\label{app:examples}
 \begin{roadmap}
-Every method of the toolbox has at least one runnable example script. The scripts load or simulate their own data and produce the gallery of the online documentation, the Jupyter notebooks and every computed figure and code listing of this book. The tables list them by folder of \code{examples/}, with the first figure of the book that each script produced.
+Every method of the toolbox has at least one runnable example script. The scripts load or simulate their own data and produce the gallery of the online documentation, the Jupyter notebooks and every computed figure and code listing of this book. The tables list them by folder of \code{examples/}, with the worked example of the book that shows each script.
 \end{roadmap}
 
 \section{Where models meet measurements}
 Folder \code{examples/01\_introduction/}. The methods are described in \cref{ch:introduction}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_first\_session.py} & A first session: three meters around a mixer & \ref{fig:01_introduction/plot_01_first_session_1} \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_00\_scale.py} & A bathroom scale and a suitcase & \ref{ex:intro:scale} \\[2pt]
+\code{plot\_01\_first\_session.py} & A first session: three meters around a mixer & \ref{ex:intro:mixer} \\[2pt]
 \end{longtable}}
 
 \section{Measurements, errors and assumptions}
 Folder \code{examples/02\_errors/}. The methods are described in \cref{ch:errors}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_error\_types.py} & The anatomy of a measurement error & \ref{fig:02_errors/plot_01_error_types_1} \\[2pt]
-\code{plot\_02\_variance\_estimation.py} & Estimating the error variances: direct and indirect methods & \ref{fig:02_errors/plot_02_variance_estimation_1} \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_error\_types.py} & The anatomy of a measurement error & \ref{ex:errors:components} \\[2pt]
+\code{plot\_02\_variance\_estimation.py} & Estimating the error variances: direct and indirect methods & \ref{ex:errors:variances} \\[2pt]
 \end{longtable}}
 
 \section{From flowsheet to equations}
 Folder \code{examples/03\_models/}. The methods are described in \cref{ch:models}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_incidence.py} & From flowsheet to equations: the incidence matrix & --- \\[2pt]
-\code{plot\_02\_meter\_by\_meter.py} & Observability and redundancy, meter by meter & --- \\[2pt]
-\code{plot\_03\_steam\_network.py} & Classifying a larger network: the steam system & \ref{fig:03_models/plot_03_steam_network_1} \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_incidence.py} & From flowsheet to equations: the incidence matrix & \ref{ex:models:incidence} \\[2pt]
+\code{plot\_02\_meter\_by\_meter.py} & Observability and redundancy, meter by meter & \ref{ex:models:sequence} \\[2pt]
+\code{plot\_03\_steam\_network.py} & Classifying a larger network: the steam system & \ref{ex:models:steam} \\[2pt]
+\code{plot\_04\_bypass.py} & Observability and redundancy: the heat exchanger with a bypass & \ref{ex:models:bypass} \\[2pt]
 \end{longtable}}
 
 \section{Linear reconciliation}
 Folder \code{examples/04\_linear/}. The methods are described in \cref{ch:linear}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_geometry.py} & The geometry of reconciliation & \ref{fig:04_linear/plot_01_geometry_1} \\[2pt]
-\code{plot\_02\_partially\_measured.py} & Reconciling a plant with unmeasured flows & \ref{fig:04_linear/plot_02_partially_measured_1} \\[2pt]
-\code{plot\_03\_precision.py} & How much more precise are the reconciled values? & \ref{fig:04_linear/plot_03_precision_1} \\[2pt]
-\code{plot\_04\_pca\_view.py} & Reconciliation and principal component analysis & \ref{fig:04_linear/plot_04_pca_view_1} \\[2pt]
-\code{plot\_05\_bounds.py} & Bounds: when least squares returns a negative flow & \ref{fig:04_linear/plot_05_bounds_1} \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_geometry.py} & The geometry of reconciliation & \ref{ex:linear:geometry} \\[2pt]
+\code{plot\_02\_partially\_measured.py} & Reconciling a plant with unmeasured flows & \ref{ex:linear:plant} \\[2pt]
+\code{plot\_03\_precision.py} & How much more precise are the reconciled values? & \ref{ex:linear:precision} \\[2pt]
+\code{plot\_04\_pca\_view.py} & Reconciliation and principal component analysis & \ref{ex:linear:pca} \\[2pt]
+\code{plot\_05\_bounds.py} & Bounds: when least squares returns a negative flow & \ref{ex:linear:bounds} \\[2pt]
+\code{plot\_06\_classics.py} & Two classical examples reproduced & \ref{ex:linear:classics} \\[2pt]
 \end{longtable}}
 
 \section{Nonlinear reconciliation}
 Folder \code{examples/05\_nonlinear/}. The methods are described in \cref{ch:nonlinear}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_bilinear.py} & Component balances: a bilinear reconciliation problem & \ref{fig:05_nonlinear/plot_01_bilinear_1} \\[2pt]
-\code{plot\_02\_flash.py} & Thermodynamics as a constraint: a flash drum & \ref{fig:05_nonlinear/plot_02_flash_1} \\[2pt]
-\code{plot\_03\_heat\_exchanger.py} & Energy balances: a heat exchanger with temperature-dependent heat capacity & \ref{fig:05_nonlinear/plot_03_heat_exchanger_1} \\[2pt]
-\code{plot\_04\_positioning.py} & Beyond process plants: reconciling an indoor positioning system & \ref{fig:05_nonlinear/plot_04_positioning_1} \\[2pt]
-\code{plot\_05\_solvers.py} & Solving nonlinear reconciliation problems & \ref{fig:05_nonlinear/plot_05_solvers_1} \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_bilinear.py} & Component balances: a bilinear reconciliation problem & \ref{ex:nonlinear:bilinear} \\[2pt]
+\code{plot\_02\_flash.py} & Thermodynamics as a constraint: a flash drum & \ref{ex:nonlinear:flash} \\[2pt]
+\code{plot\_03\_heat\_exchanger.py} & Energy balances: a heat exchanger with temperature-dependent heat capacity & \ref{ex:nonlinear:hx} \\[2pt]
+\code{plot\_04\_positioning.py} & Beyond process plants: reconciling an indoor positioning system & \ref{ex:nonlinear:positioning} \\[2pt]
+\code{plot\_05\_solvers.py} & Solving nonlinear reconciliation problems & \ref{ex:nonlinear:solvers} \\[2pt]
 \end{longtable}}
 
 \section{Gross errors, non-Gaussian errors and model errors}
 Folder \code{examples/06\_gross/}. The methods are described in \cref{ch:gross}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_smearing\_tests.py} & A biased meter: smearing and the statistical tests & \ref{fig:06_gross/plot_01_smearing_tests_1} \\[2pt]
-\code{plot\_02\_identification.py} & Identifying gross errors: serial elimination and its limits & --- \\[2pt]
-\code{plot\_03\_power.py} & How large must a gross error be to be found? & \ref{fig:06_gross/plot_03_power_1} \\[2pt]
-\code{plot\_04\_robust.py} & Non-Gaussian errors: robust reconciliation & \ref{fig:06_gross/plot_04_robust_1} \\[2pt]
-\code{plot\_05\_model\_error.py} & Model errors: a leak that the model does not know about & --- \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_smearing\_tests.py} & A biased meter: smearing and the statistical tests & \ref{ex:gross:smearing} \\[2pt]
+\code{plot\_02\_identification.py} & Identifying gross errors: serial elimination and its limits & \ref{ex:gross:identification} \\[2pt]
+\code{plot\_03\_power.py} & How large must a gross error be to be found? & \ref{ex:gross:power} \\[2pt]
+\code{plot\_04\_robust.py} & Non-Gaussian errors: robust reconciliation & \ref{ex:gross:robust} \\[2pt]
+\code{plot\_05\_model\_error.py} & Model errors: a leak that the model does not know about & \ref{ex:gross:modelerror} \\[2pt]
+\code{plot\_06\_classics.py} & The tests on classical data: a biased meter and an unsuspected leak & \ref{ex:gross:classics} \\[2pt]
+\code{plot\_07\_multiple.py} & Several gross errors: elimination, compensation and equivalent sets & \ref{ex:gross:multiple} \\[2pt]
 \end{longtable}}
 
 \section{Dynamic reconciliation}
 Folder \code{examples/07\_dynamic/}. The methods are described in \cref{ch:dynamic}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_steady\_state.py} & Is the plant at steady state? & \ref{fig:07_dynamic/plot_01_steady_state_1} \\[2pt]
-\code{plot\_02\_inventory\_kalman.py} & Accumulation: reconciling a storage tank with a Kalman filter & \ref{fig:07_dynamic/plot_02_inventory_kalman_1} \\[2pt]
-\code{plot\_03\_mhe\_cstr.py} & Moving-horizon estimation of a nonlinear reactor & \ref{fig:07_dynamic/plot_03_mhe_cstr_1} \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_steady\_state.py} & Is the plant at steady state? & \ref{ex:dynamic:steady} \\[2pt]
+\code{plot\_02\_inventory\_kalman.py} & Accumulation: reconciling a storage tank with a Kalman filter & \ref{ex:dynamic:tank} \\[2pt]
+\code{plot\_03\_mhe\_cstr.py} & Moving-horizon estimation of a nonlinear reactor & \ref{ex:dynamic:cstr} \\[2pt]
 \end{longtable}}
 
 \section{Hierarchical and multi-scale reconciliation}
 Folder \code{examples/08\_hierarchical/}. The methods are described in \cref{ch:hierarchical}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_submetering.py} & Sub-metering: when the sub-meters do not add up & \ref{fig:08_hierarchical/plot_01_submetering_1} \\[2pt]
-\code{plot\_02\_temporal.py} & Temporal hierarchies: hourly readings and a daily fiscal total & \ref{fig:08_hierarchical/plot_02_temporal_1} \\[2pt]
-\code{plot\_03\_predictions.py} & Reconciling the predictions of models on several levels & \ref{fig:08_hierarchical/plot_03_predictions_1} \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_submetering.py} & Sub-metering: when the sub-meters do not add up & \ref{ex:hier:submetering} \\[2pt]
+\code{plot\_02\_temporal.py} & Temporal hierarchies: hourly readings and a daily fiscal total & \ref{ex:hier:temporal} \\[2pt]
+\code{plot\_03\_predictions.py} & Reconciling the predictions of models on several levels & \ref{ex:hier:predictions} \\[2pt]
 \end{longtable}}
 
 \section{Designing measurement networks}
 Folder \code{examples/09\_design/}. The methods are described in \cref{ch:design}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_pareto.py} & Choosing the meters: cost against precision & \ref{fig:09_design/plot_01_pareto_1} \\[2pt]
-\code{plot\_02\_greedy.py} & Greedy placement on the steam network: forward and backward & \ref{fig:09_design/plot_02_greedy_1} \\[2pt]
-\code{plot\_03\_regimes.py} & Designing for several operating regimes & --- \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_pareto.py} & Choosing the meters: cost against precision & \ref{ex:design:pareto} \\[2pt]
+\code{plot\_02\_greedy.py} & Greedy placement on the steam network: forward and backward & \ref{ex:design:greedy} \\[2pt]
+\code{plot\_03\_regimes.py} & Designing for several operating regimes & \ref{ex:design:regimes} \\[2pt]
+\code{plot\_04\_ammonia.py} & Minimum observable networks of the ammonia plant & \ref{ex:design:ammonia} \\[2pt]
+\code{plot\_05\_redundancy.py} & Adding redundancy: precision, estimability and fault detection & \ref{ex:design:redundancy} \\[2pt]
+\code{plot\_06\_metaheuristics.py} & Multi-objective metaheuristics on the steam network & \ref{ex:design:metaheuristics} \\[2pt]
+\code{plot\_07\_activity\_time.py} & Sensors for activity-time monitoring on an assembly line & \ref{ex:design:activity} \\[2pt]
+\code{plot\_08\_hen.py} & A heat exchanger network in two operating regimes & \ref{ex:design:hen} \\[2pt]
 \end{longtable}}
 
 \section{Reconciliation and parameter estimation}
 Folder \code{examples/10\_identification/}. The methods are described in \cref{ch:identification}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_drpe\_ua.py} & Estimating a model parameter with reconciliation & \ref{fig:10_identification/plot_01_drpe_ua_1} \\[2pt]
-\code{plot\_02\_eiv.py} & Errors in variables: why regression on noisy inputs is biased & \ref{fig:10_identification/plot_02_eiv_1} \\[2pt]
-\code{plot\_03\_fouling.py} & Tracking a drifting parameter: fouling of a heat exchanger & \ref{fig:10_identification/plot_03_fouling_1} \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_drpe\_ua.py} & Estimating a model parameter with reconciliation & \ref{ex:id:ua} \\[2pt]
+\code{plot\_02\_eiv.py} & Errors in variables: why regression on noisy inputs is biased & \ref{ex:id:eiv} \\[2pt]
+\code{plot\_03\_fouling.py} & Tracking a drifting parameter: fouling of a heat exchanger & \ref{ex:id:fouling} \\[2pt]
 \end{longtable}}
 
 \section{Learning from reconciled data}
 Folder \code{examples/11\_learning/}. The methods are described in \cref{ch:learning}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_ipca.py} & Learning the constraints and the error variances from data & \ref{fig:11_learning/plot_01_ipca_1} \\[2pt]
-\code{plot\_02\_training\_data.py} & Training a data-driven model on reconciled data & \ref{fig:11_learning/plot_02_training_data_1} \\[2pt]
-\code{plot\_03\_projection.py} & Making the predictions of a model obey the balances & \ref{fig:11_learning/plot_03_projection_1} \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_ipca.py} & Learning the constraints and the error variances from data & \ref{ex:learn:ipca} \\[2pt]
+\code{plot\_02\_training\_data.py} & Training a data-driven model on reconciled data & \ref{ex:learn:train} \\[2pt]
+\code{plot\_03\_projection.py} & Making the predictions of a model obey the balances & \ref{ex:learn:project} \\[2pt]
 \end{longtable}}
 
 \section{Bayesian and learning-based reconciliation}
 Folder \code{examples/12\_modern/}. The methods are described in \cref{ch:modern}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_prior.py} & Bayesian reconciliation: what the history of the plant knows & \ref{fig:12_modern/plot_01_prior_1} \\[2pt]
-\code{plot\_02\_bounded\_posterior.py} & The full posterior of a flow near its bound & \ref{fig:12_modern/plot_02_bounded_posterior_1} \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_prior.py} & Bayesian reconciliation: what the history of the plant knows & \ref{ex:modern:prior} \\[2pt]
+\code{plot\_02\_bounded\_posterior.py} & The full posterior of a flow near its bound & \ref{ex:modern:bounds} \\[2pt]
 \end{longtable}}
 
 \section{Reconciliation in operation}
 Folder \code{examples/13\_operation/}. The methods are described in \cref{ch:operation}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_drift.py} & Catching a slow drift: monitoring the reconciliation over time & \ref{fig:13_operation/plot_01_drift_1} \\[2pt]
-\code{plot\_02\_policy.py} & Instruments first: a maintenance policy for a model in operation & \ref{fig:13_operation/plot_02_policy_1} \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_drift.py} & Catching a slow drift: monitoring the reconciliation over time & \ref{ex:op:drift} \\[2pt]
+\code{plot\_02\_policy.py} & Instruments first: a maintenance policy for a model in operation & \ref{ex:op:policy} \\[2pt]
 \end{longtable}}
 
 \section{Data-driven soft sensors}
 Folder \code{examples/14\_datadriven/}. The methods are described in \cref{ch:datadriven}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_debutanizer.py} & The debutanizer column: a soft-sensor problem and its delays & \ref{fig:14_datadriven/plot_01_debutanizer_1} \\[2pt]
-\code{plot\_02\_validation.py} & Validation that respects time & \ref{fig:14_datadriven/plot_02_validation_1} \\[2pt]
-\code{plot\_03\_models.py} & From a static regression to a dynamic soft sensor & \ref{fig:14_datadriven/plot_03_models_1} \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_debutanizer.py} & The debutanizer column: a soft-sensor problem and its delays & \ref{ex:dd:debutanizer} \\[2pt]
+\code{plot\_02\_validation.py} & Validation that respects time & \ref{ex:dd:delays} \\[2pt]
+\code{plot\_03\_models.py} & From a static regression to a dynamic soft sensor & \ref{ex:dd:models} \\[2pt]
 \end{longtable}}
 
 \section{Reconciliation before and beside the soft sensor}
 Folder \code{examples/15\_beside/}. The methods are described in \cref{ch:beside}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_uncertainty.py} & How input uncertainty reaches the prediction & \ref{fig:15_beside/plot_01_uncertainty_1} \\[2pt]
-\code{plot\_02\_gross.py} & A failing meter and three soft sensors & \ref{fig:15_beside/plot_02_gross_1} \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_uncertainty.py} & How input uncertainty reaches the prediction & \ref{ex:beside:propagate} \\[2pt]
+\code{plot\_02\_gross.py} & A failing meter and three soft sensors & \ref{ex:beside:gross} \\[2pt]
 \end{longtable}}
 
 \section{Hybrid soft sensors}
 Folder \code{examples/16\_hybrid/}. The methods are described in \cref{ch:hybrid}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_cstr.py} & Serial and parallel hybrids: extrapolating with a balance & \ref{fig:16_hybrid/plot_01_cstr_1} \\[2pt]
-\code{plot\_02\_melt\_index.py} & A melt-index soft sensor: learned kinetics, known mixing, reconciled flows & \ref{fig:16_hybrid/plot_02_melt_index_1} \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_cstr.py} & Serial and parallel hybrids: extrapolating with a balance & \ref{ex:hybrid:cstr} \\[2pt]
+\code{plot\_02\_melt\_index.py} & A melt-index soft sensor: learned kinetics, known mixing, reconciled flows & \ref{ex:hybrid:mi} \\[2pt]
 \end{longtable}}
 
 \section{Monitoring, diagnosis and the applicability domain}
 Folder \code{examples/17\_monitoring/}. The methods are described in \cref{ch:monitoring}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_tep.py} & Fault detection on the Tennessee Eastman process & \ref{fig:17_monitoring/plot_01_tep_1} \\[2pt]
-\code{plot\_02\_diagnosis.py} & From an alarm to a cause: contributions & \ref{fig:17_monitoring/plot_02_diagnosis_1} \\[2pt]
-\code{plot\_03\_domain.py} & When not to trust a prediction: the applicability domain & \ref{fig:17_monitoring/plot_03_domain_1} \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_tep.py} & Fault detection on the Tennessee Eastman process & \ref{ex:mon:tep} \\[2pt]
+\code{plot\_02\_diagnosis.py} & From an alarm to a cause: contributions & \ref{ex:mon:diagnosis} \\[2pt]
+\code{plot\_03\_domain.py} & When not to trust a prediction: the applicability domain & \ref{ex:mon:domain} \\[2pt]
 \end{longtable}}
 
 \section{Adaptive soft sensors and their lifecycle}
 Folder \code{examples/18\_adaptation/}. The methods are described in \cref{ch:adaptation}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_memory.py} & How long should an adaptive soft sensor remember? & \ref{fig:18_adaptation/plot_01_memory_1} \\[2pt]
-\code{plot\_02\_drift.py} & Matching the adaptation to the change: a catalyst that loses activity & \ref{fig:18_adaptation/plot_02_drift_1} \\[2pt]
-\code{plot\_03\_lifecycle.py} & Retraining under control: policy, registry and shadow operation & \ref{fig:18_adaptation/plot_03_lifecycle_1} \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_memory.py} & How long should an adaptive soft sensor remember? & \ref{ex:adapt:sru} \\[2pt]
+\code{plot\_02\_drift.py} & Matching the adaptation to the change: a catalyst that loses activity & \ref{ex:adapt:drift} \\[2pt]
+\code{plot\_03\_lifecycle.py} & Retraining under control: policy, registry and shadow operation & \ref{ex:adapt:versions} \\[2pt]
 \end{longtable}}
 
 \section{Deployment and a complete case}
 Folder \code{examples/19\_deployment/}. The methods are described in \cref{ch:deployment}.
 
-{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
-\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\\midrule\endhead\bottomrule\endfoot
-\code{plot\_01\_runtime.py} & A complete case: from the flowsheet to a soft sensor in operation & \ref{fig:19_deployment/plot_01_runtime_1} \\[2pt]
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}
+\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\\midrule\endhead\bottomrule\endfoot
+\code{plot\_01\_runtime.py} & A complete case: from the flowsheet to a soft sensor in operation & \ref{ex:deploy:case} \\[2pt]
 \end{longtable}}

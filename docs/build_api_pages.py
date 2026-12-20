@@ -21,6 +21,7 @@ SECTIONS = [
     ("datareconciliation.steady", "Steady-state detection", "The R statistic of Cao and Rhinehart and steady windows."),
     ("datareconciliation.hierarchical", "Hierarchical reconciliation", "Hierarchies, summing matrices and WLS/MinT reconciliation of measurements and predictions."),
     ("datareconciliation.design", "Measurement network design", "Evaluation, enumeration, Pareto fronts, forward and backward greedy placement."),
+    ("datareconciliation.placement", "Multi-objective sensor placement", "QR structure, information-matrix criteria, detection power, NSGA-II, MOGA and simulated annealing."),
     ("datareconciliation.identification", "Parameter estimation", "Errors-in-variables estimation of model parameters from reconciled data."),
     ("datareconciliation.learning", "Learning", "Iterative PCA, reconciling transformers, constraint projection of predictions, conformal intervals."),
     ("datareconciliation.bayes", "Bayesian reconciliation", "Gaussian posteriors with priors and bounded posterior sampling."),

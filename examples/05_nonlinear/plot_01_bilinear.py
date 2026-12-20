@@ -36,7 +36,20 @@ use_style()
 rng = np.random.default_rng(21)
 
 # [snippet:model]
-names = ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "w2", "w3", "w4", "w5", "xi"]
+names = [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "w2",
+    "w3",
+    "w4",
+    "w5",
+    "xi",
+]
 net, flows = teaching_plant()
 B = net.incidence()
 
@@ -44,10 +57,16 @@ B = net.incidence()
 def balances(z):
     F, (w2, w3, w4, w5, xi) = z[:7], z[7:]
     F1, F2, F3, F4, F5, F6, F7 = F
-    return np.concatenate([B @ F,                              # total mass, 4 equations
-                           [F1 * 1.0 + F6 * w5 - F2 * w2,       # A in the mixer
-                            F2 * w2 - F3 * w3 - xi,             # A in the reactor
-                            F3 * w3 - F4 * w4 - F5 * w5]])      # A in the separator
+    return np.concatenate(
+        [
+            B @ F,  # total mass, 4 equations
+            [
+                F1 * 1.0 + F6 * w5 - F2 * w2,  # A in the mixer
+                F2 * w2 - F3 * w3 - xi,  # A in the reactor
+                F3 * w3 - F4 * w4 - F5 * w5,
+            ],
+        ]
+    )  # A in the separator
 
 
 z_true = np.r_[flows.to_numpy(), 156 / 180, 66.2 / 180, 0.05, 0.70, 89.8]
@@ -55,16 +74,44 @@ assert np.allclose(balances(z_true), 0)
 # [/snippet:model]
 
 # [snippet:reconcile]
-sigma = np.array([1.5, 2.5, 2.5, 1.2, np.nan, 1.6, np.nan, 0.01, 0.01, 0.005, 0.01, np.nan])
+sigma = np.array(
+    [
+        1.5,
+        2.5,
+        2.5,
+        1.2,
+        np.nan,
+        1.6,
+        np.nan,
+        0.01,
+        0.01,
+        0.005,
+        0.01,
+        np.nan,
+    ]
+)
 measured = np.isfinite(sigma)
-y = np.where(measured, z_true + rng.normal(0, np.nan_to_num(sigma)), np.nan)
+y = np.where(
+    measured, z_true + rng.normal(0, np.nan_to_num(sigma)), np.nan
+)
 x0 = np.where(measured, y, [0, 0, 0, 0, 85.0, 0, 10.0, 0, 0, 0, 0, 80.0])
-res = reconcile_nonlinear(balances, y, sigma, x0, measured=measured, names=names,
-                          bounds=[(0, None)] * 7 + [(0, 1)] * 4 + [(0, None)])
-table = res.to_frame()[["measured", "sigma", "reconciled", "sigma_hat", "status"]]
+res = reconcile_nonlinear(
+    balances,
+    y,
+    sigma,
+    x0,
+    measured=measured,
+    names=names,
+    bounds=[(0, None)] * 7 + [(0, 1)] * 4 + [(0, None)],
+)
+table = res.to_frame()[
+    ["measured", "sigma", "reconciled", "sigma_hat", "status"]
+]
 table.insert(0, "true", z_true)
 print(table.round(3))
-print("largest constraint violation:", res.info["max_constraint_violation"])
+print(
+    "largest constraint violation:", res.info["max_constraint_violation"]
+)
 # [/snippet:reconcile]
 
 # %%
@@ -72,17 +119,37 @@ print("largest constraint violation:", res.info["max_constraint_violation"])
 # ------------------------------------------------------------
 
 # [snippet:compare]
-flow_only = reconcile(net, {s: y[i] for i, s in enumerate(names[:7]) if measured[i]},
-                      {s: sigma[i] for i, s in enumerate(names[:7]) if measured[i]})
-cmp_ = pd.DataFrame({"flows only": flow_only.std_hat, "flows + compositions": res.std_hat[:7]},
-                    index=names[:7])
+flow_only = reconcile(
+    net,
+    {s: y[i] for i, s in enumerate(names[:7]) if measured[i]},
+    {s: sigma[i] for i, s in enumerate(names[:7]) if measured[i]},
+)
+cmp_ = pd.DataFrame(
+    {
+        "flows only": flow_only.std_hat,
+        "flows + compositions": res.std_hat[:7],
+    },
+    index=names[:7],
+)
 print(cmp_.round(2))
 # [/snippet:compare]
 
 fig, ax = plt.subplots(figsize=(6.0, 2.7))
 pos = np.arange(7)
-ax.bar(pos - 0.2, cmp_["flows only"], 0.4, color=PALETTE["gray"], label="flow balances only")
-ax.bar(pos + 0.2, cmp_["flows + compositions"], 0.4, color=PALETTE["blue"], label="+ component balances")
+ax.bar(
+    pos - 0.2,
+    cmp_["flows only"],
+    0.4,
+    color=PALETTE["gray"],
+    label="flow balances only",
+)
+ax.bar(
+    pos + 0.2,
+    cmp_["flows + compositions"],
+    0.4,
+    color=PALETTE["blue"],
+    label="+ component balances",
+)
 ax.set_xticks(pos, names[:7])
 ax.set_ylabel("σ of estimate (kg/h)")
 ax.legend(loc="upper left")

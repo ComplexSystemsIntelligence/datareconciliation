@@ -1,0 +1,47 @@
+\chapter*{Notation}\addcontentsline{toc}{chapter}{Notation}\markboth{Notation}{Notation}
+
+Vectors are bold lower case, matrices bold upper case, sets calligraphic; a hat marks an estimate. The same symbols are used in the code (last column), in the docstrings and in the online documentation.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+\toprule
+Symbol & Meaning & In the package \\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\fcbold\color{fcbrand}Structure} \\
+$\mathcal{G}=(\mathcal{V},\mathcal{E})$ & process graph: units and the environment node, streams as edges & \code{FlowNetwork} \\
+$m$, $n$, $p$ & number of balances, of variables, of measured variables & \\
+$\mA$ & constraint (incidence) matrix: $+1$ a stream enters a unit, $-1$ it leaves & \code{incidence()} \\
+$\mA_x$, $\mA_u$ & columns of $\mA$ of the measured and of the unmeasured variables & \code{measured} \\
+$\vc$ & known terms of the constraints, $\mA\vx=\vc$ & \code{c}, \code{b} \\
+$\vf(\vx,\vu,\vth)=\mathbf 0$ & nonlinear constraints with parameters $\vth$ & \code{f}, \code{theta} \\
+$\mathbf{P}$ & projection matrix of Crowe, $\mathbf{P}\mA_u=\mathbf 0$ & \code{Projection.P} \\
+$\mG=\mathbf{P}\mA_x$ & projected (reduced) constraints of the measured variables & \code{Projection.G} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\fcbold\color{fcbrand}Measurements and estimates} \\
+$\vx$, $\vu$ & true values of the measured and of the unmeasured variables & \\
+$\vy=\vx+\boldsymbol{\varepsilon}$ & measurements and their random errors & \code{y} \\
+$\Sig$, $\sigma_j$ & covariance of the measurement errors, standard deviation of meter $j$ & \code{sigma} \\
+$\hat\vx$, $\hat\vu$, $\hat\vth$ & reconciled values, estimated unmeasured variables and parameters & \code{x\_hat} \\
+$\va=\vy-\hat\vx$ & adjustments & \code{adjustment} \\
+$\hat\Sig$, $\mW=\Sig-\hat\Sig$ & covariance of the reconciled values and of the adjustments & \code{cov\_x}, \code{cov\_adjust} \\
+$\vr$, $\mV$ & residuals of the reduced constraints and their covariance & \code{residual}, \code{V} \\
+$\Sig_\delta$ & covariance of constraint (model) errors & \code{model\_cov} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\fcbold\color{fcbrand}Tests} \\
+$\gamma=\vr^{\mathsf T}\mV^{+}\vr$ & global test statistic, $\chi^2_\nu$ with $\nu=\rank\mV$ & \code{global\_test} \\
+$z_{r,i}$, $z_{a,j}$ & nodal (constraint) and measurement test statistics & \code{nodal\_test}, \code{measurement\_test} \\
+$T_j$, $\vf_j$ & generalised likelihood ratio statistic and fault signature & \code{glr\_test} \\
+$\alpha$, $\beta$ & level of significance, probability of a missed detection & \\
+\addlinespace
+\multicolumn{3}{@{}l}{\fcbold\color{fcbrand}Dynamics, hierarchies, design, learning} \\
+$\vx_k$, $\vw_k$, $\vv_k$ & state, process noise and measurement noise at time $k$ & \code{KalmanFilter} \\
+$\mS$, $\vb_t$ & summing matrix and bottom-level series of a hierarchy & \code{Hierarchy.S} \\
+$\vq\in\{0,1\}^n$ & sensor placement (1: measured) & \code{sensors} \\
+$\mathbf{F}$ & information (Fisher) matrix of a sensor network (\cref{ch:design}) & \code{information\_matrix} \\
+$\mY\in\mathbb{R}^{N\times n}$ & data matrix of $N$ samples & \code{Y} \\
+$T^2$, $Q$ & Hotelling's statistic and squared prediction error of a PCA model & \code{PCAMonitor} \\
+\bottomrule
+\end{longtable}}
+
+Stream variables are named \code{F1}, \code{F2}, \ldots\ (flows), \code{w1A} (mass fraction of A in stream 1) and \code{T1} (temperature); units \code{M1} (mixer), \code{R1} (reactor), \code{S1} (separator), \code{SP1} (splitter), \code{E1} (heat exchanger); the environment node is \code{ENV}. Flows are in kg/h unless stated otherwise.

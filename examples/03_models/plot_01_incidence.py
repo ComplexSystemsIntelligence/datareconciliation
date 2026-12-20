@@ -27,8 +27,17 @@ use_style()
 # [snippet:incidence]
 net, x_true = teaching_plant()
 B = net.incidence()
-print(pd.DataFrame(B, index=net.unit_names, columns=net.stream_names).astype(int))
-print("rank:", np.linalg.matrix_rank(B), " degrees of freedom:", net.n_streams - np.linalg.matrix_rank(B))
+print(
+    pd.DataFrame(B, index=net.unit_names, columns=net.stream_names).astype(
+        int
+    )
+)
+print(
+    "rank:",
+    np.linalg.matrix_rank(B),
+    " degrees of freedom:",
+    net.n_streams - np.linalg.matrix_rank(B),
+)
 print("true flows close every balance:", np.allclose(B @ x_true, 0))
 # [/snippet:incidence]
 

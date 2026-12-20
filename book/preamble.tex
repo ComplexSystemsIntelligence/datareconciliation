@@ -247,7 +247,6 @@
 \newtheoremstyle{fcrem}{8pt}{8pt}{\normalfont}{}{\fcsemi\color{fcink}}{.}{0.5em}{}
 \theoremstyle{fcdef}
 \newtheorem{definition}{Definition}[chapter]
-\newtheorem{example}{Example}[chapter]
 \newtheorem{proposition}{Proposition}[chapter]
 \theoremstyle{fcrem}
 \newtheorem{remark}{Remark}[chapter]
@@ -359,6 +358,28 @@
 % instead of leaving the foot of a page empty)
 \newtcolorbox{summarybox}[1]{fcbase=fcgreen, unbreakable, float=tbp,
   title={In a nutshell\enspace\textcolor{fcink}{#1}}}
+% worked example: \begin{exbox}{label}{Title} ... \end{exbox}
+% numbered per chapter (Example 4.2), breakable; the code and the figures of the
+% example stay inside the box (\exfhere is the non-floating figure). The steps of
+% an example are marked with \exstep{Task}, \exstep{Computation}, \exstep{What we see},
+% \exstep{Lesson}. Listings in the box use a smaller face: 75 characters fit a line.
+\newtcolorbox[auto counter, number within=chapter, crefname={example}{examples},
+  Crefname={Example}{Examples}]{exbox}[2]{fcbase=fcblue, breakable,
+  left=7pt, right=6pt, lines before break=6,
+  title={Example \thetcbcounter\enspace\textcolor{fcink}{#2}}, label={ex:#1},
+  before upper={\tcbtitle\par\vspace{3pt}\lstset{basicstyle=\ttfamily\fontsize{7.4}{9}\selectfont,
+    xleftmargin=4pt, framesep=4pt, backgroundcolor=\color{white}}}}
+\newcommand{\exstep}[1]{\par\smallskip\noindent{\fcbold\small\color{fcblue!75!black}#1.}\enspace}
+% \exfhere[width]{section/script_n}[short caption]{caption}: a figure inside an example box
+\NewDocumentCommand{\exfhere}{O{0.96\linewidth} m o m}{%
+  \par\smallskip{\centering\includegraphics[width=#1]{figures/#2.pdf}\par}%
+  \IfNoValueTF{#3}{\captionof{figure}{#4}}{\captionof{figure}[{#3}]{#4}}\label{fig:#2}\par\smallskip}
+% the same for a TikZ picture inside an example box
+\NewDocumentCommand{\tikzhere}{m o m m}{%
+  \par\smallskip{\centering #1\par}%
+  \IfNoValueTF{#2}{\captionof{figure}{#3}}{\captionof{figure}[{#2}]{#3}}\label{#4}\par\smallskip}
+% transition to the next chapter, at the end of every chapter
+\newcommand{\transition}[1]{\par\bigskip\noindent{\fcbold\color{fcbrand}Where we go next.}\enspace #1\par}
 % practical hints
 \newtcolorbox{hintbox}[1]{fcbase=fcorange, unbreakable,
   title={#1}}

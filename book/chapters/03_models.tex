@@ -65,9 +65,18 @@ For the teaching plant, with the streams in the order F1--F7,
 \end{equation}
 Each column has at most one $+1$ and one $-1$, because a stream leaves one node and enters one; a feed or a product has only one non-zero entry, because its other end is the environment, whose row is left out. The row of the environment would be minus the sum of the other rows: it is the overall balance of the plant, F1 = F4 + F7, and adds no information.
 
+\begin{exbox}{models:incidence}{The incidence matrix of the teaching plant}
+
+\exstep{Task} Build the incidence matrix of the teaching plant from its flowsheet, check its rank, and verify that the true flows of the benchmark close every balance.
+
+\exstep{Computation}
 \pysnippet{examples/03_models/plot_01_incidence.py}{incidence}
 
-The rank of the incidence matrix of a connected graph is the number of nodes minus one \cite{mah1990}; with the environment row removed, the $m$ balances are independent. The teaching plant has $m=4$ independent balances and $n=7$ flows, so $n-m=3$ flows are free: three flows, if chosen well, determine all the others. This number is the \emph{degree of freedom} of the network; every measurement beyond it adds redundancy, as long as it is placed where the balances can use it.
+\exstep{What we see} The package returns the matrix~\eqref{eq:models:B}, with rank 4 and three degrees of freedom, and the true flows satisfy $\mB\vx=\mathbf 0$. The rank of the incidence matrix of a connected graph is the number of nodes minus one \cite{mah1990}; with the environment row removed, the $m$ balances are independent. The teaching plant has $m=4$ independent balances and $n=7$ flows, so $n-m=3$ flows are free: three flows, if chosen well, determine all the others. This number is the \emph{degree of freedom} of the network; every measurement beyond it adds redundancy, as long as it is placed where the balances can use it.
+
+\exstep{Lesson} The degrees of freedom are fixed by the graph alone: $n$ streams minus the number of independent balances. Every meter beyond them can add redundancy, but only where a balance can use it.
+
+\end{exbox}
 
 \paragraph{Beyond the total mass.} The total mass balance is linear in the flows. The balances of the components and of the energy are not: the flow of component $k$ in stream $j$ is $F_j w_{jk}$, the product of a flow and a mass fraction, and the enthalpy flow is $F_j h_j(T_j)$. These products make component and energy balances \emph{bilinear}, and \cref{ch:nonlinear} treats them. A reaction adds a term to the component balances of the reactor: with the extent $\xi$ of the reaction A~$\to$~B,
 \begin{equation}
@@ -139,7 +148,16 @@ The algebraic counterpart of the rules works for any linear model, not only for 
 
 The classes change as meters are added, and following the change is the best way to understand them. \Cref{fig:models:sequence} starts with the two meters that every plant has, on the fresh feed and on the product, and adds one meter at a time.
 
-\begin{figure}[htbp]\centering
+\begin{exbox}{models:sequence}{Classes of the teaching plant, meter by meter}
+
+\exstep{Task} Start with the two meters that every plant has, on the fresh feed and on the product, add one meter at a time --- on the recycle F6, the reactor feed F2 and the reactor effluent F3 --- and classify the streams after each step, by the graph rules and by the algebra, together with the equivalent sets.
+
+\exstep{Computation}
+\pysnippet{examples/03_models/plot_02_meter_by_meter.py}{sequence}
+
+\exstep{What we see} \Cref{fig:models:sequence} shows the four steps; the graph rules and the algebraic classification agree at each of them.
+
+\par\smallskip{\centering
 \newcommand{\panel}[2]{\begin{tikzpicture}[smallplant, #1]\renewcommand{\metertap}{0.45}\input{figures/plant_body}#2\end{tikzpicture}}
 \begin{tabular}{@{}c@{\hspace{4mm}}c@{}}
 \panel{F1/.style={nonredundant},F4/.style={nonredundant},F2/.style={unobservable},F3/.style={unobservable},F5/.style={unobservable},F6/.style={unobservable},F7/.style={observable}}{\meter{mF1}{FI}\meter{mF4}{FI}} &
@@ -150,8 +168,8 @@ The classes change as meters are added, and following the change is the best way
 {\small (c) + F2} & {\small (d) + F3}
 \end{tabular}\par\medskip
 \classlegend
-\caption[Observability and redundancy, meter by meter]{The classes of the streams of the teaching plant as flow meters are added. (a) Feed and product only: the purge follows from the overall balance, the loop is unobservable. (b) A recycle meter makes every flow observable but none redundant. (c) A fourth meter on the reactor feed makes the three mixer streams redundant. (d) A fifth meter on the reactor effluent makes it redundant too; F1 and F6 now form an equivalent set.}\label{fig:models:sequence}
-\end{figure}
+\par}\captionof{figure}[Observability and redundancy, meter by meter]{The classes of the streams of the teaching plant as flow meters are added. (a) Feed and product only: the purge follows from the overall balance, the loop is unobservable. (b) A recycle meter makes every flow observable but none redundant. (c) A fourth meter on the reactor feed makes the three mixer streams redundant. (d) A fifth meter on the reactor effluent makes it redundant too; F1 and F6 now form an equivalent set.}\label{fig:models:sequence}
+\par\smallskip
 
 \paragraph{(a) Feed and product.} With F1 and F4 measured, the overall balance gives the purge, F7 = F1 $-$ F4, so F7 is observable. The four streams of the recycle loop are not: any amount of flow could circulate in the loop without changing the two measured values. Neither measurement is redundant, because each is needed to compute F7.
 
@@ -161,19 +179,41 @@ The classes change as meters are added, and following the change is the best way
 
 \paragraph{(d) A meter on the reactor effluent.} A fifth meter on F3 adds the reactor balance F2 = F3. Now there are two redundant equations, and a bias in F2 disturbs both of them while a bias in F3 disturbs only the second: the two meters can be told apart. The meters F1 and F6 still appear only in the mixer balance, with the same coefficient, and remain an equivalent set.
 
-\pysnippet{examples/03_models/plot_02_meter_by_meter.py}{sequence}
+\exstep{Lesson} Two lessons generalise. A meter adds redundancy only if it measures something the other meters already determine; and redundancy is not uniform, since a meter can be redundant and still be indistinguishable from another one. \Cref{ch:design} turns these observations into a method for placing meters.
 
-Two lessons generalise. A meter adds redundancy only if it measures something the other meters already determine; and redundancy is not uniform, since a meter can be redundant and still be indistinguishable from another one. \Cref{ch:design} turns these observations into a method for placing meters.
+\end{exbox}
+
+The same rules can be checked on a classical example. Narasimhan and Jordache open their monograph with a flow process that recurs throughout the gross-error literature: stream F1 is split between a heat exchanger (F2, leaving it as F4) and a bypass valve (F3, leaving it as F5), and the two branches are mixed again into F6 \cite{narasimhan1999}. Four units, six streams, two degrees of freedom; the two branches form a cycle of the process graph.
+
+\begin{exbox}{models:bypass}{Classifying the heat exchanger with a bypass}
+\exstep{Task} Classify the six flows for the three measurement sets of Examples 1-2, 3-1 and 3-2 of Narasimhan and Jordache --- F1, F2, F5 and F6 (case~1); F1 and F2 (case~2); F1 and F6 (case~3) --- and reconcile the published measurements (101.91, 64.45, 34.65, 64.20, 36.44 and 98.88, all meters with unit variance) in each case.
+
+\exstep{Computation}
+\pysnippet{examples/03_models/plot_04_bypass.py}{cases}
+
+\exstep{What we see} In case 1 the unmeasured F3 and F4 lie on no unmeasured cycle, so both are observable, and every measurement is redundant: merging along F3 and F4 leaves two independent balances in four measured flows. The reconciled values, 100.49, 64.25, 36.24, 64.25, 36.24 and 100.49, are those of the book. In case 2 every flow is observable but nothing is checked: F1 and F2 are nonredundant and are taken at face value, and the other flows follow from them (F3 = F5 = 37.46). In case 3 the two meters check each other through the overall balance F1 = F6 and are reconciled to their mean, 100.395, but the four streams inside form an unmeasured cycle: any flow could circulate through the exchanger and back through the bypass, and none of them is observable (\cref{fig:03_models/plot_04_bypass_1}).
+
+\exfhere{03_models/plot_04_bypass_1}[Three measurement sets of the bypass process]{The heat exchanger with a bypass of Narasimhan and Jordache with three measurement sets, streams coloured by class: green redundant, orange nonredundant, blue observable, vermilion unobservable. Only case 1 is both observable and redundant.}
+
+\exstep{Lesson} Observability and redundancy are independent properties: case 2 has the first without the second, case 3 the second without the first. Both are read from the graph before a single number is reconciled.
+\end{exbox}
 
 \section{A larger network}\label{sec:models:steam}
 
-The second benchmark of the book, a steam and condensate network of nine units and sixteen streams (\cref{fig:03_models/plot_03_steam_network_1}), is the size of the classical studies of gross-error detection. A boiler B supplies the high-pressure header HP; two turbines and a let-down valve feed the medium-pressure header MP; a third turbine feeds the low-pressure header LP; process users draw steam from each header, and condensate returns through the deaerator D. Twelve streams carry flow meters; the turbine flows S4 and S8, the let-down flow S6 and the condensate return S16 do not.
+\begin{exbox}{models:steam}{Classifying the steam network}
 
+\exstep{Task} The second benchmark of the book, a steam and condensate network of nine units and sixteen streams (\cref{fig:03_models/plot_03_steam_network_1}), is the size of the classical studies of gross-error detection. A boiler B supplies the high-pressure header HP; two turbines and a let-down valve feed the medium-pressure header MP; a third turbine feeds the low-pressure header LP; process users draw steam from each header, and condensate returns through the deaerator D. Twelve streams carry flow meters; the turbine flows S4 and S8, the let-down flow S6 and the condensate return S16 do not.
+
+\exstep{Computation}
 \pysnippet{examples/03_models/plot_03_steam_network.py}{classify}
 
-All four unmeasured flows are observable, eleven meters are redundant and one, on the let-down outlet S10, is not: with S6 unmeasured, the let-down valve balance S6 = S10 only computes S6 and cannot check S10. Four pairs of meters form equivalent sets. One of them is the textbook case: S5 and S9, the inlet and outlet of turbine T2, are two meters in series on the same flow, and nothing else in the network separates them.
+\exstep{What we see} All four unmeasured flows are observable, eleven meters are redundant and one, on the let-down outlet S10, is not: with S6 unmeasured, the let-down valve balance S6 = S10 only computes S6 and cannot check S10. Four pairs of meters form equivalent sets. One of them is the textbook case: S5 and S9, the inlet and outlet of turbine T2, are two meters in series on the same flow, and nothing else in the network separates them.
 
-\exf{03_models/plot_03_steam_network_1}[Classification of the steam network]{The steam network with twelve flow meters (instrument bubbles), coloured by class. Green streams are redundant, the orange let-down outlet S10 is nonredundant, blue unmeasured streams are observable.}
+\exfhere{03_models/plot_03_steam_network_1}[Classification of the steam network]{The steam network with twelve flow meters (instrument bubbles), coloured by class. Green streams are redundant, the orange let-down outlet S10 is nonredundant, blue unmeasured streams are observable.}
+
+\exstep{Lesson} Even with three quarters of the streams metered, a network can hide nonredundant meters and indistinguishable pairs; the classification finds them before they mislead the gross-error tests.
+
+\end{exbox}
 
 \begin{summarybox}{From flowsheet to equations}
 \begin{enumerate}[leftmargin=1.4em]
@@ -184,3 +224,5 @@ All four unmeasured flows are observable, eleven meters are redundant and one, o
 \item Classify: unmeasured streams on a cycle of the unmeasured graph are unobservable; measured streams that become self-loops after merging along unmeasured streams are nonredundant. Redundant meters with parallel projected columns form equivalent sets.
 \end{enumerate}
 \end{summarybox}
+
+\transition{Part~I has prepared the three ingredients: measurements with an error model, constraints with a structure, and the classification of the variables. \Cref{ch:linear} puts them together in the estimator itself, first for networks whose every stream is measured and then for the realistic case of unmeasured streams.}

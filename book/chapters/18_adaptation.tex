@@ -60,22 +60,34 @@ All four trade stability for plasticity. A short memory follows changes quickly 
 
 \section{When adaptation does not pay}\label{sec:adapt:sru}
 
-The H$_2$S soft sensor of the sulphur recovery unit (\cref{sec:mon:domain}) is trained on the first 4000 minutes and run over the remaining six days with recursive PLS and moving windows of different memories. The analyser values arrive ten minutes late and are used for updating as soon as they arrive.
+\begin{exbox}{adapt:sru}{Adaptive H$_2$S soft sensors}
 
+\exstep{Task} Train the H$_2$S soft sensor of \cref{ex:mon:domain} on the first 4000 minutes and run it over the remaining six days with recursive PLS and moving windows of different memories. The analyser values arrive ten minutes late and use them for updating as soon as they arrive.
+
+\exstep{Computation}
 \pysnippet{examples/18_adaptation/plot_01_memory.py}{online}
 
-No adaptive model beats the static one by a useful margin (\cref{fig:18_adaptation/plot_01_memory_1}). With memories of 1000 samples or more recursive PLS stays within a few percent of the static error (0.035 against 0.034); with shorter memories it becomes worse, 0.075 at a memory of 500 samples. The moving window behaves the same way, from 0.112 with 1000 samples to the static value with 4000. A bias update gains three percent. The reason is visible in \cref{fig:17_monitoring/plot_03_domain_1}: the large errors of this soft sensor come in episodes in which the inputs leave the training region and the H$_2$S concentration peaks. A model refitted on a few hundred samples of such an episode learns its peculiarities and extrapolates them into the next one. The change here is covariate shift, and adapting the regression does not cure it.
+\exstep{What we see} No adaptive model beats the static one by a useful margin (\cref{fig:18_adaptation/plot_01_memory_1}). With memories of 1000 samples or more recursive PLS stays within a few percent of the static error (0.035 against 0.034); with shorter memories it becomes worse, 0.075 at a memory of 500 samples. The moving window behaves the same way, from 0.112 with 1000 samples to the static value with 4000. A bias update gains three percent. The reason is visible in \cref{fig:17_monitoring/plot_03_domain_1}: the large errors of this soft sensor come in episodes in which the inputs leave the training region and the H$_2$S concentration peaks. A model refitted on a few hundred samples of such an episode learns its peculiarities and extrapolates them into the next one. The change here is covariate shift, and adapting the regression does not cure it.
 
-\exf{18_adaptation/plot_01_memory_1}[Adaptive soft sensors of the sulphur recovery unit]{Test error of adaptive H$_2$S soft sensors as a function of their memory, compared with the static model and with a bias update. Short memories make the soft sensor worse.}
+\exfhere{18_adaptation/plot_01_memory_1}[Adaptive soft sensors of the sulphur recovery unit]{Test error of adaptive H$_2$S soft sensors as a function of their memory, compared with the static model and with a bias update. Short memories make the soft sensor worse.}
+
+\exstep{Lesson} Adaptation cannot cure covariate shift: a model refitted on a short episode learns its peculiarities and carries them into the next one.
+
+\end{exbox}
 
 \section{When adaptation is indispensable}\label{sec:adapt:drift-example}
 
-The melt-index reactor of \cref{sec:hybrid:mi} is now run for 60 days with a catalyst that slowly loses activity: the instantaneous $\ln\mathrm{MI}$ falls by 0.006 per day, and a new catalyst batch on day 40 lowers it by a further 0.12. The online measurements see neither change; only the laboratory does, every four hours and one hour late. The hybrid soft sensor is trained on the first 15 days and run in five ways:
+The melt-index reactor of \cref{sec:hybrid:mi} is now run for 60 days with a catalyst that slowly loses activity: the instantaneous $\ln\mathrm{MI}$ falls by 0.006 per day, and a new catalyst batch on day 40 lowers it by a further 0.12. The online measurements see neither change; only the laboratory does, every four hours and one hour late. The hybrid soft sensor is trained on the first 15 days and run in five ways.
 
+\begin{exbox}{adapt:drift}{Adaptation under catalyst deactivation}
+
+\exstep{Task} Run the melt-index reactor for 60 simulated days with a slowly deactivating catalyst and a new batch on day 40, train the hybrid soft sensor on the first 15 days, and compare five ways of running it (\cref{tab:adapt:drift}).
+
+\exstep{Computation}
 \pysnippet{examples/18_adaptation/plot_02_drift.py}{adapt}
 
-\begin{table}[htbp]\centering\small
-\caption[Adaptation under catalyst deactivation]{Root-mean-square error of $\ln\mathrm{MI}$ from day 15 to day 60 with a deactivating catalyst.}\label{tab:adapt:drift}
+\par\smallskip{\centering\small
+\captionof{table}[Adaptation under catalyst deactivation]{Root-mean-square error of $\ln\mathrm{MI}$ from day 15 to day 60 with a deactivating catalyst.}\label{tab:adapt:drift}
 \begin{tabular}{lr}
 \toprule
 soft sensor & RMSE \\
@@ -87,11 +99,15 @@ recursive least squares, memory 10 & 0.023 \\
 bias update & 0.021 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\par}\par\smallskip
 
-Without adaptation the error grows with the age of the catalyst and jumps on day 40 (\cref{fig:18_adaptation/plot_02_drift_1}); over the 45 days it averages 0.27 in $\ln\mathrm{MI}$, about 30 percent of the melt index. Three mechanisms keep the error near the level of the laboratory, 0.02--0.03 (\cref{tab:adapt:drift}). The simplest is the best: the bias update matches the structure of the change, which shifts $\ln\mathrm{MI}_i$ by an offset, and adapting one number is less noisy than adapting three. Just-in-time learning fails because its notion of similarity is the inputs, and the inputs do not show the change: the most similar past samples are the old ones, from the time when the catalyst was fresh.
+\exstep{What we see} Without adaptation the error grows with the age of the catalyst and jumps on day 40 (\cref{fig:18_adaptation/plot_02_drift_1}); over the 45 days it averages 0.27 in $\ln\mathrm{MI}$, about 30 percent of the melt index. Three mechanisms keep the error near the level of the laboratory, 0.02--0.03 (\cref{tab:adapt:drift}). The simplest is the best: the bias update matches the structure of the change, which shifts $\ln\mathrm{MI}_i$ by an offset, and adapting one number is less noisy than adapting three. Just-in-time learning fails because its notion of similarity is the inputs, and the inputs do not show the change: the most similar past samples are the old ones, from the time when the catalyst was fresh.
 
-\exf{18_adaptation/plot_02_drift_1}[Adaptation under catalyst deactivation]{Error of five melt-index soft sensors under a deactivating catalyst, with a new catalyst batch on day 40. The static model drifts away; bias update, recursive least squares and the moving window follow the change.}
+\exfhere{18_adaptation/plot_02_drift_1}[Adaptation under catalyst deactivation]{Error of five melt-index soft sensors under a deactivating catalyst, with a new catalyst batch on day 40. The static model drifts away; bias update, recursive least squares and the moving window follow the change.}
+
+\exstep{Lesson} Adaptation pays when it models the change: a bias update follows an offset in the relation better than any mechanism that adapts more.
+
+\end{exbox}
 
 The two examples bracket the practice. Adaptation is a model of the change: it pays when the change is in the relation and of the kind the mechanism can follow, and it hurts when the change is in the inputs or faster than the laboratory can teach. The choice should be made on historical data with known events, like any other modelling choice, and re-examined when the plant changes.
 
@@ -120,11 +136,20 @@ Continuous adaptation changes the model with every laboratory value, and after a
 
 The comparison in the shadow period is a paired test: both versions predict the same laboratory samples, and the difference of their squared errors is tested for a mean greater than zero, the idea of the Diebold--Mariano test \cite{diebold1995}. Laboratory samples a few hours apart are nearly independent; for closer samples the variance of the mean must account for autocorrelation.
 
+\begin{exbox}{adapt:versions}{Versions of a melt-index soft sensor}
+
+\exstep{Task} Run the melt-index reactor for 60 simulated days with two step changes that the online meters do not see --- a new catalyst batch on day 25 and a change of the comonomer supplier on day 45 --- and manage the soft sensor as discrete versions: retrain by rule, test in shadow with a paired test, promote on evidence.
+
+\exstep{Computation}
 \pysnippet{examples/18_adaptation/plot_03_lifecycle.py}{lifecycle}
 
-The example runs the melt-index reactor for 60 days with two step changes that the online meters do not see: a new catalyst batch on day 25 lowers $\ln\mathrm{MI}_i$ by 0.15, and a change of the comonomer supplier on day 45 raises it by 0.10. Version 1 is trained on the first 15 days. A daily review applies the policy of \cref{sec:op:policy} to the laboratory errors of the last two days. On day 26 it asks for retraining; a candidate, recalibrated on the laboratory values of the last day, shadows the production model for two days and is promoted on day 28. The same happens after the second change, on days 47 and 49 (\cref{fig:18_adaptation/plot_03_lifecycle_1}). The registry ends with three versions, each with its card, training period, fit error and the reasons for each transition. The policy keeps judging every version against the validated error scale of version 1, so that its thresholds do not move with each recalibration; the fit error of each new version stays on its own card.
+\exstep{What we see} The new catalyst batch lowers $\ln\mathrm{MI}_i$ by 0.15, the new comonomer supplier raises it by 0.10. Version 1 is trained on the first 15 days. A daily review applies the policy of \cref{sec:op:policy} to the laboratory errors of the last two days. On day 26 it asks for retraining; a candidate, recalibrated on the laboratory values of the last day, shadows the production model for two days and is promoted on day 28. The same happens after the second change, on days 47 and 49 (\cref{fig:18_adaptation/plot_03_lifecycle_1}). The registry ends with three versions, each with its card, training period, fit error and the reasons for each transition. The policy keeps judging every version against the validated error scale of version 1, so that its thresholds do not move with each recalibration; the fit error of each new version stays on its own card.
 
-\exf{18_adaptation/plot_03_lifecycle_1}[Versions of a melt-index soft sensor]{Laboratory errors of the production version of the melt-index soft sensor over 60 days with two unseen step changes. Dotted lines: a candidate enters the shadow; solid lines: it is promoted.}
+\exfhere{18_adaptation/plot_03_lifecycle_1}[Versions of a melt-index soft sensor]{Laboratory errors of the production version of the melt-index soft sensor over 60 days with two unseen step changes. Dotted lines: a candidate enters the shadow; solid lines: it is promoted.}
+
+\exstep{Lesson} Discrete versions with recorded evidence make every change of a soft sensor traceable; the price is a delay of a few days, which the shadow test makes safe.
+
+\end{exbox}
 
 \begin{summarybox}{Adaptive soft sensors and their lifecycle}
 \begin{enumerate}[leftmargin=1.4em]
@@ -135,3 +160,5 @@ The example runs the melt-index reactor for 60 days with two step changes that t
 \item Never train on data that violate the balances.
 \end{enumerate}
 \end{summarybox}
+
+\transition{All pieces are now in place. \Cref{ch:deployment} puts them together in one runtime and replays a month of operation of a soft sensor on the teaching plant, from the historian to the decisions of the review.}

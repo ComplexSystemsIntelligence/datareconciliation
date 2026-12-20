@@ -38,30 +38,53 @@ A prediction $\hat q=f(\vx)$ computed from inputs with error covariance $\Sig_x$
 \begin{equation}\label{eq:beside:gum}
 u^2(\hat q) \;\approx\; \vJ\,\Sig_x\,\vJ^{\mathsf T},\qquad \vJ=\frac{\partial f}{\partial \vx}\Big|_{\vx},
 \end{equation}
-and the contribution of input $j$ to the variance is $J_j(\Sig_x\vJ^{\mathsf T})_j$. With raw inputs $\Sig_x=\Sig$, the measurement covariance; with reconciled inputs $\Sig_x=\hat\Sig$, the posterior covariance of reconciliation~\eqref{eq:linear:cov}, which is never larger. For a nonlinear model the linearisation is checked by Monte Carlo: inputs are sampled from $\N(\vx,\Sig_x)$ and the spread of the predictions is computed. \code{propagate} does both:
+and the contribution of input $j$ to the variance is $J_j(\Sig_x\vJ^{\mathsf T})_j$. With raw inputs $\Sig_x=\Sig$, the measurement covariance; with reconciled inputs $\Sig_x=\hat\Sig$, the posterior covariance of reconciliation~\eqref{eq:linear:cov}, which is never larger. For a nonlinear model the linearisation is checked by Monte Carlo: inputs are sampled from $\N(\vx,\Sig_x)$ and the spread of the predictions is computed. \code{propagate} does both.
 
+\begin{exbox}{beside:propagate}{Uncertainty of the purity prediction}
+
+\exstep{Task} Propagate the uncertainty of the input flows into the prediction of the purity model of \cref{ex:learn:train}, with raw and with reconciled flows, linearised and by Monte Carlo, and split the variance into the contributions of the inputs.
+
+\exstep{Computation}
 \pysnippet{examples/15_beside/plot_01_uncertainty.py}{propagate}
 
-The purity model depends on the recycle ratio $R=F_6/F_1$. With raw meters, its prediction at $R=0.8$ has a standard uncertainty of 0.153 percentage points, of which 64 percent comes from the recycle meter $F_6$ and 36 percent from the feed meter $F_1$. With reconciled flows the uncertainty falls to 0.109 points, by a factor of 1.4 (\cref{fig:15_beside/plot_01_uncertainty_1}). The factor is set by the redundancy of the two meters: the balances around the mixer, the reactor and the splitter give $F_1$ and $F_6$ independent second estimates from the other five meters. The Monte Carlo points lie on the linearised curves; the model is smooth enough for~\eqref{eq:beside:gum}.
+\exstep{What we see} The purity model depends on the recycle ratio $R=F_6/F_1$. With raw meters, its prediction at $R=0.8$ has a standard uncertainty of 0.153 percentage points, of which 64 percent comes from the recycle meter $F_6$ and 36 percent from the feed meter $F_1$. With reconciled flows the uncertainty falls to 0.109 points, by a factor of 1.4 (\cref{fig:15_beside/plot_01_uncertainty_1}). The factor is set by the redundancy of the two meters: the balances around the mixer, the reactor and the splitter give $F_1$ and $F_6$ independent second estimates from the other five meters. The Monte Carlo points lie on the linearised curves; the model is smooth enough for~\eqref{eq:beside:gum}.
 
-\exf{15_beside/plot_01_uncertainty_1}[Uncertainty of a prediction from raw and reconciled inputs]{Standard uncertainty of the predicted purity caused by the errors of the flow meters, as a function of the recycle ratio, with raw and with reconciled flows: linearised propagation (lines) and Monte Carlo with 4000 samples (circles).}
+\exfhere{15_beside/plot_01_uncertainty_1}[Uncertainty of a prediction from raw and reconciled inputs]{Standard uncertainty of the predicted purity caused by the errors of the flow meters, as a function of the recycle ratio, with raw and with reconciled flows: linearised propagation (lines) and Monte Carlo with 4000 samples (circles).}
+
+\exstep{Lesson} Reconciliation reduces the uncertainty of a prediction by as much as the redundancy around its key inputs allows, before the model is even touched.
+
+\end{exbox}
 
 The uncertainty propagated from the inputs is only part of the error of a prediction; the model itself is an approximation, and the laboratory values it was fitted to have errors of their own. Split-conformal prediction gives an interval for the total error without assumptions on its distribution: a part of the training data is held out, and the half-width of the interval is an empirical quantile of the absolute errors on it \cite{lei2018}. Under exchangeability the coverage is at least the nominal level.
 
+\begin{exbox}{beside:conformal}{Conformal intervals for the total error}
+
+\exstep{Task} Wrap the purity model, trained on raw and on reconciled flows, in split-conformal 90-percent intervals, and check their coverage on new simulated data.
+
+\exstep{Computation}
 \pysnippet{examples/15_beside/plot_01_uncertainty.py}{conformal}
 
-The 90 percent intervals of the purity model are $\pm0.354$ points with raw flows and $\pm0.305$ with reconciled ones, and both cover the new data as promised (93 and 94 percent). The difference is an empirical result: it is consistent with the input uncertainty removed by reconciliation, but by itself it does not isolate it, because the two models were also fitted to differently noisy training inputs. Exchangeability is the weak point of conformal intervals in process applications: drift breaks it, and the coverage falls. That is not a defect but a signal, used in \cref{ch:adaptation,ch:deployment} as an alarm.
+\exstep{What we see} The 90 percent intervals of the purity model are $\pm0.354$ points with raw flows and $\pm0.305$ with reconciled ones, and both cover the new data as promised (93 and 94 percent). The difference is an empirical result: it is consistent with the input uncertainty removed by reconciliation, but by itself it does not isolate it, because the two models were also fitted to differently noisy training inputs. Exchangeability is the weak point of conformal intervals in process applications: drift breaks it, and the coverage falls. That is not a defect but a signal, used in \cref{ch:adaptation,ch:deployment} as an alarm.
+
+\exstep{Lesson} Conformal intervals cover the total error without distributional assumptions, as long as the data are exchangeable; when coverage falls, the process has changed.
+
+\end{exbox}
 
 \section{A failing meter: dilute, identify, eliminate}\label{sec:beside:gross}
 
-Reconciliation spreads the adjustment of every sample over all meters in proportion to their variances. A gross error in one meter is therefore diluted, not removed: the reconciled values are better than the raw ones, but still wrong. The tests of \cref{ch:gross} detect the inconsistency, and serial elimination identifies the suspect meter and reconciles again without it. In operation the three steps run on every sample:
+Reconciliation spreads the adjustment of every sample over all meters in proportion to their variances. A gross error in one meter is therefore diluted, not removed: the reconciled values are better than the raw ones, but still wrong. The tests of \cref{ch:gross} detect the inconsistency, and serial elimination identifies the suspect meter and reconciles again without it. In operation the three steps run on every sample.
 
+\begin{exbox}{beside:gross}{A soft sensor through a meter fault}
+
+\exstep{Task} Between hours 80 and 140 of a simulated record the recycle meter $F_6$ reads 8\unit{kg/h} too high, five of its standard deviations. Run three versions of the purity model --- on raw flows, on reconciled flows, and on flows reconciled after serial elimination --- through the fault.
+
+\exstep{Computation}
 \pysnippet{examples/15_beside/plot_02_gross.py}{event}
 
-Between hours 80 and 140 the recycle meter $F_6$ reads 8\unit{kg/h} too high, five of its standard deviations. \Cref{tab:beside:gross} summarises the effect on three versions of the same purity model. With raw flows the error of the prediction grows by a factor of 3.6, to 0.55 points, more than three times the input-induced uncertainty of \cref{fig:15_beside/plot_01_uncertainty_1}. Reconciliation halves it, to 0.30 points; serial elimination brings it down to 0.18 points, close to the 0.12 points of normal operation. The global test flags 88 percent of the faulty hours and 1 percent of the normal ones, and serial elimination names $F_6$ as the suspect in 87 percent of the faulty hours (\cref{fig:15_beside/plot_02_gross_1}).
+\exstep{What we see} \Cref{tab:beside:gross} summarises the effect on three versions of the same purity model. With raw flows the error of the prediction grows by a factor of 3.6, to 0.55 points, more than three times the input-induced uncertainty of \cref{fig:15_beside/plot_01_uncertainty_1}. Reconciliation halves it, to 0.30 points; serial elimination brings it down to 0.18 points, close to the 0.12 points of normal operation. The global test flags 88 percent of the faulty hours and 1 percent of the normal ones, and serial elimination names $F_6$ as the suspect in 87 percent of the faulty hours (\cref{fig:15_beside/plot_02_gross_1}).
 
-\begin{table}[htbp]\centering\small
-\caption[A soft sensor through a meter fault]{Root-mean-square error of the predicted purity (percentage points) in normal operation and while the recycle meter is biased by 8\unit{kg/h}.}\label{tab:beside:gross}
+\par\smallskip{\centering\small
+\captionof{table}[A soft sensor through a meter fault]{Root-mean-square error of the predicted purity (percentage points) in normal operation and while the recycle meter is biased by 8\unit{kg/h}.}\label{tab:beside:gross}
 \begin{tabular}{lrr}
 \toprule
 inputs of the model & normal operation & meter fault \\
@@ -71,11 +94,15 @@ reconciled flows & 0.120 & 0.304 \\
 reconciled after serial elimination & 0.120 & 0.176 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\par}\par\smallskip
 
-\exf{15_beside/plot_02_gross_1}[A soft sensor through a meter fault]{The purity soft sensor through a fault of the recycle meter (shaded): predictions with raw flows, reconciled flows and flows reconciled after serial elimination (top), and the global test statistic with its critical value (bottom).}
+\exfhere{15_beside/plot_02_gross_1}[A soft sensor through a meter fault]{The purity soft sensor through a fault of the recycle meter (shaded): predictions with raw flows, reconciled flows and flows reconciled after serial elimination (top), and the global test statistic with its critical value (bottom).}
 
-Two remarks qualify the result. Elimination works because the faulty meter is redundant: its flow can be computed from the balances without it. A soft sensor whose key input is non-redundant (\cref{ch:models}) has no such fallback, and the only honest output during a fault of that meter is an invalid flag. And elimination is a repair for the duration of the fault, not a substitute for maintenance: \cref{sec:op:policy} turns a persistent suspect into an instrument check, and \cref{ch:adaptation} keeps data with balance violations out of retraining.
+\exstep{What we see} Two remarks qualify the result. Elimination works because the faulty meter is redundant: its flow can be computed from the balances without it. A soft sensor whose key input is non-redundant (\cref{ch:models}) has no such fallback, and the only honest output during a fault of that meter is an invalid flag. And elimination is a repair for the duration of the fault, not a substitute for maintenance: \cref{sec:op:policy} turns a persistent suspect into an instrument check, and \cref{ch:adaptation} keeps data with balance violations out of retraining.
+
+\exstep{Lesson} Reconciliation dilutes a gross error; detection and elimination remove it, provided the faulty meter is redundant.
+
+\end{exbox}
 
 \section{Predictions as measurements}\label{sec:beside:fusion}
 
@@ -89,3 +116,5 @@ The relation also works in the other direction. When several soft sensors predic
 \item Run the global test beside the model; on failure, eliminate the suspect meter if it is redundant, flag the prediction if it is not.
 \end{enumerate}
 \end{summarybox}
+
+\transition{Reconciliation brought one piece of first-principles knowledge into the soft sensor, the balances. \Cref{ch:hybrid} brings more: kinetic and residence-time models whose unknown parts are learned from data.}

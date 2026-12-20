@@ -39,31 +39,58 @@ Reconciliation has its own monitoring statistics: the global test statistic and 
 
 The Tennessee Eastman process is a simulated chemical plant with five units --- reactor, condenser, recycle compressor, separator and stripper --- and four reactions, published by Downs and Vogel as a plant-wide control problem \cite{downs1993}. The data set of Braatz and co-workers, simulated with the plant under closed-loop control, became the standard benchmark of process monitoring \cite{russell2000,chiang2001book}: 41 measurements and 11 manipulated variables sampled every three minutes, 500 samples of normal operation for training, and for each of 21 faults a test record of 960 samples with the fault introduced after sample 160. The package downloads the records on first use with \code{load\_tep}.
 
+\begin{exbox}{mon:tep}{Fault detection on the Tennessee Eastman process}
+
+\exstep{Task} Fit a PCA model with nine components to the normal training record of the Tennessee Eastman process, set the limits of $T^2$ and $Q$ at a nominal level of 1 percent, and compute the false-alarm rates on the normal test record and the detection rates and delays for the 21 faults.
+
+\exstep{Computation}
 \pysnippet{examples/17_monitoring/plot_01_tep.py}{monitor}
 
-A PCA model with nine components, fitted to the normal data, has false-alarm rates of 2.1 percent for $T^2$ and 5.2 percent for $Q$ on the normal test record, at a nominal level of 1 percent; with an alarm raised by either statistic the rate is 7.2 percent, in 44 separate alarm episodes over 48 hours. Operators judge a monitor by such episodes, and in practice an alarm is raised only after a few consecutive violations. The excess is typical: the records are autocorrelated and the training record is short, while the limits assume independent samples and a well-estimated covariance. \Cref{fig:17_monitoring/plot_01_tep_1} shows the detection rates. Eleven faults are detected in more than 90 percent of the faulty samples, mostly by $Q$, and for six of them three consecutive alarms follow within six minutes of the onset; faults 3, 9 and 15 are almost invisible (11, 10 and 16 percent, close to the false-alarm rate). This pattern is reported consistently in the literature \cite{russell2000,chiang2001book}: the three faults change the measured variables so little that the control system absorbs them, and many studies leave them out of comparisons for that reason.
+\exstep{What we see} A PCA model with nine components, fitted to the normal data, has false-alarm rates of 2.1 percent for $T^2$ and 5.2 percent for $Q$ on the normal test record, at a nominal level of 1 percent; with an alarm raised by either statistic the rate is 7.2 percent, in 44 separate alarm episodes over 48 hours. Operators judge a monitor by such episodes, and in practice an alarm is raised only after a few consecutive violations. The excess is typical: the records are autocorrelated and the training record is short, while the limits assume independent samples and a well-estimated covariance. \Cref{fig:17_monitoring/plot_01_tep_1} shows the detection rates. Eleven faults are detected in more than 90 percent of the faulty samples, mostly by $Q$, and for six of them three consecutive alarms follow within six minutes of the onset; faults 3, 9 and 15 are almost invisible (11, 10 and 16 percent, close to the false-alarm rate). This pattern is reported consistently in the literature \cite{russell2000,chiang2001book}: the three faults change the measured variables so little that the control system absorbs them, and many studies leave them out of comparisons for that reason.
 
-\exf{17_monitoring/plot_01_tep_1}[Fault detection on the Tennessee Eastman process]{Detection rates of $T^2$ and $Q$ for the 21 faults of the Tennessee Eastman process (PCA with nine components, 99 percent limits). Faults 3, 9 and 15 remain at the level of false alarms.}
+\exfhere{17_monitoring/plot_01_tep_1}[Fault detection on the Tennessee Eastman process]{Detection rates of $T^2$ and $Q$ for the 21 faults of the Tennessee Eastman process (PCA with nine components, 99 percent limits). Faults 3, 9 and 15 remain at the level of false alarms.}
+
+\exstep{Lesson} Monitoring statistics see every change of the correlation structure, but their limits rest on assumptions --- independence, a long training record --- that plant data rarely meet; judge a monitor by its alarm episodes, not by nominal rates.
+
+\end{exbox}
 
 \section{From an alarm to a cause}\label{sec:mon:diagnosis}
 
 An alarm says that something changed; it does not say what. The contribution of variable $j$ to $Q$ is its squared residual $e_j^2$; its contribution to $T^2$ is the part of the statistic that passes through it. Variables with large contributions are where to look, with the caveat that a fault spreads through the controllers to variables it did not originally affect \cite{qin2003,yue2001}.
 
+\begin{exbox}{mon:diagnosis}{Diagnosing a cooling-water fault}
+
+\exstep{Task} Compute the contributions of the variables to $Q$ and $T^2$ for fault 4 of the Tennessee Eastman process, a step in the inlet temperature of the reactor cooling water.
+
+\exstep{Computation}
 \pysnippet{examples/17_monitoring/plot_02_diagnosis.py}{contrib}
 
-In fault 4 the inlet temperature of the reactor cooling water steps up. The temperature controller of the reactor opens the cooling-water valve to compensate, so that the reactor temperature itself returns to its set point. $T^2$ hardly moves (10 percent of the faulty samples flagged), $Q$ flags all of them, and its contributions point at the manipulated cooling-water flow XMV(10), with 45 percent of $Q$, followed by the reactor temperature XMEAS(9) and the cooling-water outlet temperature XMEAS(21), with 4 and 3 percent (\cref{fig:17_monitoring/plot_02_diagnosis_1}). The diagnosis is correct and instructive: the symptom appears in the controller's action, not in the controlled variable. A soft sensor that used the reactor temperature as an input would see nothing unusual.
+\exstep{What we see} The temperature controller of the reactor opens the cooling-water valve to compensate, so that the reactor temperature itself returns to its set point. $T^2$ hardly moves (10 percent of the faulty samples flagged), $Q$ flags all of them, and its contributions point at the manipulated cooling-water flow XMV(10), with 45 percent of $Q$, followed by the reactor temperature XMEAS(9) and the cooling-water outlet temperature XMEAS(21), with 4 and 3 percent (\cref{fig:17_monitoring/plot_02_diagnosis_1}). The diagnosis is correct and instructive: the symptom appears in the controller's action, not in the controlled variable. A soft sensor that used the reactor temperature as an input would see nothing unusual.
 
-\exf{17_monitoring/plot_02_diagnosis_1}[Diagnosis of a cooling-water fault]{Fault 4 of the Tennessee Eastman process: $T^2$ and $Q$ with their limits (the fault starts at the dotted line) and the mean contributions of the 52 variables to $Q$ in the faulty period.}
+\exfhere{17_monitoring/plot_02_diagnosis_1}[Diagnosis of a cooling-water fault]{Fault 4 of the Tennessee Eastman process: $T^2$ and $Q$ with their limits (the fault starts at the dotted line) and the mean contributions of the 52 variables to $Q$ in the faulty period.}
+
+\exstep{Lesson} Under closed-loop control the symptom of a fault appears in the controller's action, not in the controlled variable; contributions must be read with the control structure in mind.
+
+\end{exbox}
 
 \section{The applicability domain of a soft sensor}\label{sec:mon:domain}
 
 A data-driven model interpolates between its training samples; outside the region they cover its prediction is an extrapolation of unknown quality, even when the number looks plausible. \Cref{sec:dd:models} showed the consequence for tree ensembles. A PCA model of the training inputs of a soft sensor describes that region, and the statistics~\eqref{eq:mon:stats} of a new input measure how far it lies outside: $T^2$ for an input that is unusually far along the directions of normal variation, $Q$ for one that breaks their correlation. Yue and Qin's combined index $\varphi = T^2/T^2_{\lim} + Q/Q_{\lim}$ summarises the two in one number \cite{yue2001}. A prediction whose input is outside both limits is flagged; the prediction itself is still computed, but it is not used for control or reporting without a warning.
 
+\begin{exbox}{mon:domain}{The applicability domain of an H$_2$S soft sensor}
+
+\exstep{Task} Train a ridge regression and gradient-boosted trees for the H$_2$S concentration in the tail gas of the sulphur recovery unit of Fortuna and co-workers \cite{fortuna2003,fortuna2007} on the first 4000 minutes of the record, run them for the remaining six days, and flag the predictions whose inputs lie outside a three-component PCA model of the training inputs.
+
+\exstep{Computation}
 \pysnippet{examples/17_monitoring/plot_03_domain.py}{domain}
 
-The example trains two soft sensors of the H$_2$S concentration in the tail gas of the sulphur recovery unit of Fortuna and co-workers \cite{fortuna2003,fortuna2007} on the first 4000 minutes of the record and runs them for the remaining six days. A PCA model of the training inputs with three components finds 34 percent of the test samples outside the domain. That third carries most of the error (\cref{fig:17_monitoring/plot_03_domain_1}): the ridge regression has an error of 0.0285 inside and 0.0437 outside, the boosted trees 0.0365 inside and 0.144 outside, four times as much. The domain does not repair the predictions; it says which ones not to believe, which is what an operator needs to know.
+\exstep{What we see} A PCA model of the training inputs with three components finds 34 percent of the test samples outside the domain. That third carries most of the error (\cref{fig:17_monitoring/plot_03_domain_1}): the ridge regression has an error of 0.0285 inside and 0.0437 outside, the boosted trees 0.0365 inside and 0.144 outside, four times as much. The domain does not repair the predictions; it says which ones not to believe, which is what an operator needs to know.
 
-\exf{17_monitoring/plot_03_domain_1}[The applicability domain in operation]{Absolute errors of two H$_2$S soft sensors of the sulphur recovery unit (top) and the combined index $\varphi$ of their inputs (bottom); shading marks samples outside the applicability domain.}
+\exfhere{17_monitoring/plot_03_domain_1}[The applicability domain in operation]{Absolute errors of two H$_2$S soft sensors of the sulphur recovery unit (top) and the combined index $\varphi$ of their inputs (bottom); shading marks samples outside the applicability domain.}
+
+\exstep{Lesson} The applicability domain does not repair a prediction; it says which predictions not to believe, which is what an operator needs to know.
+
+\end{exbox}
 
 \begin{hintbox}{Validity in operation: three questions per prediction}
 \begin{enumerate}[leftmargin=1.4em]
@@ -82,3 +109,5 @@ A prediction that fails the first question points to an instrument; one that fai
 \item Combine PCA statistics, which see every change but know only the past, with balance statistics, which are specific to instruments and valid in every regime.
 \end{enumerate}
 \end{summarybox}
+
+\transition{Monitoring tells when a soft sensor no longer fits the plant; \cref{ch:adaptation} decides what to do then: update the model continuously, or retrain it by rule, test the new version in shadow and promote it on evidence.}

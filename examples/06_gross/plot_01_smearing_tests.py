@@ -29,9 +29,13 @@ use_style()
 
 # [snippet:bias]
 net, x_true = steam_network()
-meters = [s for s in net.stream_names if s not in ("S4", "S6", "S8", "S16")]
+meters = [
+    s for s in net.stream_names if s not in ("S4", "S6", "S8", "S16")
+]
 sigma = (0.025 * x_true).clip(lower=0.5)
-y = make_measurements(x_true, sigma.to_numpy(), seed=3, bias={"S3": 12.0}).iloc[0]
+y = make_measurements(
+    x_true, sigma.to_numpy(), seed=3, bias={"S3": 12.0}
+).iloc[0]
 res = reconcile(net, {s: y[s] for s in meters}, sigma[meters].to_dict())
 print(global_test(res))
 mt = measurement_test(res)
@@ -45,12 +49,26 @@ print(mt[["adjustment", "z"]].round(2).T)
 
 fig, axs = plt.subplots(1, 2, figsize=(6.4, 2.7), sharey=True)
 pos = np.arange(len(meters))
-adj_sig = (res.adjustment[net.mask(meters)] / sigma[meters].to_numpy())
-axs[0].barh(pos, adj_sig, color=[PALETTE["verm"] if m == "S3" else PALETTE["gray"] for m in meters])
+adj_sig = res.adjustment[net.mask(meters)] / sigma[meters].to_numpy()
+axs[0].barh(
+    pos,
+    adj_sig,
+    color=[
+        PALETTE["verm"] if m == "S3" else PALETTE["gray"] for m in meters
+    ],
+)
 axs[0].set_xlabel("adjustment / σ")
 axs[0].set_title("smearing", loc="left")
-axs[1].barh(pos, np.abs(mt["z"]), color=[PALETTE["verm"] if m == "S3" else PALETTE["blue"] for m in meters])
-axs[1].axvline(mt["critical"].iloc[0], color=PALETTE["gray"], ls="--", lw=1)
+axs[1].barh(
+    pos,
+    np.abs(mt["z"]),
+    color=[
+        PALETTE["verm"] if m == "S3" else PALETTE["blue"] for m in meters
+    ],
+)
+axs[1].axvline(
+    mt["critical"].iloc[0], color=PALETTE["gray"], ls="--", lw=1
+)
 axs[1].set_xlabel("|measurement test statistic|")
 axs[1].set_title("measurement test", loc="left")
 axs[0].set_yticks(pos, meters)

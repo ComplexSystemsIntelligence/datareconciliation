@@ -27,11 +27,13 @@ use_style()
 # [snippet:bounds]
 net, x = teaching_plant()
 x = x.copy()
-x["F7"], x["F5"], x["F4"] = 0.8, 80.8, 99.2           # low purge, still balanced
+x["F7"], x["F5"], x["F4"] = 0.8, 80.8, 99.2  # low purge, still balanced
 assert net.is_consistent(x.to_numpy())
 meters = ["F1", "F2", "F3", "F4", "F6"]
 sigma = {"F1": 1.5, "F2": 2.5, "F3": 2.5, "F4": 1.2, "F6": 1.6}
-Y = make_measurements(x, [sigma.get(s, 1.0) for s in net.stream_names], n=400, seed=3)
+Y = make_measurements(
+    x, [sigma.get(s, 1.0) for s in net.stream_names], n=400, seed=3
+)
 free, bounded, active = [], [], 0
 for _, row in Y.iterrows():
     y = {s: row[s] for s in meters}
@@ -40,14 +42,29 @@ for _, row in Y.iterrows():
     bounded.append(r.x_hat)
     active += "F7" in r.info["active"]
 free, bounded = np.array(free), np.array(bounded)
-print("negative purge estimates without bounds: %d of %d" % ((free[:, 6] < 0).sum(), len(free)))
-print("bound active on F7: %d; smallest bounded estimate %.3f" % (active, bounded[:, 6].min()))
+print(
+    "negative purge estimates without bounds: %d of %d"
+    % ((free[:, 6] < 0).sum(), len(free))
+)
+print(
+    "bound active on F7: %d; smallest bounded estimate %.3f"
+    % (active, bounded[:, 6].min())
+)
 # [/snippet:bounds]
 
 fig, ax = plt.subplots(figsize=(6.0, 2.6))
 bins = np.linspace(-5, 6, 45)
-ax.hist(free[:, 6], bins, color=PALETTE["gray"], alpha=0.7, label="closed form")
-ax.hist(bounded[:, 6], bins, histtype="step", lw=1.6, color=PALETTE["blue"], label="with x ≥ 0 (QP)")
+ax.hist(
+    free[:, 6], bins, color=PALETTE["gray"], alpha=0.7, label="closed form"
+)
+ax.hist(
+    bounded[:, 6],
+    bins,
+    histtype="step",
+    lw=1.6,
+    color=PALETTE["blue"],
+    label="with x ≥ 0 (QP)",
+)
 ax.axvline(0.8, color=PALETTE["verm"], lw=1.2, ls="--", label="true purge")
 ax.set_xlabel("estimated purge F7 (kg/h)")
 ax.set_ylabel("samples")

@@ -28,18 +28,43 @@ from datareconciliation.benchmarks import teaching_plant
 # [snippet:regimes]
 net, x_normal = teaching_plant()
 B, names = net.incidence(), net.stream_names
-x_high = pd.Series({"F1": 100.0, "F2": 340.0, "F3": 340.0, "F4": 70.0, "F5": 270.0, "F6": 240.0, "F7": 30.0})
+x_high = pd.Series(
+    {
+        "F1": 100.0,
+        "F2": 340.0,
+        "F3": 340.0,
+        "F4": 70.0,
+        "F5": 270.0,
+        "F6": 240.0,
+        "F7": 30.0,
+    }
+)
 assert net.is_consistent(x_high.to_numpy())
-sig = {"normal": 0.02 * x_normal.to_numpy(), "high recycle": 0.02 * x_high.to_numpy()}
+sig = {
+    "normal": 0.02 * x_normal.to_numpy(),
+    "high recycle": 0.02 * x_high.to_numpy(),
+}
 key = [names.index("F7")]
 rows = []
-for s in itertools.combinations(range(6), 3):       # no meter on F7 itself
-    sd = {r: evaluate_sensor_set(B, s, sg, key=key)["max_sd_key"] for r, sg in sig.items()}
-    rows.append({"meters": ", ".join(names[i] for i in s), **sd, "worst case": max(sd.values())})
+for s in itertools.combinations(range(6), 3):  # no meter on F7 itself
+    sd = {
+        r: evaluate_sensor_set(B, s, sg, key=key)["max_sd_key"]
+        for r, sg in sig.items()
+    }
+    rows.append(
+        {
+            "meters": ", ".join(names[i] for i in s),
+            **sd,
+            "worst case": max(sd.values()),
+        }
+    )
 df = pd.DataFrame(rows)
 df = df[np.isfinite(df["worst case"])]
 for crit in ["normal", "high recycle", "worst case"]:
     best = df.loc[df[crit].idxmin()]
-    print(f"best for {crit:12s}: {best['meters']:16s}  sd(F7) normal {best['normal']:.2f}, "
-          f"high recycle {best['high recycle']:.2f} kg/h")
+    print(
+        f"best for {crit:12s}: {best['meters']:16s}  sd(F7) normal "
+        f"{best['normal']:.2f}, "
+        f"high recycle {best['high recycle']:.2f} kg/h"
+    )
 # [/snippet:regimes]

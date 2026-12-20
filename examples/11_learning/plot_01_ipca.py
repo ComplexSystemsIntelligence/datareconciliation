@@ -34,8 +34,20 @@ N = 4000
 feed = 100 + 8 * rng.standard_normal(N)
 recycle = 80 + 6 * rng.standard_normal(N)
 purge = (0.08 + 0.01 * rng.standard_normal(N)) * feed
-X = np.column_stack([feed, feed + recycle, feed + recycle, feed - purge, recycle + purge, recycle, purge])
-sigma = np.array([0.5, 2.5, 2.5, 1.2, 1.8, 5.0, 0.6])     # a precise feed meter, a poor recycle meter
+X = np.column_stack(
+    [
+        feed,
+        feed + recycle,
+        feed + recycle,
+        feed - purge,
+        recycle + purge,
+        recycle,
+        purge,
+    ]
+)
+sigma = np.array(
+    [0.5, 2.5, 2.5, 1.2, 1.8, 5.0, 0.6]
+)  # a precise feed meter, a poor recycle meter
 Y = X + rng.normal(0, sigma, X.shape)
 
 ipca = PCAConstraints(n_constraints=4).fit(Y)
@@ -43,17 +55,39 @@ plain = PCAConstraints(n_constraints=4, iterative=False).fit(Y)
 for name, model in [("IPCA", ipca), ("autoscaled PCA", plain)]:
     ang = np.degrees(subspace_angles(model.A_.T, B.T)).max()
     err = np.sqrt(np.mean((model.transform(Y) - X) ** 2))
-    print(f"{name:15s}: largest angle to the true balances {ang:5.2f} deg, RMS error {err:.3f} kg/h")
+    print(
+        f"{name:15s}: largest angle to the true balances {ang:5.2f} deg, RMS "
+        f"error {err:.3f} kg/h"
+    )
 print("estimated sigma:", ipca.noise_std_.round(2), " true:", sigma)
-err_true = np.sqrt(np.mean((np.array([reconcile_linear(B, y, sigma).x_hat for y in Y[:1000]]) - X[:1000]) ** 2))
-print("reconciliation with the true model: RMS error %.3f kg/h; raw data %.3f kg/h"
-      % (err_true, np.sqrt(np.mean((Y - X) ** 2))))
+err_true = np.sqrt(
+    np.mean(
+        (
+            np.array(
+                [reconcile_linear(B, y, sigma).x_hat for y in Y[:1000]]
+            )
+            - X[:1000]
+        )
+        ** 2
+    )
+)
+print(
+    "reconciliation with the true model: RMS error %.3f kg/h; raw data %.3f "
+    "kg/h"
+    % (err_true, np.sqrt(np.mean((Y - X) ** 2)))
+)
 # [/snippet:ipca]
 
 fig, ax = plt.subplots(figsize=(6.0, 2.6))
 pos = np.arange(7)
 ax.bar(pos - 0.2, sigma, 0.4, color=PALETTE["gray"], label="true σ")
-ax.bar(pos + 0.2, ipca.noise_std_, 0.4, color=PALETTE["blue"], label="estimated by IPCA")
+ax.bar(
+    pos + 0.2,
+    ipca.noise_std_,
+    0.4,
+    color=PALETTE["blue"],
+    label="estimated by IPCA",
+)
 ax.set_xticks(pos, net.stream_names)
 ax.set_ylabel("σ (kg/h)")
 ax.legend()

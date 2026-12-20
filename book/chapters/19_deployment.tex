@@ -71,17 +71,27 @@ The case collects the methods of the book on the teaching plant (\cref{fig:deplo
 \caption[From the flowsheet to a soft sensor in operation]{From the flowsheet to a soft sensor in operation: the chain of the complete case and the chapters behind each link.}\label{fig:deploy:chain}
 \end{figure}
 
+\begin{exbox}{deploy:case}{A month of a soft sensor in operation}
+
+\exstep{Task} Build the soft-sensor service of \cref{fig:deploy:chain} on simulated training data of the teaching plant, then replay thirty days of a recorded historian with three built-in events: on days 8 to 12 the recycle meter reads 8\unit{kg/h} too high; on day 18 a new catalyst lowers the purity by 0.6 percentage points at the same recycle ratio; from day 24 the plant runs at recycle ratios around 1.4, above the training range of 0.5 to 1.1.
+
+\exstep{Computation}
 \pysnippet{examples/19_deployment/plot_01_runtime.py}{build}
 
 The validation error that sets the scale of the laboratory bias is measured on a separate validation sample, not derived from the conformal interval, which would assume normally distributed errors. Every decision of the review carries stable codes (\code{LAB\_BIAS}, \code{BALANCE\_VIOLATIONS}, \code{OUT\_OF\_RANGE}, \ldots) besides its reasons in words; programs act on the codes, people read the words.
 
-The service is then run for thirty days on a recorded historian. Three events are built into the record: on days 8 to 12 the recycle meter reads 8\unit{kg/h} too high; on day 18 a new catalyst lowers the purity by 0.6 percentage points at the same recycle ratio; and from day 24 the plant runs at recycle ratios around 1.4, above the training range of 0.5 to 1.1. Every day the runtime processes the new hours, and the review decides on the last two days. A decision to retrain on the evidence of a laboratory bias is answered by a recalibrated version, whose offset is re-estimated from the laboratory values of the last two days; a decision caused by inputs outside the training range is reported but not acted on, because no recalibration repairs an extrapolation.
+Every day the runtime processes the new hours, and the review decides on the last two days. A decision to retrain on the evidence of a laboratory bias is answered by a recalibrated version, whose offset is re-estimated from the laboratory values of the last two days; a decision caused by inputs outside the training range is reported but not acted on, because no recalibration repairs an extrapolation.
 
+\exstep{Computation}
 \pysnippet{examples/19_deployment/plot_01_runtime.py}{replay}
 
-\exf{19_deployment/plot_01_runtime_1}[A month of a soft sensor in operation]{Thirty days of the purity soft sensor in operation. Top: true purity, laboratory values, prediction with its 90 percent interval, and predictions flagged as outside the applicability domain. Bottom: share of hourly samples failing the global balance test. Dotted lines: decisions of the daily review (red: check instruments; green: recalibrate; orange: inputs outside the training range).}
+\exfhere{19_deployment/plot_01_runtime_1}[A month of a soft sensor in operation]{Thirty days of the purity soft sensor in operation. Top: true purity, laboratory values, prediction with its 90 percent interval, and predictions flagged as outside the applicability domain. Bottom: share of hourly samples failing the global balance test. Dotted lines: decisions of the daily review (red: check instruments; green: recalibrate; orange: inputs outside the training range).}
 
-The decisions follow the events (\cref{fig:19_deployment/plot_01_runtime_1}). From day 9 to day 12 the review reports balance violations in 54 to 96 percent of the hours and asks for the instruments to be checked; it postpones retraining even though the interval coverage falls, because the inputs cannot be trusted. Reconciliation keeps the prediction close to the truth meanwhile. After the catalyst change the laboratory disagrees with the prediction while the balances are clean. On day 19 the interval coverage has already fallen and the review asks for retraining, without a measured bias yet; on day 21, when enough laboratory values have accumulated, the review finds a bias of 4.4 validation errors and the recalibrated version brings the prediction back. From day 25 most inputs lie outside the training range: the predictions are flagged, the review asks for a new model, and the prediction indeed drifts away from the truth, by up to half a percentage point, because the model extrapolates. Nothing in the review needed a human to look at a plot; every decision was made from the three signals of \cref{tab:adapt:signals} and written to the decision log with its reasons.
+\exstep{What we see} The decisions follow the events (\cref{fig:19_deployment/plot_01_runtime_1}). From day 9 to day 12 the review reports balance violations in 54 to 96 percent of the hours and asks for the instruments to be checked; it postpones retraining even though the interval coverage falls, because the inputs cannot be trusted. Reconciliation keeps the prediction close to the truth meanwhile. After the catalyst change the laboratory disagrees with the prediction while the balances are clean. On day 19 the interval coverage has already fallen and the review asks for retraining, without a measured bias yet; on day 21, when enough laboratory values have accumulated, the review finds a bias of 4.4 validation errors and the recalibrated version brings the prediction back. From day 25 most inputs lie outside the training range: the predictions are flagged, the review asks for a new model, and the prediction indeed drifts away from the truth, by up to half a percentage point, because the model extrapolates. Nothing in the review needed a human to look at a plot; every decision was made from the three signals of \cref{tab:adapt:signals} and written to the decision log with its reasons.
+
+\exstep{Lesson} Three signals --- balances, applicability domain, laboratory --- are enough to tell an instrument fault, a process change and an extrapolation apart, and to act on each in the right way.
+
+\end{exbox}
 
 \begin{hintbox}{Before a soft sensor goes live}
 \begin{itemize}[leftmargin=1.2em]
@@ -102,3 +112,5 @@ The decisions follow the events (\cref{fig:19_deployment/plot_01_runtime_1}). Fr
 \item Let the review decide from three signals --- balances, applicability domain, laboratory --- and record every decision with its reason.
 \end{enumerate}
 \end{summarybox}
+
+\transition{The book ends here, where the work in a plant begins. The appendices collect the mathematics used throughout (\cref{app:math}), the interface of the package (\cref{app:api}) and the list of all examples with their scripts (\cref{app:examples}).}

@@ -42,9 +42,20 @@ Errors differ in their cause, and the cause decides the remedy. \Cref{fig:errors
 
 \emph{Gross errors} are large deviations caused by something going wrong: a failed sensor, a signal frozen at its last value, a transmitter at the end of its range, a spike from an electrical disturbance, a wrong unit or a wrong range in the configuration. A biased meter is often also called a gross error when the bias is large compared with the random error; the distinction is one of size, and the tests of \cref{ch:gross} treat both.
 
-The figures of this section are drawn by \exlink{02_errors/plot_01_error_types}. \Cref{fig:02_errors/plot_01_error_types_1} builds a signal from these components. The fresh-feed flow of the teaching plant steps from 100 to 108\unit{kg/h} at 20 hours; the meter adds noise with a standard deviation of 1.5\unit{kg/h}, a constant bias of 3\unit{kg/h}, a drift of 0.25\unit{kg/h} per hour after 30 hours, three spikes and a frozen period of four hours. The point of the figure is that the components are not equally visible. The spikes are obvious; the frozen period is visible to an eye that knows to look for a flat line; the bias and the drift are invisible in the signal itself, because there is nothing to compare it with. Only a second source of information --- another meter, a balance, a laboratory analysis --- can reveal them. This is the role of the model in reconciliation.
+\begin{exbox}{errors:components}{The components of a measurement error}
 
-\exf{02_errors/plot_01_error_types_1}[Components of a measurement error]{A simulated flow measurement built from its components: random error, a constant bias, a drift after 30 hours, and gross errors (spikes and a frozen signal, shaded). The bias and the drift cannot be seen in the signal alone.}
+\exstep{Task} Build a simulated measurement of the fresh feed of the teaching plant from the components of \cref{fig:errors-anatomy}: the true flow steps from 100 to 108\unit{kg/h} at 20 hours; the meter adds noise with a standard deviation of 1.5\unit{kg/h}, a constant bias of 3\unit{kg/h}, a drift of 0.25\unit{kg/h} per hour after 30 hours, three spikes and a frozen period of four hours.
+
+\exstep{Computation}
+\pysnippet{examples/02_errors/plot_01_error_types.py}{signal}
+
+\exstep{What we see} The point of \cref{fig:02_errors/plot_01_error_types_1} is that the components are not equally visible. The spikes are obvious; the frozen period is visible to an eye that knows to look for a flat line; the bias and the drift are invisible in the signal itself, because there is nothing to compare it with.
+
+\exfhere{02_errors/plot_01_error_types_1}[Components of a measurement error]{A simulated flow measurement built from its components: random error, a constant bias, a drift after 30 hours, and gross errors (spikes and a frozen signal, shaded). The bias and the drift cannot be seen in the signal alone.}
+
+\exstep{Lesson} Noise and gross errors leave traces in the signal; bias and drift do not. Only redundancy --- a second meter, a balance, a laboratory value --- reveals them, and that is the role of the model in reconciliation.
+
+\end{exbox}
 
 \section{The statistical model of reconciliation}\label{sec:errors:model}
 
@@ -87,9 +98,22 @@ A7. Parameters of the model are known & parameter errors look like measurement e
 
 Two of the assumptions deserve a comment here. Assumption A5, the exact model, is the one most often forgotten. A balance written for a unit with an unmetered drain, a heat balance that ignores the heat loss of an uninsulated pipe, a component balance with an approximate reaction stoichiometry: all are models with errors. Reconciliation treats the model as the truth and the measurements as the suspects, so a model error is silently converted into adjustments of the meters. \Cref{sec:gross:model} shows how a model error can be given its own uncertainty, so that it competes with the measurement errors on fair terms.
 
-Assumption A3, Gaussian errors, matters for two reasons. The weighted least-squares estimate remains the best \emph{linear} unbiased estimate whatever the distribution, as long as A1 and A2 hold; but an estimate that is optimal for Gaussian errors can be poor when large deviations are more frequent than the normal distribution allows. The second panel of the example, \cref{fig:02_errors/plot_01_error_types_2}, compares a normal error with a Student-$t$ error of the same standard deviation. Beyond three standard deviations the normal distribution puts 0.3 percent of the errors; the $t$ distribution with three degrees of freedom puts 1.4 percent, almost five times as many. The squared loss of~\eqref{eq:errors:wls} gives these rare large errors a dominating influence, which is the motivation of the robust estimators in \cref{sec:gross:robust}.
+Assumption A3, Gaussian errors, matters for two reasons. The weighted least-squares estimate remains the best \emph{linear} unbiased estimate whatever the distribution, as long as A1 and A2 hold; but an estimate that is optimal for Gaussian errors can be poor when large deviations are more frequent than the normal distribution allows.
 
-\exf{02_errors/plot_01_error_types_2}[Normal and heavy-tailed errors]{Density of a normal error and of a Student-$t$ error with three degrees of freedom, both with unit standard deviation (logarithmic scale). The heavy tail produces large errors almost five times as often beyond three standard deviations.}
+\begin{exbox}{errors:tails}{Normal and heavy-tailed errors}
+
+\exstep{Task} Compare a normal error with a Student-$t$ error of three degrees of freedom scaled to the same standard deviation, and count how often each exceeds three standard deviations.
+
+\exstep{Computation}
+\pysnippet{examples/02_errors/plot_01_error_types.py}{tails}
+
+\exstep{What we see} \Cref{fig:02_errors/plot_01_error_types_2} shows the two densities. Beyond three standard deviations the normal distribution puts 0.3 percent of the errors; the $t$ distribution with three degrees of freedom puts 1.4 percent, almost five times as many. The squared loss of~\eqref{eq:errors:wls} gives these rare large errors a dominating influence, which is the motivation of the robust estimators in \cref{sec:gross:robust}.
+
+\exfhere{02_errors/plot_01_error_types_2}[Normal and heavy-tailed errors]{Density of a normal error and of a Student-$t$ error with three degrees of freedom, both with unit standard deviation (logarithmic scale). The heavy tail produces large errors almost five times as often beyond three standard deviations.}
+
+\exstep{Lesson} Two distributions with the same standard deviation can differ fivefold in the frequency of large errors, and the squared loss of reconciliation is ruled by exactly these errors.
+
+\end{exbox}
 
 \section{Where the variances come from}\label{sec:errors:variances}
 
@@ -105,11 +129,20 @@ The covariance matrix $\Sig$ is the most important input of reconciliation and u
 \end{equation}
 contain no process variation at all, only measurement errors, and their covariance is $\cov(\vr)=\mA\Sig\mA\T$. With a diagonal $\Sig$ this is linear in the unknown variances $\sigma_j^2$, and the variances can be fitted by least squares to the sample covariance of the residuals. This is the indirect method of Almasy and Mah \cite{almasy1984}; Keller, Zasadzinski and Darouach gave an analytical form \cite{keller1992}. The residual covariance has $m(m+1)/2$ distinct elements for $m$ balances, which limits the number of variances that can be identified. The mixer of \cref{sec:intro:example} is the extreme counterexample: its single balance gives one residual variance, $\sigma_1^2+\sigma_2^2+\sigma_3^2$, and no amount of data separates the three terms. Only their sum is identifiable. Before trusting estimated variances, check the rank of the linear system that links them to the residual covariance (\code{estimate\_variances} solves it by least squares and cannot do better than that rank allows).
 
+\begin{exbox}{errors:variances}{Direct and indirect variance estimates}
+
+\exstep{Task} Measure all seven streams of the teaching plant (\cref{ch:models}) for 500 samples while the fresh feed and the recycle vary slowly by a few percent, as they do in a real plant, and estimate the standard deviation of every meter by the direct and by the indirect method. The data are simulated, so the true standard deviations are known.
+
+\exstep{Computation}
 \pysnippet{examples/02_errors/plot_02_variance_estimation.py}{estimate}
 
-The example measures all seven streams of the teaching plant (\cref{ch:models}) for 500 samples while the fresh feed and the recycle vary slowly by a few percent, as they do in a real plant. \Cref{fig:02_errors/plot_02_variance_estimation_1} compares the two estimates with the true standard deviations. The direct estimates are two to three and a half times too large for every stream that carries the variation; only the purge, whose flow varies little, comes out a modest 30 percent too high. The indirect estimates are within about ten percent of the truth for six streams. The seventh, the purge F7, is estimated as zero: its true standard deviation of 0.4\unit{kg/h} is small compared with those of the two other streams of the same balance, F5 and F6, and with 500 samples the residual variance of the splitter cannot be split finely enough to see it. The indirect method needs enough data to resolve the smallest variance of a balance, and a lower bound from the instrument specification is the sensible safeguard.
+\exstep{What we see} The direct estimates are two to three and a half times too large for every stream that carries the variation; only the purge, whose flow varies little, comes out a modest 30 percent too high. The indirect estimates are within about ten percent of the truth for six streams. The seventh, the purge F7, is estimated as zero: its true standard deviation of 0.4\unit{kg/h} is small compared with those of the two other streams of the same balance, F5 and F6, and with 500 samples the residual variance of the splitter cannot be split finely enough to see it.
 
-\exf{02_errors/plot_02_variance_estimation_1}[Direct and indirect variance estimates]{Estimated standard deviations of the seven flow meters of the teaching plant divided by the true ones. The direct method mistakes the variation of the throughput for measurement noise; the indirect method uses the balance residuals, from which the true values cancel.}
+\exfhere{02_errors/plot_02_variance_estimation_1}[Direct and indirect variance estimates]{Estimated standard deviations of the seven flow meters of the teaching plant divided by the true ones. The direct method mistakes the variation of the throughput for measurement noise; the indirect method uses the balance residuals, from which the true values cancel.}
+
+\exstep{Lesson} The direct method confuses process variation with measurement error; the indirect method separates them through the balances, but needs enough data to resolve the smallest variance of a balance, so a lower bound from the instrument specification remains a sensible safeguard.
+
+\end{exbox}
 
 \Cref{ch:learning} returns to the problem from a different direction: when neither the variances nor the balances are known, iterative principal component analysis estimates both from data \cite{narasimhan2008}.
 
@@ -129,3 +162,5 @@ whose variance is smaller than either of the two. Two equally good thermometers 
 \item Variances come from specifications (a lower bound), the direct method (inflated by process variation) and the indirect method (balance residuals, free of process variation but data hungry).
 \end{itemize}
 \end{summarybox}
+
+\transition{With the error model in hand, the other ingredient is the model of the process. \Cref{ch:models} turns a flowsheet into balance equations and shows that their structure alone --- which streams are measured and how the units are connected --- decides what can be estimated and what can be checked, before any number is reconciled.}

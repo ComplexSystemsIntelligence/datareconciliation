@@ -1,65 +1,241 @@
 \chapter{Designing measurement networks}\label{ch:design}
 \begin{roadmap}
-Everything reconciliation can do is decided when the meters are placed: which variables are observable, which measurements are redundant, which gross errors can be detected and told apart, and how precise the results can be. Because all of these properties follow from the model and the error covariance alone, the meters can be chosen by computation before any of them is bought. This chapter states the criteria, solves the design problem exhaustively for the teaching plant and greedily for the steam network, and shows why a design must be checked in every operating regime the plant will see.
+Everything reconciliation can do is decided when the meters are placed: which variables are observable, which measurements are redundant, which gross errors can be detected and told apart, and how precise the results can be. All of these properties follow from the model and the precision of the candidate sensors, so the network can be designed by computation before a single meter is bought. The chapter first states what makes a network good and turns the criteria into numbers --- the structure of the balances through a QR decomposition, the precision through the eigenvalues of an information matrix, the detection of faults through the power of the measurement test. It then reproduces the classical designs of an ammonia plant, searches the Pareto front of cost and precision exhaustively, greedily and with multi-objective metaheuristics, extends the design to several operating regimes with local linear models, and closes with two applications: a heat exchanger network and the monitoring of activity times on an assembly line.
 \end{roadmap}
 
 \taskcard{Which variables should be measured, and with which instruments?}
-{The model; candidate meters with their uncertainty and cost; key variables}
-{The model and the meter uncertainties are known; costs are additive}
-{Pareto-optimal meter sets; the precision, redundancy and detectability of each}
-{\code{evaluate\_sensor\_set}, \code{enumerate\_sensor\_sets}, \code{pareto\_front}, \code{greedy\_placement}, \code{backward\_elimination}}
+{The model (or local linear models of several regimes); candidate sensors with their uncertainty and cost; the key variables}
+{The model and the sensor uncertainties are known; costs are additive}
+{Pareto-optimal sensor sets with their precision, redundancy, estimability and fault-detection power}
+{\code{placement.SensorPlacementProblem}, \code{placement\_criteria}, \code{nsga2}, \code{moga}, \code{mosa}, \code{greedy\_placement}, \code{backward\_elimination}}
 
 \section{What makes a good measurement network}\label{sec:design:criteria}
 
-A measurement network is good when it serves the purpose of the data. Five criteria cover most purposes, and each has been met in an earlier chapter.
+A measurement network is good when it serves the purpose of the data, and the purposes are many: accounting needs a precise product flow, an environmental report a defensible loss, an optimiser consistent yields, and a maintenance team a warning when an instrument fails. Five properties cover most purposes, and each has appeared in an earlier chapter.
 \begin{description}[leftmargin=1.2em, style=nextline]
-\item[Observability] Every key variable --- a product flow for accounting, a loss for the environmental report, a yield for optimisation --- must be estimable (\cref{sec:models:partition}).
-\item[Precision] The key variables must be estimated precisely enough. Their covariance follows from~\eqref{eq:linear:cov} and~\eqref{eq:linear:unmeasured} with the model and $\Sig$ alone.
+\item[Observability] Every key variable must be estimable (\cref{sec:models:partition}).
+\item[Precision] The key variables must be estimated precisely enough; their covariance follows from~\eqref{eq:linear:cov} and~\eqref{eq:linear:unmeasured} with the model and $\Sig$ alone, before any measurement is taken.
 \item[Redundancy] Only redundant measurements are corrected and tested; a nonredundant meter can fail without anyone noticing (\cref{sec:gross:identification}).
-\item[Detectability] Gross errors of a given size should be detected with a given probability and located; equivalent sets defeat location (\cref{sec:models:sequence}).
-\item[Reliability] Key variables should remain observable when one meter fails; this is redundancy viewed from the other side \cite{bagajewicz1997}.
+\item[Detectability] A gross error of a given size should be detected with a given probability and located; equivalent sets defeat location (\cref{sec:models:sequence}).
+\item[Reliability] Key variables should remain observable when a meter fails --- redundancy seen from the other side \cite{bagajewicz1997}.
 \end{description}
-Cost is the counterweight of all five. Bagajewicz formulated the classical design problem as the minimisation of the cost of the meters subject to precision constraints on the key variables \cite{bagajewicz1997,bagajewicz2010}; Madron and Veverka developed the same ideas for balancing systems \cite{veverka1997}. With binary decision variables $q_j\in\{0,1\}$ (meter on stream $j$ or not),
+Cost is the counterweight of all five. The classical formulation of Bagajewicz minimises the cost of the meters subject to precision constraints on the key variables \cite{bagajewicz1997,bagajewicz2010}; Madron and Veverka chose the measured points of balancing systems by linear models and costs \cite{madron1992,veverka1997}. With a binary decision $q_j\in\{0,1\}$ for every candidate sensor,
 \begin{equation}\label{eq:design:problem}
 \min_{\vq\in\{0,1\}^n}\;\sum_j c_jq_j\quad\text{subject to}\quad\hat\sigma_k(\vq)\le\sigma_k^{\max},\ k\in\mathcal{K},
 \end{equation}
-where $\mathcal{K}$ is the set of key variables: a nonlinear integer program, since $\hat\sigma_k$ depends on $\vq$ through the projection and the matrix inverse of \cref{ch:linear}. Variants add redundancy, detectability or reliability constraints, or choose among several instruments for each stream.
+where $\mathcal{K}$ is the set of key variables. The problem is a nonlinear integer program --- $\hat\sigma_k$ depends on $\vq$ through a projection and a matrix inverse --- and it is NP-hard in general. Bounds such as $\sigma_k^{\max}$ are, moreover, often not known in advance: the engineer wants to see what a better network would buy before deciding what to buy. This is why the rest of the chapter treats the objectives side by side and searches for the \emph{Pareto front}, the sensor sets that no other set beats in every objective at once, as Dörgő and Abonyi proposed for reconciliation-based placement \cite{dorgo2019}. To do so, each property must become a number that can be computed quickly for any candidate set.
 
-\section{Exhaustive search on the teaching plant}\label{sec:design:pareto}
+\paragraph{Structure from a QR decomposition.} Every flow vector that satisfies $\mA\vx=\mathbf 0$ can be written as $\vx=\mathbf N\vz$, where the columns of $\mathbf N$ form an orthonormal basis of the null space of $\mA$ and $\vz$ collects $n-\rank\mA$ independent coordinates --- as many as the network has degrees of freedom. A pivoted QR decomposition of $\mA\T$ delivers both $\rank\mA$ and $\mathbf N$ in one stable step: the first $\rank\mA$ columns of $\mathbf Q$ span the row space of $\mA$, the remaining ones its null space. The measurements of a sensor set $\vq$ see the coordinates through the rows $\mathbf N_q$ of $\mathbf N$ that belong to the measured variables. Three structural properties follow. The set makes variable $j$ \emph{observable} when row $j$ of $\mathbf N$ is a combination of the rows of $\mathbf N_q$. Its \emph{degree of redundancy} is the number of independent checks that the measurements must pass, $|\vq|-\rank\mathbf N_q$: the dimension of the left null space of $\mathbf N_q$, which is the rank of the projected constraint matrix $\mG$ of \cref{ch:linear} and the number of degrees of freedom of the global test. The \emph{degree of estimability} of variable $j$ is the smallest number of sensors whose failure makes $j$ unobservable \cite{bagajewicz1999}: 0 for an unobservable variable, 1 when a single failure is enough, and so on.
 
-The teaching plant has seven streams and therefore $2^7=128$ meter sets, few enough to evaluate them all. The key variables are the product F4 and the purge F7, the loss of the plant. A meter on a stream crossing the plant boundary costs one unit, a meter inside the recycle loop, which needs a larger and hotter installation, 1.5 units. Ninety of the 128 sets make both key variables observable.
+\paragraph{Precision from the information matrix.} With measurements $\vy_q=\mathbf N_q\vz+\boldsymbol\varepsilon$ and $\operatorname{cov}\boldsymbol\varepsilon=\Sig_q$, the Fisher information of the coordinates is
+\begin{equation}\label{eq:design:fisher}
+\mathbf F(\vq)=\mathbf N_q\T\Sig_q\inv\mathbf N_q ,\qquad \operatorname{cov}\hat\vx=\mathbf N\,\mathbf F\inv\mathbf N\T .
+\end{equation}
+The information matrix integrates the two ingredients of every design, the uncertainty of the sensors and the structure of the balances, and it is singular exactly when some direction of the flows is not determined. Its eigenvalues measure how well the flows are known, and the classical criteria of optimal experimental design apply. \emph{A-optimality} minimises $\operatorname{tr}(\mathbf N\mathbf F\inv\mathbf N\T)$, the sum of the variances of the estimates --- the measure $J$ that Narasimhan and Jordache use for sensor network design \cite{narasimhan1999}; restricted to the key variables it becomes the sum of their variances. \emph{D-optimality} maximises $\log\det\mathbf F$, the volume of information, and \emph{E-optimality} maximises the smallest eigenvalue $\lambda_{\min}(\mathbf F)$, the information in the worst-determined direction. With an orthonormal $\mathbf N$ the eigenvalues do not depend on the choice of the basis, so the three criteria are properties of the sensor set.
 
+\paragraph{Fault detection from the power of the measurement test.} A design is meant to reveal failing instruments as well as to estimate. For a bias $b$ in sensor $j$ the standardised adjustment of the measurement test (\cref{ch:gross}) has the mean
+\begin{equation}\label{eq:design:power}
+\delta_j=\frac{b\sqrt{W_{jj}}}{\sigma_j^2},\qquad \pi_j=\Phi(-z_c+\delta_j)+\Phi(-z_c-\delta_j),
+\end{equation}
+where $W_{jj}$ is the variance of the adjustment and $z_c$ the Šidák-corrected critical value; $\pi_j$ is the probability that the test flags the bias. A nonredundant sensor has $W_{jj}=0$ and power zero. The smallest power over the installed sensors is a demanding but honest objective: a network is as good at catching faults as its least protected sensor.
+
+\begin{algobox}{Evaluating a candidate sensor set}{design:criteria}
+\begin{algorithm}[H]
+\KwIn{constraint matrix $\mA$ (or the local models $\mA^{(1)},\dots,\mA^{(R)}$ of $R$ regimes), sensor set $\vq$, standard deviations $\sigma_j$, costs $c_j$, key variables $\mathcal K$}
+\KwOut{cost, observability, degree of redundancy, A-, D- and E-criteria, power of the measurement test}
+$\mathbf N\leftarrow$ null-space basis of $\mA$ from a pivoted QR decomposition of $\mA\T$\;
+$\mathbf F\leftarrow\mathbf N_q\T\Sig_q\inv\mathbf N_q$;\ \ eigenvalues $\lambda_1\le\dots\le\lambda_d$\;
+\eIf{every key variable is a combination of the rows of $\mathbf N_q$}{$\operatorname{cov}\hat\vx\leftarrow\mathbf N\mathbf F^{+}\mathbf N\T$; A $=\sum_{k\in\mathcal K}\operatorname{var}\hat x_k$, D $=-\sum\log\lambda_i$, E $=\lambda_1$\;}{mark the set infeasible\;}
+redundancy $\leftarrow|\vq|-\rank\mathbf N_q$; $\mG\leftarrow$ basis of the left null space of $\mathbf N_q$\;
+$\mW\leftarrow\Sig_q\mG\T(\mG\Sig_q\mG\T)^{+}\mG\Sig_q$;\ \ power $\pi_j$ from~\eqref{eq:design:power}\;
+with several regimes, repeat for every $\mA^{(r)}$ and keep the worst value of each criterion\;
+\end{algorithm}
+\end{algobox}
+
+\Cref{alg:design:criteria} collects the computation; \code{placement.placement\_criteria} implements it, and \code{SensorPlacementProblem} turns a selection of the criteria into an objective vector to be minimised. The rest of the chapter uses these numbers to choose sensors, starting where the classical literature started: with the smallest networks that still compute every flow.
+
+\section{Minimum observable networks: structure first}\label{sec:design:minimal}
+
+A network with $d=n-\rank\mA$ degrees of freedom needs at least $d$ sensors to be observable, and a set of exactly $d$ sensors is observable when the measured coordinates determine $\vz$. In graph terms, every such set is the complement of a spanning tree of the process graph: the unmeasured streams must form a tree, since an unmeasured cycle would be unobservable (\cref{sec:models:partition}). Narasimhan and Jordache illustrate the design of minimal networks on a simplified ammonia plant (\cref{fig:09_design/plot_04_ammonia_1}): five units, eight streams, three degrees of freedom \cite[ch.~10]{narasimhan1999}. Fresh feed F1 and the recycle F7 are mixed in N1, the reactor N2 and the unit N3 follow in series, N4 separates the product F6, and N5 splits the remaining flow F5 into the recycle F7 and the purge F8. The structure is reconstructed from the constraint matrix, spanning trees and cutsets given in the book.
+
+\begin{exbox}{design:ammonia}{Minimum observable networks of an ammonia plant}
+\exstep{Task} Find all sets of three flow meters that make the eight flows of the ammonia plant observable; among them, the sets that minimise the sum of the estimation variances when every meter has unit variance, and the cheapest set for the sensor costs of the original example (2.5, 4.0, 3.5, 3.0, 1.0, 2.0, 2.0 and 1.5 for F1--F8).
+
+\exstep{Computation} The problem object evaluates \cref{alg:design:criteria} for every set of the requested size:
+\pysnippet{examples/09_design/plot_04_ammonia.py}{minimal}
+
+\exstep{What we see} Of the 56 sets of three meters only 32 are observable; the others leave an unmeasured cycle. Six sets reach the smallest sum of variances, 11: F1 F2 F6, F1 F3 F6, F1 F4 F6, F2 F5 F7, F3 F5 F7 and F4 F5 F7 --- exactly the six optima of Example 10-2 of Narasimhan and Jordache. The cheapest observable set, F5 F6 F8 at a cost of 4.5, is the one that their Gaussian-elimination procedure (Example 10-5, after Madron and Veverka \cite{madron1992}) and Kruskal's maximum-weight spanning tree (Example 10-8) find: the expensive streams F2, F3, F4, F1 and F7 form the tree and stay unmeasured. It is not precise: its sum of variances is 13 (\cref{fig:09_design/plot_04_ammonia_1}).
+
+\exfhere{09_design/plot_04_ammonia_1}[Minimal designs of the ammonia plant]{Left: the simplified ammonia plant of Narasimhan and Jordache with the cheapest observable design, meters on F5, F6 and F8. Right: cost against the sum of the estimation variances for the 32 observable sets of three meters; the six most precise sets (blue) all cost more than the cheapest one (orange).}
+
+\exstep{Lesson} Structure comes first: half of the candidate sets are excluded by the graph alone, before any precision is computed. Among the rest, cost and precision pull in different directions even in the smallest networks --- a single criterion hides the trade-off that the engineer has to make.
+\end{exbox}
+
+A minimal network computes everything and checks nothing. Every one of its measurements is nonredundant: a failing meter shifts the computed flows without leaving a trace in the balances. The next step is therefore to add sensors, and to see what each addition buys.
+
+\section{Redundancy, estimability and fault detection}\label{sec:design:redundancy}
+
+Adding a sensor to an observable network reduces the variances and adds one independent check. Kretsovalis and Mah derived rank-one update formulas for the change of the sum of variances when a sensor is added or deleted \cite{kretsovalis1987accuracy}; with~\eqref{eq:design:fisher} the update is simply the change of $\mathbf F$ by one rank-one term $\mathbf{n}_j\mathbf{n}_j\T/\sigma_j^2$, where $\mathbf{n}_j\T$ is the row of $\mathbf N$ of the new sensor. Their greedy algorithms add the sensors one at a time, each time the one that reduces the variance most. Precision, however, is not the only thing that redundancy buys, and the next example measures the others too.
+
+\begin{exbox}{design:redundancy}{What an added meter buys}
+\exstep{Task} Start from the optimal minimal design F2 F5 F7 of the ammonia plant and add one, two and three meters. For each number, find the additions that reduce the sum of variances $J$ most, and report the degree of redundancy, the smallest degree of estimability over the eight flows, and the smallest power of the measurement test for a bias of three standard deviations.
+
+\exstep{Computation}
+\pysnippet{examples/09_design/plot_05_redundancy.py}{redundancy}
+
+\exstep{What we see} The reductions of $J$ reproduce Examples 10-3 and 10-4 of Narasimhan and Jordache: $-3.33$ for one added meter (F1, or equally F6), $-6.00$ for F1 and F6, and $-7.00$ for F1, F6 and F8, the best three additions. The other columns tell more. With one added meter the network has one check, but the smallest estimability is still 1: F5 remains nonredundant, a single failure of its meter makes the flows of the loop unobservable, and its bias cannot be detected (power 0, \cref{fig:09_design/plot_05_redundancy_1}). With two additions every flow survives the loss of any one meter; with three, of any two. Even then the power for a 3-sigma bias is only 0.31 per meter: with unit variances everywhere, each meter is checked by others that are no more precise than itself.
+
+\exfhere{09_design/plot_05_redundancy_1}[Power of the measurement test in two designs]{Probability that the measurement test detects a bias of three standard deviations in each meter, for the minimal design plus F1 (grey) and plus F1, F6 and F8 (blue). Unmeasured streams have no bar; F5 is measured in both designs but nonredundant in the first, so its bias cannot be detected.}
+
+\exstep{Lesson} The sum of variances improves smoothly with every meter; estimability and detectability improve in steps, and only when the new meter closes a balance around the weak spot. A design for fault detection has to look at the least protected sensor, not at the average.
+\end{exbox}
+
+\section{The Pareto front of cost and precision}\label{sec:design:pareto}
+
+When the network is small, every set can be evaluated and the Pareto front read off directly. The teaching plant has seven streams and therefore $2^7=128$ meter sets. Its key variables are the product F4 and the purge F7, the loss of the plant; a meter on a stream crossing the plant boundary costs one unit, a meter inside the recycle loop, which needs a larger and hotter installation, 1.5 units.
+
+\begin{exbox}{design:pareto}{Cost against precision on the teaching plant}
+\exstep{Task} Evaluate all 128 meter sets of the teaching plant, keep those that make F4 and F7 observable, and extract the sets that no other set beats both in cost and in the worst standard deviation of the two key variables. The meter uncertainties (1.5, 2.5, 2.5, 1.2, 1.8, 1.6 and 0.4\unit{kg/h}) and the costs are assumptions of the example.
+
+\exstep{Computation}
 \pysnippet{examples/09_design/plot_01_pareto.py}{enumerate}
 
-\exf{09_design/plot_01_pareto_1}[Cost against precision]{All observable meter sets of the teaching plant: cost against the worst standard deviation of the product F4 and the purge F7 (grey), and the Pareto front (blue) of sets that no other set beats in both.}
+\exstep{What we see} Ninety sets are observable, five lie on the front (\cref{fig:09_design/plot_01_pareto_1}), and the front reads like a design narrative. The cheapest design measures the two key variables directly: cost 2, worst standard deviation 1.2\unit{kg/h} (the uncertainty of the product meter), and no redundancy. Adding the fresh-feed meter for one more unit closes the overall balance F1 = F4 + F7: all three meters become redundant, the worst standard deviation drops to 0.95\unit{kg/h}, and gross errors become detectable, although not locatable, since the three meters form one equivalent set. Every further step costs more and gains less; the fully instrumented plant, at 4.5 times the cost of the cheapest design, improves the precision by 27 percent, but it is the only design on the front without an equivalent set.
 
-\Cref{fig:09_design/plot_01_pareto_1} shows the result, and the Pareto front reads like a design narrative. The cheapest observable design measures the two key variables directly: cost 2, worst standard deviation 1.2\unit{kg/h}, the uncertainty of the product meter, and no redundancy at all --- a failure of either meter goes unnoticed. Adding the fresh-feed meter for one more unit closes the overall balance F1 = F4 + F7: all three meters become redundant, the worst standard deviation drops to 0.95\unit{kg/h}, and gross errors become detectable, although not locatable, since the three meters form one equivalent set. Every further step costs more and gains less; the fully instrumented plant, at 4.5 times the cost of the cheapest design, improves the precision by only 27 percent, but it is the only design on the front without any equivalent set. Where to stop on the front is not a mathematical question but an engineering one, and the front is the information needed to answer it.
+\exfhere{09_design/plot_01_pareto_1}[Cost against precision]{All observable meter sets of the teaching plant: cost against the worst standard deviation of the product F4 and the purge F7 (grey), and the Pareto front (blue) of the sets that no other set beats in both.}
 
-\section{Greedy placement on the steam network}\label{sec:design:greedy}
+\exstep{Lesson} Where to stop on the front is an engineering decision, not a mathematical one; the front is the information needed to make it. The structural columns --- redundancy and equivalent sets --- change the value of a design as much as its precision does.
+\end{exbox}
 
-Exhaustive search grows as $2^n$. The steam network already has 65\,536 sets, and plant-wide networks have hundreds of streams. The integer program~\eqref{eq:design:problem} can be solved by branch and bound or by genetic algorithms \cite{bagajewicz2010}, but greedy heuristics are often good enough, and they come in two directions. \emph{Forward selection} starts from no meters and adds, one at a time, the meter that improves the design most per unit cost; while the key variables are not yet all observable it ranks candidates by the number of variables they make estimable. \emph{Backward elimination} starts from the fully instrumented network and removes, one at a time, the meter whose loss increases the uncertainty least.
+\section{Heuristics and multi-objective metaheuristics}\label{sec:design:search}
 
+Exhaustive search grows as $2^n$. The steam network already has 65\,536 sets, and plant-wide networks have hundreds of streams. Two families of methods take over: greedy heuristics, which build one good design, and metaheuristics, which search for the whole front.
+
+\paragraph{Greedy placement.} \emph{Forward selection} starts from no meters and adds, one at a time, the meter that improves the design most per unit cost; while the key variables are not yet observable, it ranks candidates by the number of variables they make estimable. \emph{Backward elimination} starts from the fully instrumented network and removes, one at a time, the meter whose loss increases the uncertainty least.
+
+\begin{exbox}{design:greedy}{Greedy placement on the steam network}
+\exstep{Task} Compare forward selection and backward elimination on the steam network, for the mean standard deviation of all sixteen flows, with 300 random sets of every size. The meters have an uncertainty of 2.5 percent of the flow, at least 0.5\unit{t/h}.
+
+\exstep{Computation}
 \pysnippet{examples/09_design/plot_02_greedy.py}{greedy}
 
-\exf{09_design/plot_02_greedy_1}[Forward and backward greedy placement]{Mean standard deviation of all sixteen steam flows for the designs of forward selection (orange) and backward elimination (blue), and for 300 random sets of each size (boxes). Seven meters are the minimum for observability.}
+\exstep{What we see} The network has seven degrees of freedom, so seven meters are the minimum. Forward selection reaches observability with a poor design: its first six meters were chosen only to make variables estimable, and with seven meters its mean standard deviation is 1.95\unit{t/h}, worse than the best of the random sets (1.31\unit{t/h}). Backward elimination is at least as good as the best of 300 random sets at every size from 7 to 16 meters, and with seven meters it finds the same design as the best random one (\cref{fig:09_design/plot_02_greedy_1}).
 
-The network has seven degrees of freedom, so seven meters are the minimum for observability. \Cref{fig:09_design/plot_02_greedy_1} shows that the two greedy directions are not equally good. Forward selection reaches observability with a poor design: its first six meters were chosen only to make variables estimable, and with seven meters its mean standard deviation is 1.95\unit{t/h}, worse than the best of the random sets (1.31\unit{t/h}). It catches up as meters are added, but stays slightly above the best random set at every size below the full sixteen. Backward elimination never leaves the region of good designs: at every size from 7 to 16 meters it is at least as good as the best of 300 random sets, and with seven meters it finds the same design as the best random one. The reason is structural. Precision is a smooth function of the meter set once the network is observable, and backward elimination stays in that region; observability is a threshold, and forward selection must cross it with a criterion that says nothing about precision. Neither direction guarantees optimality, and for networks of hundreds of streams the integer program with redundancy and reliability constraints is the rigorous route. The greedy sequences remain useful as starting points and as installation plans: they give the order in which to buy meters when the budget arrives in instalments.
+\exfhere{09_design/plot_02_greedy_1}[Forward and backward greedy placement]{Mean standard deviation of all sixteen steam flows for the designs of forward selection (orange) and backward elimination (blue), and for 300 random sets of each size (boxes). Seven meters are the minimum for observability.}
 
-\section{Designing for several operating regimes}\label{sec:design:regimes}
+\exstep{Lesson} Precision is a smooth function of the sensor set once the network is observable, and backward elimination stays in that region; observability is a threshold, and forward selection must cross it with a criterion that says nothing about precision. The greedy sequences are also installation plans: they give the order in which to buy meters when the budget arrives in instalments.
+\end{exbox}
 
-The precision of a meter set depends on the operating point whenever the uncertainty of the meters depends on their reading, as it does for most instruments, and whenever the model is nonlinear and its linearisation changes with the state. A design that is optimal in one regime can be poor in another. Dörgő, Haragovics and Abonyi proposed to evaluate each candidate set with the model of every operating regime and to optimise a multi-objective or worst-case criterion \cite{dorgo2019}.
+\paragraph{Multi-objective metaheuristics.} A greedy sequence is one path through the space of designs and optimises one objective. To find the front of several objectives at once, Dörgő and Abonyi proposed population-based and annealing metaheuristics, with the criteria of \cref{alg:design:criteria} as objectives and observability of the key variables as a constraint \cite{dorgo2019}. A design is a binary chromosome $\vq$; the three methods used here differ in how they select and how they keep the good designs.
+\begin{description}[leftmargin=1.2em, style=nextline]
+\item[NSGA-II] Deb and co-workers sort the population into non-dominated fronts, prefer designs of better fronts and, within a front, those in less crowded regions of the objective space, and keep the best designs of parents and children together (elitism) \cite{deb2002}. An unobservable design loses against every observable one (constraint domination).
+\item[MOGA] Fonseca and Fleming rank each design by the number of designs that dominate it, share the fitness among designs that are close in the objective space so that the population spreads along the front, and replace the population by the children; the non-dominated designs are kept in an archive \cite{fonseca1993}.
+\item[Multi-objective simulated annealing] A single design walks by flipping one sensor at a time; a move that the current design does not dominate is accepted, a worse one with a probability $\exp(-\Delta/T)$ that falls with the temperature $T$ \cite{kirkpatrick1983}, and every accepted design is offered to an archive of non-dominated designs, from which the walk restarts to spread along the front \cite{suppapitnarm2000}.
+\end{description}
 
-The teaching plant runs in two regimes: normal operation, with a recycle of 80\unit{kg/h} and a purge of 8\unit{kg/h}, and a high-recycle regime used for off-specification feed, with a recycle of 240\unit{kg/h} and a purge of 30\unit{kg/h}. All meters have a 2 percent uncertainty, and the purge itself cannot be metered: it must be computed from three meters on the other streams.
+\begin{algobox}{NSGA-II for sensor placement}{design:nsga}
+\begin{algorithm}[H]
+\KwIn{problem (objectives, key variables), population size $P$, number of generations $G$}
+\KwOut{archive of non-dominated observable sensor sets}
+start with $P$ random sets and the fully instrumented network; evaluate them by algorithm~\ref{alg:design:criteria}\;
+\For{$g=1,\dots,G$}{
+  choose parents by binary tournaments on (front rank, crowding distance)\;
+  create $P$ children by uniform crossover and bit-flip mutation (rate $1/n$); evaluate them\;
+  sort parents and children into fronts, an unobservable set behind every observable one\;
+  keep the $P$ best by front, breaking the last front by crowding distance\;
+  offer every observable child to the archive of non-dominated sets\;
+}
+\end{algorithm}
+\end{algobox}
 
+\begin{exbox}{design:metaheuristics}{Three metaheuristics against the exact front}
+\exstep{Task} Find the front of cost against the sum of the variances of the sixteen steam flows with NSGA-II, MOGA and multi-objective simulated annealing, each with a budget of roughly 800--1500 evaluated designs, and judge them against the exact front from all 65\,536 sets. The sensor costs grow with the square root of the flow, a stand-in for the pipe diameter; costs and uncertainties are assumptions of the example. The quality of a front is its hypervolume --- the area that it dominates up to a reference point --- as a share of the hypervolume of the exact front, averaged over five runs.
+
+\exstep{Computation}
+\pysnippet{examples/09_design/plot_06_metaheuristics.py}{metaheuristics}
+
+\exstep{What we see} Of the 65\,536 sets, 27\,594 are observable and 27 form the exact front. NSGA-II finds the complete front in every one of the five runs after about 1070 evaluations, less than 2 percent of the sets. MOGA reaches 99.7 percent of the exact hypervolume on average (98.9 percent in its worst run) with about 1500 evaluations. Simulated annealing, a single walk with restarts, reaches 91.9 percent on average and only 80.5 percent in its worst run: it finds the middle of the front well but rarely reaches its expensive end (\cref{fig:09_design/plot_06_metaheuristics_1}).
+
+\exfhere{09_design/plot_06_metaheuristics_1}[Metaheuristics on the steam network]{Left: all observable sensor sets of the steam network (grey), the exact Pareto front (black) and the fronts found by one run of each method. Right: share of the exact hypervolume against the number of evaluated designs for the same runs; NSGA-II reaches the exact front first.}
+
+\exstep{Lesson} Population-based methods with elitism are the method of choice when the front, not a single design, is wanted; they find it with a small fraction of the evaluations that enumeration needs. A metaheuristic gives no proof of optimality, so wherever the network is small enough, the enumeration of a reduced problem is the check.
+\end{exbox}
+
+\section{Several operating regimes and local linear models}\label{sec:design:regimes}
+
+The precision of a sensor set depends on the operating point whenever the uncertainty of the meters depends on their reading, as it does for most instruments, and whenever the model is nonlinear and its linearisation changes with the state. A design that is optimal in one regime can then be poor in another. Dörgő, Haragovics and Abonyi proposed to describe the process by an operating-regime model --- a set of local linear models, one for each regime --- to evaluate every candidate set with each of them, and to optimise a worst-case or multi-objective criterion \cite{dorgo2019}. In the package a \code{SensorPlacementProblem} accepts a list of local models through \code{regimes} and judges each criterion by its worst regime.
+
+\begin{exbox}{design:regimes}{The purge of the teaching plant in two regimes}
+\exstep{Task} The teaching plant runs in normal operation (recycle 80\unit{kg/h}, purge 8\unit{kg/h}) and in a high-recycle regime used for off-specification feed (recycle 240\unit{kg/h}, purge 30\unit{kg/h}). All meters have a 2 percent uncertainty, and the purge cannot be metered: it must be computed from three meters on the other streams. Find the best three meters for each regime and for the worst case.
+
+\exstep{Computation}
 \pysnippet{examples/09_design/plot_03_regimes.py}{regimes}
 
-In normal operation the best design computes the purge from the bottoms and the recycle, F7 = F5 $-$ F6, with a standard deviation of 2.4\unit{kg/h}. In the high-recycle regime the same design is three times worse, 7.2\unit{kg/h}, because the two large flows of the loop are subtracted and their 2-percent errors are large. Computing the purge from the plant boundary, F7 = F1 $-$ F4, is slightly worse in normal operation (2.7\unit{kg/h}) but stays good in the high-recycle regime (2.4\unit{kg/h}), and it is the worst-case optimum. The general lesson is that differences of large flows are poor estimates of small ones, and which flows are large depends on the regime.
+\exstep{What we see} In normal operation the best design computes the purge from the bottoms and the recycle, F7 = F5 $-$ F6, with a standard deviation of 2.38\unit{kg/h}. In the high-recycle regime the same design is three times worse, 7.22\unit{kg/h}, because the two large flows of the loop are subtracted and their 2-percent errors are large. Computing the purge from the plant boundary, F7 = F1 $-$ F4, is slightly worse in normal operation (2.72\unit{kg/h}) but stays good in the high-recycle regime (2.44\unit{kg/h}), and it is the worst-case optimum.
+
+\exstep{Lesson} Differences of large flows are poor estimates of small ones, and which flows are large depends on the regime.
+\end{exbox}
+
+Mass balances are linear, and in the example only the uncertainties changed with the regime. Energy balances multiply flows by temperatures, so the model itself changes: linearised at the operating point $\vx_0$, the balances $\vf(\vx)=\mathbf 0$ become the local linear model $\mathbf J(\vx_0)\,\Delta\vx=\mathbf 0$ with the Jacobian $\mathbf J$, and the design machinery of the linear case applies to each regime separately.
+
+\begin{exbox}{design:hen}{A heat exchanger network in two regimes}
+\exstep{Task} A hot oil stream FH is split between two exchangers that heat the water streams FC1 and FC2, and mixed again (\cref{fig:design:hen}). Four balances --- the split, the two exchanger duties and the mixing enthalpy --- connect thirteen flows and temperatures. Regime 1 is normal operation, regime 2 a high-throughput operation in which most of the oil passes the second exchanger. Flow meters cost 3 (5 on the hot oil), thermocouples 0.5; flows are measured within 2 percent, temperatures within 0.5\unit{K}. Every variable is scaled by the standard deviation of its own sensor, so the precision objective counts in units of one direct measurement. Compare the best design for regime 1 with the best design for both regimes. The operating points and the sensor data are assumptions of the example.
+
+\tikzhere{\begin{tikzpicture}[font=\small, >=Latex]
+  \node[block, minimum width=14mm] (s) at (1.6,0) {split};
+  \node[block, minimum width=14mm] (e1) at (4.4,0.9) {E1};
+  \node[block, minimum width=14mm] (e2) at (4.4,-0.9) {E2};
+  \node[block, minimum width=14mm] (m) at (7.2,0) {mix};
+  \draw[arrow] (-0.6,0) -- node[above]{FH, TH} (s.west);
+  \draw[arrow] (s.north) |- node[above, pos=0.75]{FH1} (e1.west);
+  \draw[arrow] (s.south) |- node[below, pos=0.75]{FH2} (e2.west);
+  \draw[arrow] (e1.east) -| node[above, pos=0.25]{TH1} (m.north);
+  \draw[arrow] (e2.east) -| node[below, pos=0.25]{TH2} (m.south);
+  \draw[arrow] (m.east) -- node[above]{THm} (8.9,0);
+  \draw[arrow, fcverm!70!black] (4.9,2.1) node[above right=-2pt]{FC1, TC1i} -- (4.9,1.2);
+  \draw[arrow, fcverm!70!black] (3.9,1.2) -- (3.9,2.1) node[above left=-2pt]{TC1o};
+  \draw[arrow, fcverm!70!black] (4.9,-2.1) node[below right=-2pt]{FC2, TC2i} -- (4.9,-1.2);
+  \draw[arrow, fcverm!70!black] (3.9,-1.2) -- (3.9,-2.1) node[below left=-2pt]{TC2o};
+\end{tikzpicture}}[A heat exchanger network]{The heat exchanger network of the example: the hot oil (blue) is split between the exchangers E1 and E2 and mixed again; each exchanger heats a water stream (red). All thirteen flows and temperatures are candidates for a sensor.}{fig:design:hen}
+
+\exstep{Computation} The Jacobians of the balances at the two operating points are the local models; the worst-case problem receives both:
+\pysnippet{examples/09_design/plot_08_hen.py}{hen}
+The best designs within a budget of 15:
+\pysnippet{examples/09_design/plot_08_hen.py}{budget}
+
+\exstep{What we see} The network has nine degrees of freedom; 590 of the 8192 sensor sets are observable. Judged in the worse of the two regimes, the designs on the front of regime 1 lose up to a factor 1.67 in the sum of variances. Within a budget of 15 the best design for regime 1 measures the oil flow FH1 to the first exchanger: its sum of scaled variances is 11.91 in regime 1 but 18.48 in the worse regime. The robust design measures FH2 instead, which carries most of the oil in regime 2: 12.07 in both regimes (\cref{fig:09_design/plot_08_hen_1}).
+
+\exfhere{09_design/plot_08_hen_1}[Sensor placement for two operating regimes]{Cost against the worst-case sum of scaled variances for the heat exchanger network: all observable sets (grey), the front designed for both regimes (blue), and the front designed for regime 1 alone, evaluated in the worse regime (orange). Designs that are optimal for one regime can lie far above the robust front.}
+
+\exstep{Lesson} With bilinear balances the value of a sensor depends on the operating point through the local model. A design for one regime is a bet on that regime; the worst case over local models removes the bet at a small price in the nominal regime.
+\end{exbox}
+
+\section{Application: activity-time monitoring on an assembly line}\label{sec:design:activity}
+
+Balances are not only about mass and energy. On an assembly line, the time a product spends at a workstation is the sum of the times of its activities, and the lead time of the line is the sum of the station and transfer times. Ruppert and Abonyi used such time balances in a software sensor that reconciles the activity times measured by different sources --- operator terminals, PLC time stamps, RFID gates, the manufacturing execution system --- and detects activities that deviate from their standard \cite{ruppert2018}. The sources differ in precision and cost, and the placement question is the same as for flow meters: which times should be measured so that every activity time is estimated precisely and a faulty source is caught?
+
+\begin{exbox}{design:activity}{Sensors for activity-time monitoring}
+\exstep{Task} A line has four stations with two activities each: sixteen times (eight activities $a_{ki}$, four station times $c_k$, three transfer times and the lead time $L$) and five time balances. Activity times from instrumented tools or cameras have a standard deviation of 1.5\unit{s} and cost 3, station times from PLC time stamps 0.5\unit{s} and 1, transfer times from RFID gates 1\unit{s} and 1.5, the lead time from the MES 2\unit{s} and 0.5. Find the front of three objectives: cost, the sum of the variances of the eight activity times, and the smallest power of the measurement test for an error of 8\unit{s} in one source (a missed scan or a clock offset). The line and its data are simulated.
+
+\exstep{Computation}
+\pysnippet{examples/09_design/plot_07_activity_time.py}{activity}
+
+\exstep{What we see} NSGA-II finds ten designs after evaluating 1843 of the 65\,536 sets; complete enumeration confirms that these are exactly the ten designs of the front. Eight cheap designs compute the activity times precisely enough but cannot catch a faulty source: some activity or station time is always nonredundant (\cref{fig:09_design/plot_07_activity_time_1}). The cheapest design with a power of at least 0.5 measures all eight activities and the four station times (cost 28): every station balance $c_k=a_{k1}+a_{k2}$ is then closed, the sum of the activity variances is 9.47\unit{s^2}, and an 8-second error in any source is detected with probability 0.79. Adding the transfer and lead times improves the precision only marginally (9.46\unit{s^2}) and \emph{lowers} the smallest power to 0.46, because the lead-time balance adds sensors that are checked weakly.
+
+\exfhere{09_design/plot_07_activity_time_1}[Sensor placement for activity-time monitoring]{The Pareto front of the assembly-line example projected on cost and the sum of the variances of the activity times; the colour is the smallest power of the measurement test for an 8-second error. Only the designs that close every station balance can detect a faulty time source.}
+
+\exstep{Lesson} The smallest power is not monotone in the number of sensors: a sensor that is weakly checked lowers the detection capability of the whole network. When fault detection matters, the third objective changes the answer.
+\end{exbox}
+
+The same design questions arise for the inputs of a soft sensor. A soft sensor predicts a quality from measured process variables, and both its accuracy and the possibility of checking its inputs depend on which variables are measured and how redundant they are. The companion book \emph{Soft Sensors in Python} (\url{https://complexsystemsintelligence.github.io/pysoftsensor/}) builds its chapter on input selection and sensor placement on the criteria and the algorithms of this chapter, and develops the activity-time software sensor of Ruppert and Abonyi further; \cref{ch:beside} of this book shows how the reconciled inputs propagate into the prediction.
 
 \begin{summarybox}{Designing measurement networks}
 \begin{enumerate}[leftmargin=1.4em]
-\item Fix the key variables, the candidate meters with their uncertainty and cost, and the operating regimes.
-\item Evaluate a candidate set by classification (observability, redundancy), the covariance~\eqref{eq:linear:cov} of the key variables, and the equivalent sets.
-\item Small networks: enumerate and extract the Pareto front of cost against precision. Large networks: backward elimination (more reliable than forward selection for precision objectives), or integer programming when constraints on redundancy and reliability must be met exactly.
-\item Evaluate every candidate in every regime and choose by the worst case or by a multi-objective front.
+\item Fix the key variables, the candidate sensors with their uncertainty and cost, and the operating regimes; linearise nonlinear balances in every regime.
+\item Evaluate a candidate set by \cref{alg:design:criteria}: observability and degree of redundancy from a QR decomposition, A-, D- or E-optimality from the information matrix, the power of the measurement test of its least protected sensor, the degree of estimability against sensor failures.
+\item Small networks: enumerate and read off the Pareto front. Large networks: backward elimination for one design, NSGA-II for the front; check a metaheuristic by enumeration on a reduced problem.
+\item Judge every candidate in every regime and choose from the worst-case front.
 \end{enumerate}
 \end{summarybox}
+
+\transition{Part~III connects reconciliation with modelling. The first connection is the oldest: the constraints often contain parameters --- heat-transfer coefficients, efficiencies, splits --- that are themselves unknown, and \cref{ch:identification} estimates them together with the reconciled values.}

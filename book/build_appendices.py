@@ -30,6 +30,7 @@ MODULES = [
     ("datareconciliation.steady", "Steady-state detection"),
     ("datareconciliation.hierarchical", "Hierarchical reconciliation"),
     ("datareconciliation.design", "Measurement network design"),
+    ("datareconciliation.placement", "Multi-objective sensor placement"),
     ("datareconciliation.identification", "Parameter estimation"),
     ("datareconciliation.learning", "Learning"),
     ("datareconciliation.bayes", "Bayesian reconciliation"),
@@ -115,13 +116,18 @@ def api() -> str:
 
 def examples() -> str:
     used = set()
-    for f in CHAPTERS.glob("*.tex"):
-        used |= set(re.findall(r"\\exf(?:ig)?(?:\[[^\]]*\])?\{([^}]*)\}", f.read_text(encoding="utf-8")))
+    boxes = {}                       # script path -> label of the first example box that shows it
+    for f in sorted(CHAPTERS.glob("*.tex")):
+        text = f.read_text(encoding="utf-8")
+        used |= set(re.findall(r"\\exf(?:ig|here)?(?:\[[^\]]*\])?\{([^}]*)\}", text))
+        for lab, body in re.findall(r"\\begin\{exbox\}\{([^}]*)\}(.*?)\\end\{exbox\}", text, re.S):
+            for scr in re.findall(r"\\pysnippet\{examples/([^}]*)\.py\}", body):
+                boxes.setdefault(scr, lab)
     out = [r"\chapter{The example gallery}\label{app:examples}", r"\begin{roadmap}",
            "Every method of the toolbox has at least one runnable example script. The scripts load or simulate "
            "their own data and produce the gallery of the online documentation, the Jupyter notebooks and every "
            "computed figure and code listing of this book. The tables list them by folder of \\code{examples/}, "
-           "with the first figure of the book that each script produced.", r"\end{roadmap}", ""]
+           "with the worked example of the book that shows each script.", r"\end{roadmap}", ""]
     for sec, (title, ch) in SECTIONS.items():
         folder = EXAMPLES / sec
         if not folder.exists():
@@ -130,14 +136,14 @@ def examples() -> str:
         out.append(rf"Folder \code{{examples/{tex(sec)}/}}. The methods are described in \cref{{{ch}}}.")
         out.append("")
         out.append(r"{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}"
-                   r">{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}")
-        out.append(r"\toprule Script & Topic & Figure \\\midrule\endfirsthead\toprule Script & Topic & Figure \\"
+                   r">{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedleft\arraybackslash}p{0.12\textwidth}@{}}")
+        out.append(r"\toprule Script & Topic & Example \\\midrule\endfirsthead\toprule Script & Topic & Example \\"
                    r"\midrule\endhead\bottomrule\endfoot")
         for script in sorted(folder.glob("plot_*.py")):
             doc = ast.get_docstring(ast.parse(script.read_text(encoding="utf-8"))) or ""
             title_ = doc.strip().splitlines()[0] if doc else script.stem
-            figs = sorted(f for f in used if f.startswith(f"{sec}/{script.stem}_"))
-            ref = rf"\ref{{fig:{figs[0]}}}" if figs else "---"
+            lab = boxes.get(f"{sec}/{script.stem}")
+            ref = rf"\ref{{ex:{lab}}}" if lab else "---"
             out.append(rf"\code{{{tex(script.name)}}} & {tex(title_)} & {ref} \\[2pt]")
         out.append(r"\end{longtable}}")
         out.append("")

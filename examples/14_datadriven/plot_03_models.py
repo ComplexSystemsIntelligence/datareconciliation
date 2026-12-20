@@ -27,8 +27,13 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from datareconciliation.plotting import PALETTE, use_style
-from datareconciliation.softsensors import (ApplicabilityDomain, chronological_split, lagged, load_debutanizer,
-                                            regression_metrics)
+from datareconciliation.softsensors import (
+    ApplicabilityDomain,
+    chronological_split,
+    lagged,
+    load_debutanizer,
+    regression_metrics,
+)
 
 use_style()
 
@@ -39,42 +44,90 @@ L = lagged(D, {**{c: range(15) for c in X}, "y": [8, 9, 10, 11]})
 t = L.index
 target = y.loc[t].to_numpy()
 train, test = chronological_split(len(t), train=0.5, gap=12)
-cols = {"static": [f"{c}[t]" for c in X],
-        "FIR": [c for c in L if not c.startswith("y")],
-        "ARX": list(L.columns)}
-models = {"static": ("static", LinearRegression()),
-          "FIR": ("FIR", LinearRegression()),
-          "ARX, linear": ("ARX", make_pipeline(StandardScaler(), RidgeCV(np.logspace(-3, 3, 13)))),
-          "ARX, boosted trees": ("ARX", HistGradientBoostingRegressor(max_iter=200, learning_rate=0.05,
-                                                                       random_state=0))}
+cols = {
+    "static": [f"{c}[t]" for c in X],
+    "FIR": [c for c in L if not c.startswith("y")],
+    "ARX": list(L.columns),
+}
+models = {
+    "static": ("static", LinearRegression()),
+    "FIR": ("FIR", LinearRegression()),
+    "ARX, linear": (
+        "ARX",
+        make_pipeline(StandardScaler(), RidgeCV(np.logspace(-3, 3, 13))),
+    ),
+    "ARX, boosted trees": (
+        "ARX",
+        HistGradientBoostingRegressor(
+            max_iter=200, learning_rate=0.05, random_state=0
+        ),
+    ),
+}
 pred = {"analyser hold": L["y[t-8]"].to_numpy()[test]}
 for name, (c, m) in models.items():
     m.fit(L[cols[c]].to_numpy()[train], target[train])
     pred[name] = m.predict(L[cols[c]].to_numpy()[test])
-scores = pd.DataFrame({k: regression_metrics(target[test], p) for k, p in pred.items()}).T
+scores = pd.DataFrame(
+    {k: regression_metrics(target[test], p) for k, p in pred.items()}
+).T
 print(scores.round(3))
-inside = (target[test] >= target[train].min()) & (target[test] <= target[train].max())
-print(f"{inside.mean():.0%} of the test targets lie inside the training range;")
+inside = (target[test] >= target[train].min()) & (
+    target[test] <= target[train].max()
+)
+print(
+    f"{inside.mean():.0%} of the test targets lie inside the training range;"
+)
 for k in ("ARX, linear", "ARX, boosted trees"):
     e = pred[k] - target[test]
-    print(f"  {k}: RMSE {np.sqrt(np.mean(e[inside] ** 2)):.3f} inside, {np.sqrt(np.mean(e[~inside] ** 2)):.3f} outside; "
-          f"predictions span {pred[k].min():.2f}-{pred[k].max():.2f} "
-          f"(training targets {target[train].min():.2f}-{target[train].max():.2f})")
-U = X.loc[t].to_numpy()                       # the seven current inputs
+    print(
+        f"  {k}: RMSE {np.sqrt(np.mean(e[inside] ** 2)):.3f} inside, "
+        f"{np.sqrt(np.mean(e[~inside] ** 2)):.3f} outside; "
+        f"predictions span {pred[k].min():.2f}-{pred[k].max():.2f} "
+        f"(training targets {target[train].min():.2f}-{target[train].max():.2f})"
+    )
+U = X.loc[t].to_numpy()  # the seven current inputs
 domain = ApplicabilityDomain(n_components=5, alpha=0.01).fit(U[train])
-print(f"inputs outside the training domain: {1 - domain.coverage(U[train]):.0%} of training, "
-      f"{1 - domain.coverage(U[test]):.0%} of test samples")
+print(
+    f"inputs outside the training domain: "
+    f"{1 - domain.coverage(U[train]):.0%} of training, "
+    f"{1 - domain.coverage(U[test]):.0%} of test samples"
+)
 # [/snippet:models]
 
 # %%
 # A week of the test period: the ARX model anticipates the analyser.
 fig, ax = plt.subplots(figsize=(6.2, 2.8))
-w = slice(300, 300 + 4 * 24 * 7 // 2)       # 3.5 days of 15-min samples
+w = slice(300, 300 + 4 * 24 * 7 // 2)  # 3.5 days of 15-min samples
 ts = t[test][w]
-ax.plot(ts, target[test][w], color="#111827", lw=1.6, label="analyser (shifted to process time)")
-ax.plot(ts, pred["analyser hold"][w], color=PALETTE["gray"], lw=1.0, ls="--", label="analyser hold")
-ax.plot(ts, pred["ARX, linear"][w], color=PALETTE["blue"], lw=1.1, label="ARX, linear")
-ax.plot(ts, pred["ARX, boosted trees"][w], color=PALETTE["verm"], lw=1.0, label="ARX, boosted trees")
+ax.plot(
+    ts,
+    target[test][w],
+    color="#111827",
+    lw=1.6,
+    label="analyser (shifted to process time)",
+)
+ax.plot(
+    ts,
+    pred["analyser hold"][w],
+    color=PALETTE["gray"],
+    lw=1.0,
+    ls="--",
+    label="analyser hold",
+)
+ax.plot(
+    ts,
+    pred["ARX, linear"][w],
+    color=PALETTE["blue"],
+    lw=1.1,
+    label="ARX, linear",
+)
+ax.plot(
+    ts,
+    pred["ARX, boosted trees"][w],
+    color=PALETTE["verm"],
+    lw=1.0,
+    label="ARX, boosted trees",
+)
 ax.set_xlabel("sample (15 min)")
 ax.set_ylabel("C4 content")
 ax.legend(ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0))

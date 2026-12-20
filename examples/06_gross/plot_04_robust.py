@@ -42,28 +42,65 @@ for cfg, unmeasured in configs.items():
     for _ in range(300):
         scale = np.where(rng.random(len(x)) < 0.1, 10.0, 1.0)
         y_m = np.where(mask, x + rng.normal(0, sigma * scale), np.nan)
-        err["least squares"].append(reconcile_linear(B, y_m, sigma, mask).x_hat - x)
+        err["least squares"].append(
+            reconcile_linear(B, y_m, sigma, mask).x_hat - x
+        )
         for est in ("huber", "cauchy", "tukey"):
-            err[est].append(reconcile_robust(B, y_m, sigma, mask, estimator=est).x_hat - x)
+            err[est].append(
+                reconcile_robust(B, y_m, sigma, mask, estimator=est).x_hat
+                - x
+            )
     mse[cfg] = {k: np.mean(np.square(v)) for k, v in err.items()}
-    print(cfg, {k: round(v / mse[cfg]["least squares"], 2) for k, v in mse[cfg].items()})
+    print(
+        cfg,
+        {
+            k: round(v / mse[cfg]["least squares"], 2)
+            for k, v in mse[cfg].items()
+        },
+    )
 # [/snippet:robust]
 
 fig, axs = plt.subplots(1, 2, figsize=(6.4, 2.6))
 u = np.linspace(-6, 6, 300)
 c_h, c_c, c_t = 1.345, 2.3849, 4.685
-axs[0].plot(u, u ** 2 / 2, color=PALETTE["gray"], label="least squares")
-axs[0].plot(u, np.where(np.abs(u) < c_h, u ** 2 / 2, c_h * np.abs(u) - c_h ** 2 / 2), color=PALETTE["blue"], label="Huber")
-axs[0].plot(u, c_c ** 2 / 2 * np.log1p((u / c_c) ** 2), color=PALETTE["green"], label="Cauchy")
-axs[0].plot(u, np.where(np.abs(u) < c_t, c_t ** 2 / 6 * (1 - (1 - (u / c_t) ** 2) ** 3), c_t ** 2 / 6),
-            color=PALETTE["verm"], label="Tukey")
+axs[0].plot(u, u**2 / 2, color=PALETTE["gray"], label="least squares")
+axs[0].plot(
+    u,
+    np.where(np.abs(u) < c_h, u**2 / 2, c_h * np.abs(u) - c_h**2 / 2),
+    color=PALETTE["blue"],
+    label="Huber",
+)
+axs[0].plot(
+    u,
+    c_c**2 / 2 * np.log1p((u / c_c) ** 2),
+    color=PALETTE["green"],
+    label="Cauchy",
+)
+axs[0].plot(
+    u,
+    np.where(
+        np.abs(u) < c_t,
+        c_t**2 / 6 * (1 - (1 - (u / c_t) ** 2) ** 3),
+        c_t**2 / 6,
+    ),
+    color=PALETTE["verm"],
+    label="Tukey",
+)
 axs[0].set_ylim(0, 8)
 axs[0].set_xlabel("standardised residual")
 axs[0].set_ylabel("loss ρ(u)")
 axs[0].legend(fontsize=7)
-cols = [PALETTE["gray"], PALETTE["blue"], PALETTE["green"], PALETTE["verm"]]
+cols = [
+    PALETTE["gray"],
+    PALETTE["blue"],
+    PALETTE["green"],
+    PALETTE["verm"],
+]
 for k, (cfg, m) in enumerate(mse.items()):
-    vals = [m[e] / m["least squares"] for e in ["least squares", "huber", "cauchy", "tukey"]]
+    vals = [
+        m[e] / m["least squares"]
+        for e in ["least squares", "huber", "cauchy", "tukey"]
+    ]
     axs[1].bar(np.arange(4) * 0.22 + k * 1.1, vals, 0.2, color=cols)
 axs[1].set_xticks([0.33, 1.43], list(mse))
 axs[1].set_ylabel("MSE relative to least squares")

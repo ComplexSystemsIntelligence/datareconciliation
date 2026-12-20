@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.4.0 (December 2026)
+
+Second revision of the book after a review against the classical literature and the
+new textbook principles of the series.
+
+* Book: every example is a numbered worked example (task, computation, what we see,
+  lesson) with its code and figure inside the box; a reading guide with the structure
+  of the book and a notation list in the front matter; a summary and a transition at
+  the end of every chapter; no separate further-reading section; an everyday first
+  example (a bathroom scale and a suitcase).
+* Classical examples reproduced with their published data: the heat exchanger with a
+  bypass and the ammonia plant of Narasimhan and Jordache (1999), and Examples 1 and 2
+  of Crowe, Garcia Campos and Hrymak (1983); `benchmarks.heat_exchanger_bypass`,
+  `ammonia_flowsheet`, `ripps_example`, `crowe_leak_example`.
+* Chapter 9 rewritten: reconciliation-based multi-objective sensor placement after
+  Dörgő and Abonyi. New module `placement`: QR-based structure (observability, degree
+  of redundancy, degree of estimability), information-matrix criteria (A-, D-,
+  E-optimality), power of the measurement test, local linear models of several
+  operating regimes, NSGA-II, MOGA and Pareto-archived simulated annealing, Pareto and
+  hypervolume tools; applications to a heat exchanger network and to activity-time
+  monitoring on an assembly line.
+* `serial_compensation` (Narasimhan and Mah), `bias_circuits` and
+  `equivalency_classes`.
+* Example code formatted to 75 characters for the example boxes.
+
 ## 0.3.1 (December 2026)
 
 Corrections after an external review of 0.3.0.

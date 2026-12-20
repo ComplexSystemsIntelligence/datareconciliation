@@ -31,18 +31,24 @@ rng = np.random.default_rng(12)
 
 # [snippet:geometry]
 anchors = np.array([[0.0, 0.0], [20.0, 0.0], [20.0, 10.0], [0.0, 10.0]])
-path = np.column_stack([np.linspace(2, 18, 60), np.full(60, 4.0)])     # true positions on the aisle
-D = np.linalg.norm(path[:, None, :] - anchors[None], axis=2)          # true distances
-sigma_d = 0.30                                                         # m
+path = np.column_stack(
+    [np.linspace(2, 18, 60), np.full(60, 4.0)]
+)  # true positions on the aisle
+D = np.linalg.norm(
+    path[:, None, :] - anchors[None], axis=2
+)  # true distances
+sigma_d = 0.30  # m
 Dm = D + rng.normal(0, sigma_d, D.shape)
 
 
-def ranges(v):                           # v = (d1, d2, d3, d4, px, py)
+def ranges(v):  # v = (d1, d2, d3, d4, px, py)
     return v[:4] - np.linalg.norm(v[4:] - anchors, axis=1)
 
 
 def ranges_and_aisle(v):
     return np.r_[ranges(v), v[5] - 4.0]
+
+
 # [/snippet:geometry]
 
 # [snippet:track]
@@ -52,10 +58,12 @@ for d in Dm:
     y = np.r_[d, np.nan, np.nan]
     x0 = np.r_[d, 10.0, 5.0]
     est["ranges"].append(reconcile_nonlinear(ranges, y, sig, x0).x_hat[4:])
-    est["ranges + aisle"].append(reconcile_nonlinear(ranges_and_aisle, y, sig, x0).x_hat[4:])
+    est["ranges + aisle"].append(
+        reconcile_nonlinear(ranges_and_aisle, y, sig, x0).x_hat[4:]
+    )
 for k, v in est.items():
     err = np.linalg.norm(np.array(v) - path, axis=1)
-    print(f"{k:15s}: RMS position error {np.sqrt(np.mean(err ** 2)):.3f} m")
+    print(f"{k:15s}: RMS position error {np.sqrt(np.mean(err**2)):.3f} m")
 # [/snippet:track]
 
 fig, ax = plt.subplots(figsize=(6.0, 3.2))
@@ -63,7 +71,13 @@ ax.plot(*anchors.T, "^", color=PALETTE["gray"], ms=8, label="anchors")
 ax.plot(*path.T, color=PALETTE["verm"], lw=1.2, label="true path")
 P1, P2 = np.array(est["ranges"]), np.array(est["ranges + aisle"])
 ax.plot(*P1.T, ".", color=PALETTE["sky"], ms=5, label="from ranges")
-ax.plot(*P2.T, ".", color=PALETTE["blue"], ms=5, label="ranges + aisle constraint")
+ax.plot(
+    *P2.T,
+    ".",
+    color=PALETTE["blue"],
+    ms=5,
+    label="ranges + aisle constraint",
+)
 ax.set_xlim(-1, 21)
 ax.set_ylim(-1, 11)
 ax.set_aspect("equal")

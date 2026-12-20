@@ -65,7 +65,19 @@ def make_preamble() -> str:
         "\\newenvironment{summarybox}[1]{\\par\\noindent\\textbf{In a nutshell: #1}\\par}{\\par}\n"
         "\\newenvironment{hintbox}[1]{\\par\\noindent\\textbf{#1}\\par}{\\par}\n"
         "\\newenvironment{roadmap}{\\par}{\\par}\n"
-        "\\newenvironment{apibox}[1]{\\par\\noindent\\textbf{\\code{#1}}\\par}{\\par}\n\n") + s[j:]
+        "\\newenvironment{apibox}[1]{\\par\\noindent\\textbf{\\code{#1}}\\par}{\\par}\n"
+        "% worked examples: numbered per chapter, code and figures inline\n"
+        "\\newcounter{exbox}[chapter]\\renewcommand{\\theexbox}{\\thechapter.\\arabic{exbox}}\n"
+        "\\crefname{exbox}{example}{examples}\\Crefname{exbox}{Example}{Examples}\n"
+        "\\newenvironment{exbox}[2]{\\par\\refstepcounter{exbox}\\label{ex:#1}\\noindent"
+        "\\textbf{Example \\theexbox\\enspace #2}\\par}{\\par}\n"
+        "\\newcommand{\\exstep}[1]{\\par\\noindent\\textbf{#1.}\\enspace}\n"
+        "\\NewDocumentCommand{\\exfhere}{O{0.96\\linewidth} m o m}{\\begin{figure}[h]\\centering"
+        "\\includegraphics[width=#1]{figures/#2.png}"
+        "\\IfNoValueTF{#3}{\\caption{#4}}{\\caption[{#3}]{#4}}\\label{fig:#2}\\end{figure}}\n"
+        "\\NewDocumentCommand{\\tikzhere}{m o m m}{\\begin{figure}[h]\\centering #1"
+        "\\IfNoValueTF{#2}{\\caption{#3}}{\\caption[{#2}]{#3}}\\label{#4}\\end{figure}}\n"
+        "\\newcommand{\\transition}[1]{\\par\\noindent\\textbf{Where we go next.}\\enspace #1\\par}\n\n") + s[j:]
     # bold math fonts of bm break tex4ht inside TikZ pictures: plain bold instead
     return s + "\n\\renewcommand{\\index}[1]{}\n\\renewcommand{\\bm}[1]{\\mathbf{#1}}\n"
 

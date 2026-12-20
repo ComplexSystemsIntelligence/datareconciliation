@@ -21,22 +21,30 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from datareconciliation.plotting import PALETTE, use_style
-from datareconciliation.softsensors import chronological_split, cross_correlation_delay, load_debutanizer
+from datareconciliation.softsensors import (
+    chronological_split,
+    cross_correlation_delay,
+    load_debutanizer,
+)
 
 use_style()
 
 # [snippet:data]
-X, y = load_debutanizer()                     # 2394 samples, normalised to [0, 1]
+X, y = load_debutanizer()  # 2394 samples, normalised to [0, 1]
 train, test = chronological_split(len(y), train=0.5, gap=12)
 print(X.shape, f"train {len(train)}, test {len(test)} samples")
-print(f"target: mean {y.iloc[train].mean():.3f} / {y.iloc[test].mean():.3f}, "
-      f"std {y.iloc[train].std():.3f} / {y.iloc[test].std():.3f} (train / test)")
+print(
+    f"target: mean {y.iloc[train].mean():.3f} / {y.iloc[test].mean():.3f}, "
+    f"std {y.iloc[train].std():.3f} / {y.iloc[test].std():.3f} (train / test)"
+)
 # [/snippet:data]
 
 # [snippet:delays]
-delays = {}                                   # chosen on the training half only: the test half stays untouched
+delays = {}  # chosen on the training half only: the test half stays untouched
 for c in X:
-    k, r = cross_correlation_delay(np.diff(X[c].iloc[train]), np.diff(y.iloc[train]), max_lag=20)
+    k, r = cross_correlation_delay(
+        np.diff(X[c].iloc[train]), np.diff(y.iloc[train]), max_lag=20
+    )
     delays[c] = (k, r)
     print(f"{c}: strongest correlation {r[k]:+.2f} at lag {k}")
 # [/snippet:delays]
@@ -47,8 +55,20 @@ for c in X:
 fig, ax = plt.subplots(2, 1, figsize=(6.2, 3.6), sharex=True)
 ax[0].plot(y.index, y, color=PALETTE["blue"], lw=0.8)
 ax[0].set_ylabel("C4 content y")
-ax[1].plot(X.index, X["u5"], color=PALETTE["green"], lw=0.8, label="u5 tray temperature")
-ax[1].plot(X.index, X["u3"], color=PALETTE["orange"], lw=0.8, label="u3 reflux flow")
+ax[1].plot(
+    X.index,
+    X["u5"],
+    color=PALETTE["green"],
+    lw=0.8,
+    label="u5 tray temperature",
+)
+ax[1].plot(
+    X.index,
+    X["u3"],
+    color=PALETTE["orange"],
+    lw=0.8,
+    label="u3 reflux flow",
+)
 ax[1].set_ylabel("inputs")
 ax[1].set_xlabel("sample (15 min)")
 ax[1].legend(loc="lower center", bbox_to_anchor=(0.5, 0.98), ncol=2)
@@ -61,11 +81,33 @@ ax[0].text(20, 0.93, "training", color=PALETTE["gray"])
 # Cross-correlation of the differenced inputs with the differenced target.
 fig, ax = plt.subplots(figsize=(6.0, 2.6))
 lags = np.arange(21)
-for c, col in zip(X, [PALETTE[k] for k in ("blue", "verm", "orange", "sky", "green", "purple", "gray")]):
-    ax.plot(lags, delays[c][1], color=col, marker="o", ms=2.5, lw=1.0, label=c)
+for c, col in zip(
+    X,
+    [
+        PALETTE[k]
+        for k in (
+            "blue",
+            "verm",
+            "orange",
+            "sky",
+            "green",
+            "purple",
+            "gray",
+        )
+    ],
+):
+    ax.plot(
+        lags, delays[c][1], color=col, marker="o", ms=2.5, lw=1.0, label=c
+    )
 ax.axhline(0, color="#9CA3AF", lw=0.6)
 ax.set_xlabel("lag k (samples)")
 ax.set_xticks(range(0, 21, 2))
 ax.set_ylabel(r"corr($\Delta u[t-k]$, $\Delta y[t]$)")
-ax.legend(ncol=7, loc="lower center", bbox_to_anchor=(0.5, 1.0), handlelength=1.2, columnspacing=0.8)
+ax.legend(
+    ncol=7,
+    loc="lower center",
+    bbox_to_anchor=(0.5, 1.0),
+    handlelength=1.2,
+    columnspacing=0.8,
+)
 plt.show()

@@ -21,7 +21,7 @@ from scipy import linalg, stats
 from .linear import ReconciliationResult, reconcile_linear
 
 __all__ = ["sidak", "global_test", "nodal_test", "measurement_test", "glr_test",
-           "serial_elimination", "GrossErrorReport", "power_simulation"]
+           "serial_elimination", "serial_compensation", "GrossErrorReport", "power_simulation"]
 
 
 def sidak(alpha: float, m: int) -> float:
@@ -161,6 +161,56 @@ def serial_elimination(A, y, sigma, measured=None, names=None, alpha: float = 0.
                 break
         if not removed:
             break
+    return GrossErrorReport(suspects=suspects, result=res, history=pd.DataFrame(hist))
+
+
+def serial_compensation(A, y, sigma, measured=None, names=None, alpha: float = 0.05,
+                        max_steps: int | None = None) -> GrossErrorReport:
+    """Serial compensation of Narasimhan and Mah, with the global test as detector.
+
+    While the global test of the (compensated) residuals fails, the bias with
+    the largest GLR statistic is identified, its magnitude ``b*`` is estimated,
+    and the measurement is *compensated*, ``y_j <- y_j - b*``, instead of being
+    deleted. The measurement keeps its place in the network, so no
+    observability is lost; the price is that a wrong early estimate is carried
+    into the later stages (Narasimhan and Jordache, 1999, Algorithm 8-2).
+
+    Returns a :class:`GrossErrorReport` whose ``history`` lists, stage by
+    stage, the global statistic, its critical value, the identified
+    measurement and the estimated magnitude; ``result`` is the reconciliation
+    of the compensated measurements.
+    """
+    res = reconcile_linear(A, y, sigma, measured, names=names)
+    mnames = [n for n, f in zip(res.names, res.measured) if f]
+    y_c = np.asarray(y, float).copy()
+    S_full = np.full(len(res.names), np.nan)
+    S_full[res.measured] = np.sqrt(np.diag(res.sigma))
+    if y_c.size == int(res.measured.sum()) and y_c.size != len(res.names):
+        full = np.full(len(res.names), np.nan)
+        full[res.measured] = y_c
+        y_c = full
+    suspects, hist = [], []
+    limit = max_steps if max_steps is not None else int(res.measured.sum())
+    while True:
+        g = global_test(res, alpha)
+        dof = max(g["dof"] - len(suspects), 1)   # one degree of freedom per compensation
+        crit = float(stats.chi2.ppf(1 - alpha, dof))
+        row = {"stage": len(suspects) + 1, "global_statistic": g["statistic"],
+               "critical": crit, "dof": dof, "identified": "", "magnitude": np.nan}
+        if g["statistic"] <= crit or len(suspects) >= limit or dof <= 0:
+            hist.append(row)
+            break
+        glr = glr_test(res, alpha=alpha)
+        glr = glr[(glr["type"] == "bias") & ~glr["location"].isin(suspects)]
+        if glr.empty:
+            hist.append(row)
+            break
+        best = glr.iloc[0]
+        row["identified"], row["magnitude"] = best["location"], float(best["magnitude"])
+        hist.append(row)
+        suspects.append(best["location"])
+        y_c[res.names.index(best["location"])] -= float(best["magnitude"])
+        res = reconcile_linear(A, y_c, S_full, res.measured, names=res.names)
     return GrossErrorReport(suspects=suspects, result=res, history=pd.DataFrame(hist))
 
 

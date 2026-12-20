@@ -23,15 +23,30 @@ from datareconciliation.benchmarks import make_measurements, steam_network
 
 # [snippet:scenarios]
 net, x_true = steam_network()
-meters = [s for s in net.stream_names if s not in ("S4", "S6", "S8", "S16")]
+meters = [
+    s for s in net.stream_names if s not in ("S4", "S6", "S8", "S16")
+]
 sigma = (0.025 * x_true).clip(lower=0.5)
-scenarios = {"S3 +12": {"S3": 12.0}, "S5 +6": {"S5": 6.0}, "S3 +12, S12 -6": {"S3": 12.0, "S12": -6.0}}
+scenarios = {
+    "S3 +12": {"S3": 12.0},
+    "S5 +6": {"S5": 6.0},
+    "S3 +12, S12 -6": {"S3": 12.0, "S12": -6.0},
+}
 rows = []
 for name, bias in scenarios.items():
-    y = make_measurements(x_true, sigma.to_numpy(), seed=3, bias=bias).iloc[0]
-    rep = serial_elimination(net.incidence(), y.to_numpy(), sigma.to_numpy(), measured=net.mask(meters),
-                             names=net.stream_names)
-    rows.append({"scenario": name, "identified": ", ".join(rep.suspects) or "-"})
+    y = make_measurements(
+        x_true, sigma.to_numpy(), seed=3, bias=bias
+    ).iloc[0]
+    rep = serial_elimination(
+        net.incidence(),
+        y.to_numpy(),
+        sigma.to_numpy(),
+        measured=net.mask(meters),
+        names=net.stream_names,
+    )
+    rows.append(
+        {"scenario": name, "identified": ", ".join(rep.suspects) or "-"}
+    )
 print(pd.DataFrame(rows).to_string(index=False))
 # [/snippet:scenarios]
 
@@ -45,8 +60,12 @@ print(pd.DataFrame(rows).to_string(index=False))
 # [snippet:tie]
 from datareconciliation import measurement_test, reconcile  # noqa: E402
 
-y = make_measurements(x_true, sigma.to_numpy(), seed=3, bias={"S5": 6.0}).iloc[0]
-mt = measurement_test(reconcile(net, {s: y[s] for s in meters}, sigma[meters].to_dict()))
+y = make_measurements(
+    x_true, sigma.to_numpy(), seed=3, bias={"S5": 6.0}
+).iloc[0]
+mt = measurement_test(
+    reconcile(net, {s: y[s] for s in meters}, sigma[meters].to_dict())
+)
 mt.index = meters
 print(mt.loc[["S5", "S9"], ["z"]].round(3).T)
 # [/snippet:tie]

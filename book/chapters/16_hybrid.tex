@@ -59,10 +59,15 @@ C_A \;=\; \frac{(q/V)\,C_{Af}}{q/V + k(T)},
 \end{equation}
 the rate constant $k(T)$ is not. Solving~\eqref{eq:hybrid:cstr} for $k$ turns every laboratory value into a measured rate constant, and the serial hybrid learns $\ln k$ as a linear function of $1/T$ --- the Arrhenius form, chosen from chemistry, not from the data. The training data cover reactor temperatures from 335 to 352\unit{K}; the soft sensor is used from 352 to 375\unit{K}.
 
+\begin{exbox}{hybrid:cstr}{Hybrid soft sensors outside the training range}
+
+\exstep{Task} Train a cubic regression, gradient-boosted trees, a parallel hybrid (balance plus learned correction) and a serial hybrid (balance with a learned Arrhenius law) on simulated laboratory values from reactor temperatures of 335--352\unit{K}, and test them from 352 to 375\unit{K}.
+
+\exstep{Computation}
 \pysnippet{examples/16_hybrid/plot_01_cstr.py}{hybrids}
 
-\begin{table}[htbp]\centering\small
-\caption[Soft sensors of the CSTR inside and outside the training range]{Root-mean-square error of four soft sensors of the outlet concentration (mol/L), on the training data and at reactor temperatures above the training range.}\label{tab:hybrid:cstr}
+\par\smallskip{\centering\small
+\captionof{table}[Soft sensors of the CSTR inside and outside the training range]{Root-mean-square error of four soft sensors of the outlet concentration (mol/L), on the training data and at reactor temperatures above the training range.}\label{tab:hybrid:cstr}
 \begin{tabular}{lrr}
 \toprule
 soft sensor & 335--352\unit{K} & 352--375\unit{K} \\
@@ -74,11 +79,15 @@ parallel hybrid & 0.010 & 0.008 \\
 serial hybrid & 0.011 & 0.003 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\par}\par\smallskip
 
-All models but the uncorrected balance fit the training data equally well, with errors at the level of the laboratory (0.01\unit{mol/L}). Outside the training range they separate (\cref{tab:hybrid:cstr,fig:16_hybrid/plot_01_cstr_1}). The trees predict the last value they have seen; the cubic regression bends away; the parallel hybrid, whose balance carries the trend, keeps the error at 0.008; the serial hybrid is the most accurate, 0.003, because it has learned the right function in the right place. Its learned law, $k_0=7.03\cdot10^{10}$\unit{1/min} and $E/R=8742$\unit{K}, is within 2.5 and 0.1 percent of the true values: the data-driven part of a serial hybrid is often a physically meaningful quantity that can be checked against the literature and monitored over time.
+\exstep{What we see} All models but the uncorrected balance fit the training data equally well, with errors at the level of the laboratory (0.01\unit{mol/L}). Outside the training range they separate (\cref{tab:hybrid:cstr,fig:16_hybrid/plot_01_cstr_1}). The trees predict the last value they have seen; the cubic regression bends away; the parallel hybrid, whose balance carries the trend, keeps the error at 0.008; the serial hybrid is the most accurate, 0.003, because it has learned the right function in the right place. Its learned law, $k_0=7.03\cdot10^{10}$\unit{1/min} and $E/R=8742$\unit{K}, is within 2.5 and 0.1 percent of the true values: the data-driven part of a serial hybrid is often a physically meaningful quantity that can be checked against the literature and monitored over time.
 
-\exf{16_hybrid/plot_01_cstr_1}[Hybrid and data-driven soft sensors of the CSTR]{Outlet concentration of the CSTR along a temperature sweep at nominal feed: the true balance and four soft sensors trained between 335 and 352\unit{K} (shaded).}
+\exfhere{16_hybrid/plot_01_cstr_1}[Hybrid and data-driven soft sensors of the CSTR]{Outlet concentration of the CSTR along a temperature sweep at nominal feed: the true balance and four soft sensors trained between 335 and 352\unit{K} (shaded).}
+
+\exstep{Lesson} Where the data end, structure decides: a hybrid whose learned part has the right form extrapolates, a purely data-driven model does not.
+
+\end{exbox}
 
 \section{A melt-index soft sensor}\label{sec:hybrid:mi}
 
@@ -97,11 +106,16 @@ with the bed mass $W$ and the discharge rate $P$. This part is known.
 \end{itemize}
 The mixing equation~\eqref{eq:hybrid:mixing} is linear in $\ln\mathrm{MI}_i$, and~\eqref{eq:hybrid:mii} is linear in its coefficients. Passing the features $[1,\ \ln r,\ 1/T]$ through the mixing filter with the current residence time therefore gives features that enter the laboratory values linearly, and the coefficients follow from ordinary least squares. The serial hybrid needs no nonlinear fitting.
 
-The residence time needs the discharge rate, and the discharge rate of a gas-phase reactor is hard to meter: the polymer leaves in batches through a system of discharge valves, and its rate is often inferred from their cycles. Here it reads 15 percent high. The ethylene feed and the vent are metered well, and the mass balance $E=P+V$ lets reconciliation correct the discharge rate (\cref{fig:hybrid:mi}):
+The residence time needs the discharge rate, and the discharge rate of a gas-phase reactor is hard to meter: the polymer leaves in batches through a system of discharge valves, and its rate is often inferred from their cycles. Here it reads 15 percent high. The ethylene feed and the vent are metered well, and the mass balance $E=P+V$ lets reconciliation correct the discharge rate (\cref{fig:hybrid:mi}).
 
+\begin{exbox}{hybrid:mi}{A melt-index soft sensor with a reconciled residence time}
+
+\exstep{Task} Reconcile the discharge rate of a simulated gas-phase polymerisation reactor, whose meter reads 15 percent high, with the balance $E=P+V$; fit the serial hybrid with the metered and with the reconciled residence time on 30 days with four grades, and test both on the next 30 days, which include a grade never seen in training.
+
+\exstep{Computation}
 \pysnippet{examples/16_hybrid/plot_02_melt_index.py}{reconcile}
 
-\begin{figure}[htbp]\centering
+\par\smallskip{\centering
 \begin{tikzpicture}[font=\small, node distance=5mm and 7mm]
   \node[data, text width=18mm] (meters) {meters\\$E$, $P$, $V$};
   \node[block, right=of meters, text width=22mm] (rec) {reconcile\\$E=P+V$};
@@ -119,15 +133,16 @@ The residence time needs the discharge rate, and the discharge rate of a gas-pha
   \draw[arrow] (mix) -- (mi);
   \draw[arrow, densely dashed] (lab) -- node[right, font=\scriptsize] {fit $b_0, b_1, b_2$ through the mixing filter} (inst);
 \end{tikzpicture}
-\caption[The structure of the melt-index soft sensor]{The melt-index soft sensor: reconciled flows give the residence time of the known mixing dynamics; the instantaneous melt index is learned from the laboratory values through them.}\label{fig:hybrid:mi}
-\end{figure}
+\par}\captionof{figure}[The structure of the melt-index soft sensor]{The melt-index soft sensor: reconciled flows give the residence time of the known mixing dynamics; the instantaneous melt index is learned from the laboratory values through them.}\label{fig:hybrid:mi}
+\par\smallskip
 
-The reconciled discharge rate averages 19.45\unit{t/h} against a true 19.38 and a metered 22.28\unit{t/h}. The hybrid is then fitted twice, with the metered and with the reconciled residence time, on 30 days with four grades, and tested on the next 30 days, which include a grade never seen in training:
+\exstep{What we see} The reconciled discharge rate averages 19.45\unit{t/h} against a true 19.38 and a metered 22.28\unit{t/h}.
 
+\exstep{Computation}
 \pysnippet{examples/16_hybrid/plot_02_melt_index.py}{hybrid}
 
-\begin{table}[htbp]\centering\small
-\caption[Melt-index soft sensors]{Root-mean-square error of $\ln\mathrm{MI}$ on the 30 test days and in the first 12 hours of each grade.}\label{tab:hybrid:mi}
+\par\smallskip{\centering\small
+\captionof{table}[Melt-index soft sensors]{Root-mean-square error of $\ln\mathrm{MI}$ on the 30 test days and in the first 12 hours of each grade.}\label{tab:hybrid:mi}
 \begin{tabular}{lrr}
 \toprule
 soft sensor & test period & first 12 h of a grade \\
@@ -138,11 +153,15 @@ hybrid, metered discharge rate & 0.023 & 0.050 \\
 hybrid, reconciled discharge rate & 0.007 & 0.006 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\par}\par\smallskip
 
-The static regression, which uses the same features without the mixing dynamics, is worse than holding the last laboratory value; during transitions it is wrong by almost 60 percent of the melt index ($e^{0.46}$). The hybrid follows the transitions, including those to the new grade (\cref{fig:16_hybrid/plot_02_melt_index_1}). With the metered discharge rate it assumes a residence time 13 percent too short: its transitions run ahead of the true ones, its error in the first twelve hours of a grade is eight times that of the hybrid with the reconciled rate (\cref{tab:hybrid:mi}), and its kinetic coefficients are distorted ($b_2=-8504$ against $-8923$\unit{K} with reconciled flows and $-9000$\unit{K} in the simulation). The learned part of a hybrid absorbs the errors of the known part; reconciliation keeps the known part right.
+\exstep{What we see} The static regression, which uses the same features without the mixing dynamics, is worse than holding the last laboratory value; during transitions it is wrong by almost 60 percent of the melt index ($e^{0.46}$). The hybrid follows the transitions, including those to the new grade (\cref{fig:16_hybrid/plot_02_melt_index_1}). With the metered discharge rate it assumes a residence time 13 percent too short: its transitions run ahead of the true ones, its error in the first twelve hours of a grade is eight times that of the hybrid with the reconciled rate (\cref{tab:hybrid:mi}), and its kinetic coefficients are distorted ($b_2=-8504$ against $-8923$\unit{K} with reconciled flows and $-9000$\unit{K} in the simulation).
 
-\exf{16_hybrid/plot_02_melt_index_1}[A grade transition seen by four melt-index soft sensors]{The first transition to the new grade and the next change: true and laboratory melt index with four soft sensors (top) and the error of the two hybrids in $\ln\mathrm{MI}$ (bottom).}
+\exfhere{16_hybrid/plot_02_melt_index_1}[A grade transition seen by four melt-index soft sensors]{The first transition to the new grade and the next change: true and laboratory melt index with four soft sensors (top) and the error of the two hybrids in $\ln\mathrm{MI}$ (bottom).}
+
+\exstep{Lesson} The learned part of a hybrid absorbs the errors of the known part; reconciliation keeps the known part right.
+
+\end{exbox}
 
 \section{State estimators as soft sensors}\label{sec:hybrid:observers}
 
@@ -156,3 +175,5 @@ When a dynamic first-principles model exists, the most complete hybrid is a stat
 \item With a dynamic model, a state estimator is the most complete hybrid soft sensor.
 \end{enumerate}
 \end{summarybox}
+
+\transition{A soft sensor, hybrid or not, is only trustworthy where it was trained. \Cref{ch:monitoring} gives it an applicability domain and combines process-monitoring statistics with balance statistics to tell an instrument fault from a change of the process.}
