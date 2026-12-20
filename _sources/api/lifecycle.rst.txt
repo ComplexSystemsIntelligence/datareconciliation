@@ -1,0 +1,40 @@
+Lifecycle
+=========
+
+.. currentmodule:: datareconciliation.lifecycle
+
+.. automodule:: datareconciliation.lifecycle
+   :no-members:
+
+Model cards, registry and retraining policies.
+
+Classes
+-------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+
+   ModelCard
+   ModelRegistry
+   RetrainPolicy
+   Decision
+   SoftSensorService
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   data_fingerprint
+   log_to_mlflow
+
+Constants
+---------
+
+.. autosummary::
+   :toctree: generated/
+
+   STAGES

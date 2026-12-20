@@ -1,0 +1,12 @@
+﻿datareconciliation.placement.nsga2
+==================================
+
+.. currentmodule:: datareconciliation.placement
+
+.. autofunction:: nsga2
+
+.. include:: datareconciliation.placement.nsga2.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

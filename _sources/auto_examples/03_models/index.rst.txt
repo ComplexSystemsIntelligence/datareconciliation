@@ -1,0 +1,102 @@
+
+
+.. _sphx_glr_auto_examples_03_models:
+
+From flowsheet to equations
+---------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A flowsheet is a directed graph: the process units are its nodes, the streams its edges, and one extra node, the environment, is the source of every feed and the sink of every product. The total mass balance of a unit at steady state says that what enters leaves. Written for every unit, these balances form the linear system B x = 0 whose matrix is the incidence matrix of the graph without the environment row: +1 where a stream enters a unit, -1 where it leaves.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_models/images/thumb/sphx_glr_plot_01_incidence_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_models/plot_01_incidence`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From flowsheet to equations: the incidence matrix</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Which unmeasured flows can be computed and which measured flows can be checked depends only on where the meters are, not on what they read. The example adds flow meters to the teaching plant one at a time and classifies every stream:">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_models/images/thumb/sphx_glr_plot_02_meter_by_meter_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_models/plot_02_meter_by_meter`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Observability and redundancy, meter by meter</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The steam and condensate network of the book has nine units and sixteen streams, the size of the classical gross-error studies. Twelve streams carry a flow meter; the turbine flows S4 and S8, the let-down flow S6 and the condensate return S16 do not. The example classifies all streams and lists the equivalent sets.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_models/images/thumb/sphx_glr_plot_03_steam_network_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_models/plot_03_steam_network`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Classifying a larger network: the steam system</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Narasimhan and Jordache (1999) open their book with a small flow process: a stream is split between a heat exchanger and a bypass valve and mixed again. Their Examples 1-2, 3-1 and 3-2 measure different subsets of the six flows and ask which of the others can be computed and which measurements can be checked. The example classifies the three cases of the book and reconciles the published measurements in each.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_models/images/thumb/sphx_glr_plot_04_bypass_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_models/plot_04_bypass`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Observability and redundancy: the heat exchanger with a bypass</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/03_models/plot_01_incidence
+   /auto_examples/03_models/plot_02_meter_by_meter
+   /auto_examples/03_models/plot_03_steam_network
+   /auto_examples/03_models/plot_04_bypass
+

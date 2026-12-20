@@ -1,0 +1,12 @@
+﻿datareconciliation.benchmarks.teaching\_plant
+=============================================
+
+.. currentmodule:: datareconciliation.benchmarks
+
+.. autofunction:: teaching_plant
+
+.. include:: datareconciliation.benchmarks.teaching_plant.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

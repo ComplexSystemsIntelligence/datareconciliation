@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_11_learning:
+
+Learning models and constraints from reconciled data
+----------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Chapter 4 showed that PCA of data scaled by the error standard deviations finds the balances. In practice the error standard deviations are not known either. Iterative PCA (IPCA; Narasimhan and Shah 2008) estimates both: it scales the data by the current standard deviations, takes the eigenvectors of the smallest eigenvalues as constraints, re-estimates the standard deviations from the residuals of these constraints with the indirect method, and repeats.">
+
+.. only:: html
+
+  .. image:: /auto_examples/11_learning/images/thumb/sphx_glr_plot_01_ipca_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/11_learning/plot_01_ipca`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Learning the constraints and the error variances from data</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An inferential model (a soft sensor) predicts a quality that is measured only in the laboratory from process variables that are measured online. Here the purity of the product of the teaching plant depends on the recycle ratio R = F6 / F1 (an illustrative relation; more recycle means more complete conversion). The ratio of two noisy flows is a noisy input, and a model trained on it learns a flattened relation and predicts poorly.">
+
+.. only:: html
+
+  .. image:: /auto_examples/11_learning/images/thumb/sphx_glr_plot_02_training_data_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/11_learning/plot_02_training_data`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Training a data-driven model on reconciled data</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A multi-output model that predicts all flows of a plant knows nothing about the balances, and its predictions do not close them. Projecting the predictions onto the constraints is reconciliation with the predictions as measurements; Chen, Constante Flores and Li (2024) built the same projection into the last layer of a neural network (KKT-hPINN). If the true values satisfy the constraints, the projection can only reduce the error of every prediction, in the metric of the projection.">
+
+.. only:: html
+
+  .. image:: /auto_examples/11_learning/images/thumb/sphx_glr_plot_03_projection_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/11_learning/plot_03_projection`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Making the predictions of a model obey the balances</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/11_learning/plot_01_ipca
+   /auto_examples/11_learning/plot_02_training_data
+   /auto_examples/11_learning/plot_03_projection
+

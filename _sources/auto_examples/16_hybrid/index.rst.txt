@@ -1,0 +1,66 @@
+
+
+.. _sphx_glr_auto_examples_16_hybrid:
+
+Hybrid soft sensors
+-------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The outlet concentration of the CSTR of chapter 7 is to be inferred from the feed rate q, the feed concentration CAf and the reactor temperature T, all measured online. The steady-state component balance is known,">
+
+.. only:: html
+
+  .. image:: /auto_examples/16_hybrid/images/thumb/sphx_glr_plot_01_cstr_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/16_hybrid/plot_01_cstr`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Serial and parallel hybrids: extrapolating with a balance</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The melt index of a polyethylene grade is measured in the laboratory every four hours; operators need it continuously, above all during grade changes. The structure used here goes back to McAuley and MacGregor (1991):">
+
+.. only:: html
+
+  .. image:: /auto_examples/16_hybrid/images/thumb/sphx_glr_plot_02_melt_index_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/16_hybrid/plot_02_melt_index`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A melt-index soft sensor: learned kinetics, known mixing, reconciled flows</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/16_hybrid/plot_01_cstr
+   /auto_examples/16_hybrid/plot_02_melt_index
+

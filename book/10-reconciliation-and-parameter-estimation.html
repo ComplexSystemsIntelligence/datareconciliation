@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>10 Reconciliation and parameter estimation · Data Reconciliation in Python</title>
+<meta name="description" content="So far the model was given and the measurements were the suspects. In practice models have parameters — heat-transfer coefficients, reaction rates, efficiencies, split fractions — that are estimated from the same noisy data that…" />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/10-reconciliation-and-parameter-estimation.html" />
+<meta property="og:title" content="10 Reconciliation and parameter estimation · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/10-reconciliation-and-parameter-estimation.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="So far the model was given and the measurements were the suspects. In practice models have parameters — heat-transfer coefficients, reaction rates, efficiencies, split fractions — that are estimated from the same noisy data that…" />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/10-reconciliation-and-parameter-estimation.html#chapter","name":"10 Reconciliation and parameter estimation","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/10-reconciliation-and-parameter-estimation.html","description":"So far the model was given and the measurements were the suspects. In practice models have parameters — heat-transfer coefficients, reaction rates, efficiencies, split fractions — that are estimated from the same noisy data that…","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/#book","name":"Data Reconciliation in Python","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/datareconciliation/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","affiliation":{"@type":"Organization","name":"University of Pannonia"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/datareconciliation/book/10-reconciliation-and-parameter-estimation.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li class='current'><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to read this book</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 10</span><br/><a id="x14-9800010"></a>Reconciliation and parameter estimation</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   So far the model was given and the measurements were the suspects. In
+practice models have parameters — heat-transfer coefficients, reaction rates,
+efficiencies, split fractions — that are estimated from the same noisy data that
+reconciliation corrects. This chapter brings the two tasks together. It shows that
+a parameter is simply an unmeasured variable of the reconciliation problem, that
+ordinary regression on noisy inputs gives biased parameters while the
+errors-in-variables formulation, which is reconciliation of all samples at once, does
+not, and how a drifting parameter is tracked over months of operation. It ends
+with the loop in which reconciliation and model identification improve each
+other.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-41"><colgroup id="TBL-41-1g"><col id="TBL-41-1"/><col id="TBL-41-2"/></colgroup><tr id="TBL-41-1-"><td class="td01" id="TBL-41-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-41-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">How
+  are
+  the
+  parameters
+  of
+  a
+  model
+  estimated
+  from
+  data
+  that
+  need
+  reconciliation
+  themselves?</span> </p></td>
+</tr><tr id="TBL-41-2-"><td class="td01" id="TBL-41-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Given</span> </p></td><td class="td10" id="TBL-41-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Measurements
+  of
+  one
+  or
+  many
+  steady
+  states;
+  a
+  model</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>f</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>u</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle></mrow></math>
+<span class="ec-lmr-10">with
+  unknown
+  parameters</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></math></p></td>
+</tr><tr id="TBL-41-3-"><td class="td01" id="TBL-41-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Assumptions</span> </p></td><td class="td10" id="TBL-41-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">The
+  structure
+  of
+  the
+  model
+  is
+  right;
+  the
+  parameters
+  are
+  constant
+  over
+  the
+  data
+  used
+  (or
+  drift
+  slowly)</span> </p></td>
+</tr><tr id="TBL-41-4-"><td class="td01" id="TBL-41-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-41-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Parameter
+  estimates
+  with
+  their
+  uncertainty;
+  reconciled
+  data;
+  a
+  parameter
+  trend</span> </p></td>
+</tr><tr id="TBL-41-5-"><td class="td01" id="TBL-41-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">In
+the
+package</span> </p></td><td class="td10" id="TBL-41-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">reconcile_nonlinear</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">errors_in_variables</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">MovingHorizonEstimator</span> </p></td>
+</tr><tr id="TBL-41-6-"><td class="td01" id="TBL-41-6-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-10-1"><span class="titlemark">10.1   </span> <a id="x14-9900010.1"></a>Parameters are unmeasured variables</h3>
+<!-- l. 14 --><p class="noindent">A model parameter <!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>𝜃</mi></math>
+enters the constraints <!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>f</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>u</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle></mrow></math>
+in the same way as an unmeasured variable: it is not in the objective, and its
+value is whatever the constraints and the reconciled measurements require. All
+the machinery of the previous chapters applies. A parameter is <span class="ec-lmri-10x-x-109">observable</span>
+when the constraints determine it; estimating it consumes one degree of
+redundancy, exactly like an unmeasured flow; and its uncertainty follows
+from the linearised covariance (<a href="04-linear-reconciliation.html#x8-40003r6">4.6<!-- tex4ht:ref: eq:linear:unmeasured  --></a>). Reconciling the measurements and
+estimating the parameters in one problem is known as simultaneous data
+reconciliation and parameter estimation [<a id="x14-99001"></a><a href="main_webli4.html#cite.0@tjoa1991">41</a>, <a id="x14-99002"></a><a href="main_webli4.html#cite.0@ozyurt2004">42</a>]. The extent of reaction
+<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ξ</mi></math> of
+section <a href="05-nonlinear-reconciliation.html#x9-490005.2">5.2</a> was already such a parameter.
+</p>
+<!-- l. 16 --><p class="noindent"><span class="paragraphHead"><a id="x14-100000"></a><span class="ec-lmbx-10x-x-109">The heat exchanger.</span></span>
+   The heat exchanger of section <a href="05-nonlinear-reconciliation.html#x9-510005.3">5.3</a> has a parameter that no instrument measures:
+the product <!-- l. 16 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="italic">UA</mi></mrow></math>
+of its heat-transfer coefficient and its area. It links the duty to the logarithmic
+mean temperature difference,
+</p><!-- tex4ht:inline --><!-- l. 20 --><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mtable class="align" columnalign="left" displaystyle="true">
+<mtr><mtd class="align-odd" columnalign="right"><msub><mrow><mi>m</mi></mrow><mrow><mi>h</mi></mrow></msub><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">[</mo><mrow><mi>h</mi><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>h</mi><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="normal"><mi>in</mi></mstyle></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mi>h</mi><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>h</mi><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="normal"><mi>out</mi></mstyle></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">]</mo></mrow></mtd> <mtd class="align-even"> <mo class="MathClass-rel" stretchy="false">=</mo> <mi mathvariant="italic">UA</mi> <mo class="MathClass-bin" stretchy="false">⋅</mo><mi mathvariant="normal">Δ</mi><msub><mrow><mi>T</mi></mrow><mrow><mstyle mathvariant="normal"><mi>lm</mi></mstyle></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"><mstyle class="label" id="x14-100001r1"></mstyle><!-- endlabel --><mstyle class="maketag"><mtext>(10.1)</mtext></mstyle><mspace class="nbsp" width="0.33em"></mspace>
+</mtd></mtr><mtr><mtd class="align-odd" columnalign="right"><mi mathvariant="normal">Δ</mi><msub><mrow><mi>T</mi></mrow><mrow><mstyle mathvariant="normal"><mi>lm</mi></mstyle></mrow></msub></mtd> <mtd class="align-even"> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>h</mi><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="normal"><mi>in</mi></mstyle></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>c</mi><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="normal"><mi>out</mi></mstyle></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>h</mi><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="normal"><mi>out</mi></mstyle></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>c</mi><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="normal"><mi>in</mi></mstyle></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow>
+<mrow><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">[</mo><mrow><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>h</mi><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="normal"><mi>in</mi></mstyle></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>c</mi><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="normal"><mi>out</mi></mstyle></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>h</mi><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="normal"><mi>out</mi></mstyle></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>c</mi><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="normal"><mi>in</mi></mstyle></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">]</mo></mrow></mrow></mfrac><mo class="MathClass-punc" stretchy="false">.</mo><mspace width="2em"></mspace></mtd> <mtd class="align-label" columnalign="right"></mtd> <mtd class="align-label">
+<mspace width="2em"></mspace></mtd></mtr></mtable></math>
+<!-- l. 21 --><p class="noindent">With the energy balance (<a href="05-nonlinear-reconciliation.html#x9-51001r3">5.3<!-- tex4ht:ref: eq:nonlinear:hx  --></a>), two constraints link six measured variables and one
+parameter: <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="italic">UA</mi></mrow></math>
+                                                                     
+
+                                                                     
+is observable, and one degree of redundancy remains to correct the
+measurements. The naive estimate divides the measured duty by the
+measured temperature difference. The reconciled estimate first makes the six
+measurements consistent with the energy balance and then reads off
+<!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="italic">UA</mi></mrow></math>.
+</p>
+<div class="box exbox">
+<a id="x14-100002r1"></a>
+<!-- l. 23 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 10.1 Estimating UA with reconciliation</span>
+</p><!-- l. 25 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Estimate the <!-- l. 25 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="italic">UA</mi></mrow></math>
+of the heat exchanger from 300 simulated samples of one steady state, once
+naively from the oil-side duty and the measured temperatures, and once by
+reconciling the six measurements with the energy balance and the rate
+equation (<a href="#x14-100001r1">10.1<!-- tex4ht:ref: eq:id:rate  --></a>) together.
+</p><!-- l. 27 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 28 --><pre class="lstinputlisting" id="listing-54"><span class="label"><a id="x14-100004r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">UA_true</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 3.2</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">kW/K</span> 
+</span><span class="label"><a id="x14-100005r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= steady_state(UA_true)</span> 
+</span><span class="label"><a id="x14-100006r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([0.04, 0.5, 0.5, 0.04, 0.5, 0.5])</span> 
+</span><span class="label"><a id="x14-100007r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= x + rng.normal(0, sigma, (300, 6))</span> 
+</span><span class="label"><a id="x14-100008r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">naive</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array(</span> 
+</span><span class="label"><a id="x14-100009r39"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">[</span> 
+</span><span class="label"><a id="x14-100010r40"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">y[0] * (h_oil(y[1]) - h_oil(y[2])) / lmtd(*y[[1, 2, 4, 5]])</span> 
+</span><span class="label"><a id="x14-100011r41"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Y</span> 
+</span><span class="label"><a id="x14-100012r42"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">]</span> 
+</span><span class="label"><a id="x14-100013r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x14-100014r44"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rec</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rec_sd = [], []</span> 
+</span><span class="label"><a id="x14-100015r45"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Y:</span> 
+</span><span class="label"><a id="x14-100016r46"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">r = reconcile_nonlinear(</span> 
+</span><span class="label"><a id="x14-100017r47"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">exchanger,</span> 
+</span><span class="label"><a id="x14-100018r48"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">np.r_[y, np.nan],</span> 
+</span><span class="label"><a id="x14-100019r49"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">np.r_[sigma, np.nan],</span> 
+</span><span class="label"><a id="x14-100020r50"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">np.r_[y, 3.0],</span> 
+</span><span class="label"><a id="x14-100021r51"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">measured=np.r_[np.ones(6,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">bool</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x14-100022r52"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x14-100023r53"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rec.append(r.x_hat[6])</span> 
+</span><span class="label"><a id="x14-100024r54"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rec_sd.append(r.std_hat[6])</span> 
+</span><span class="label"><a id="x14-100025r55"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">true</span></span><span style="color:#008662"> <span class="ec-lmtt-9">UA %.2f kW/K"</span></span><span style="color:#000000"> <span class="ec-lmtt-9">% UA_true)</span> 
+</span><span class="label"><a id="x14-100026r56"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">naive</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662">      <span class="ec-lmtt-9">mean %.3f  sd %.3f"</span></span><span style="color:#000000"> <span class="ec-lmtt-9">% (np.mean(naive), np.std(naive)))</span> 
+</span><span class="label"><a id="x14-100027r57"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x14-100028r58"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reconciled</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">mean %.3f  sd %.3f  (predicted sd %.3f)"</span> 
+</span><span class="label"><a id="x14-100029r59"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">% (np.mean(rec), np.std(rec), np.mean(rec_sd))</span> 
+</span><span class="label"><a id="x14-100030r60"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 28 --><p class="noindent"><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">10_identification/plot_01_drpe_ua</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/10_identification/plot_01_drpe_ua.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 28 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/10_identification/plot_01_drpe_ua.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 30 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>Over 300 samples of one steady state, both estimates are unbiased, with
+means of 3.20<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kW</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>K</mi></mstyle></mrow></math>,
+but the reconciled one has a standard deviation of
+0.062<!-- l. 30 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kW</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>K</mi></mstyle></mrow></math>
+against 0.077 for the naive one, 20 percent smaller, and the linearised covariance
+predicts its precision correctly (fig. <a href="#x14-100033r1">10.1</a>). The gain comes from the water
+side: the naive estimate uses only the oil-side duty, while reconciliation
+combines it with the independent water-side duty through the energy
+balance.
+</p>
+<figure class="figure">
+<!-- l. 32 --><p class="noindent"><img alt="Figure 10.1" class="exfig" src="figures/10_identification/plot_01_drpe_ua_1.png"/><a id="x14-100033r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.1.                      </span></span><span class="content"><span class="ec-lmr-10">Estimates                      of                      the</span>
+<!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="italic">UA</mi></mrow></math>
+<span class="ec-lmr-10">of  the  heat  exchanger  from  300  samples  of  one  steady  state:  naive  (measured
+duty  divided  by  measured  temperature  difference,  grey)  and  reconciled  with</span>
+<!-- l. 32 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="italic">UA</mi></mrow></math>
+<span class="ec-lmr-10">as an unknown of the problem (blue). True value dashed.</span> </span></figcaption><!-- tex4ht:label?: x14-100033r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/10_identification/plot_01_drpe_ua.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/10_identification/plot_01_drpe_ua.html" target="_blank" rel="noopener">Example <code>plot_01_drpe_ua.py</code> in the gallery</a></p></figure>
+<!-- l. 34 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>A parameter is estimated best inside the reconciliation, where every
+redundant measurement contributes to it, and the linearised covariance tells how
+precise it is.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-10-2"><span class="titlemark">10.2   </span> <a id="x14-10100010.2"></a>Errors in variables</h3>
+<!-- l. 40 --><p class="noindent">Many parameters are estimated not from one steady state but from many: a
+kinetic constant from runs at several temperatures, a correlation from operating
+points across the range. The standard tool is regression, which minimises the
+errors of the output and treats the inputs as exact. When the inputs are
+measured with errors comparable to their range, this assumption fails,
+and the estimated slopes are biased towards zero. For a straight line
+<!-- l. 40 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>a</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mi mathvariant="italic">bx</mi></mrow></math> with input noise
+of variance <!-- l. 40 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msubsup></math>,
+the least-squares slope converges to </p><table class="equation"><tr><td>
+<!-- l. 41 --><p class="indent">
+</p><!-- l. 41 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x14-101001r2"></mstyle><!-- endlabel --><msub><mrow><mover accent="true"><mrow><mi>b</mi></mrow><mo accent="true">^</mo></mover></mrow><mrow><mstyle mathvariant="normal"><mi>OLS</mi></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">→</mo><mi>b</mi><mspace class="thinspace" width="0.17em"></mspace> <mfrac><mrow><mtext class="qopname">var</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow>
+<mrow><mtext class="qopname">var</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class="MathClass-open" stretchy="false">(</mo><mi>x</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">+</mo> <msubsup><mrow><mi>σ</mi></mrow><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(10.2)</td></tr></table>
+<!-- l. 44 --><p class="indent">   the attenuation or regression-dilution bias. The <span class="ec-lmri-10x-x-109">errors-in-variables </span>(EIV)
+formulation treats every measured variable of every sample as uncertain:
+</p><table class="equation"><tr><td>
+<!-- l. 45 --><p class="indent">
+</p><!-- l. 45 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x14-101002r3"></mstyle><!-- endlabel --><msub><mrow><mtext class="qopname">min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mtext class="qopname">…</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>N</mi></mrow></msub></mrow></msub><mspace class="thickpace" width="0.28em"></mspace><munderover accent="false" accentunder="false"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>k</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow>
+<mi>k</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow>
+<mi>k</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>subject to</mtext></mstyle><mspace class="quad" width="1em"></mspace><mstyle mathvariant="bold"><mi>f</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="nbsp" width="0.33em"></mspace><mi>k</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mo>…</mo><mo class="MathClass-punc" stretchy="false">,</mo><mi>N</mi><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(10.3)</td></tr></table>
+<!-- l. 48 --><p class="indent">   This is data reconciliation of all <!-- l. 48 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math>
+samples at once, with the parameters as unmeasured variables shared by every
+sample [<a id="x14-101003"></a><a href="main_webli4.html#cite.0@kim1990">69</a>]. For a straight line with known error variances it reduces to
+Deming regression. The package solves (<a href="#x14-101002r3">10.3<!-- tex4ht:ref: eq:id:eiv  --></a>) by profiling: for a given
+<!-- l. 48 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></math> every
+sample is reconciled on its own, and the sum of the objectives is minimised over
+<!-- l. 48 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>𝜃</mi></mstyle></math>; the
+curvature of this profile gives the uncertainty of the parameters.
+</p>
+<div class="box exbox">
+<a id="x14-101004r2"></a>
+<!-- l. 50 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 10.2 Attenuation bias and errors in variables</span>
+</p><!-- l. 52 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Estimate the slope of the yield of a reactor against its temperature from fifty
+simulated steady states in an operating window of six kelvins, with a thermocouple
+of 1.5<!-- l. 52 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>K</mi></mstyle></mrow></math>
+standard deviation and a laboratory yield measured within 0.5 percentage points;
+compare least squares with the errors-in-variables estimate over 100 data
+sets.
+</p><!-- l. 54 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 55 --><pre class="lstinputlisting" id="listing-55"><span class="label"><a id="x14-101006r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">a_true</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">b_true = -120.0, 0.5</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">yield (%) = a + b * T (K)</span> 
+</span><span class="label"><a id="x14-101007r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([1.5, 0.5])</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">thermocouple (K), laboratory yield (%)</span> 
+</span><span class="label"><a id="x14-101008r32"></a></span> 
+<span class="label"><a id="x14-101009r33"></a></span> 
+<span class="label"><a id="x14-101010r34"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">model(v, theta):</span> 
+</span><span class="label"><a id="x14-101011r35"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">T, yld = v</span> 
+</span><span class="label"><a id="x14-101012r36"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.array([yld - theta[0] - theta[1] * T])</span> 
+</span><span class="label"><a id="x14-101013r37"></a></span> 
+<span class="label"><a id="x14-101014r38"></a></span> 
+<span class="label"><a id="x14-101015r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ols</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">eiv = [], []</span> 
+</span><span class="label"><a id="x14-101016r40"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rep</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(100)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x14-101017r41"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">T = rng.uniform(397, 403, 50)</span> 
+</span><span class="label"><a id="x14-101018r42"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">Y = np.column_stack([T, a_true + b_true * T]) + rng.normal(</span> 
+</span><span class="label"><a id="x14-101019r43"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">0, sigma, (50, 2)</span> 
+</span><span class="label"><a id="x14-101020r44"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x14-101021r45"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">b_ols, a_ols = np.polyfit(Y[:, 0], Y[:, 1], 1)</span> 
+</span><span class="label"><a id="x14-101022r46"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">ols.append(b_ols)</span> 
+</span><span class="label"><a id="x14-101023r47"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rep &lt; 20:</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">EIV is slower; 20 repetitions suffice for the figure</span> 
+</span><span class="label"><a id="x14-101024r48"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">eiv.append(</span> 
+</span><span class="label"><a id="x14-101025r49"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">errors_in_variables(model, Y, sigma, [a_ols, b_ols]).theta[1]</span> 
+</span><span class="label"><a id="x14-101026r50"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x14-101027r51"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x14-101028r52"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">true</span></span><span style="color:#008662"> <span class="ec-lmtt-9">slope %.2f; OLS mean %.3f; EIV mean %.3f"</span> 
+</span><span class="label"><a id="x14-101029r53"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">% (b_true, np.mean(ols), np.mean(eiv))</span> 
+</span><span class="label"><a id="x14-101030r54"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 55 --><p class="noindent"><span class="ec-lmr-8">Example
+                                             </span><span class="ec-lmtt-8">10_identification/plot_02_eiv</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/10_identification/plot_02_eiv.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/10_identification/plot_02_eiv.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 57 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>The true slope is 0.50 percent per kelvin. Least squares returns
+0.28 on average over 100 data sets, a bias of more than 40 percent, close to the
+predicted attenuation factor of 0.57. The EIV estimate is 0.51, unbiased within
+                                                                     
+
+                                                                     
+its scatter (fig. <a href="#x14-101033r2">10.2</a>). A reactor optimised with the regression slope would be
+pushed to temperatures where the yield gain is only half of what the model
+promises.
+</p>
+<figure class="figure">
+<!-- l. 59 --><p class="noindent"><img alt="Figure 10.2" class="exfig" src="figures/10_identification/plot_02_eiv_1.png"/><a id="x14-101033r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.2. </span></span><span class="content"><span class="ec-lmr-10">Slopes of the yield–temperature relation estimated from data sets
+of fifty steady states with a noisy thermocouple: ordinary least squares (grey) is
+biased towards zero; errors in variables (blue) is not. True slope dashed.</span> </span></figcaption><!-- tex4ht:label?: x14-101033r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/10_identification/plot_02_eiv.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/10_identification/plot_02_eiv.html" target="_blank" rel="noopener">Example <code>plot_02_eiv.py</code> in the gallery</a></p></figure>
+<!-- l. 61 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>The narrow operating window of the example is typical of plants,
+which are run close to their optimum and rarely explore their range. This is
+exactly where the attenuation bias is largest, and where models identified from
+plant data without reconciliation go wrong.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-10-3"><span class="titlemark">10.3   </span> <a id="x14-10200010.3"></a>Tracking a drifting parameter</h3>
+<!-- l. 67 --><p class="noindent">Parameters are constant only over a limited time. Deposits build up on the tubes
+of a heat exchanger, a catalyst loses activity, a pump wears. Estimating the
+parameter repeatedly turns reconciliation into a monitoring tool: Farsang,
+Németh and Abonyi followed the deactivation of a catalyst by reconciling the
+data of an industrial reactor with its flowsheeting model over many months
+[<a id="x14-102001"></a><a href="main_webli4.html#cite.0@farsang2015catalyst">70</a>].
+</p>
+<div class="box exbox">
+<a id="x14-102002r3"></a>
+<!-- l. 69 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 10.3 Tracking the fouling of a heat exchanger</span>
+</p><!-- l. 71 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.   </span>Foul the heat exchanger from 3.2 to
+2.4<!-- l. 71 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kW</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>K</mi></mstyle></mrow></math> over four
+months of simulated operation, with the oil flow varying by 10 percent from day to day,
+and estimate <!-- l. 71 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="italic">UA</mi></mrow></math>
+once a day, naively and by reconciliation.
+</p><!-- l. 73 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 74 --><pre class="lstinputlisting" id="listing-56"><span class="label"><a id="x14-102004r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">days</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.arange(120)</span> 
+</span><span class="label"><a id="x14-102005r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">UA</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 2.4 + 0.8 * np.exp(-days / 45.0)</span> 
+</span><span class="label"><a id="x14-102006r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([0.04, 0.5, 0.5, 0.04, 0.5, 0.5])</span> 
+</span><span class="label"><a id="x14-102007r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">naive</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rec, sd = [], [], []</span> 
+</span><span class="label"><a id="x14-102008r36"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ua</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">UA:</span> 
+</span><span class="label"><a id="x14-102009r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">y = steady_state(</span> 
+</span><span class="label"><a id="x14-102010r38"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">ua, mh=2.0 * (1 + 0.1 * rng.standard_normal())</span> 
+</span><span class="label"><a id="x14-102011r39"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">) + rng.normal(0, sigma)</span> 
+</span><span class="label"><a id="x14-102012r40"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">naive.append(</span> 
+</span><span class="label"><a id="x14-102013r41"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">y[0] * (h_oil(y[1]) - h_oil(y[2])) / lmtd(*y[[1, 2, 4, 5]])</span> 
+</span><span class="label"><a id="x14-102014r42"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x14-102015r43"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">r = reconcile_nonlinear(</span> 
+</span><span class="label"><a id="x14-102016r44"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">exchanger,</span> 
+</span><span class="label"><a id="x14-102017r45"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">np.r_[y, np.nan],</span> 
+</span><span class="label"><a id="x14-102018r46"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">np.r_[sigma, np.nan],</span> 
+</span><span class="label"><a id="x14-102019r47"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">np.r_[y, 3.0],</span> 
+</span><span class="label"><a id="x14-102020r48"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">measured=np.r_[np.ones(6,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">bool</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x14-102021r49"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x14-102022r50"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rec.append(r.x_hat[6])</span> 
+</span><span class="label"><a id="x14-102023r51"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">sd.append(r.std_hat[6])</span> 
+</span><span class="label"><a id="x14-102024r52"></a></span><span style="color:#000000"><span class="ec-lmtt-9">naive</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rec, sd =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">map</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">array</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(naive, rec, sd))</span> 
+</span><span class="label"><a id="x14-102025r53"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x14-102026r54"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMS</span></span><span style="color:#008662"> <span class="ec-lmtt-9">error of the daily estimates: naive %.3f, reconciled %.3f kW/K"</span> 
+</span><span class="label"><a id="x14-102027r55"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">% (</span> 
+</span><span class="label"><a id="x14-102028r56"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">np.sqrt(np.mean((naive - UA) ** 2)),</span> 
+</span><span class="label"><a id="x14-102029r57"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">np.sqrt(np.mean((rec - UA) ** 2)),</span> 
+</span><span class="label"><a id="x14-102030r58"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x14-102031r59"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 74 --><p class="noindent"><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">10_identification/plot_03_fouling</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/10_identification/plot_03_fouling.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 74 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/10_identification/plot_03_fouling.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<figure class="figure">
+<!-- l. 76 --><p class="noindent"><img alt="Figure 10.3" class="exfig" src="figures/10_identification/plot_03_fouling_1.png"/><a id="x14-102034r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.3.                                                                         </span></span><span class="content"><span class="ec-lmr-10">The</span>
+<!-- l. 76 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="italic">UA</mi></mrow></math>
+<span class="ec-lmr-10">of the heat exchanger over four months of fouling, estimated once a day: naive (grey)
+and reconciled with its standard deviation (blue). The true value is the vermilion
+line.</span> </span></figcaption><!-- tex4ht:label?: x14-102034r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/10_identification/plot_03_fouling.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/10_identification/plot_03_fouling.html" target="_blank" rel="noopener">Example <code>plot_03_fouling.py</code> in the gallery</a></p></figure>
+<!-- l. 78 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>The reconciled daily estimates have a root-mean-square error of
+0.055<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kW</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>K</mi></mstyle></mrow></math>,
+against 0.074 for the naive ones, and every reconciled estimate comes with its
+standard deviation, which tells how much a single day’s value can be trusted
+before a cleaning is scheduled. When the parameter drifts continuously, it can
+also be estimated recursively as a random-walk state of a Kalman filter or of
+moving-horizon estimation, as the feed concentration was in section <a href="07-dynamic-reconciliation.html#x11-770007.3">7.3</a>;
+the window of the estimator then sets the trade-off between noise and
+lag.
+</p><!-- l. 80 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Repeated reconciliation turns a model parameter into a monitored
+quantity with an uncertainty attached — the basis of decisions such as when to
+clean.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-10-4"><span class="titlemark">10.4   </span> <a id="x14-10300010.4"></a>The identification loop</h3>
+<!-- l. 86 --><p class="noindent">Reconciliation needs a model, and model identification needs reconciled data. In
+practice the two are developed together, in a loop (fig. <a href="#x14-103001r4">10.4</a>).
+</p>
+<figure class="figure">
+<!-- l. 89 --><p class="noindent"><img alt="Figure 10.4" src="main_web22x.svg"/>
+<a id="x14-103001r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.4.  </span></span><span class="content"><span class="ec-lmr-10">Reconciliation  and  model  identification  improve  each  other:  the
+reconciled  data  give  unbiased  parameters,  the  updated  model  gives  better
+reconciliation, and systematic adjustments point at what the model is still missing.</span>
+</span></figcaption><!-- tex4ht:label?: x14-103001r4  -->
+</figure>
+<!-- l. 106 --><p class="indent">   The decisive step is the check. After the parameters have been estimated, the
+residuals and adjustments of the reconciliation should look like the noise of the
+meters: the global test should pass at its nominal rate, and no meter should be
+adjusted systematically in one direction. If they do, the model is adequate for the
+data. If they do not, the adjustments point at what is missing, as in
+section <a href="06-when-the-assumptions-fail-gross.html#x10-700006.5">6.5</a>: a heat loss, a leak, a wrong correlation. The loop then changes
+the model structure, not just its parameters. This is the sense in which
+reconciliation is a tool of modelling and not only of data cleaning: it
+turns the disagreement between a model and the data into a diagnosis of
+both.
+</p>
+<div class="box summarybox">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Reconciliation and parameter estimation</span>
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+1. </dt><dd class="enumerate-enumitem">Treat unknown parameters as unmeasured variables; check that they are
+   observable and how much redundancy is left.
+   </dd><dt class="enumerate-enumitem">
+2. </dt><dd class="enumerate-enumitem">One steady state: reconcile with the parameters as unknowns (DRPE)
+   and read off their estimates and covariance.
+   </dd><dt class="enumerate-enumitem">
+3. </dt><dd class="enumerate-enumitem">Many steady states with noisy inputs: use errors in variables (<a href="#x14-101002r3">10.3<!-- tex4ht:ref: eq:id:eiv  --></a>), not
+   regression, or the parameters will be biased.
+   </dd><dt class="enumerate-enumitem">
+4. </dt><dd class="enumerate-enumitem">Drifting parameters: repeat the estimation in windows, or estimate them
+   as random-walk states of a filter or of MHE.
+   </dd><dt class="enumerate-enumitem">
+5. </dt><dd class="enumerate-enumitem">Close the loop: test the residuals with the identified model; systematic
+   adjustments call for a change of structure.</dd></dl>
+</div>
+<!-- l. 118 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Where we go next. </span>Parameter estimation assumed that the structure of the
+model is known. Chapter <a href="11-learning-models-and-constraints-from.html#x15-10400011">11</a> goes one step further and learns the constraints
+themselves from data, and shows how reconciled data make the learned models
+better.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch10.html"></a> </p>
+<nav class='pager'><a class='prev' href='09-designing-measurement-networks.html'><small>Previous</small>Designing measurement networks</a><a class='next' href='11-learning-models-and-constraints-from.html'><small>Next</small>Learning models and constraints from reconciled data</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x14-9900010.1'>10.1 Parameters are unmeasured variables</a></li><li><a href='#x14-10100010.2'>10.2 Errors in variables</a></li><li><a href='#x14-10200010.3'>10.3 Tracking a drifting parameter</a></li><li><a href='#x14-10300010.4'>10.4 The identification loop</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

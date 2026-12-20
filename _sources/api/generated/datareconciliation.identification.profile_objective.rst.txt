@@ -1,0 +1,12 @@
+﻿datareconciliation.identification.profile\_objective
+====================================================
+
+.. currentmodule:: datareconciliation.identification
+
+.. autofunction:: profile_objective
+
+.. include:: datareconciliation.identification.profile_objective.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

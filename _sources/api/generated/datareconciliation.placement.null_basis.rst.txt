@@ -1,0 +1,12 @@
+﻿datareconciliation.placement.null\_basis
+========================================
+
+.. currentmodule:: datareconciliation.placement
+
+.. autofunction:: null_basis
+
+.. include:: datareconciliation.placement.null_basis.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

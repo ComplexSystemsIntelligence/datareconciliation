@@ -1,0 +1,22 @@
+Measurement network design
+==========================
+
+.. currentmodule:: datareconciliation.design
+
+.. automodule:: datareconciliation.design
+   :no-members:
+
+Evaluation, enumeration, Pareto fronts, forward and backward greedy placement.
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   evaluate_sensor_set
+   enumerate_sensor_sets
+   pareto_front
+   greedy_placement
+   backward_elimination

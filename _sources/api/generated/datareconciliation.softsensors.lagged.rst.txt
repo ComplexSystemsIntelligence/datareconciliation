@@ -1,0 +1,12 @@
+﻿datareconciliation.softsensors.lagged
+=====================================
+
+.. currentmodule:: datareconciliation.softsensors
+
+.. autofunction:: lagged
+
+.. include:: datareconciliation.softsensors.lagged.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

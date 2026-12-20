@@ -1,0 +1,12 @@
+﻿datareconciliation.gross.sidak
+==============================
+
+.. currentmodule:: datareconciliation.gross
+
+.. autofunction:: sidak
+
+.. include:: datareconciliation.gross.sidak.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

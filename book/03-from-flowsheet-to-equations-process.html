@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3 From flowsheet to equations: process models as graphs · Data Reconciliation in Python</title>
+<meta name="description" content="Reconciliation needs the laws that the true values obey, written as equations. For flow networks these equations follow mechanically from the flowsheet: the flowsheet is a graph, the graph has an incidence matrix, and the…" />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/03-from-flowsheet-to-equations-process.html" />
+<meta property="og:title" content="3 From flowsheet to equations: process models as graphs · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/03-from-flowsheet-to-equations-process.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="Reconciliation needs the laws that the true values obey, written as equations. For flow networks these equations follow mechanically from the flowsheet: the flowsheet is a graph, the graph has an incidence matrix, and the…" />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/03-from-flowsheet-to-equations-process.html#chapter","name":"3 From flowsheet to equations: process models as graphs","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/03-from-flowsheet-to-equations-process.html","description":"Reconciliation needs the laws that the true values obey, written as equations. For flow networks these equations follow mechanically from the flowsheet: the flowsheet is a graph, the graph has an incidence matrix, and the…","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/#book","name":"Data Reconciliation in Python","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/datareconciliation/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","affiliation":{"@type":"Organization","name":"University of Pannonia"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/datareconciliation/book/03-from-flowsheet-to-equations-process.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li class='current'><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to read this book</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 3</span><br/><a id="x7-230003"></a>From flowsheet to equations: process models as graphs</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Reconciliation needs the laws that the true values obey, written as equations.
+For flow networks these equations follow mechanically from the flowsheet: the
+flowsheet is a graph, the graph has an incidence matrix, and the incidence matrix
+is the coefficient matrix of the balances. This chapter makes each step explicit on
+the teaching plant that runs through the book, fixes the notation used in every
+later chapter, and then asks the two structural questions that decide
+what reconciliation can achieve before a single value is measured: which
+unmeasured quantities can be computed, and which measured quantities can be
+checked. The answers, observability and redundancy, are shown meter by
+meter.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-14"><colgroup id="TBL-14-1g"><col id="TBL-14-1"/><col id="TBL-14-2"/></colgroup><tr id="TBL-14-1-"><td class="td01" id="TBL-14-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-14-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Which
+  equations
+  link
+  the
+  variables,
+  which
+  variables
+  can
+  be
+  computed,
+  and
+  which
+  measurements
+  can
+  be
+  checked?</span> </p></td>
+</tr><tr id="TBL-14-2-"><td class="td01" id="TBL-14-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Given</span> </p></td><td class="td10" id="TBL-14-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">A
+  flowsheet
+  (or
+  P&amp;I
+  diagram)
+  and
+  the
+  list
+  of
+  measured
+  streams</span> </p></td>
+</tr><tr id="TBL-14-3-"><td class="td01" id="TBL-14-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Assumptions</span> </p></td><td class="td10" id="TBL-14-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Steady
+  state;
+  the
+  model
+  of
+  every
+  unit
+  is
+  a
+  balance</span> </p></td>
+</tr><tr id="TBL-14-4-"><td class="td01" id="TBL-14-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-14-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">The
+  incidence
+  matrix</span>
+<!-- l. 10 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>B</mi></mstyle></math><span class="ec-lmr-10">,
+  its
+  partition
+  into
+  measured
+  and
+  unmeasured
+  columns,
+  the
+  class
+  of
+  every
+  variable</span> </p></td>
+</tr><tr id="TBL-14-5-"><td class="td01" id="TBL-14-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">In
+the
+package</span> </p></td><td class="td10" id="TBL-14-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">FlowNetwork</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">classify</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">classify_graph</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">equivalent_sets</span> </p></td>
+</tr><tr id="TBL-14-6-"><td class="td01" id="TBL-14-6-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-3-1"><span class="titlemark">3.1   </span> <a id="x7-240003.1"></a>The teaching plant</h3>
+<!-- l. 14 --><p class="noindent">Figure <a href="#x7-24001r1">3.1</a> shows the plant that serves as the running example of the
+book. A fresh feed F1 is mixed in M1 with a recycle F6; the reactor
+feed F2 enters the reactor R1, where a reactant A is partly converted
+into a product B; the reactor effluent F3 is separated in S1 into an
+overhead product F4 and a bottom stream F5; the splitter SP1 returns
+most of the bottoms as the recycle F6 and removes the rest as a purge
+F7, which keeps inerts from accumulating in the loop. The figure gives
+the true flows that the examples use. They close every balance exactly:
+100<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> of fresh feed
+leave as 92<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> of
+product and 8<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> of
+purge, while 80<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>
+circulate in the loop.
+</p>
+<figure class="figure">
+<!-- l. 17 --><p class="noindent"><img alt="Figure 3.1" src="main_web3x.svg"/>
+<a id="x7-24001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.1. </span></span><span class="content"><span class="ec-lmr-10">The teaching plant: mixer M1, reactor R1, separator S1 and splitter
+SP1, with seven streams and their true flows in kg/h. The plant is small enough to
+follow every number by hand and has the feature that makes real plants interesting:
+a recycle loop.</span>
+</span></figcaption><!-- tex4ht:label?: x7-24001r1  -->
+</figure>
+<!-- l. 25 --><p class="indent">   Small as it is, the plant has the features that make real reconciliation
+problems hard. The recycle means that the flows inside the loop cannot be
+computed from the flows that cross the plant boundary. The reactor changes the
+composition, so its component balances contain a reaction term. The separator
+has two outlets whose split is not known in advance. Later chapters add the
+compositions (chapter <a href="05-nonlinear-reconciliation.html#x9-470005">5</a>), the temperatures (chapter <a href="05-nonlinear-reconciliation.html#x9-470005">5</a>) and the dynamics
+(chapter <a href="07-dynamic-reconciliation.html#x11-740007">7</a>); this chapter needs only the flows.
+</p>
+<h3 class="sectionHead" id="sec-3-2"><span class="titlemark">3.2   </span> <a id="x7-250003.2"></a>From flowsheet to graph</h3>
+<!-- l. 29 --><p class="noindent">A flowsheet becomes a directed graph
+<!-- l. 29 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="script"><mi>G</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="script"><mi>V</mi> </mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mstyle mathvariant="script"><mi>E</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> by
+two rules. Every process unit for which a balance is written becomes a
+node; every stream becomes an edge from the unit it leaves to the unit
+it enters. Streams that cross the plant boundary need an end, so one
+extra node, the <span class="ec-lmri-10x-x-109">environment</span>, is added: it is the source of every feed and
+the sink of every product. Figure <a href="#x7-25001r2">3.2</a> shows the graph of the teaching
+plant.
+</p>
+<figure class="figure">
+<!-- l. 32 --><p class="noindent"><img alt="Figure 3.2" src="main_web4x.svg"/>
+<a id="x7-25001r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.2. </span></span><span class="content"><span class="ec-lmr-10">The graph of the teaching plant. Units are nodes, streams are directed
+edges, and the environment node ENV closes the feed and the product streams.
+Every cycle of this graph, the recycle loop M1–R1–S1–SP1 and the paths through
+ENV, is a structure that the classification rules of section </span><a href="#x7-290003.5"><span class="ec-lmr-10">3.5</span></a> <span class="ec-lmr-10">look for.</span>
+</span></figcaption><!-- tex4ht:label?: x7-25001r2  -->
+</figure>
+<!-- l. 49 --><p class="indent">   The choice of the nodes is a modelling decision. A node is a <span class="ec-lmri-10x-x-109">control volume</span>: a
+region of the plant around which a balance is written. It can be one vessel, a
+group of vessels whose internal streams are not of interest, or a single tee of
+piping. Grouping nodes removes the streams between them from the model and
+removes their balances too; it never adds information. Splitting a node adds a
+balance only if the new internal stream is a variable of interest. The rule of
+thumb is to place a node wherever a measured stream meets another
+stream.
+</p>
+<h3 class="sectionHead" id="sec-3-3"><span class="titlemark">3.3   </span> <a id="x7-260003.3"></a>From graph to equations</h3>
+<!-- l. 53 --><p class="noindent">The steady-state total mass balance of a unit says that what enters it leaves it. For the
+mixer, <!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>F</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>F</mi></mrow><mrow><mn>6</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>F</mi></mrow><mrow><mn>2</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math>.
+Writing such a balance for every unit except the environment
+and collecting the coefficients gives the <span class="ec-lmri-10x-x-109">incidence matrix</span>
+<!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle> <mo class="MathClass-rel" stretchy="false">∈</mo><msup><mrow><mo class="MathClass-open" stretchy="false">{</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">}</mo></mrow><mrow><mi>m</mi><mo class="MathClass-bin" stretchy="false">×</mo><mi>n</mi></mrow></msup></mrow></math> of the graph:
+row <!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math> belongs
+to unit <!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>i</mi></math>,
+column <!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math> to
+stream <!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math>,
+and </p><table class="equation"><tr><td>
+<!-- l. 54 --><p class="indent">
+</p><!-- l. 54 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x7-26001r1"></mstyle><!-- endlabel --><msub><mrow><mi>B</mi></mrow><mrow><mi mathvariant="italic">ij</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mrow class="cases"> <mrow><mo fence="true" form="prefix"> {</mo><mrow> <mtable align="axis" class="array" columnlines="none" displaystyle="true" equalcolumns="false" equalrows="false" style=""> <mtr class="array-row"><mtd class="array-td" columnalign="left"><mo class="MathClass-bin" stretchy="false">+</mo><mn>1</mn><mspace class="quad" width="1em"></mspace></mtd><mtd class="array-td" columnalign="left"><mstyle class="text"><mtext>stream </mtext></mstyle><mi>j</mi><mstyle class="text"><mtext> enters unit </mtext></mstyle><mi>i</mi><mo class="MathClass-punc" stretchy="false">,</mo></mtd>
+</mtr> <mtr class="array-row"><mtd class="array-td" columnalign="left"><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mspace class="quad" width="1em"></mspace></mtd><mtd class="array-td" columnalign="left"><mstyle class="text"><mtext>stream </mtext></mstyle><mi>j</mi><mstyle class="text"><mtext> leaves unit </mtext></mstyle><mi>i</mi><mo class="MathClass-punc" stretchy="false">,</mo></mtd>
+</mtr> <!-- @{}l@{\quad }l@{} --></mtable> </mrow><mo fence="true" form="postfix"></mo></mrow></mrow>
+</mrow></math></td><td class="eq-no">(3.1)</td></tr></table>
+<!-- l. 57 --><p class="indent">   For the teaching plant, with the streams in the order F1–F7, </p><table class="equation"><tr><td>
+<!-- l. 58 --><p class="indent">
+</p><!-- l. 58 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x7-26002r2"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mi>B</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mspace class="thickpace" width="0.28em"></mspace><mrow><mo fence="true" form="prefix"> (</mo><mrow>
+<img alt="Diagram" class="pic-halign" src="main_web5x.svg"/> <mspace class="thinspace" width="0.17em"></mspace></mrow><mo fence="true" form="postfix">)</mo></mrow><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mstyle mathvariant="bold"><mi>B</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(3.2)</td></tr></table>
+<!-- l. 66 --><p class="indent">   Each column has at most one <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>
+and one <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>,
+because a stream leaves one node and enters one; a feed or a product has only
+one non-zero entry, because its other end is the environment, whose row is left
+out. The row of the environment would be minus the sum of the other
+rows: it is the overall balance of the plant, F1 = F4 + F7, and adds no
+information.
+</p>
+<div class="box exbox">
+<a id="x7-26003r1"></a>
+<!-- l. 68 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 3.1 The incidence matrix of the teaching plant</span>
+</p><!-- l. 70 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Build the incidence matrix of the teaching plant from its flowsheet, check
+its rank, and verify that the true flows of the benchmark close every
+balance.
+</p><!-- l. 72 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 73 --><pre class="lstinputlisting" id="listing-6"><span class="label"><a id="x7-26005r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x_true = teaching_plant()</span> 
+</span><span class="label"><a id="x7-26006r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= net.incidence()</span> 
+</span><span class="label"><a id="x7-26007r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x7-26008r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">pd.DataFrame(B, index=net.unit_names, columns=net.stream_names).astype(</span> 
+</span><span class="label"><a id="x7-26009r32"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span> 
+<span class="label"><a id="x7-26010r33"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x7-26011r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-26012r35"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x7-26013r36"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">rank</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x7-26014r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">np.linalg.matrix_rank(B),</span> 
+</span><span class="label"><a id="x7-26015r38"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">degrees of freedom:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x7-26016r39"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">net.n_streams - np.linalg.matrix_rank(B),</span> 
+</span><span class="label"><a id="x7-26017r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-26018r41"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">true</span></span><span style="color:#008662"> <span class="ec-lmtt-9">flows close every balance:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.allclose(B @ x_true, 0))</span></span>
+   </pre>
+<!-- l. 73 --><p class="noindent"><span class="ec-lmr-8">Example
+                                              </span><span class="ec-lmtt-8">03_models/plot_01_incidence</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/03_models/plot_01_incidence.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 73 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/03_models/plot_01_incidence.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 75 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>The package returns the matrix (<a href="#x7-26002r2">3.2<!-- tex4ht:ref: eq:models:B  --></a>), with
+rank 4 and three degrees of freedom, and the true flows satisfy
+<!-- l. 75 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle></mrow></math>.
+The rank of the incidence matrix of a connected graph is the number
+                                                                     
+
+                                                                     
+of nodes minus one [<a id="x7-26021"></a><a href="main_webli4.html#cite.0@mah1990">22</a>]; with the environment row removed, the
+<!-- l. 75 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math>
+balances are independent. The teaching plant has
+<!-- l. 75 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>4</mn></mrow></math> independent
+balances and <!-- l. 75 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>7</mn></mrow></math>
+flows, so <!-- l. 75 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>m</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>3</mn></mrow></math>
+flows are free: three flows, if chosen well, determine all the others. This
+number is the <span class="ec-lmri-10x-x-109">degree of freedom </span>of the network; every measurement beyond
+it adds redundancy, as long as it is placed where the balances can use
+it.
+</p><!-- l. 77 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>The degrees of freedom are fixed by the graph alone:
+<!-- l. 77 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>
+streams minus the number of independent balances. Every meter beyond them
+can add redundancy, but only where a balance can use it.
+</p>
+</div>
+<!-- l. 81 --><p class="noindent"><span class="paragraphHead"><a id="x7-27000"></a><span class="ec-lmbx-10x-x-109">Beyond the total mass.</span></span>
+   The total mass balance is linear in the flows. The balances of
+the components and of the energy are not: the flow of component
+<!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> in
+stream <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math>
+is <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>F</mi></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi mathvariant="italic">jk</mi></mrow></msub></mrow></math>,
+the product of a flow and a mass fraction, and the enthalpy flow is
+<!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>F</mi></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>h</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>. These
+products make component and energy balances <span class="ec-lmri-10x-x-109">bilinear</span>, and chapter <a href="05-nonlinear-reconciliation.html#x9-470005">5</a> treats them.
+A reaction adds a term to the component balances of the reactor: with the extent
+<!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>ξ</mi></math> of the reaction
+A <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">→</mo></mrow></math> B,
+</p><table class="equation"><tr><td>
+<!-- l. 82 --><p class="indent">
+</p><!-- l. 82 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x7-27001r3"></mstyle><!-- endlabel --><msub><mrow><mi>F</mi></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mn>2</mn><mi>A</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>F</mi></mrow><mrow><mn>3</mn></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mn>3</mn><mi>A</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mi>ξ</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>F</mi></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mn>2</mn><mi>B</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>F</mi></mrow><mrow><mn>3</mn></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mn>3</mn><mi>B</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>ξ</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(3.3)</td></tr></table>
+<!-- l. 85 --><p class="indent">   and the total mass balance stays as it was, because the reaction conserves
+mass. Splitters add their own constraints: the outlets of a splitter have the
+composition and the temperature of its inlet. All these equations have the same
+structure as (<a href="#x7-26002r2">3.2<!-- tex4ht:ref: eq:models:B  --></a>) with respect to the streams, which is why the graph remains
+the backbone of the model.
+</p><!-- l. 87 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-3-4"><span class="titlemark">3.4   </span> <a id="x7-280003.4"></a>Measured and unmeasured variables</h3>
+<!-- l. 89 --><p class="noindent">In a real plant only some streams carry a meter. Splitting the columns of
+<!-- l. 89 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>B</mi></mstyle></math> into the measured
+ones, <!-- l. 89 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>x</mi></mrow></math>, and the
+unmeasured ones, <!-- l. 89 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi></mrow></math>,
+and the flows accordingly into the measured
+<!-- l. 89 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>x</mi></mstyle></math> and the
+unmeasured <!-- l. 89 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>u</mi></mstyle></math>,
+the balances read </p><table class="equation"><tr><td>
+<!-- l. 90 --><p class="indent">
+</p><!-- l. 90 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x7-28001r4"></mstyle><!-- endlabel --><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>x</mi><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi><mstyle mathvariant="bold"><mi>u</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>c</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(3.4)</td></tr></table>
+<!-- l. 93 --><p class="indent">   with <!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>c</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle></mrow></math> for pure
+flow balances; <!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>c</mi></mstyle></math>
+                                                                     
+
+                                                                     
+collects known terms such as a fixed feed or a known reaction rate.
+This is the form of the constraints used throughout the book. Two
+questions now arise, and they can be answered from the structure of
+<!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>x</mi></mrow></math> and
+<!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi></mrow></math>
+alone, without any measured value.
+</p>
+<div class="newtheorem">
+<!-- l. 95 --><p class="noindent"><span class="head">
+<a id="x7-28002r1"></a>
+<span class="ec-lmbx-10x-x-109">Definition 3.1 </span>(Observability)<span class="ec-lmbx-10x-x-109">. </span> </span>       An        unmeasured        variable
+<!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
+is <span class="ec-lmri-10x-x-109">observable </span>if its value is uniquely determined by the constraints (<a href="#x7-28001r4">3.4<!-- tex4ht:ref: eq:models:partition  --></a>) and
+the values of the measured variables; otherwise it is <span class="ec-lmri-10x-x-109">unobservable</span>.
+</p>
+</div>
+<!-- l. 97 --><p class="indent">
+</p>
+<div class="newtheorem">
+<!-- l. 99 --><p class="noindent"><span class="head">
+<a id="x7-28003r2"></a>
+<span class="ec-lmbx-10x-x-109">Definition 3.2 </span>(Redundancy)<span class="ec-lmbx-10x-x-109">. </span> </span>         A          measured          variable
+<!-- l. 100 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
+is <span class="ec-lmri-10x-x-109">redundant </span>if it would remain observable when its own measurement were
+removed; otherwise it is <span class="ec-lmri-10x-x-109">nonredundant </span>(or just measured).
+</p>
+</div>
+<!-- l. 101 --><p class="indent">
+</p><!-- l. 103 --><p class="indent">   A redundant measurement can be checked against the others and corrected
+by reconciliation; a nonredundant one cannot be corrected, because nothing else
+carries information about it, and its reconciled value equals its measured
+value. This holds for independent measurement errors; when the error of a
+                                                                     
+
+                                                                     
+nonredundant meter is correlated with that of a redundant one, the adjustment
+of the latter carries information about it and it moves as well (section <a href="04-linear-reconciliation.html#x8-380004.2">4.2</a>). An
+unobservable variable cannot be estimated at all, however precise the
+measurements. The classes depend on which streams are measured, and they are
+the first thing to establish in any reconciliation project: a reconciliation that
+adjusts no measurement and computes no unmeasured flow is not worth
+running.
+</p><!-- l. 105 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-3-5"><span class="titlemark">3.5   </span> <a id="x7-290003.5"></a>Classification by graph rules</h3>
+<!-- l. 107 --><p class="noindent">For flow networks, two rules on the graph give the classes without any algebra
+[<a id="x7-29001"></a><a href="main_webli4.html#cite.0@mah1990">22</a>, <a id="x7-29002"></a><a href="main_webli4.html#cite.0@vaclavek1969">23</a>].
+</p><!-- l. 109 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+<span class="ec-lmbx-10x-x-109">Rule 1.</span> </dt><dd class="enumerate-enumitem">Delete the measured streams from the graph. An unmeasured stream is
+   <span class="ec-lmri-10x-x-109">unobservable </span>if it lies on a cycle of the remaining graph, the environment
+   node included; otherwise it is observable.
+   </dd><dt class="enumerate-enumitem">
+<span class="ec-lmbx-10x-x-109">Rule 2.</span> </dt><dd class="enumerate-enumitem">Merge every pair of nodes joined by an unmeasured stream into one
+   node. A measured stream whose two ends fall into the same merged node
+   becomes a self-loop and is <span class="ec-lmri-10x-x-109">nonredundant</span>; a measured stream that still
+   joins two different nodes is <span class="ec-lmri-10x-x-109">redundant</span>.</dd></dl>
+<!-- l. 114 --><p class="indent">   The reasoning behind both rules is short. Flow can circulate around a cycle of
+unmeasured streams without changing any balance, so the flows of such a cycle
+are not determined. Merging the nodes joined by unmeasured streams adds up
+their balances, which eliminates the unmeasured flows; the balances of the
+merged nodes contain only measured flows, and a measured flow takes
+part in such a balance exactly when its two ends are different merged
+nodes.
+</p>
+<figure class="figure">
+<!-- l. 117 --><p class="noindent"><img alt="Figure 3.3" src="main_web6x.svg"/>
+<a id="x7-29005r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.3. </span></span><span class="content"><span class="ec-lmr-10">The graph rules for the meters F1, F2, F4 and F6. (a) The unmeasured
+streams F3, F5, F7 form no cycle, so all three are observable (rule 1). (b) Merging
+the nodes they join leaves M1 and one merged node; F1, F2 and F6 still connect
+two  different  nodes  and  are  redundant,  while  F4  becomes  a  self-loop  and  is
+nonredundant (rule 2).</span>
+</span></figcaption><!-- tex4ht:label?: x7-29005r3  -->
+</figure>
+<!-- l. 143 --><p class="indent">   Figure <a href="#x7-29005r3">3.3</a> applies the rules to the meters F1, F2, F4 and F6. The
+unmeasured streams F3, F5 and F7 form a path, not a cycle, so all three are
+observable. Merging the nodes they join puts R1, S1, SP1 and the environment
+into one node; the measured F1, F2 and F6 still join this node with the mixer
+and are redundant, and the product meter F4 becomes a self-loop and is
+nonredundant. The result makes physical sense: the mixer balance F1 + F6 = F2
+involves three measured flows and checks them, while F4 enters only balances
+that also contain unmeasured flows, so no combination of the balances can test
+it.
+</p><!-- l. 145 --><p class="indent">   The algebraic counterpart of the rules works for any linear model, not only for
+flow networks, and is introduced with the projection of section <a href="04-linear-reconciliation.html#x8-400004.3">4.3</a>: an unmeasured
+variable is observable when it has a zero component in every vector of the null space
+of <!-- l. 145 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi></mrow></math>, and
+a measured variable is redundant when its column survives the projection that
+eliminates <!-- l. 145 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>u</mi></mstyle></math>
+[<a id="x7-29006"></a><a href="main_webli4.html#cite.0@crowe1989">24</a>, <a id="x7-29007"></a><a href="main_webli4.html#cite.0@sanchez1996">25</a>]. The package implements both methods; on the teaching plant
+and on the steam network of section <a href="#x7-350003.7">3.7</a> they agree for every one of the
+<!-- l. 145 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mn>2</mn></mrow><mrow><mn>7</mn></mrow></msup></math> and
+<!-- l. 145 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mn>2</mn></mrow><mrow><mn>16</mn></mrow></msup></math>
+possible sets of meters.
+</p>
+<h3 class="sectionHead" id="sec-3-6"><span class="titlemark">3.6   </span> <a id="x7-300003.6"></a>Meter by meter</h3>
+<!-- l. 149 --><p class="noindent">The classes change as meters are added, and following the change is the best way
+to understand them. Figure <a href="#x7-30024r4">3.4</a> starts with the two meters that every
+plant has, on the fresh feed and on the product, and adds one meter at a
+time.
+</p>
+<div class="box exbox">
+<a id="x7-30001r2"></a>
+<!-- l. 151 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 3.2 Classes of the teaching plant, meter by meter</span>
+</p><!-- l. 153 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Start with the two meters that every plant has, on the fresh feed and on
+the product, add one meter at a time — on the recycle F6, the reactor feed
+F2 and the reactor effluent F3 — and classify the streams after each
+step, by the graph rules and by the algebra, together with the equivalent
+                                                                     
+
+                                                                     
+sets.
+</p><!-- l. 155 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 156 --><pre class="lstinputlisting" id="listing-7"><span class="label"><a id="x7-30003r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_ = teaching_plant()</span> 
+</span><span class="label"><a id="x7-30004r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">names = net.incidence(), net.stream_names</span> 
+</span><span class="label"><a id="x7-30005r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">steps</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span> 
+</span><span class="label"><a id="x7-30006r35"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x7-30007r36"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x7-30008r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x7-30009r38"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x7-30010r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x7-30011r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
+</span><span class="label"><a id="x7-30012r41"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">meters</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">steps:</span> 
+</span><span class="label"><a id="x7-30013r42"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">c = classify(B, meters, names)</span> 
+</span><span class="label"><a id="x7-30014r43"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">assert c.to_dict() == classify_graph(net, meters).to_dict()</span> 
+</span><span class="label"><a id="x7-30015r44"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">table[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">+</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">meters</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= c.to_dict()</span> 
+</span><span class="label"><a id="x7-30016r45"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x7-30017r46"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">meters</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x7-30018r47"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">-&gt;</span></span><span style="color:#008662"> <span class="ec-lmtt-9">equivalent sets:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x7-30019r48"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">equivalent_sets(B, meters, names),</span> 
+</span><span class="label"><a id="x7-30020r49"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x7-30021r50"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pd</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">DataFrame</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 156 --><p class="noindent"><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">03_models/plot_02_meter_by_meter</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/03_models/plot_02_meter_by_meter.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 156 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/03_models/plot_02_meter_by_meter.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 158 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>Figure <a href="#x7-30024r4">3.4</a> shows the four steps; the graph rules and the
+algebraic classification agree at each of them.
+</p>
+<div class="tabular"> <table class="tabular" id="TBL-16"><colgroup id="TBL-16-1g"><col id="TBL-16-1"/><col id="TBL-16-2"/></colgroup><tr id="TBL-16-1-"><td class="td00" id="TBL-16-1-1" style="text-align:center; white-space:nowrap;"><img alt="Diagram" src="main_web7x.svg"/>    </td><td class="td00" id="TBL-16-1-2" style="text-align:center; white-space:nowrap;"><img alt="Diagram" src="main_web8x.svg"/></td>
+</tr><tr id="TBL-016-2-"><td class="td00" id="TBL-016-2-1" style="text-align:center; white-space:nowrap;">                                                                  </td></tr><tr id="TBL-016-3-"><td class="td00" id="TBL-016-3-1" style="text-align:center; white-space:nowrap;">  </td>
+</tr><tr id="TBL-016-4-"><td class="td00" id="TBL-016-4-1" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">(a) F1, F4                                                 </span>    </td><td class="td00" id="TBL-016-4-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">(b) + F6                                                  </span></td>
+</tr><tr class="vspace" style="font-size:8.53581pt"><td> </td><td> </td></tr><tr id="TBL-016-5-"><td class="td00" id="TBL-016-5-1" style="text-align:center; white-space:nowrap;"><img alt="Diagram" src="main_web9x.svg"/>    </td><td class="td00" id="TBL-016-5-2" style="text-align:center; white-space:nowrap;"><img alt="Diagram" src="main_web10x.svg"/></td>
+</tr><tr id="TBL-0016-6-"><td class="td00" id="TBL-0016-6-1" style="text-align:center; white-space:nowrap;">                                                                  </td>
+</tr><tr id="TBL-0016-7-"><td class="td00" id="TBL-0016-7-1" style="text-align:center; white-space:nowrap;">                                                                     </td>
+</tr><tr id="TBL-0016-8-"><td class="td00" id="TBL-0016-8-1" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">(c) + F2                                                  </span>    </td><td class="td00" id="TBL-0016-8-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">(d) + F3                                                  </span></td>
+</tr></table> </div>
+<!-- l. 170 --><p class="noindent"><img alt="Diagram" src="main_web11x.svg"/>
+<span class="ec-lmr-9">redundant   </span><img alt="Diagram" src="main_web12x.svg"/>
+<span class="ec-lmr-9">nonredundant   </span><img alt="Diagram" src="main_web13x.svg"/>
+<span class="ec-lmr-9">observable   </span><img alt="Diagram" src="main_web14x.svg"/>
+<span class="ec-lmr-9">unobservable</span>
+<a id="x7-30024r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.4. </span></span><span class="content"><span class="ec-lmr-10">The classes of the streams of the teaching plant as flow meters are
+added. (a) Feed and product only: the purge follows from the overall balance, the
+loop is unobservable. (b) A recycle meter makes every flow observable but none
+redundant. (c) A fourth meter on the reactor feed makes the three mixer streams
+redundant. (d) A fifth meter on the reactor effluent makes it redundant too; F1 and
+F6 now form an equivalent set.</span>
+</span></figcaption><!-- tex4ht:label?: x7-30024r4  -->
+<!-- l. 174 --><p class="noindent"><span class="paragraphHead"><a id="x7-31000"></a><span class="ec-lmbx-10x-x-109">(a) Feed and product.</span></span>
+With F1 and F4 measured, the overall balance gives the purge, F7 = F1
+<!-- l. 174 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> F4,
+so F7 is observable. The four streams of the recycle loop are not: any amount of
+flow could circulate in the loop without changing the two measured values.
+Neither measurement is redundant, because each is needed to compute
+F7.
+</p>
+<!-- l. 176 --><p class="noindent"><span class="paragraphHead"><a id="x7-32000"></a><span class="ec-lmbx-10x-x-109">(b) A recycle meter.</span></span>
+Adding a meter on F6 makes the whole plant observable: the mixer gives F2 =
+F1 + F6, the reactor F3 = F2, the splitter F5 = F6 + F7. Three meters, three
+degrees of freedom: every flow is known, but nothing is known twice,
+so no meter can be checked. This is the situation of many plants that
+“close their balances” with computed flows: every number on the screen is
+consistent, and every number inherits the error of the meters it was computed
+from.
+</p>
+<!-- l. 178 --><p class="noindent"><span class="paragraphHead"><a id="x7-33000"></a><span class="ec-lmbx-10x-x-109">(c) A meter on the reactor feed.</span></span>
+The fourth meter, on F2, measures something that could already be
+computed, F1 + F6. The mixer balance now contains three measured
+flows, and F1, F2 and F6 become redundant. F4 is still nonredundant:
+it is needed, with F1, to compute the purge. One redundant equation
+means one degree of redundancy, and all three redundant meters are
+in a single equation, so they form one equivalent set: a gross error in
+any of them produces the same imbalance of the mixer, and the tests
+                                                                     
+
+                                                                     
+of chapter <a href="06-when-the-assumptions-fail-gross.html#x10-590006">6</a> will detect it without being able to say which meter is at
+fault.
+</p>
+<!-- l. 180 --><p class="noindent"><span class="paragraphHead"><a id="x7-34000"></a><span class="ec-lmbx-10x-x-109">(d) A meter on the reactor effluent.</span></span>
+A fifth meter on F3 adds the reactor balance F2 = F3. Now there are two
+redundant equations, and a bias in F2 disturbs both of them while a bias in F3
+disturbs only the second: the two meters can be told apart. The meters F1 and
+F6 still appear only in the mixer balance, with the same coefficient, and remain
+an equivalent set.
+</p><!-- l. 182 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Two lessons generalise. A meter adds redundancy only if it measures
+something the other meters already determine; and redundancy is not
+uniform, since a meter can be redundant and still be indistinguishable from
+another one. Chapter <a href="09-designing-measurement-networks.html#x13-850009">9</a> turns these observations into a method for placing
+meters.
+</p>
+</div>
+<!-- l. 186 --><p class="indent">   The same rules can be checked on a classical example. Narasimhan and
+Jordache open their monograph with a flow process that recurs throughout
+the gross-error literature: stream F1 is split between a heat exchanger
+(F2, leaving it as F4) and a bypass valve (F3, leaving it as F5), and
+the two branches are mixed again into F6 [<a id="x7-34001"></a><a href="main_webli4.html#cite.0@narasimhan1999">1</a>]. Four units, six streams,
+two degrees of freedom; the two branches form a cycle of the process
+graph.
+</p>
+<div class="box exbox">
+<a id="x7-34002r3"></a>
+<!-- l. 188 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 3.3 Classifying the heat exchanger with a bypass</span>
+</p><!-- l. 189 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Classify the six flows for the three measurement sets of Examples 1-2, 3-1
+and 3-2 of Narasimhan and Jordache — F1, F2, F5 and F6 (case 1); F1 and F2
+(case 2); F1 and F6 (case 3) — and reconcile the published measurements
+(101.91, 64.45, 34.65, 64.20, 36.44 and 98.88, all meters with unit variance) in
+each case.
+</p><!-- l. 191 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 192 --><pre class="lstinputlisting" id="listing-8"><span class="label"><a id="x7-34004r22"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">datareconciliation</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">classify, reconcile_linear</span> 
+</span><span class="label"><a id="x7-34005r23"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">datareconciliation.benchmarks</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">heat_exchanger_bypass</span> 
+</span><span class="label"><a id="x7-34006r24"></a></span> 
+<span class="label"><a id="x7-34007r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">data = heat_exchanger_bypass()</span> 
+</span><span class="label"><a id="x7-34008r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">A</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">names = net.incidence(), net.stream_names</span> 
+</span><span class="label"><a id="x7-34009r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cases</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">case</span></span><span style="color:#008662"> <span class="ec-lmtt-9">1"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x7-34010r28"></a></span><span style="color:#000000">         </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">case</span></span><span style="color:#008662"> <span class="ec-lmtt-9">2"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x7-34011r29"></a></span><span style="color:#000000">         </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">case</span></span><span style="color:#008662"> <span class="ec-lmtt-9">3"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]}</span></span> 
+<span class="label"><a id="x7-34012r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">case, meters</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cases.items():</span> 
+</span><span class="label"><a id="x7-34013r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">c = classify(A, meters, names)</span> 
+</span><span class="label"><a id="x7-34014r32"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">m = np.isin(names, meters)</span> 
+</span><span class="label"><a id="x7-34015r33"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">res = reconcile_linear(A, data[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">measured</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_numpy</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.ones(6),</span> 
+</span><span class="label"><a id="x7-34016r34"></a></span><span style="color:#000000">                           <span class="ec-lmtt-9">measured=m, names=names)</span> 
+</span><span class="label"><a id="x7-34017r35"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">case</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">meters {’ ’.join(meters)}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-34018r36"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662">   <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c.to_dict())</span> 
+</span><span class="label"><a id="x7-34019r37"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662">    <span class="ec-lmtt-9">estimates:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">v</span></span><span style="color:#008662"><span class="ec-lmtt-9">:.3</span></span><span style="color:#008662"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">res.x_hat))</span></span>
+   </pre>
+<!-- l. 192 --><p class="noindent"><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">03_models/plot_04_bypass</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/03_models/plot_04_bypass.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 192 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/03_models/plot_04_bypass.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 194 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>In case 1 the unmeasured F3 and F4 lie on no unmeasured
+cycle, so both are observable, and every measurement is redundant: merging
+along F3 and F4 leaves two independent balances in four measured flows. The
+reconciled values, 100.49, 64.25, 36.24, 64.25, 36.24 and 100.49, are those of the
+book. In case 2 every flow is observable but nothing is checked: F1 and F2 are
+nonredundant and are taken at face value, and the other flows follow from them
+(F3 = F5 = 37.46). In case 3 the two meters check each other through the overall
+balance F1 = F6 and are reconciled to their mean, 100.395, but the four streams
+inside form an unmeasured cycle: any flow could circulate through the
+exchanger and back through the bypass, and none of them is observable
+(fig. <a href="#x7-34022r5">3.5</a>).
+</p>
+<figure class="figure">
+<!-- l. 196 --><p class="noindent"><img alt="Figure 3.5" class="exfig" src="figures/03_models/plot_04_bypass_1.png"/><a id="x7-34022r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.5.  </span></span><span class="content"><span class="ec-lmr-10">The  heat  exchanger  with  a  bypass  of  Narasimhan  and  Jordache
+with three measurement sets, streams coloured by class: green redundant, orange
+nonredundant,  blue  observable,  vermilion  unobservable.  Only  case  1  is  both
+observable and redundant.</span> </span></figcaption><!-- tex4ht:label?: x7-34022r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/03_models/plot_04_bypass.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_models/plot_04_bypass.html" target="_blank" rel="noopener">Example <code>plot_04_bypass.py</code> in the gallery</a></p></figure>
+<!-- l. 198 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Observability and redundancy are independent properties: case 2 has
+the first without the second, case 3 the second without the first. Both are read
+from the graph before a single number is reconciled.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-3-7"><span class="titlemark">3.7   </span> <a id="x7-350003.7"></a>A larger network</h3>
+<div class="box exbox">
+<a id="x7-35001r4"></a>
+<!-- l. 203 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 3.4 Classifying the steam network</span>
+</p><!-- l. 205 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>The second benchmark of the book, a steam and condensate network of
+nine units and sixteen streams (fig. <a href="#x7-35021r6">3.6</a>), is the size of the classical studies of
+gross-error detection. A boiler B supplies the high-pressure header HP; two
+turbines and a let-down valve feed the medium-pressure header MP; a third
+turbine feeds the low-pressure header LP; process users draw steam from each
+header, and condensate returns through the deaerator D. Twelve streams carry
+flow meters; the turbine flows S4 and S8, the let-down flow S6 and the
+condensate return S16 do not.
+</p><!-- l. 207 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 208 --><pre class="lstinputlisting" id="listing-9"><span class="label"><a id="x7-35003r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x_true = steam_network()</span> 
+</span><span class="label"><a id="x7-35004r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">meters</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span> 
+</span><span class="label"><a id="x7-35005r24"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">net.stream_names</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">not</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S8</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">S16</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-35006r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x7-35007r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">c</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= classify(net.incidence(), meters, net.stream_names)</span> 
+</span><span class="label"><a id="x7-35008r27"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">c</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">counts</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-35009r28"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x7-35010r29"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">unobservable</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x7-35011r30"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">c.of(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">unobservable</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x7-35012r31"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">nonredundant:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x7-35013r32"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">c.of(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">nonredundant</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x7-35014r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-35015r34"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x7-35016r35"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">equivalent</span></span><span style="color:#008662"> <span class="ec-lmtt-9">sets:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x7-35017r36"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">equivalent_sets(net.incidence(), meters, net.stream_names),</span> 
+</span><span class="label"><a id="x7-35018r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 208 --><p class="noindent"><span class="ec-lmr-8">Example
+                                           </span><span class="ec-lmtt-8">03_models/plot_03_steam_network</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/03_models/plot_03_steam_network.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 208 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/03_models/plot_03_steam_network.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 210 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>All four unmeasured flows are observable, eleven meters are
+redundant and one, on the let-down outlet S10, is not: with S6 unmeasured, the
+let-down valve balance S6 = S10 only computes S6 and cannot check S10. Four
+pairs of meters form equivalent sets. One of them is the textbook case: S5 and
+S9, the inlet and outlet of turbine T2, are two meters in series on the same flow,
+and nothing else in the network separates them.
+</p>
+<figure class="figure">
+<!-- l. 212 --><p class="noindent"><img alt="Figure 3.6" class="exfig" src="figures/03_models/plot_03_steam_network_1.png"/><a id="x7-35021r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.6. </span></span><span class="content"><span class="ec-lmr-10">The steam network with twelve flow meters (instrument bubbles),
+coloured by class. Green streams are redundant, the orange let-down outlet S10 is
+nonredundant, blue unmeasured streams are observable.</span> </span></figcaption><!-- tex4ht:label?: x7-35021r6  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/03_models/plot_03_steam_network.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_models/plot_03_steam_network.html" target="_blank" rel="noopener">Example <code>plot_03_steam_network.py</code> in the gallery</a></p></figure>
+<!-- l. 214 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Even with three quarters of the streams metered, a network can hide
+nonredundant meters and indistinguishable pairs; the classification finds them
+before they mislead the gross-error tests.
+</p>
+</div>
+<div class="box summarybox">
+<!-- l. 218 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: From flowsheet to equations</span>
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+1. </dt><dd class="enumerate-enumitem">Units become nodes, streams become edges; an environment node closes
+   the feeds and the products.
+   </dd><dt class="enumerate-enumitem">
+2. </dt><dd class="enumerate-enumitem">The incidence matrix <!-- l. 221 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>B</mi></mstyle></math>
+   (<!-- l. 221 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>
+   in, <!-- l. 221 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></math>
+   out, environment row removed) is the coefficient matrix of the total mass
+   balances <!-- l. 221 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>B</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle></mrow></math>;
+   its <!-- l. 221 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi></math>
+   rows are independent, leaving <!-- l. 221 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>m</mi></mrow></math>
+   degrees of freedom.
+   </dd><dt class="enumerate-enumitem">
+3. </dt><dd class="enumerate-enumitem">Component and energy balances have the same graph structure but are
+   bilinear (chapter <a href="05-nonlinear-reconciliation.html#x9-470005">5</a>).
+   </dd><dt class="enumerate-enumitem">
+4. </dt><dd class="enumerate-enumitem">Partition the columns into measured and unmeasured: <!-- l. 223 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>x</mi><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-bin" stretchy="false">+</mo> <mstyle mathvariant="bold"><mi>A</mi></mstyle><mi>u</mi><mstyle mathvariant="bold"><mi>u</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>c</mi></mstyle></mrow></math>.
+   </dd><dt class="enumerate-enumitem">
+5. </dt><dd class="enumerate-enumitem">Classify: unmeasured streams on a cycle of the unmeasured graph are
+   unobservable; measured streams that become self-loops after merging
+   along unmeasured streams are nonredundant. Redundant meters with
+   parallel projected columns form equivalent sets.</dd></dl>
+</div>
+<!-- l. 228 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Where we go next. </span>Part I has prepared the three ingredients: measurements
+with an error model, constraints with a structure, and the classification of the
+variables. Chapter <a href="04-linear-reconciliation.html#x8-360004">4</a> puts them together in the estimator itself, first for networks
+whose every stream is measured and then for the realistic case of unmeasured
+streams.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch3.html"></a> </p>
+<nav class='pager'><a class='prev' href='02-measurements-errors-and-the-assumptions.html'><small>Previous</small>Measurements, errors and the assumptions behind reconciliation</a><a class='next' href='04-linear-reconciliation.html'><small>Next</small>Linear reconciliation</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x7-240003.1'>3.1 The teaching plant</a></li><li><a href='#x7-250003.2'>3.2 From flowsheet to graph</a></li><li><a href='#x7-260003.3'>3.3 From graph to equations</a></li><li><a href='#x7-280003.4'>3.4 Measured and unmeasured variables</a></li><li><a href='#x7-290003.5'>3.5 Classification by graph rules</a></li><li><a href='#x7-300003.6'>3.6 Meter by meter</a></li><li><a href='#x7-350003.7'>3.7 A larger network</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

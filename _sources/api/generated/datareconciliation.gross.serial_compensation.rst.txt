@@ -1,0 +1,12 @@
+﻿datareconciliation.gross.serial\_compensation
+=============================================
+
+.. currentmodule:: datareconciliation.gross
+
+.. autofunction:: serial_compensation
+
+.. include:: datareconciliation.gross.serial_compensation.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

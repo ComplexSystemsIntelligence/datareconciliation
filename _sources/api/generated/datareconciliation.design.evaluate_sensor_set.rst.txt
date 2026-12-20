@@ -1,0 +1,12 @@
+﻿datareconciliation.design.evaluate\_sensor\_set
+===============================================
+
+.. currentmodule:: datareconciliation.design
+
+.. autofunction:: evaluate_sensor_set
+
+.. include:: datareconciliation.design.evaluate_sensor_set.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

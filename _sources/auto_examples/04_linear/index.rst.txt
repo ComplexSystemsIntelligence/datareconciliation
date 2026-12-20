@@ -1,0 +1,138 @@
+
+
+.. _sphx_glr_auto_examples_04_linear:
+
+Linear reconciliation
+---------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two meters measure the same flow, so the true values satisfy x1 - x2 = 0: they lie on a line. A measurement pair (y1, y2) is almost never on that line. Reconciliation moves it to the line along the shortest path, where distance is measured in units of the measurement uncertainty: the reconciled point is where the smallest uncertainty ellipse around the measurement touches the line. With equal uncertainties the path is perpendicular to the line; with unequal ones the imprecise meter moves more.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_linear/images/thumb/sphx_glr_plot_01_geometry_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_linear/plot_01_geometry`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The geometry of reconciliation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Five of the seven streams of the teaching plant carry a flow meter (F1, F2, F3, F4, F6); the bottoms F5 and the purge F7 do not. Reconciliation proceeds in three steps (Crowe, Garcia Campos and Hrymak, 1983):">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_linear/images/thumb/sphx_glr_plot_02_partially_measured_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_linear/plot_02_partially_measured`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reconciling a plant with unmeasured flows</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The covariance of the reconciled values follows from the linear algebra of the estimator, without any simulation. The example checks it: it reconciles five thousand independent measurement sets of the teaching plant (meters on F1, F2, F3, F4, F6) and compares the empirical standard deviations of the estimates with the theoretical ones. The redundant meters gain precision, the nonredundant product meter F4 does not, and the unmeasured F5 and F7 are estimated with a precision that depends on the meters they are computed from.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_linear/images/thumb/sphx_glr_plot_03_precision_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_linear/plot_03_precision`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How much more precise are the reconciled values?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Principal component analysis (PCA) and data reconciliation solve the same problem from opposite ends. The true flows of the teaching plant satisfy four balances, so they move in a three-dimensional subspace of the seven-dimensional space of flows. PCA, given only data, finds that subspace as the span of the leading principal components; the remaining components, those with the smallest variance, span the space of the balances. Projecting a sample onto the principal subspace is reconciliation with equal weights; after scaling every variable by its error standard deviation it is reconciliation with the weights Sigma^{-1} (Narasimhan and Shah 2008; Narasimhan and Bhatt 2015).">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_linear/images/thumb/sphx_glr_plot_04_pca_view_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_linear/plot_04_pca_view`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reconciliation and principal component analysis</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The closed-form solution of linear reconciliation knows nothing about the sign of a flow. If a small flow is computed from large ones, its estimate can be negative. Adding the bound x &gt;= 0 turns the problem into a quadratic program, which the package solves when the closed-form solution violates a bound.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_linear/images/thumb/sphx_glr_plot_05_bounds_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_linear/plot_05_bounds`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Bounds: when least squares returns a negative flow</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two examples of the literature, reconciled with their published data. The first is the heat exchanger with a bypass of Narasimhan and Jordache (1999, Table 1-1): all six flows measured with equal precision. The second is the single unit of Ripps (1965) with four streams of known composition, as reconciled by Crowe, Garcia Campos and Hrymak (1983, Example 1): three component balances, measurements of very different precision, and a gross error that the projection method finds.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_linear/images/thumb/sphx_glr_plot_06_classics_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_linear/plot_06_classics`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Two classical examples reproduced</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/04_linear/plot_01_geometry
+   /auto_examples/04_linear/plot_02_partially_measured
+   /auto_examples/04_linear/plot_03_precision
+   /auto_examples/04_linear/plot_04_pca_view
+   /auto_examples/04_linear/plot_05_bounds
+   /auto_examples/04_linear/plot_06_classics
+

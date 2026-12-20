@@ -1,0 +1,12 @@
+﻿datareconciliation.benchmarks.simulate\_positioning
+===================================================
+
+.. currentmodule:: datareconciliation.benchmarks
+
+.. autofunction:: simulate_positioning
+
+.. include:: datareconciliation.benchmarks.simulate_positioning.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,28 @@
+API reference
+=============
+
+The public API of ``datareconciliation`` by module. Estimators that learn from data follow the scikit-learn conventions; the notation is the one of the :doc:`book <../book>`.
+
+.. toctree::
+   :maxdepth: 1
+
+   network
+   classify
+   linear
+   nonlinear
+   thermo
+   gross
+   robust
+   dynamic
+   steady
+   hierarchical
+   design
+   placement
+   identification
+   learning
+   bayes
+   monitor
+   lifecycle
+   softsensors
+   plotting
+   benchmarks

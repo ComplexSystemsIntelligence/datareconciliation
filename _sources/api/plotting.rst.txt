@@ -1,0 +1,32 @@
+Figures
+=======
+
+.. currentmodule:: datareconciliation.plotting
+
+.. automodule:: datareconciliation.plotting
+   :no-members:
+
+Flowsheets with orthogonal lines and reconciliation plots.
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   use_style
+   plot_network
+   plot_reconciliation
+   plot_ellipse
+
+Constants
+---------
+
+.. autosummary::
+   :toctree: generated/
+
+   BRAND
+   PALETTE
+   CYCLE
+   CLASS_COLORS

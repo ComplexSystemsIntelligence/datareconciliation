@@ -1,0 +1,66 @@
+
+
+.. _sphx_glr_auto_examples_01_introduction:
+
+Where models meet measurements
+------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Before a trip you weigh yourself on the bathroom scale, then the suitcase on a hand-held luggage scale, and finally yourself holding the suitcase on the bathroom scale again. The three readings should satisfy one obvious law: you plus the suitcase weigh as much as you with the suitcase. They do not quite.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_introduction/images/thumb/sphx_glr_plot_00_scale_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_introduction/plot_00_scale`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A bathroom scale and a suitcase</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two feeds are mixed; three flow meters measure the two feeds and the mixed stream. The meters read 61.2, 39.1 and 103.0 kg/h, so the mixer seems to create 2.7 kg/h out of nothing. The balance F1 + F2 = F3 is certainly true; the meters certainly have errors. Reconciliation finds the values that satisfy the balance and are as close to the readings as the meters&#x27; uncertainties allow, tells how precise these values are, and tests whether the disagreement is larger than the meters can explain.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_introduction/images/thumb/sphx_glr_plot_01_first_session_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_introduction/plot_01_first_session`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A first session: three meters around a mixer</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/01_introduction/plot_00_scale
+   /auto_examples/01_introduction/plot_01_first_session
+

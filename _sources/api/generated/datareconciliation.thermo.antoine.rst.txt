@@ -1,0 +1,12 @@
+﻿datareconciliation.thermo.antoine
+=================================
+
+.. currentmodule:: datareconciliation.thermo
+
+.. autofunction:: antoine
+
+.. include:: datareconciliation.thermo.antoine.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/preface.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/01-where-models-meet-measurements.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/02-measurements-errors-and-the-assumptions.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/03-from-flowsheet-to-equations-process.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/04-linear-reconciliation.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/05-nonlinear-reconciliation.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/06-when-the-assumptions-fail-gross.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/07-dynamic-reconciliation.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/08-hierarchical-and-multi-scale-reconciliation.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/09-designing-measurement-networks.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/10-reconciliation-and-parameter-estimation.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/11-learning-models-and-constraints-from.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/12-bayesian-and-learning-based-reconciliation.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/13-reconciliation-in-operation.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/14-data-driven-soft-sensors.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/15-reconciliation-before-and-beside-the.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/16-hybrid-soft-sensors.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/17-monitoring-diagnosis-and-the-applicability.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/18-adaptive-soft-sensors-and-their.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/19-deployment-and-a-complete-case.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/a-mathematical-background.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/b-api-reference.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/c-the-example-gallery.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/datareconciliation/book/how-to-read-this-book.html</loc></url>
+</urlset>

@@ -1,0 +1,12 @@
+﻿datareconciliation.classify.classify\_graph
+===========================================
+
+.. currentmodule:: datareconciliation.classify
+
+.. autofunction:: classify_graph
+
+.. include:: datareconciliation.classify.classify_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

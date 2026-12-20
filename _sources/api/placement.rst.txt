@@ -1,0 +1,37 @@
+Multi-objective sensor placement
+================================
+
+.. currentmodule:: datareconciliation.placement
+
+.. automodule:: datareconciliation.placement
+   :no-members:
+
+QR structure, information-matrix criteria, detection power, NSGA-II, MOGA and simulated annealing.
+
+Classes
+-------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+
+   SensorPlacementProblem
+   PlacementResult
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   null_basis
+   information_matrix
+   placement_criteria
+   degree_of_estimability
+   detection_power
+   nondominated
+   hypervolume_2d
+   nsga2
+   moga
+   mosa

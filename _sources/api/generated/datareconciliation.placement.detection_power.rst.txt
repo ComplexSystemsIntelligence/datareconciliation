@@ -1,0 +1,12 @@
+﻿datareconciliation.placement.detection\_power
+=============================================
+
+.. currentmodule:: datareconciliation.placement
+
+.. autofunction:: detection_power
+
+.. include:: datareconciliation.placement.detection_power.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

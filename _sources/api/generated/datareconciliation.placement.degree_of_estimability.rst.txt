@@ -1,0 +1,12 @@
+﻿datareconciliation.placement.degree\_of\_estimability
+=====================================================
+
+.. currentmodule:: datareconciliation.placement
+
+.. autofunction:: degree_of_estimability
+
+.. include:: datareconciliation.placement.degree_of_estimability.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

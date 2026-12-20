@@ -1,0 +1,12 @@
+﻿datareconciliation.dynamic.moving\_window\_reconciliation
+=========================================================
+
+.. currentmodule:: datareconciliation.dynamic
+
+.. autofunction:: moving_window_reconciliation
+
+.. include:: datareconciliation.dynamic.moving_window_reconciliation.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

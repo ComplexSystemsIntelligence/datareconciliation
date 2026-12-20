@@ -1,0 +1,87 @@
+> Aggregation also happens in time. An online flow meter reports hourly quantities with an error of 3 percent;
+
+Source: https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/08_hierarchical/plot_02_temporal.html
+
+# Temporal hierarchies: hourly readings and a daily fiscal total
+
+Aggregation also happens in time. An online flow meter reports hourly quantities with an error of 3 percent; a fiscal meter at the custody transfer point, calibrated and certified, reports only the daily total, with an error of 0.3 percent. The hourly values of a day must add up to the daily total: 24 variables and one constraint per day, a temporal hierarchy (Athanasopoulos et al. 2017).
+
+Reconciling the hourly readings against the daily total distributes the difference over the hours in proportion to their variances. The example reconciles 30 days and compares the hourly errors before and after.
+
+![plot 02 temporal](https://complexsystemsintelligence.github.io/datareconciliation/_images/sphx_glr_plot_02_temporal_001.png)
+
+```
+hourly meter : mean error +1.33 t/h, RMS error 3.35 t/h
+reconciled   : mean error +0.28 t/h, RMS error 2.97 t/h
+
+<matplotlib.legend.Legend object at 0x7f9334e32ea0>
+
+```
+
+```Python
+import matplotlib.pyplot as plt
+import numpy as np
+
+from datareconciliation import reconcile_linear
+from datareconciliation.plotting import [PALETTE](https://complexsystemsintelligence.github.io/datareconciliation/api/generated/datareconciliation.plotting.PALETTE.html#datareconciliation.plotting.PALETTE), [use_style](https://complexsystemsintelligence.github.io/datareconciliation/api/generated/datareconciliation.plotting.use_style.html#datareconciliation.plotting.use_style)
+
+[use_style](https://complexsystemsintelligence.github.io/datareconciliation/api/generated/datareconciliation.plotting.use_style.html#datareconciliation.plotting.use_style)()
+rng = [np.random.default_rng](https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.default_rng)(14)
+days, H = 30, 24
+hours = [np.arange](https://numpy.org/doc/stable/reference/generated/numpy.arange.html#numpy.arange)(days * H)
+truth = (
+    100
+    + 20 * [np.sin](https://numpy.org/doc/stable/reference/generated/numpy.sin.html#numpy.sin)(2 * [np.pi](https://numpy.org/doc/stable/reference/constants.html#numpy.pi) * (hours % H) / H)
+    + 5 * rng.standard_normal(days * H).cumsum() / 10
+)
+truth = [np.clip](https://numpy.org/doc/stable/reference/generated/numpy.clip.html#numpy.clip)(truth, 40, None)  # t per hour
+hourly = (
+    truth * (1 + 0.03 * rng.standard_normal(truth.size)) + 1.5
+)  # 3 % noise and a 1.5 t/h offset
+A = [np.r_](https://numpy.org/doc/stable/reference/generated/numpy.r_.html#numpy.r_)[[np.ones](https://numpy.org/doc/stable/reference/generated/numpy.ones.html#numpy.ones)(H), -1.0][None, :]  # sum of hours - daily total = 0
+rec = [np.empty_like](https://numpy.org/doc/stable/reference/generated/numpy.empty_like.html#numpy.empty_like)(hourly)
+for d in range(days):
+    sl = slice(d * H, (d + 1) * H)
+    total = truth[sl].sum() * (1 + 0.003 * rng.standard_normal())
+    y = [np.r_](https://numpy.org/doc/stable/reference/generated/numpy.r_.html#numpy.r_)[hourly[sl], total]
+    sig = [np.r_](https://numpy.org/doc/stable/reference/generated/numpy.r_.html#numpy.r_)[0.03 * hourly[sl], 0.003 * total]
+    rec[sl] = reconcile_linear(A, y, sig).x_hat[:H]
+for name, v in [("hourly meter", hourly), ("reconciled", rec)]:
+    e = v - truth
+    print(
+        f"{name:13s}: mean error {e.mean():+.2f} t/h, RMS error "
+        f"{[np.sqrt](https://numpy.org/doc/stable/reference/generated/numpy.sqrt.html#numpy.sqrt)([np.mean](https://numpy.org/doc/stable/reference/generated/numpy.mean.html#numpy.mean)(e**2)):.2f} t/h"
+    )
+fig, ax = [plt.subplots](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots)(figsize=(6.2, 2.6))
+k = slice(0, 72)
+ax.plot(
+    hours[k],
+    hourly[k],
+    color=[PALETTE](https://complexsystemsintelligence.github.io/datareconciliation/api/generated/datareconciliation.plotting.PALETTE.html#datareconciliation.plotting.PALETTE)["gray"],
+    lw=0.8,
+    label="hourly meter",
+)
+ax.plot(
+    hours[k],
+    rec[k],
+    color=[PALETTE](https://complexsystemsintelligence.github.io/datareconciliation/api/generated/datareconciliation.plotting.PALETTE.html#datareconciliation.plotting.PALETTE)["blue"],
+    lw=1.2,
+    label="reconciled with daily totals",
+)
+ax.plot(
+    hours[k],
+    truth[k],
+    color=[PALETTE](https://complexsystemsintelligence.github.io/datareconciliation/api/generated/datareconciliation.plotting.PALETTE.html#datareconciliation.plotting.PALETTE)["verm"],
+    lw=1.0,
+    ls="--",
+    label="true",
+)
+ax.set_xlabel("hour")
+ax.set_ylabel("t/h")
+ax.legend(ncols=3, fontsize=7, loc="upper left")
+
+```
+
+**Total running time of the script:** (0 minutes 0.080 seconds)
+
+[Gallery generated by Sphinx-Gallery](https://sphinx-gallery.github.io)

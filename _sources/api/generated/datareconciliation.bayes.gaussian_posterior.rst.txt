@@ -1,0 +1,12 @@
+﻿datareconciliation.bayes.gaussian\_posterior
+============================================
+
+.. currentmodule:: datareconciliation.bayes
+
+.. autofunction:: gaussian_posterior
+
+.. include:: datareconciliation.bayes.gaussian_posterior.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

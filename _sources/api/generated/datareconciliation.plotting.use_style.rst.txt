@@ -1,0 +1,12 @@
+﻿datareconciliation.plotting.use\_style
+======================================
+
+.. currentmodule:: datareconciliation.plotting
+
+.. autofunction:: use_style
+
+.. include:: datareconciliation.plotting.use_style.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

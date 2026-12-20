@@ -1,0 +1,12 @@
+﻿datareconciliation.steady.steady\_state\_mask
+=============================================
+
+.. currentmodule:: datareconciliation.steady
+
+.. autofunction:: steady_state_mask
+
+.. include:: datareconciliation.steady.steady_state_mask.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

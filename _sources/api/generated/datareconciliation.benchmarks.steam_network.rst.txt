@@ -1,0 +1,12 @@
+﻿datareconciliation.benchmarks.steam\_network
+============================================
+
+.. currentmodule:: datareconciliation.benchmarks
+
+.. autofunction:: steam_network
+
+.. include:: datareconciliation.benchmarks.steam_network.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,91 @@
+> Exhaustive enumeration grows as 2^n; the steam network with sixteen streams already has 65,536 sensor sets. Greedy algorithms give good designs at a fraction of the effort.
+
+Source: https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/09_design/plot_02_greedy.html
+
+# Greedy placement on the steam network: forward and backward
+
+Exhaustive enumeration grows as 2^n; the steam network with sixteen streams already has 65,536 sensor sets. Greedy algorithms give good designs at a fraction of the effort. Forward selection adds meters one at a time, always the one that improves the design most per unit cost. Backward elimination starts from the fully instrumented network and removes meters one at a time, always the one whose loss hurts least. The example compares both, for the mean standard deviation of all sixteen flows, with 300 random sets of each size.
+
+![plot 02 greedy](https://complexsystemsintelligence.github.io/datareconciliation/_images/sphx_glr_plot_02_greedy_001.png)
+
+```
+n_sensors     7      8      9      10     11     12     13     14     15     16
+forward    1.952  1.340  1.095  0.974  0.921  0.876  0.846  0.823  0.802  0.786
+backward   1.307  1.053  0.989  0.936  0.896  0.861  0.837  0.816  0.798  0.786
+backward design with 7 meters: ['S1', 'S6', 'S7', 'S9', 'S12', 'S14', 'S15']
+best random: {7: 1.307, 8: 1.053, 9: 1.001, 10: 0.947, 11: 0.896, 12: 0.869, 13: 0.84, 14: 0.816, 15: 0.798, 16: 0.786}
+
+<matplotlib.legend.Legend object at 0x7f931cfc4650>
+
+```
+
+```Python
+import matplotlib.pyplot as plt
+import numpy as np
+
+from datareconciliation import (
+    backward_elimination,
+    evaluate_sensor_set,
+    greedy_placement,
+)
+from datareconciliation.benchmarks import [steam_network](https://complexsystemsintelligence.github.io/datareconciliation/api/generated/datareconciliation.benchmarks.steam_network.html#datareconciliation.benchmarks.steam_network)
+from datareconciliation.plotting import [PALETTE](https://complexsystemsintelligence.github.io/datareconciliation/api/generated/datareconciliation.plotting.PALETTE.html#datareconciliation.plotting.PALETTE), [use_style](https://complexsystemsintelligence.github.io/datareconciliation/api/generated/datareconciliation.plotting.use_style.html#datareconciliation.plotting.use_style)
+
+[use_style](https://complexsystemsintelligence.github.io/datareconciliation/api/generated/datareconciliation.plotting.use_style.html#datareconciliation.plotting.use_style)()
+rng = [np.random.default_rng](https://numpy.org/doc/stable/reference/random/generator.html#numpy.random.default_rng)(0)
+net, x = [steam_network](https://complexsystemsintelligence.github.io/datareconciliation/api/generated/datareconciliation.benchmarks.steam_network.html#datareconciliation.benchmarks.steam_network)()
+B, names = net.incidence(), net.stream_names
+sigma = (0.025 * x).clip(lower=0.5).to_numpy()
+steps = greedy_placement(B, sigma)
+back = backward_elimination(B, sigma)
+fwd = steps.set_index("n_sensors")["mean_sd_key"].rename("forward")
+bwd = back.set_index("n_sensors")["mean_sd_key"].rename("backward")
+cmp_ = fwd.to_frame().join(bwd)
+print(cmp_.loc[7:].round(3).T.to_string())
+seven = back.set_index("n_sensors").loc[7, "sensors"]
+print("backward design with 7 meters:", [names[i] for i in seven])
+rand = {}
+best_random = {}
+for k in range(7, 17):
+    vals = 
+    for _ in range(300):
+        s = rng.choice(16, k, replace=False)
+        ev = evaluate_sensor_set(B, s, sigma)
+        if [np.isfinite](https://numpy.org/doc/stable/reference/generated/numpy.isfinite.html#numpy.isfinite)(ev["mean_sd_key"]):
+            vals.append(ev["mean_sd_key"])
+    rand[k] = vals
+    best_random[k] = min(vals)
+print("best random:", {k: round(v, 3) for k, v in best_random.items()})
+fig, ax = [plt.subplots](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots)(figsize=(6.0, 2.8))
+ax.boxplot(
+    [rand[k] for k in rand],
+    positions=list(rand),
+    widths=0.5,
+    showfliers=False,
+)
+ok = [np.isfinite](https://numpy.org/doc/stable/reference/generated/numpy.isfinite.html#numpy.isfinite)(steps["mean_sd_key"])
+ax.plot(
+    steps["n_sensors"][ok],
+    steps["mean_sd_key"][ok],
+    "-o",
+    color=[PALETTE](https://complexsystemsintelligence.github.io/datareconciliation/api/generated/datareconciliation.plotting.PALETTE.html#datareconciliation.plotting.PALETTE)["orange"],
+    ms=4,
+    label="forward",
+)
+ax.plot(
+    back["n_sensors"],
+    back["mean_sd_key"],
+    "-s",
+    color=[PALETTE](https://complexsystemsintelligence.github.io/datareconciliation/api/generated/datareconciliation.plotting.PALETTE.html#datareconciliation.plotting.PALETTE)["blue"],
+    ms=4,
+    label="backward",
+)
+ax.set_xlabel("number of meters")
+ax.set_ylabel("mean σ of all flows (t/h)")
+ax.legend(loc="upper right")
+
+```
+
+**Total running time of the script:** (0 minutes 0.704 seconds)
+
+[Gallery generated by Sphinx-Gallery](https://sphinx-gallery.github.io)

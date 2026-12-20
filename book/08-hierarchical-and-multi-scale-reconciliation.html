@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>8 Hierarchical and multi-scale reconciliation · Data Reconciliation in Python</title>
+<meta name="description" content="Many systems are measured on several levels at once: a site meter and the meters of its plants and units, hourly readings and a daily fiscal total, a model of the plant and soft sensors of its units." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/08-hierarchical-and-multi-scale-reconciliation.html" />
+<meta property="og:title" content="8 Hierarchical and multi-scale reconciliation · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/08-hierarchical-and-multi-scale-reconciliation.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="Many systems are measured on several levels at once: a site meter and the meters of its plants and units, hourly readings and a daily fiscal total, a model of the plant and soft sensors of its units." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/08-hierarchical-and-multi-scale-reconciliation.html#chapter","name":"8 Hierarchical and multi-scale reconciliation","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/08-hierarchical-and-multi-scale-reconciliation.html","description":"Many systems are measured on several levels at once: a site meter and the meters of its plants and units, hourly readings and a daily fiscal total, a model of the plant and soft sensors of its units.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/#book","name":"Data Reconciliation in Python","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/datareconciliation/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","affiliation":{"@type":"Organization","name":"University of Pannonia"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/datareconciliation/book/08-hierarchical-and-multi-scale-reconciliation.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li class='current'><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to read this book</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 8</span><br/><a id="x12-800008"></a>Hierarchical and multi-scale reconciliation</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Many systems are measured on several levels at once: a site meter and the
+meters of its plants and units, hourly readings and a daily fiscal total, a
+model of the plant and soft sensors of its units. The levels are tied by
+aggregation, the simplest linear constraint there is, and they almost never
+agree. This chapter shows that making them agree is reconciliation with a
+hierarchical model, applies it to meters across a structure and across
+time, and then to the predictions of models on several levels, where the
+same estimator is known in the forecasting literature as optimal forecast
+reconciliation.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-35"><colgroup id="TBL-35-1g"><col id="TBL-35-1"/><col id="TBL-35-2"/></colgroup><tr id="TBL-35-1-"><td class="td01" id="TBL-35-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-35-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">How
+  are
+  measurements
+  or
+  predictions
+  made
+  coherent
+  across
+  the
+  levels
+  of
+  a
+  hierarchy?</span> </p></td>
+</tr><tr id="TBL-35-2-"><td class="td01" id="TBL-35-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Given</span> </p></td><td class="td10" id="TBL-35-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Values
+  on
+  every
+  level
+  (some
+  may
+  be
+  missing);
+  their
+  error
+  variances</span> </p></td>
+</tr><tr id="TBL-35-3-"><td class="td01" id="TBL-35-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Assumptions</span> </p></td><td class="td10" id="TBL-35-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">The
+  aggregation
+  is
+  exact:
+  a
+  parent
+  is
+  the
+  sum
+  of
+  its
+  children</span> </p></td>
+</tr><tr id="TBL-35-4-"><td class="td01" id="TBL-35-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-35-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Coherent
+  values
+  on
+  every
+  level,
+  with
+  their
+  precision</span> </p></td>
+</tr><tr id="TBL-35-5-"><td class="td01" id="TBL-35-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">In
+the
+package</span> </p></td><td class="td10" id="TBL-35-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">Hierarchy</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">reconcile_linear</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">reconcile_hierarchy</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">error_weights</span> </p></td>
+</tr><tr id="TBL-35-6-"><td class="td01" id="TBL-35-6-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-8-1"><span class="titlemark">8.1   </span> <a id="x12-810008.1"></a>Hierarchies everywhere</h3>
+<!-- l. 14 --><p class="noindent">Energy is metered at the grid connection, at each plant and at each large
+consumer; production is reported per line, per plant and per site; national
+statistics report sectors and their sum; forecasts are made for products, product
+groups and the total. In each case a <span class="ec-lmri-10x-x-109">hierarchy </span>defines the constraints: every
+parent equals the sum of its children. Stone, Champernowne and Meade proposed
+in 1942 to adjust the national income accounts by least squares weighted by the
+uncertainty of each estimate [<a id="x12-81001"></a><a href="main_webli4.html#cite.0@stone1942">12</a>], two decades before the first reconciliation of a
+refinery [<a id="x12-81002"></a><a href="main_webli4.html#cite.0@kuehn1961">3</a>]; it is the same problem.
+</p><!-- l. 16 --><p class="indent">   A hierarchy with <!-- l. 16 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>n</mi></mrow><mrow><mi>b</mi></mrow></msub></math>
+bottom series and <!-- l. 16 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math>
+series in total is described by its <span class="ec-lmri-10x-x-109">summing matrix</span>
+<!-- l. 16 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>S</mi></mstyle> <mo class="MathClass-rel" stretchy="false">∈</mo><msup><mrow><mo class="MathClass-open" stretchy="false">{</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">}</mo></mrow><mrow><mi>n</mi><mo class="MathClass-bin" stretchy="false">×</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>b</mi></mrow></msub></mrow></msup></mrow></math>,
+which expresses every series as a sum of bottom series, or equivalently by one
+constraint per parent, </p><table class="equation"><tr><td>
+<!-- l. 17 --><p class="indent">
+</p><!-- l. 17 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x12-81003r1"></mstyle><!-- endlabel --><msub><mrow><mi>x</mi></mrow><mrow><mstyle class="text"><mtext>parent</mtext></mstyle></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><munder class="msub"><mrow><mo>∑</mo>
+</mrow><mrow><mi>c</mi><mspace class="thinspace" width="0.17em"></mspace><mo class="MathClass-rel" stretchy="false">∈</mo><mspace class="thinspace" width="0.17em"></mspace><mstyle class="text"><mtext>children</mtext></mstyle></mrow></munder><msub><mrow><mi>x</mi></mrow><mrow><mi>c</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(8.1)</td></tr></table>
+<!-- l. 20 --><p class="indent">   which collected for all parents gives a constraint matrix
+<!-- l. 20 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math> with
+<!-- l. 20 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>S</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle></mrow></math>. The
+graph of chapter <a href="03-from-flowsheet-to-equations-process.html#x7-230003">3</a> reappears: the hierarchy is a flow network in which every
+parent is a splitter whose outlets are its children.
+</p><!-- l. 22 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-8-2"><span class="titlemark">8.2   </span> <a id="x12-820008.2"></a>Reconciling meters across a structure</h3>
+<!-- l. 24 --><p class="noindent">Figure <a href="#x12-82001r1">8.1</a> shows the electricity metering of a site: a fiscal meter at
+the grid connection (0.5 percent uncertainty), two plant meters (1
+percent) and sub-meters on four of the five process units (3 percent).
+Unit U5 has no sub-meter. On a given day the site meter reads
+3.5<!-- l. 24 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>MWh</mi></mstyle></mrow></math>
+more than the two plant meters together, and plant P1 reads
+1.0<!-- l. 24 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>MWh</mi></mstyle></mrow></math>
+less than its three sub-meters: the familiar picture of energy reports whose levels
+do not add up.
+</p>
+<figure class="figure">
+<!-- l. 27 --><p class="noindent"><img alt="Figure 8.1" src="main_web17x.svg"/>
+<a id="x12-82001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.1. </span></span><span class="content"><span class="ec-lmr-10">The electricity metering of a site: a fiscal meter, two plant meters and
+sub-meters on four of five units, with their relative uncertainties. Every parent is
+the sum of its children.</span>
+</span></figcaption><!-- tex4ht:label?: x12-82001r1  -->
+</figure>
+<div class="box exbox">
+<a id="x12-82002r1"></a>
+<!-- l. 46 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 8.1 The electricity metering of a site</span>
+</p><!-- l. 48 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Reconcile the readings of the site of fig. <a href="#x12-82001r1">8.1</a> on one day (simulated),
+estimate the unmetered unit U5, and compare the relative standard deviations
+before and after.
+</p><!-- l. 50 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 51 --><pre class="lstinputlisting" id="listing-42"><span class="label"><a id="x12-82004r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">h</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= Hierarchy(</span> 
+</span><span class="label"><a id="x12-82005r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Site</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]}</span></span> 
+<span class="label"><a id="x12-82006r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-82007r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">A</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= h.constraint_matrix()</span> 
+</span><span class="label"><a id="x12-82008r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">truth</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.Series(</span> 
+</span><span class="label"><a id="x12-82009r35"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">42.0,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">18.0,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">25.0,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">61.0,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">14.0}</span> 
+</span><span class="label"><a id="x12-82010r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-82011r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= h.summing_matrix() @ truth[h.bottom].to_numpy()</span> 
+</span><span class="label"><a id="x12-82012r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rel</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x12-82013r39"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Site</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.005,</span> 
+</span><span class="label"><a id="x12-82014r40"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.01,</span> 
+</span><span class="label"><a id="x12-82015r41"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.01,</span> 
+</span><span class="label"><a id="x12-82016r42"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.03,</span> 
+</span><span class="label"><a id="x12-82017r43"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.03,</span> 
+</span><span class="label"><a id="x12-82018r44"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.03,</span> 
+</span><span class="label"><a id="x12-82019r45"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.03,</span> 
+</span><span class="label"><a id="x12-82020r46"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.nan,</span> 
+</span><span class="label"><a id="x12-82021r47"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x12-82022r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([rel[s] * v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">zip</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">h</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">series</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x)])</span> 
+</span><span class="label"><a id="x12-82023r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">measured</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.isfinite(sigma)</span> 
+</span><span class="label"><a id="x12-82024r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.where(measured, x + rng.normal(0, np.nan_to_num(sigma)), np.nan)</span> 
+</span><span class="label"><a id="x12-82025r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= reconcile_linear(A, y, sigma, measured, names=h.series)</span> 
+</span><span class="label"><a id="x12-82026r52"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= res.to_frame()[</span> 
+</span><span class="label"><a id="x12-82027r53"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">measured</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sigma</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reconciled</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sigma_hat</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">status</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x12-82028r54"></a></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x12-82029r55"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">insert</span></span><span style="color:#000000"><span class="ec-lmtt-9">(0,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">true</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x)</span> 
+</span><span class="label"><a id="x12-82030r56"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-82031r57"></a></span><span style="color:#000000"><span class="ec-lmtt-9">m</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">dict</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">zip</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">h</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">series</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y))</span> 
+</span><span class="label"><a id="x12-82032r58"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x12-82033r59"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">site</span></span><span style="color:#008662"> <span class="ec-lmtt-9">- plants: %.2f MWh, P1 - its units: %.2f MWh"</span> 
+</span><span class="label"><a id="x12-82034r60"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">% (</span> 
+</span><span class="label"><a id="x12-82035r61"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">m[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Site</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- m[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- m[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x12-82036r62"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">m[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- m[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- m[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- m[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x12-82037r63"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x12-82038r64"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 51 --><p class="noindent"><span class="ec-lmr-8">Example
+                                        </span><span class="ec-lmtt-8">08_hierarchical/plot_01_submetering</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/08_hierarchical/plot_01_submetering.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/08_hierarchical/plot_01_submetering.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 53 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>Reconciliation makes the readings coherent and sharpens them
+(fig. <a href="#x12-82041r2">8.2</a>). The plant meters gain most, from 1.0 to 0.7–0.8 percent, because each
+is checked from above by the site meter and, for P1, from below by the sum of its
+sub-meters. The structure also shows a limitation that is easy to overlook.
+Because U5 has no meter, the balance of P2 is used up to compute it, and the
+sub-meter of U4 becomes nonredundant: it is not corrected at all, and its
+error passes unchecked into the estimate of U5. In this sample U4 reads
+3.7<!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>MWh</mi></mstyle></mrow></math>
+too low, and U5 is estimated at 19.1 instead of
+14.0<!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>MWh</mi></mstyle></mrow></math>.
+A missing sub-meter makes its sibling uncheckable, which is the graph rule of
+section <a href="03-from-flowsheet-to-equations-process.html#x7-290003.5">3.5</a> in a new setting.
+</p>
+<figure class="figure">
+<!-- l. 55 --><p class="noindent"><img alt="Figure 8.2" class="exfig" src="figures/08_hierarchical/plot_01_submetering_1.png"/><a id="x12-82041r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.2. </span></span><span class="content"><span class="ec-lmr-10">Relative standard deviations of the site, plant and unit meters (grey)
+and of the reconciled values (blue). U5 is computed; U4 is nonredundant because
+its sibling has no meter.</span> </span></figcaption><!-- tex4ht:label?: x12-82041r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/08_hierarchical/plot_01_submetering.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/08_hierarchical/plot_01_submetering.html" target="_blank" rel="noopener">Example <code>plot_01_submetering.py</code> in the gallery</a></p></figure>
+<!-- l. 57 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Metering hierarchies are balances, and the graph rules apply: a missing
+sub-meter makes its sibling nonredundant, and the sibling’s error passes
+unchecked into the estimate.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-8-3"><span class="titlemark">8.3   </span> <a id="x12-830008.3"></a>Temporal hierarchies</h3>
+<!-- l. 63 --><p class="noindent">Aggregation also happens in time. An online meter reports hourly quantities; a
+fiscal meter at a custody transfer point reports the daily total with a much
+smaller error. The hourly values of a day must add up to the daily total: a
+temporal hierarchy with 24 children and one parent per day [<a id="x12-83001"></a><a href="main_webli4.html#cite.0@athanasopoulos2017">55</a>]. More levels
+follow naturally: days sum to months, and the monthly invoice is often the most
+trusted number of all.
+</p>
+<figure class="figure">
+<!-- l. 66 --><p class="noindent"><img alt="Figure 8.3" src="main_web18x.svg"/>
+<a id="x12-83002r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.3. </span></span><span class="content"><span class="ec-lmr-10">A temporal hierarchy: the hourly values of a day must add up to the
+daily total.</span>
+</span></figcaption><!-- tex4ht:label?: x12-83002r3  -->
+</figure>
+<div class="box exbox">
+<a id="x12-83003r2"></a>
+<!-- l. 76 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 8.2 Hourly readings and daily fiscal totals</span>
+</p><!-- l. 78 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>An online meter reports hourly quantities with a 3 percent random error and
+reads 1.5<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>t</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>
+too high on average; a fiscal meter reports precise daily totals. Reconcile every
+day of simulated data against its fiscal total.
+</p><!-- l. 80 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 81 --><pre class="lstinputlisting" id="listing-43"><span class="label"><a id="x12-83005r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">days</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">H = 30, 24</span> 
+</span><span class="label"><a id="x12-83006r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">hours</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.arange(days * H)</span> 
+</span><span class="label"><a id="x12-83007r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">truth</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (</span> 
+</span><span class="label"><a id="x12-83008r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">100</span> 
+</span><span class="label"><a id="x12-83009r32"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">+ 20 * np.sin(2 * np.pi * (hours % H) / H)</span> 
+</span><span class="label"><a id="x12-83010r33"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">+ 5 * rng.standard_normal(days * H).cumsum() / 10</span> 
+</span><span class="label"><a id="x12-83011r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-83012r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">truth</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.clip(truth, 40,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">t per hour</span> 
+</span><span class="label"><a id="x12-83013r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">hourly</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (</span> 
+</span><span class="label"><a id="x12-83014r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">truth * (1 + 0.03 * rng.standard_normal(truth.size)) + 1.5</span> 
+</span><span class="label"><a id="x12-83015r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">3 % noise and a 1.5 t/h offset</span> 
+</span><span class="label"><a id="x12-83016r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">A</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.r_[np.ones(H), -1.0][</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">:]</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">sum of hours - daily total = 0</span> 
+</span><span class="label"><a id="x12-83017r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rec</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.empty_like(hourly)</span> 
+</span><span class="label"><a id="x12-83018r41"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">d</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">days</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x12-83019r42"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">sl =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">slice</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">d</span></span><span style="color:#000000"> <span class="ec-lmtt-9">* H, (d + 1) * H)</span> 
+</span><span class="label"><a id="x12-83020r43"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">total = truth[sl].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"> <span class="ec-lmtt-9">* (1 + 0.003 * rng.standard_normal())</span> 
+</span><span class="label"><a id="x12-83021r44"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">y = np.r_[hourly[sl], total]</span> 
+</span><span class="label"><a id="x12-83022r45"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">sig = np.r_[0.03 * hourly[sl], 0.003 * total]</span> 
+</span><span class="label"><a id="x12-83023r46"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rec[sl] = reconcile_linear(A, y, sig).x_hat[:H]</span> 
+</span><span class="label"><a id="x12-83024r47"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hourly</span></span><span style="color:#008662"> <span class="ec-lmtt-9">meter"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hourly), (</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reconciled</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rec)]:</span> 
+</span><span class="label"><a id="x12-83025r48"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">e = v - truth</span> 
+</span><span class="label"><a id="x12-83026r49"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x12-83027r50"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:13</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">mean error {e.mean():+.2f} t/h, RMS error "</span> 
+</span><span class="label"><a id="x12-83028r51"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">np</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">sqrt</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">np</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">e</span></span><span style="color:#008662"><span class="ec-lmtt-9">**2)</span></span><span style="color:#008662"><span class="ec-lmtt-9">)</span></span><span style="color:#008662"><span class="ec-lmtt-9">:.2</span></span><span style="color:#008662"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">t/h"</span> 
+</span><span class="label"><a id="x12-83029r52"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 81 --><p class="noindent"><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">08_hierarchical/plot_02_temporal</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/08_hierarchical/plot_02_temporal.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/08_hierarchical/plot_02_temporal.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 83 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>Reconciling every day against its fiscal total
+removes most of the offset, the mean error drops from 1.33 to
+0.28<!-- l. 83 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>t</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>,
+and the root-mean-square error from 3.35 to
+2.97<!-- l. 83 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>t</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>
+(fig. <a href="#x12-83032r4">8.4</a>). The random hourly errors remain: one constraint per day cannot
+correct 24 independent errors, it can only correct their sum. A temporal
+hierarchy is therefore most useful against systematic errors of the fine
+scale, which it removes almost completely, and the reconciled hourly
+series is consistent with the invoice, which is often the requirement that
+matters.
+</p>
+<figure class="figure">
+<!-- l. 85 --><p class="noindent"><img alt="Figure 8.4" class="exfig" src="figures/08_hierarchical/plot_02_temporal_1.png"/><a id="x12-83032r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.4. </span></span><span class="content"><span class="ec-lmr-10">Three days of hourly readings of an online meter (grey), the same
+readings reconciled with the daily totals of a fiscal meter (blue), and the true values
+(dashed).</span> </span></figcaption><!-- tex4ht:label?: x12-83032r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/08_hierarchical/plot_02_temporal.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/08_hierarchical/plot_02_temporal.html" target="_blank" rel="noopener">Example <code>plot_02_temporal.py</code> in the gallery</a></p></figure>
+<!-- l. 87 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>One constraint per day corrects the sum of 24 errors, not each of them:
+temporal hierarchies remove systematic errors of the fine scale and make the
+series consistent with the trusted total.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-8-4"><span class="titlemark">8.4   </span> <a id="x12-840008.4"></a>Reconciling the predictions of models</h3>
+<!-- l. 93 --><p class="noindent">The values on the levels of a hierarchy need not be measurements. When a
+quantity is predicted on several levels by independent models — soft sensors on
+the units, a model of each plant, a forecast for the site — the predictions do not
+add up, and they can be reconciled exactly like measurements: the prediction
+errors play the role of the measurement errors, and their variances, estimated
+on validation data, give the weights. Hanzelik, Kummer and Abonyi
+developed this approach for the soft sensors of an industrial plant [<a id="x12-84001"></a><a href="main_webli4.html#cite.0@hanzelik2024">56</a>,
+<a id="x12-84002"></a><a href="main_webli4.html#cite.0@hanzelik2026thesis">57</a>].
+</p><!-- l. 95 --><p class="indent">   The forecasting literature arrived at the same estimator from the other side. For base forecasts
+<!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mo accent="true">^</mo></mover></math> of all series and
+the covariance <!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>W</mi></mstyle></math>
+of their errors, the reconciled forecasts </p><table class="equation"><tr><td>
+<!-- l. 96 --><p class="indent">
+</p><!-- l. 96 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x12-84003r2"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mo accent="true">~</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>S</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><msup><mrow><mstyle mathvariant="bold"><mi>S</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>W</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mstyle mathvariant="bold"><mi>S</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><msup><mrow><mstyle mathvariant="bold"><mi>S</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>W</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mo accent="true">^</mo></mover>
+</mrow></math></td><td class="eq-no">(8.2)</td></tr></table>
+<!-- l. 99 --><p class="indent">   are the minimum-trace (MinT) or weighted-least-squares reconciliation of
+Hyndman et al. [<a id="x12-84004"></a><a href="main_webli4.html#cite.0@hyndman2011">13</a>] and Wickramasuriya, Athanasopoulos and Hyndman [<a id="x12-84005"></a><a href="main_webli4.html#cite.0@wickramasuriya2019">58</a>];
+Athanasopoulos et al. review its many variants [<a id="x12-84006"></a><a href="main_webli4.html#cite.0@athanasopoulos2024">14</a>]. Equation (<a href="#x12-84003r2">8.2<!-- tex4ht:ref: eq:hier:mint  --></a>) is the
+data-reconciliation estimator (<a href="04-linear-reconciliation.html#x8-38002r3">4.3<!-- tex4ht:ref: eq:linear:solution  --></a>) written in terms of the summing matrix: minimising
+<!-- l. 99 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>y</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>W</mi></mstyle><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-open" stretchy="false">(</mo><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>y</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> subject to
+                                                                     
+
+                                                                     
+<!-- l. 99 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>y</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle></mrow></math> gives the same
+<!-- l. 99 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mo accent="true">~</mo></mover></math>, because the
+columns of <!-- l. 99 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>S</mi></mstyle></math>
+are linearly independent and span the whole null space of
+<!-- l. 99 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>A</mi></mstyle></math>:
+<!-- l. 99 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>S</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mn>0</mn></mstyle></mrow></math> alone
+would not suffice, every coherent vector must also be a combination of the columns
+of <!-- l. 99 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>S</mi></mstyle></math>.
+With <!-- l. 99 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>I</mi></mstyle></mrow></math>
+it is ordinary least squares (OLS) reconciliation; with the diagonal of the
+validation error covariance it is WLS; with the full, shrunk covariance it is
+MinT-shrink.
+</p>
+<div class="box exbox">
+<a id="x12-84007r3"></a>
+<!-- l. 101 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 8.3 Reconciling the predictions of models on three
+levels</span>
+</p><!-- l. 103 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Produce simulated base predictions for the eight series of the site
+hierarchy with errors that differ by level — 2 percent for the site, 3 percent for
+the plants, 6 to 12 percent for the units — and compare bottom-up summation,
+OLS and WLS reconciliation on a test period.
+</p><!-- l. 105 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 106 --><pre class="lstinputlisting" id="listing-44"><span class="label"><a id="x12-84009r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">h</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= Hierarchy(</span> 
+</span><span class="label"><a id="x12-84010r38"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Site</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]}</span></span> 
+<span class="label"><a id="x12-84011r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-84012r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">S</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= h.summing_matrix()</span> 
+</span><span class="label"><a id="x12-84013r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">T</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 600</span> 
+</span><span class="label"><a id="x12-84014r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">level</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([42.0, 18.0, 25.0, 61.0, 14.0])</span> 
+</span><span class="label"><a id="x12-84015r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">bottom</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= level * (</span> 
+</span><span class="label"><a id="x12-84016r44"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">1</span> 
+</span><span class="label"><a id="x12-84017r45"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">+ 0.15 * np.sin(np.arange(T)[:,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">/ 24 * 2 * np.pi + np.arange(5))</span> 
+</span><span class="label"><a id="x12-84018r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-84019r47"></a></span><span style="color:#000000"><span class="ec-lmtt-9">truth</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= bottom @ S.T</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">all series, shape (T, 8)</span> 
+</span><span class="label"><a id="x12-84020r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rel_err</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.Series(</span> 
+</span><span class="label"><a id="x12-84021r49"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">{</span> 
+</span><span class="label"><a id="x12-84022r50"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Site</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.02,</span> 
+</span><span class="label"><a id="x12-84023r51"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.03,</span> 
+</span><span class="label"><a id="x12-84024r52"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.03,</span> 
+</span><span class="label"><a id="x12-84025r53"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.08,</span> 
+</span><span class="label"><a id="x12-84026r54"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.10,</span> 
+</span><span class="label"><a id="x12-84027r55"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.08,</span> 
+</span><span class="label"><a id="x12-84028r56"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.06,</span> 
+</span><span class="label"><a id="x12-84029r57"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">U5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.12,</span> 
+</span><span class="label"><a id="x12-84030r58"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">}</span> 
+</span><span class="label"><a id="x12-84031r59"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">h</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">series</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_numpy</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x12-84032r60"></a></span><span style="color:#000000"><span class="ec-lmtt-9">base</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= truth * (1 + rel_err * rng.standard_normal(truth.shape))</span> 
+</span><span class="label"><a id="x12-84033r61"></a></span><span style="color:#000000"><span class="ec-lmtt-9">val</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">slice</span></span><span style="color:#000000"><span class="ec-lmtt-9">(0,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">300),</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">slice</span></span><span style="color:#000000"><span class="ec-lmtt-9">(300,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">T)</span> 
+</span><span class="label"><a id="x12-84034r62"></a></span><span style="color:#000000"><span class="ec-lmtt-9">W</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= error_weights(base[val] - truth[val], kind=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">variance</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-84035r63"></a></span><span style="color:#000000"><span class="ec-lmtt-9">methods</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x12-84036r64"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">base</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">base[test],</span> 
+</span><span class="label"><a id="x12-84037r65"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bottom</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">up</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">base[test][:, [h.series.index(b)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">b</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">h.bottom]]</span> 
+</span><span class="label"><a id="x12-84038r66"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">@ S.T,</span> 
+</span><span class="label"><a id="x12-84039r67"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">OLS</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">reconcile_hierarchy(h, base[test], np.eye(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">h</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">series</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x12-84040r68"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">WLS</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">reconcile_hierarchy(h, base[test], W),</span> 
+</span><span class="label"><a id="x12-84041r69"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x12-84042r70"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rmse</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(</span> 
+</span><span class="label"><a id="x12-84043r71"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">{</span> 
+</span><span class="label"><a id="x12-84044r72"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">k: np.sqrt(np.mean((v - truth[test]) ** 2, axis=0))</span> 
+</span><span class="label"><a id="x12-84045r73"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">methods.items()</span> 
+</span><span class="label"><a id="x12-84046r74"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">},</span> 
+</span><span class="label"><a id="x12-84047r75"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">index=h.series,</span> 
+</span><span class="label"><a id="x12-84048r76"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-84049r77"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rmse</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 106 --><p class="noindent"><span class="ec-lmr-8">Example
+                                        </span><span class="ec-lmtt-8">08_hierarchical/plot_03_predictions</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/08_hierarchical/plot_03_predictions.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/08_hierarchical/plot_03_predictions.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 108 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>Figure <a href="#x12-84052r5">8.5</a> compares four strategies on a test period. Summing
+the unit predictions (bottom-up) is coherent by construction, but at the upper
+levels it is almost twice as bad as the base models, because it throws away the
+good site and plant models. OLS reconciliation improves the upper levels but
+makes the two best unit predictions worse, because it weights a 12-percent model
+like a 2-percent one. WLS reconciliation with weights from the validation errors
+is the best at every level: it reduces the error of the site prediction by 30 percent
+and of the worst unit prediction by 47 percent, and it never makes a series
+worse.
+                                                                     
+
+                                                                     
+</p>
+<figure class="figure">
+<!-- l. 110 --><p class="noindent"><img alt="Figure 8.5" class="exfig" src="figures/08_hierarchical/plot_03_predictions_1.png"/><a id="x12-84052r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.5. </span></span><span class="content"><span class="ec-lmr-10">Root-mean-square error of four strategies on a test period, relative to
+the base predictions, for the eight series of the site hierarchy. WLS reconciliation
+(blue) with weights from validation errors improves every level.</span> </span></figcaption><!-- tex4ht:label?: x12-84052r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/08_hierarchical/plot_03_predictions.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/08_hierarchical/plot_03_predictions.html" target="_blank" rel="noopener">Example <code>plot_03_predictions.py</code> in the gallery</a></p></figure>
+<!-- l. 112 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Coherence is easy; the weights are what make it useful — the lesson of
+chapter <a href="04-linear-reconciliation.html#x8-360004">4</a> in a new setting.
+</p>
+</div>
+<div class="box summarybox">
+<!-- l. 116 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Hierarchical reconciliation</span>
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+1. </dt><dd class="enumerate-enumitem">Write the hierarchy as constraints, parent <!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math>
+   sum of children <!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math>
+   (or as a summing matrix <!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>S</mi></mstyle></math>);
+   structural and temporal hierarchies can be combined.
+   </dd><dt class="enumerate-enumitem">
+2. </dt><dd class="enumerate-enumitem">Assign uncertainties: meter specifications, or the variances of validation
+   errors for predictions.
+   </dd><dt class="enumerate-enumitem">
+3. </dt><dd class="enumerate-enumitem">Reconcile   with (<a href="04-linear-reconciliation.html#x8-38002r3">4.3<!-- tex4ht:ref: eq:linear:solution  --></a>),   equivalently (<a href="#x12-84003r2">8.2<!-- tex4ht:ref: eq:hier:mint  --></a>);   check   observability   and
+   redundancy,  since  a  missing  value  at  the  bottom  makes  its  siblings
+   nonredundant.
+   </dd><dt class="enumerate-enumitem">
+4. </dt><dd class="enumerate-enumitem">Prefer WLS or MinT weights to equal weights; bottom-up and top-down
+   are coherent but waste information.</dd></dl>
+</div>
+<!-- l. 125 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Where we go next. </span>Part II has so far taken the measurements as given.
+Chapter <a href="09-designing-measurement-networks.html#x13-850009">9</a> turns the question around and closes the part: which variables
+should be measured, so that reconciliation can deliver the precision, the
+redundancy and the fault detection that the plant needs at an acceptable
+cost.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch8.html"></a> </p>
+<nav class='pager'><a class='prev' href='07-dynamic-reconciliation.html'><small>Previous</small>Dynamic reconciliation</a><a class='next' href='09-designing-measurement-networks.html'><small>Next</small>Designing measurement networks</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x12-810008.1'>8.1 Hierarchies everywhere</a></li><li><a href='#x12-820008.2'>8.2 Reconciling meters across a structure</a></li><li><a href='#x12-830008.3'>8.3 Temporal hierarchies</a></li><li><a href='#x12-840008.4'>8.4 Reconciling the predictions of models</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

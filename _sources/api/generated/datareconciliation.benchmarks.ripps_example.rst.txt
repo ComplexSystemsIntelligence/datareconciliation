@@ -1,0 +1,12 @@
+﻿datareconciliation.benchmarks.ripps\_example
+============================================
+
+.. currentmodule:: datareconciliation.benchmarks
+
+.. autofunction:: ripps_example
+
+.. include:: datareconciliation.benchmarks.ripps_example.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,29 @@
+Thermodynamic relations
+=======================
+
+.. currentmodule:: datareconciliation.thermo
+
+.. automodule:: datareconciliation.thermo
+   :no-members:
+
+Antoine vapour pressures, Raoult equilibrium and polynomial enthalpies as constraints.
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   antoine
+   raoult_k
+   bubble_composition
+   enthalpy_poly
+
+Constants
+---------
+
+.. autosummary::
+   :toctree: generated/
+
+   ANTOINE

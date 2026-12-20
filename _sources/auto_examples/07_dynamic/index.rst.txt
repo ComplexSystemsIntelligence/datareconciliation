@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_07_dynamic:
+
+Dynamic reconciliation
+----------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Steady-state reconciliation assumes that nothing accumulates: what enters a unit leaves it. During a load change this is false. The separator of the teaching plant holds liquid; when the throughput steps up, its outflows lag behind its inflow until the level settles, and the separator balance is violated by the accumulation. Steady-state reconciliation then blames the meters, and the global test rejects sample after sample.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_dynamic/images/thumb/sphx_glr_plot_01_steady_state_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_dynamic/plot_01_steady_state`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Is the plant at steady state?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A storage tank receives a feed and supplies a consumer; the inflow, the outflow and the level (converted to the mass in the tank) are measured every minute. The tank balance M[k+1] = M[k] + dt (F_in[k] - F_out[k]) is a dynamic constraint: the flows need not be equal, their difference must match the change of the inventory.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_dynamic/images/thumb/sphx_glr_plot_02_inventory_kalman_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_dynamic/plot_02_inventory_kalman`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Accumulation: reconciling a storage tank with a Kalman filter</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The exothermic CSTR of Seborg et al. is the standard nonlinear test case of state estimation. Its temperature is measured every 0.1 minutes; its concentration only by an analyser every two minutes, with a larger error. The feed concentration, a disturbance, drops by 25 percent after 6 minutes and is not measured: it is estimated as a third, random-walk state.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_dynamic/images/thumb/sphx_glr_plot_03_mhe_cstr_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_dynamic/plot_03_mhe_cstr`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Moving-horizon estimation of a nonlinear reactor</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/07_dynamic/plot_01_steady_state
+   /auto_examples/07_dynamic/plot_02_inventory_kalman
+   /auto_examples/07_dynamic/plot_03_mhe_cstr
+

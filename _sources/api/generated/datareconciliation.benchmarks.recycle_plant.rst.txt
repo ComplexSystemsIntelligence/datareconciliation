@@ -1,0 +1,12 @@
+﻿datareconciliation.benchmarks.recycle\_plant
+============================================
+
+.. currentmodule:: datareconciliation.benchmarks
+
+.. autofunction:: recycle_plant
+
+.. include:: datareconciliation.benchmarks.recycle_plant.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

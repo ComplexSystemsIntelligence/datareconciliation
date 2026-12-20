@@ -1,0 +1,58 @@
+
+:orphan:
+
+.. _sphx_glr_auto_examples_09_design_sg_execution_times:
+
+
+Computation times
+=================
+**00:51.814** total execution time for 8 files **from auto_examples/09_design**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_09_design_plot_06_metaheuristics.py` (``plot_06_metaheuristics.py``)
+     - 00:27.983
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_design_plot_07_activity_time.py` (``plot_07_activity_time.py``)
+     - 00:17.283
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_design_plot_08_hen.py` (``plot_08_hen.py``)
+     - 00:05.354
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_design_plot_02_greedy.py` (``plot_02_greedy.py``)
+     - 00:00.704
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_design_plot_05_redundancy.py` (``plot_05_redundancy.py``)
+     - 00:00.214
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_design_plot_04_ammonia.py` (``plot_04_ammonia.py``)
+     - 00:00.145
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_design_plot_01_pareto.py` (``plot_01_pareto.py``)
+     - 00:00.123
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_design_plot_03_regimes.py` (``plot_03_regimes.py``)
+     - 00:00.008
+     - 0.0

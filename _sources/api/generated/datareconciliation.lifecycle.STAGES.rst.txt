@@ -1,0 +1,6 @@
+﻿datareconciliation.lifecycle.STAGES
+===================================
+
+.. currentmodule:: datareconciliation.lifecycle
+
+.. autodata:: STAGES

@@ -1,0 +1,12 @@
+﻿datareconciliation.benchmarks.simulate\_cstr
+============================================
+
+.. currentmodule:: datareconciliation.benchmarks
+
+.. autofunction:: simulate_cstr
+
+.. include:: datareconciliation.benchmarks.simulate_cstr.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

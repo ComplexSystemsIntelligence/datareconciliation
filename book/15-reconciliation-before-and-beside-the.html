@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>15 Reconciliation before and beside the soft sensor · Data Reconciliation in Python</title>
+<meta name="description" content="The previous chapter treated the inputs of a soft sensor as given. They are measurements, with random errors, biases and occasional failures, and every one of these reaches the prediction." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/15-reconciliation-before-and-beside-the.html" />
+<meta property="og:title" content="15 Reconciliation before and beside the soft sensor · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/15-reconciliation-before-and-beside-the.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="The previous chapter treated the inputs of a soft sensor as given. They are measurements, with random errors, biases and occasional failures, and every one of these reaches the prediction." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/15-reconciliation-before-and-beside-the.html#chapter","name":"15 Reconciliation before and beside the soft sensor","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/15-reconciliation-before-and-beside-the.html","description":"The previous chapter treated the inputs of a soft sensor as given. They are measurements, with random errors, biases and occasional failures, and every one of these reaches the prediction.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/#book","name":"Data Reconciliation in Python","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/datareconciliation/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","affiliation":{"@type":"Organization","name":"University of Pannonia"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/datareconciliation/book/15-reconciliation-before-and-beside-the.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li class='current'><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to read this book</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 15</span><br/><a id="x19-13100015"></a>Reconciliation before and beside the soft sensor</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   The previous chapter treated the inputs of a soft sensor as given. They are
+measurements, with random errors, biases and occasional failures, and every one
+of these reaches the prediction. This chapter places reconciliation in front
+of the model and beside it. In front, it cleans the inputs and reduces
+their uncertainty; the law of propagation of uncertainty tells by how
+much the prediction gains. Beside the model, the balance statistics say
+whether the inputs can be trusted at all, and serial elimination keeps a soft
+sensor running through the failure of one of its meters. The running
+example is the purity soft sensor of the teaching plant, introduced in
+section <a href="11-learning-models-and-constraints-from.html#x15-10700011.3">11.3</a>.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-60"><colgroup id="TBL-60-1g"><col id="TBL-60-1"/><col id="TBL-60-2"/></colgroup><tr id="TBL-60-1-"><td class="td01" id="TBL-60-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-60-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">What
+  does
+  reconciliation
+  of
+  the
+  inputs
+  do
+  for
+  the
+  prediction
+  of
+  a
+  soft
+  sensor,
+  and
+  how
+  is
+  it
+  used
+  in
+  operation?</span> </p></td>
+</tr><tr id="TBL-60-2-"><td class="td01" id="TBL-60-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Given</span> </p></td><td class="td10" id="TBL-60-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">A
+  soft
+  sensor
+  whose
+  inputs
+  are
+  linked
+  by
+  balances;
+  the
+  measurement
+  covariance
+  of
+  its
+  inputs</span> </p></td>
+</tr><tr id="TBL-60-3-"><td class="td01" id="TBL-60-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Assumptions</span> </p></td><td class="td10" id="TBL-60-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Input
+  errors
+  are
+  random
+  with
+  known
+  covariance,
+  except
+  for
+  occasional
+  gross
+  errors</span> </p></td>
+</tr><tr id="TBL-60-4-"><td class="td01" id="TBL-60-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-60-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">The
+  uncertainty
+  of
+  each
+  prediction
+  caused
+  by
+  its
+  inputs;
+  predictions
+  that
+  survive
+  a
+  failed
+  meter;
+  a
+  flag
+  for
+  predictions
+  made
+  from
+  inconsistent
+  inputs</span> </p></td>
+</tr><tr id="TBL-60-5-"><td class="td01" id="TBL-60-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">In
+the
+package</span> </p></td><td class="td10" id="TBL-60-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">ReconcilingTransformer</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">propagate</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">ConformalRegressor</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">serial_elimination</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">global_test</span> </p></td>
+</tr><tr id="TBL-60-6-"><td class="td01" id="TBL-60-6-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-15-1"><span class="titlemark">15.1   </span> <a id="x19-13200015.1"></a>Three services of reconciliation</h3>
+<!-- l. 14 --><p class="noindent">Figure <a href="#x19-132001r1">15.1</a> shows what a reconciliation layer offers a soft sensor. It replaces the raw
+measurements <!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>y</mi></mstyle></math> by the
+reconciled values <!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">^</mo></mover></math>,
+which satisfy the balances and have a smaller covariance
+<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mover accent="true"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mo accent="true">^</mo></mover></math>; it
+computes the global test statistic and the standardised adjustments of every
+sample; and, when the test fails, it identifies the suspect meters and recomputes
+the reconciled values without them. The model receives the first; the second and
+third decide what its prediction is worth.
+</p>
+<figure class="figure">
+<!-- l. 17 --><p class="noindent"><img alt="Figure 15.1" src="main_web27x.svg"/>
+<a id="x19-132001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.1. </span></span><span class="content"><span class="ec-lmr-10">Reconciliation in front of and beside a soft sensor: the reconciled
+values and their covariance feed the model, the test statistics and the identified
+suspects decide whether its prediction is valid.</span>
+</span></figcaption><!-- tex4ht:label?: x19-132001r1  -->
+</figure>
+<!-- l. 33 --><p class="indent">   The same reconciliation must be used in training and in operation. A model
+trained on reconciled data and fed with raw data in operation, or the
+reverse, sees inputs with a different error structure and is biased in ways no
+validation detects. In scikit-learn the reconciler is the first step of the pipeline
+(section <a href="11-learning-models-and-constraints-from.html#x15-10700011.3">11.3</a>), so that the two cannot drift apart. Farsang and co-workers used
+reconciliation in this way, with constraints estimated by PCA where no balance
+model existed, in the development of a melt-index soft sensor of an industrial
+polymerisation plant [<a id="x19-132002"></a><a href="main_webli4.html#cite.0@farsang2015mfi">71</a>].
+</p>
+<h3 class="sectionHead" id="sec-15-2"><span class="titlemark">15.2   </span> <a id="x19-13300015.2"></a>How input uncertainty reaches the prediction</h3>
+<!-- l. 37 --><p class="noindent">A prediction <!-- l. 37 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mrow><mi>q</mi></mrow><mo accent="true">^</mo></mover> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>f</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+computed from inputs with error covariance
+<!-- l. 37 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mrow><mi>x</mi></mrow></msub></math>
+inherits an uncertainty from them. To first order, by the law of propagation of
+uncertainty of the GUM [<a id="x19-133001"></a><a href="main_webli4.html#cite.0@gum2008">17</a>], </p><table class="equation"><tr><td>
+<!-- l. 38 --><p class="indent">
+</p><!-- l. 38 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x19-133002r1"></mstyle><!-- endlabel --><msup><mrow><mi>u</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-open" stretchy="false">(</mo><mover accent="true"><mrow><mi>q</mi></mrow><mo accent="true">^</mo></mover><mo class="MathClass-close" stretchy="false">)</mo><mspace class="thickpace" width="0.28em"></mspace> <mo class="MathClass-rel" stretchy="false">≈</mo><mspace class="thickpace" width="0.28em"></mspace><mstyle mathvariant="bold"><mi>J</mi></mstyle><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mrow>
+<mi>x</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msup><mrow><mstyle mathvariant="bold"><mi>J</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mstyle mathvariant="bold"><mi>J</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mfrac><mrow><mi mathvariant="italic">∂f</mi></mrow>
+<mrow><mi>∂</mi><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow></mfrac><msub><mrow><mstyle mathsize="1.61em"><mrow><mo fence="true" form="prefix"> |</mo><mrow></mrow><mo fence="true" form="postfix"></mo></mrow></mstyle></mrow><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(15.1)</td></tr></table>
+<!-- l. 41 --><p class="indent">   and the contribution of input <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math>
+to the variance is <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>J</mi></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mrow><mi>x</mi></mrow></msub><msup><mrow><mstyle mathvariant="bold"><mi>J</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mi>j</mi></mrow></msub></mrow></math>.
+With raw inputs <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mrow><mi>x</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow></math>,
+the measurement covariance; with reconciled inputs
+<!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mrow><mi>x</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mover accent="true"><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mo accent="true">^</mo></mover></mrow></math>, the
+posterior covariance of reconciliation (<a href="04-linear-reconciliation.html#x8-38003r4">4.4<!-- tex4ht:ref: eq:linear:cov  --></a>), which is never larger. For a nonlinear
+model the linearisation is checked by Monte Carlo: inputs are sampled from
+<!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="script"><mi>N</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mrow><mi>x</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> and
+                                                                     
+
+                                                                     
+the spread of the predictions is computed. <span class="ec-lmtt-10x-x-109">propagate </span>does both.
+</p>
+<div class="box exbox">
+<a id="x19-133003r1"></a>
+<!-- l. 43 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 15.1 Uncertainty of the purity prediction</span>
+</p><!-- l. 45 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Propagate the uncertainty of the input flows into the prediction of the
+purity model of example <a href="11-learning-models-and-constraints-from.html#x15-107001r2">11.2</a>, with raw and with reconciled flows, linearised
+and by Monte Carlo, and split the variance into the contributions of the
+inputs.
+</p><!-- l. 47 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 48 --><pre class="lstinputlisting" id="listing-69"><span class="label"><a id="x19-133005r80"></a></span><span style="color:#000000"><span class="ec-lmtt-9">S_raw</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.diag(sigma**2)</span> 
+</span><span class="label"><a id="x19-133006r81"></a></span><span style="color:#000000"><span class="ec-lmtt-9">grid</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.linspace(0.5, 1.1, 13)</span> 
+</span><span class="label"><a id="x19-133007r82"></a></span><span style="color:#000000"><span class="ec-lmtt-9">u</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">raw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[],</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reconciled</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[],</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">raw</span></span><span style="color:#008662"> <span class="ec-lmtt-9">MC"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[],</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reconciled</span></span><span style="color:#008662"> <span class="ec-lmtt-9">MC"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[]}</span> 
+</span><span class="label"><a id="x19-133008r83"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">r0</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">grid:</span> 
+</span><span class="label"><a id="x19-133009r84"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">x0 = flows(np.array([100.0]), np.array([r0]))[0]</span> 
+</span><span class="label"><a id="x19-133010r85"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">post = reconcile_linear(A, x0, sigma)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">posterior covariance at x0</span> 
+</span><span class="label"><a id="x19-133011r86"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">S_rec = post.cov_hat</span> 
+</span><span class="label"><a id="x19-133012r87"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">a = propagate(</span> 
+</span><span class="label"><a id="x19-133013r88"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">raw.predict, x0, S_raw, n_mc=4000</span> 
+</span><span class="label"><a id="x19-133014r89"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">f(y) with raw inputs</span> 
+</span><span class="label"><a id="x19-133015r90"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">b = propagate(</span> 
+</span><span class="label"><a id="x19-133016r91"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">raw.predict, x0, S_rec, n_mc=4000</span> 
+</span><span class="label"><a id="x19-133017r92"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">f(x_hat): same model, reconciled inputs</span> 
+</span><span class="label"><a id="x19-133018r93"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">u[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">raw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">append</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">a</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">u_lin</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x19-133019r94"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">u[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">raw</span></span><span style="color:#008662"> <span class="ec-lmtt-9">MC"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">append</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">a</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">u_mc</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x19-133020r95"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">u[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reconciled</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">append</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">b</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">u_lin</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x19-133021r96"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">u[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reconciled</span></span><span style="color:#008662"> <span class="ec-lmtt-9">MC"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">append</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">b</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">u_mc</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x19-133022r97"></a></span><span style="color:#000000"><span class="ec-lmtt-9">x_mid</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= flows(np.array([100.0]), np.array([0.8]))[0]</span> 
+</span><span class="label"><a id="x19-133023r98"></a></span><span style="color:#000000"><span class="ec-lmtt-9">share</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= propagate(raw.predict, x_mid, S_raw)</span> 
+</span><span class="label"><a id="x19-133024r99"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x19-133025r100"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">at</span></span><span style="color:#008662"> <span class="ec-lmtt-9">R = 0.8: u_raw = {share[’u_lin’]:.3f} %, shares F1 "</span> 
+</span><span class="label"><a id="x19-133026r101"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">share</span></span><span style="color:#008662"><span class="ec-lmtt-9">[’</span></span><span style="color:#008662"><span class="ec-lmtt-9">share_0</span></span><span style="color:#008662"><span class="ec-lmtt-9">’]:.0%},</span></span><span style="color:#008662"> <span class="ec-lmtt-9">F6 {share[’share_5’]:.0%}"</span> 
+</span><span class="label"><a id="x19-133027r102"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x19-133028r103"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x19-133029r104"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662">           <span class="ec-lmtt-9">u_reconciled = {u[’reconciled’][6]:.3f} %  (ratio "</span> 
+</span><span class="label"><a id="x19-133030r105"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">u</span></span><span style="color:#008662"><span class="ec-lmtt-9">[’</span></span><span style="color:#008662"><span class="ec-lmtt-9">raw</span></span><span style="color:#008662"><span class="ec-lmtt-9">’][6]</span></span><span style="color:#008662"> <span class="ec-lmtt-9">/ u[’reconciled’][6]:.1f})"</span> 
+</span><span class="label"><a id="x19-133031r106"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 48 --><p class="noindent"><span class="ec-lmr-8">Example
+                                             </span><span class="ec-lmtt-8">15_beside/plot_01_uncertainty</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/15_beside/plot_01_uncertainty.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 48 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/15_beside/plot_01_uncertainty.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 50 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>The purity model depends on the recycle ratio
+<!-- l. 50 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>F</mi></mrow><mrow><mn>6</mn></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mi>F</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></math>. With raw meters,
+its prediction at <!-- l. 50 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>R</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.8</mn></mrow></math>
+has a standard uncertainty of 0.153 percentage points, of which 64 percent comes from the recycle
+meter <!-- l. 50 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>F</mi></mrow><mrow><mn>6</mn></mrow></msub></math> and 36 percent
+from the feed meter <!-- l. 50 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>F</mi></mrow><mrow><mn>1</mn></mrow></msub></math>.
+With reconciled flows the uncertainty falls to 0.109 points, by a factor of
+1.4 (fig. <a href="#x19-133034r2">15.2</a>). The factor is set by the redundancy of the two meters:
+the balances around the mixer, the reactor and the splitter give
+<!-- l. 50 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>F</mi></mrow><mrow><mn>1</mn></mrow></msub></math> and
+<!-- l. 50 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>F</mi></mrow><mrow><mn>6</mn></mrow></msub></math>
+independent second estimates from the other five meters. The Monte
+Carlo points lie on the linearised curves; the model is smooth enough
+for (<a href="#x19-133002r1">15.1<!-- tex4ht:ref: eq:beside:gum  --></a>).
+</p>
+<figure class="figure">
+<!-- l. 52 --><p class="noindent"><img alt="Figure 15.2" class="exfig" src="figures/15_beside/plot_01_uncertainty_1.png"/><a id="x19-133034r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.2. </span></span><span class="content"><span class="ec-lmr-10">Standard uncertainty of the predicted purity caused by the errors
+of the flow meters, as a function of the recycle ratio, with raw and with reconciled
+flows: linearised propagation (lines) and Monte Carlo with 4000 samples (circles).</span> </span></figcaption><!-- tex4ht:label?: x19-133034r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/15_beside/plot_01_uncertainty.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/15_beside/plot_01_uncertainty.html" target="_blank" rel="noopener">Example <code>plot_01_uncertainty.py</code> in the gallery</a></p></figure>
+<!-- l. 54 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Reconciliation reduces the uncertainty of a prediction by as much as
+the redundancy around its key inputs allows, before the model is even
+touched.
+</p>
+</div>
+<!-- l. 58 --><p class="indent">   The uncertainty propagated from the inputs is only part of the error of a
+prediction; the model itself is an approximation, and the laboratory values it was
+fitted to have errors of their own. Split-conformal prediction gives an interval for
+the total error without assumptions on its distribution: a part of the training
+data is held out, and the half-width of the interval is an empirical quantile of the
+absolute errors on it [<a id="x19-133035"></a><a href="main_webli4.html#cite.0@lei2018">91</a>]. Under exchangeability the coverage is at least the
+nominal level.
+</p>
+<div class="box exbox">
+<a id="x19-133036r2"></a>
+<!-- l. 60 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 15.2 Conformal intervals for the total error</span>
+</p><!-- l. 62 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Wrap the purity model, trained on raw and on reconciled flows, in
+split-conformal 90-percent intervals, and check their coverage on new simulated
+data.
+</p><!-- l. 64 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 65 --><pre class="lstinputlisting" id="listing-70"><span class="label"><a id="x19-133038r110"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, model</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">raw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">raw), (</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reconciled</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rec)]:</span> 
+</span><span class="label"><a id="x19-133039r111"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">cp = ConformalRegressor(model, alpha=0.1, calibration_size=0.3).fit(</span> 
+</span><span class="label"><a id="x19-133040r112"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">Y[:600], lab[:600]</span> 
+</span><span class="label"><a id="x19-133041r113"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x19-133042r114"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">p, lo, hi = cp.predict_interval(Y[600:])</span> 
+</span><span class="label"><a id="x19-133043r115"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">cover = np.mean((lab[600:] &gt;= lo) &amp; (lab[600:] &lt;= hi))</span> 
+</span><span class="label"><a id="x19-133044r116"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x19-133045r117"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:10</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">90 % interval half-width {cp.q_:.3f} %, coverage on "</span> 
+</span><span class="label"><a id="x19-133046r118"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">new</span></span><span style="color:#008662"> <span class="ec-lmtt-9">data {cover:.0%}"</span> 
+</span><span class="label"><a id="x19-133047r119"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 65 --><p class="noindent"><span class="ec-lmr-8">Example
+                                             </span><span class="ec-lmtt-8">15_beside/plot_01_uncertainty</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/15_beside/plot_01_uncertainty.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/15_beside/plot_01_uncertainty.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 67 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>The 90 percent intervals of the purity model are
+<!-- l. 67 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">±</mo><mn>0.354</mn></mrow></math> points with
+raw flows and <!-- l. 67 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">±</mo><mn>0.305</mn></mrow></math>
+with reconciled ones, and both cover the new data as promised (93 and 94
+percent). The difference is an empirical result: it is consistent with the input
+uncertainty removed by reconciliation, but by itself it does not isolate it,
+because the two models were also fitted to differently noisy training inputs.
+Exchangeability is the weak point of conformal intervals in process applications:
+drift breaks it, and the coverage falls. That is not a defect but a signal, used in
+                                                                     
+
+                                                                     
+chapters <a href="18-adaptive-soft-sensors-and-their.html#x22-14600018">18</a> and <a href="19-deployment-and-a-complete-case.html#x23-15200019">19</a> as an alarm.
+</p><!-- l. 69 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Conformal intervals cover the total error without distributional
+assumptions, as long as the data are exchangeable; when coverage falls, the
+process has changed.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-15-3"><span class="titlemark">15.3   </span> <a id="x19-13400015.3"></a>A failing meter: dilute, identify, eliminate</h3>
+<!-- l. 75 --><p class="noindent">Reconciliation spreads the adjustment of every sample over all meters in
+proportion to their variances. A gross error in one meter is therefore diluted, not
+removed: the reconciled values are better than the raw ones, but still wrong. The
+tests of chapter <a href="06-when-the-assumptions-fail-gross.html#x10-590006">6</a> detect the inconsistency, and serial elimination identifies the
+suspect meter and reconciles again without it. In operation the three steps run on
+every sample.
+</p>
+<div class="box exbox">
+<a id="x19-134001r3"></a>
+<!-- l. 77 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 15.3 A soft sensor through a meter fault</span>
+</p><!-- l. 79 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Between hours 80 and 140 of a simulated record the recycle meter
+<!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>F</mi></mrow><mrow><mn>6</mn></mrow></msub></math> reads
+8<!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> too
+high, five of its standard deviations. Run three versions of the purity model — on
+raw flows, on reconciled flows, and on flows reconciled after serial elimination —
+through the fault.
+</p><!-- l. 81 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 82 --><pre class="lstinputlisting" id="listing-71"><span class="label"><a id="x19-134003r78"></a></span><span style="color:#000000"><span class="ec-lmtt-9">hours</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.arange(200)</span> 
+</span><span class="label"><a id="x19-134004r79"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ratio_t</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 0.8 + 0.12 * np.sin(2 * np.pi * hours / 60)</span> 
+</span><span class="label"><a id="x19-134005r80"></a></span><span style="color:#000000"><span class="ec-lmtt-9">truth</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= flows(100 + 2 * np.sin(2 * np.pi * hours / 37), ratio_t)</span> 
+</span><span class="label"><a id="x19-134006r81"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= truth + rng.normal(0, sigma, truth.shape)</span> 
+</span><span class="label"><a id="x19-134007r82"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fault</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (hours &gt;= 80) &amp; (hours &lt; 140)</span> 
+</span><span class="label"><a id="x19-134008r83"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Y</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">fault</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">5] += 8.0</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">recycle meter F6 reads high</span> 
+</span><span class="label"><a id="x19-134009r84"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pred</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">raw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[],</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reconciled</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[],</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">after</span></span><span style="color:#008662"> <span class="ec-lmtt-9">serial elimination"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[]}</span> 
+</span><span class="label"><a id="x19-134010r85"></a></span><span style="color:#000000"><span class="ec-lmtt-9">gamma</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">suspect = [], []</span> 
+</span><span class="label"><a id="x19-134011r86"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Y:</span> 
+</span><span class="label"><a id="x19-134012r87"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">res = reconcile_linear(A, y, sigma)</span> 
+</span><span class="label"><a id="x19-134013r88"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">g = global_test(res)</span> 
+</span><span class="label"><a id="x19-134014r89"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rep = serial_elimination(A, y, sigma, names=names)</span> 
+</span><span class="label"><a id="x19-134015r90"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">pred[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">raw</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">append</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">predict</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0])</span></span> 
+<span class="label"><a id="x19-134016r91"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">pred[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reconciled</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">append</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">predict</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">x_hat</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0])</span></span> 
+<span class="label"><a id="x19-134017r92"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">pred[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">after</span></span><span style="color:#008662"> <span class="ec-lmtt-9">serial elimination"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">append</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x19-134018r93"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">model.predict(rep.result.x_hat[</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0]</span></span> 
+<span class="label"><a id="x19-134019r94"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x19-134020r95"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">gamma.append(g[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">statistic</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x19-134021r96"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">suspect.append(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rep</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">suspects</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x19-134022r97"></a></span><span style="color:#000000"><span class="ec-lmtt-9">crit</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= g[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">critical</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x19-134023r98"></a></span><span style="color:#000000"><span class="ec-lmtt-9">true_purity</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= purity(ratio_t)</span> 
+</span><span class="label"><a id="x19-134024r99"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, p</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pred.items():</span> 
+</span><span class="label"><a id="x19-134025r100"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">e = np.asarray(p) - true_purity</span> 
+</span><span class="label"><a id="x19-134026r101"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x19-134027r102"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">k</span></span><span style="color:#008662"><span class="ec-lmtt-9">:25</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">RMSE {np.sqrt(np.mean(e[~fault] ** 2)):.3f} % (normal), "</span> 
+</span><span class="label"><a id="x19-134028r103"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">np</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">sqrt</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">np</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">e</span></span><span style="color:#008662"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">fault</span></span><span style="color:#008662"><span class="ec-lmtt-9">]</span></span><span style="color:#008662"> <span class="ec-lmtt-9">** 2)):.3f} % (meter fault)"</span> 
+</span><span class="label"><a id="x19-134029r104"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x19-134030r105"></a></span><span style="color:#000000"><span class="ec-lmtt-9">flag</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.asarray(gamma) &gt; crit</span> 
+</span><span class="label"><a id="x19-134031r106"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x19-134032r107"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">global</span></span><span style="color:#008662"> <span class="ec-lmtt-9">test: {flag[fault].mean():.0%} of fault hours flagged, "</span> 
+</span><span class="label"><a id="x19-134033r108"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">flag</span></span><span style="color:#008662"><span class="ec-lmtt-9">[~</span></span><span style="color:#008662"><span class="ec-lmtt-9">fault</span></span><span style="color:#008662"><span class="ec-lmtt-9">].</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">()</span></span><span style="color:#008662"><span class="ec-lmtt-9">:.0%}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">of normal hours"</span> 
+</span><span class="label"><a id="x19-134034r109"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x19-134035r110"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x19-134036r111"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F6</span></span><span style="color:#008662"> <span class="ec-lmtt-9">named as the suspect in"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-134037r112"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">np</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">([’</span></span><span style="color:#008662"><span class="ec-lmtt-9">F6</span></span><span style="color:#008662"><span class="ec-lmtt-9">’</span></span><span style="color:#008662"> <span class="ec-lmtt-9">in s for s in np.asarray(suspect)[fault]]):.0%} of "</span> 
+</span><span class="label"><a id="x19-134038r113"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">fault</span></span><span style="color:#008662"> <span class="ec-lmtt-9">hours"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-134039r114"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 82 --><p class="noindent"><span class="ec-lmr-8">Example
+                                                  </span><span class="ec-lmtt-8">15_beside/plot_02_gross</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/15_beside/plot_02_gross.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/15_beside/plot_02_gross.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 84 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>Table <a href="#x19-134042r1">15.1</a> summarises the effect on three versions of the
+same purity model. With raw flows the error of the prediction grows by a
+factor of 3.6, to 0.55 points, more than three times the input-induced
+                                                                     
+
+                                                                     
+uncertainty of fig. <a href="#x19-133034r2">15.2</a>. Reconciliation halves it, to 0.30 points; serial
+elimination brings it down to 0.18 points, close to the 0.12 points
+of normal operation. The global test flags 88 percent of the faulty
+hours and 1 percent of the normal ones, and serial elimination names
+<!-- l. 84 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>F</mi></mrow><mrow><mn>6</mn></mrow></msub></math> as
+the suspect in 87 percent of the faulty hours (fig. <a href="#x19-134043r3">15.3</a>).
+<a id="x19-134042r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 15.1.   </span></span><span class="content"><span class="ec-lmr-10">Root-mean-square   error   of   the   predicted   purity   (percentage
+points)   in   normal   operation   and   while   the   recycle   meter   is   biased   by
+8</span><!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x19-134042r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-61"><colgroup id="TBL-61-1g"><col id="TBL-61-1"/><col id="TBL-61-2"/><col id="TBL-61-3"/></colgroup><tr id="TBL-61-1-"><td class="td11" id="TBL-61-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">inputs of the model                   </span></td><td class="td11" id="TBL-61-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">normal operation  </span></td><td class="td11" id="TBL-61-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">meter fault  </span></td>
+</tr><tr id="TBL-61-2-"><td class="td11" id="TBL-61-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">raw flows                                 </span></td><td class="td11" id="TBL-61-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.152  </span></td><td class="td11" id="TBL-61-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.550  </span></td>
+</tr><tr id="TBL-61-3-"><td class="td11" id="TBL-61-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">reconciled flows                         </span></td><td class="td11" id="TBL-61-3-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.120  </span></td><td class="td11" id="TBL-61-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.304  </span></td>
+</tr><tr id="TBL-61-4-"><td class="td11" id="TBL-61-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">reconciled after serial elimination  </span></td><td class="td11" id="TBL-61-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.120  </span></td><td class="td11" id="TBL-61-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.176  </span></td>
+</tr></table> </div>
+<figure class="figure">
+<!-- l. 99 --><p class="noindent"><img alt="Figure 15.3" class="exfig" src="figures/15_beside/plot_02_gross_1.png"/><a id="x19-134043r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 15.3. </span></span><span class="content"><span class="ec-lmr-10">The purity soft sensor through a fault of the recycle meter (shaded):
+predictions  with  raw  flows,  reconciled  flows  and  flows  reconciled  after  serial
+elimination (top), and the global test statistic with its critical value (bottom).</span> </span></figcaption><!-- tex4ht:label?: x19-134043r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/15_beside/plot_02_gross.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/15_beside/plot_02_gross.html" target="_blank" rel="noopener">Example <code>plot_02_gross.py</code> in the gallery</a></p></figure>
+<!-- l. 101 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>Two remarks qualify the result. Elimination works because the
+faulty meter is redundant: its flow can be computed from the balances without it.
+A soft sensor whose key input is non-redundant (chapter <a href="03-from-flowsheet-to-equations-process.html#x7-230003">3</a>) has no such
+fallback, and the only honest output during a fault of that meter is an
+invalid flag. And elimination is a repair for the duration of the fault, not a
+substitute for maintenance: section <a href="13-reconciliation-in-operation.html#x17-12200013.3">13.3</a> turns a persistent suspect into an
+instrument check, and chapter <a href="18-adaptive-soft-sensors-and-their.html#x22-14600018">18</a> keeps data with balance violations out of
+retraining.
+</p><!-- l. 103 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Reconciliation dilutes a gross error; detection and elimination remove
+it, provided the faulty meter is redundant.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-15-4"><span class="titlemark">15.4   </span> <a id="x19-13500015.4"></a>Predictions as measurements</h3>
+<!-- l. 109 --><p class="noindent">The relation also works in the other direction. When several soft sensors predict
+quantities that are linked by balances — the flows and compositions of the
+streams of a separation, the energy flows of a utility system — their predictions
+can be reconciled like measurements, with the prediction errors as their
+covariance (section <a href="11-learning-models-and-constraints-from.html#x15-10800011.4">11.4</a>). The reconciled predictions obey the balances and, if
+the errors of the models are not perfectly correlated, are more accurate than any
+of them. Hanzelik and co-workers used this principle to combine machine-learning
+models of a multi-stage process into a hierarchical, balance-consistent prediction
+[<a id="x19-135001"></a><a href="main_webli4.html#cite.0@hanzelik2024">56</a>].
+</p>
+<div class="box summarybox">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Reconciliation before and beside the soft sensor</span>
+</p><!-- l. 112 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+1. </dt><dd class="enumerate-enumitem">Use the same reconciliation in training and in operation: make it the first
+   step of the model pipeline.
+   </dd><dt class="enumerate-enumitem">
+2. </dt><dd class="enumerate-enumitem">Propagate the input covariance through the model, <!-- l. 114 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi>u</mi></mrow><mrow><mn>2</mn></mrow></msup> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>J</mi></mstyle><msub><mrow><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mrow><mrow><mi>x</mi></mrow></msub><msup><mrow><mstyle mathvariant="bold"><mi>J</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup></mrow></math>;
+   with  reconciled  inputs  use  the  posterior  covariance.  Check  nonlinear
+   models by Monte Carlo.
+   </dd><dt class="enumerate-enumitem">
+                                                                     
+
+                                                                     
+3. </dt><dd class="enumerate-enumitem">Wrap the model in conformal intervals for the total error; falling coverage
+   is an alarm.
+   </dd><dt class="enumerate-enumitem">
+4. </dt><dd class="enumerate-enumitem">Run the global test beside the model; on failure, eliminate the suspect
+   meter if it is redundant, flag the prediction if it is not.</dd></dl>
+</div>
+<!-- l. 120 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Where we go next. </span>Reconciliation brought one piece of first-principles
+knowledge into the soft sensor, the balances. Chapter <a href="16-hybrid-soft-sensors.html#x20-13600016">16</a> brings more:
+kinetic and residence-time models whose unknown parts are learned from
+data.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch15.html"></a> </p>
+<nav class='pager'><a class='prev' href='14-data-driven-soft-sensors.html'><small>Previous</small>Data-driven soft sensors</a><a class='next' href='16-hybrid-soft-sensors.html'><small>Next</small>Hybrid soft sensors</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x19-13200015.1'>15.1 Three services of reconciliation</a></li><li><a href='#x19-13300015.2'>15.2 How input uncertainty reaches the prediction</a></li><li><a href='#x19-13400015.3'>15.3 A failing meter: dilute, identify, eliminate</a></li><li><a href='#x19-13500015.4'>15.4 Predictions as measurements</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

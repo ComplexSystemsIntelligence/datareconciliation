@@ -1,0 +1,6 @@
+﻿datareconciliation.softsensors.TEP\_FAULTS
+==========================================
+
+.. currentmodule:: datareconciliation.softsensors
+
+.. autodata:: TEP_FAULTS

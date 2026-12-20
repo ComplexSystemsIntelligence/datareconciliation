@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>19 Deployment and a complete case · Data Reconciliation in Python</title>
+<meta name="description" content="A soft sensor is useful only when its predictions reach the people and the controllers that act on them, reliably, every minute, for years." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/19-deployment-and-a-complete-case.html" />
+<meta property="og:title" content="19 Deployment and a complete case · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/19-deployment-and-a-complete-case.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="A soft sensor is useful only when its predictions reach the people and the controllers that act on them, reliably, every minute, for years." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/19-deployment-and-a-complete-case.html#chapter","name":"19 Deployment and a complete case","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/19-deployment-and-a-complete-case.html","description":"A soft sensor is useful only when its predictions reach the people and the controllers that act on them, reliably, every minute, for years.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/#book","name":"Data Reconciliation in Python","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/datareconciliation/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","affiliation":{"@type":"Organization","name":"University of Pannonia"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/datareconciliation/book/19-deployment-and-a-complete-case.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li class='current'><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to read this book</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 19</span><br/><a id="x23-15200019"></a>Deployment and a complete case</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   A soft sensor is useful only when its predictions reach the people and the
+controllers that act on them, reliably, every minute, for years. This last chapter
+connects the models of the book to the plant’s information systems: where a soft
+sensor runs, how it reads its inputs and writes its outputs, and what it
+must record so that every prediction can be explained later. It then puts
+everything together on the teaching plant, from the flowsheet to a soft
+sensor that runs for a month through a meter fault, a catalyst change
+and a move into a new operating region, and decides each time what to
+do.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-79"><colgroup id="TBL-79-1g"><col id="TBL-79-1"/><col id="TBL-79-2"/></colgroup><tr id="TBL-79-1-"><td class="td01" id="TBL-79-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-79-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">How
+  does
+  a
+  validated
+  soft
+  sensor
+  become
+  a
+  dependable
+  part
+  of
+  plant
+  operation?</span> </p></td>
+</tr><tr id="TBL-79-2-"><td class="td01" id="TBL-79-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Given</span> </p></td><td class="td10" id="TBL-79-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">A
+  validated
+  model
+  with
+  its
+  reconciliation,
+  intervals
+  and
+  applicability
+  domain;
+  the
+  plant’s
+  historian
+  and
+  control
+  system</span> </p></td>
+</tr><tr id="TBL-79-3-"><td class="td01" id="TBL-79-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Assumptions</span> </p></td><td class="td10" id="TBL-79-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">The
+  plant
+  provides
+  a
+  historian
+  or
+  an
+  OPC
+  UA
+  server,
+  laboratory
+  results
+  in
+  a
+  LIMS,
+  and
+  a
+  place
+  to
+  run
+  the
+  model</span> </p></td>
+</tr><tr id="TBL-79-4-"><td class="td01" id="TBL-79-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-79-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">A
+  running
+  soft
+  sensor
+  that
+  writes
+  predictions,
+  intervals
+  and
+  validity
+  flags
+  as
+  tags,
+  and
+  a
+  record
+  of
+  every
+  decision</span> </p></td>
+</tr><tr id="TBL-79-5-"><td class="td01" id="TBL-79-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">In
+the
+package</span> </p></td><td class="td10" id="TBL-79-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">Historian</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">SoftSensorRuntime</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">SoftSensorService</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">ShadowDeployment</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">opcua_write</span> </p></td>
+</tr><tr id="TBL-79-6-"><td class="td01" id="TBL-79-6-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-19-1"><span class="titlemark">19.1   </span> <a id="x23-15300019.1"></a>Where a soft sensor lives</h3>
+<!-- l. 14 --><p class="noindent">Figure <a href="#x23-153002r1">19.1</a> shows the usual architecture. Field instruments report to the
+distributed control system (DCS), which stores the signals in a process historian;
+laboratory results are kept in a laboratory information management system
+(LIMS) and copied to the historian with the time stamps of sampling. The soft
+sensor runs as a service next to the historian, on a server or an edge device close
+to the process: it reads the latest values of its input tags, reconciles them,
+predicts, and writes the prediction, its interval and its validity flag back as
+tags. From there they reach the operator displays and, if the soft sensor
+is part of a control loop, the controller. OPC UA (IEC 62541) is the
+common interface for reading and writing tags across vendors. Hanzelik,
+Kummer and Abonyi described such a framework for soft sensors on
+edge devices, with model training in the cloud and inference at the edge
+[<a id="x23-153001"></a><a href="main_webli4.html#cite.0@hanzelik2022">109</a>].
+</p>
+<figure class="figure">
+<!-- l. 17 --><p class="noindent"><img alt="Figure 19.1" src="main_web33x.svg"/>
+<a id="x23-153002r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 19.1. </span></span><span class="content"><span class="ec-lmr-10">A soft sensor in the plant’s information systems. The service reads
+its inputs from the historian, writes its outputs back as tags, publishes them to
+operators and controllers, and records every model version and decision.</span>
+</span></figcaption><!-- tex4ht:label?: x23-153002r1  -->
+</figure>
+<!-- l. 37 --><p class="indent">   Three requirements follow from the architecture. The service must be <span class="ec-lmri-10x-x-109">robust
+to its inputs</span>: a frozen tag, a missing value or a communication failure must
+produce an invalid flag, not a plausible number (the signal checks of
+section <a href="13-reconciliation-in-operation.html#x17-12000013.1">13.1</a>). It must be <span class="ec-lmri-10x-x-109">traceable</span>: every stored prediction carries the version of
+the model and of the reconciliation that made it (section <a href="13-reconciliation-in-operation.html#x17-12300013.4">13.4</a>). And it must be
+<span class="ec-lmri-10x-x-109">secure</span>: a soft sensor that writes to the control system is part of it, with the
+access control and network separation that standards such as IEC 62443 require;
+writes to control loops are better done through the DCS, which keeps the final
+authority, than directly.
+</p>
+<h3 class="sectionHead" id="sec-19-2"><span class="titlemark">19.2   </span> <a id="x23-15400019.2"></a>Reading, predicting, writing</h3>
+<!-- l. 41 --><p class="noindent">The package does not replace a historian, a DCS or an MLOps platform. It
+provides the few pieces that connect a validated model to them, in a form that
+can be tested offline: <span class="ec-lmtt-10x-x-109">Historian</span>, a minimal in-memory stand-in for a process
+historian that replays recorded data as if they were arriving online, and
+<span class="ec-lmtt-10x-x-109">SoftSensorRuntime</span>, which polls new input values, passes them through a
+<span class="ec-lmtt-10x-x-109">SoftSensorService </span>(section <a href="13-reconciliation-in-operation.html#x17-12200013.3">13.3</a>) and writes <span class="ec-lmtt-10x-x-109">name</span>, <span class="ec-lmtt-10x-x-109">name.lo</span>, <span class="ec-lmtt-10x-x-109">name.hi </span>and
+<span class="ec-lmtt-10x-x-109">name.valid </span>back as tags. Laboratory results arrive hours after their
+samples were taken; when one appears in the historian for a sample already
+processed, the runtime attaches it to the original prediction and its model
+version, once, and records when it arrived, so that the comparison is
+made with the prediction that was actually used. Against a real server
+only the reading and writing change; with OPC UA they are a few lines:
+</p><!-- l. 42 -->
+<pre class="lstlisting" id="listing-81"><span class="label"><a id="x23-154001r1"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">datareconciliation.softsensors</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">opcua_write</span> 
+</span><span class="label"><a id="x23-154002r2"></a></span><span style="color:#000000"><span class="ec-lmtt-9">status</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= opcua_write(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">opc</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">tcp</span></span><span style="color:#008662"><span class="ec-lmtt-9">://</span></span><span style="color:#008662"><span class="ec-lmtt-9">historian</span></span><span style="color:#008662"><span class="ec-lmtt-9">:4840</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x23-154003r3"></a></span><span style="color:#000000">                     <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ns</span></span><span style="color:#008662"><span class="ec-lmtt-9">=2;</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">=</span></span><span style="color:#008662"><span class="ec-lmtt-9">QI101</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">PV</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">prediction,</span>   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">Double</span> 
+</span><span class="label"><a id="x23-154004r4"></a></span><span style="color:#000000">                      </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ns</span></span><span style="color:#008662"><span class="ec-lmtt-9">=2;</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">=</span></span><span style="color:#008662"><span class="ec-lmtt-9">QI101</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">HI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">upper,</span>        </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">Double</span> 
+</span><span class="label"><a id="x23-154005r5"></a></span><span style="color:#000000">                      </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ns</span></span><span style="color:#008662"><span class="ec-lmtt-9">=2;</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">=</span></span><span style="color:#008662"><span class="ec-lmtt-9">QI101</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">LO</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lower,</span>        </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">Double</span> 
+</span><span class="label"><a id="x23-154006r6"></a></span><span style="color:#000000">                      </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ns</span></span><span style="color:#008662"><span class="ec-lmtt-9">=2;</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">=</span></span><span style="color:#008662"><span class="ec-lmtt-9">QI101</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">VALID</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">valid})</span>    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">Boolean</span></span></pre>
+<!-- l. 50 --><p class="indent">   The OPC UA type follows the Python type and must match the data type of
+each node; every node is written separately and the returned status shows a
+partly failed write. These details, and the handling of a failed write, are to be
+checked on a test server before the first write to a live one. Authentication,
+certificates and the write permissions of the nodes are configured on the server; in
+production they are not optional.
+                                                                     
+
+                                                                     
+</p><!-- l. 52 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-19-3"><span class="titlemark">19.3   </span> <a id="x23-15500019.3"></a>A complete case</h3>
+<!-- l. 54 --><p class="noindent">The case collects the methods of the book on the teaching plant (fig. <a href="#x23-155001r2">19.2</a>). The
+purity of the product is measured in the laboratory three times a day; a soft
+sensor predicts it every hour from the seven flow meters. The flowsheet gives the
+balances (chapter <a href="03-from-flowsheet-to-equations-process.html#x7-230003">3</a>); reconciliation cleans the inputs in training and
+in operation (chapters <a href="04-linear-reconciliation.html#x8-360004">4</a> and <a href="15-reconciliation-before-and-beside-the.html#x19-13100015">15</a>); a model of the purity is trained on
+reconciled data and wrapped in conformal intervals (chapters <a href="11-learning-models-and-constraints-from.html#x15-10400011">11</a> and <a href="15-reconciliation-before-and-beside-the.html#x19-13100015">15</a>); a
+PCA model of the reconciled training inputs is its applicability domain
+(chapter <a href="17-monitoring-diagnosis-and-the-applicability.html#x21-14100017">17</a>); a daily review applies the maintenance policy (chapters <a href="13-reconciliation-in-operation.html#x17-11900013">13</a>
+and <a href="18-adaptive-soft-sensors-and-their.html#x22-14600018">18</a>).
+</p>
+<figure class="figure">
+<!-- l. 57 --><p class="noindent"><img alt="Figure 19.2" src="main_web34x.svg"/>
+<a id="x23-155001r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 19.2. </span></span><span class="content"><span class="ec-lmr-10">From the flowsheet to a soft sensor in operation: the chain of the
+complete case and the chapters behind each link.</span>
+</span></figcaption><!-- tex4ht:label?: x23-155001r2  -->
+</figure>
+<div class="box exbox">
+<a id="x23-155002r1"></a>
+<!-- l. 74 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 19.1 A month of a soft sensor in operation</span>
+</p><!-- l. 76 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Build the soft-sensor service of fig. <a href="#x23-155001r2">19.2</a> on simulated training data
+of the teaching plant, then replay thirty days of a recorded historian
+with three built-in events: on days 8 to 12 the recycle meter reads
+8<!-- l. 76 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> too
+high; on day 18 a new catalyst lowers the purity by 0.6 percentage points at the
+same recycle ratio; from day 24 the plant runs at recycle ratios around 1.4, above
+the training range of 0.5 to 1.1.
+</p><!-- l. 78 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 79 --><pre class="lstinputlisting" id="listing-82"><span class="label"><a id="x23-155004r77"></a></span><span style="color:#000000"><span class="ec-lmtt-9">n</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 800</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">historical data for development</span> 
+</span><span class="label"><a id="x23-155005r78"></a></span><span style="color:#000000"><span class="ec-lmtt-9">feed</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ratio = 100 + 6 * rng.standard_normal(n), rng.uniform(0.5, 1.1, n)</span> 
+</span><span class="label"><a id="x23-155006r79"></a></span><span style="color:#000000"><span class="ec-lmtt-9">hist</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(</span> 
+</span><span class="label"><a id="x23-155007r80"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">flows(feed, ratio) + rng.normal(0, sigma, (n, 7)), columns=tags</span> 
+</span><span class="label"><a id="x23-155008r81"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x23-155009r82"></a></span><span style="color:#000000"><span class="ec-lmtt-9">lab_hist</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= purity(ratio) + rng.normal(0, 0.1, n)</span> 
+</span><span class="label"><a id="x23-155010r83"></a></span><span style="color:#000000"><span class="ec-lmtt-9">reconciler</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ReconcilingTransformer(A, sigma).fit(hist)</span> 
+</span><span class="label"><a id="x23-155011r84"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Xr</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= reconciler.transform(hist.to_numpy())</span> 
+</span><span class="label"><a id="x23-155012r85"></a></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ConformalRegressor(</span> 
+</span><span class="label"><a id="x23-155013r86"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">make_pipeline(</span> 
+</span><span class="label"><a id="x23-155014r87"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">FunctionTransformer(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">X: (X[:, 5] / X[:, 0])[:,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x23-155015r88"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">PolynomialFeatures(3),</span> 
+</span><span class="label"><a id="x23-155016r89"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">Ridge(1e-6),</span> 
+</span><span class="label"><a id="x23-155017r90"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">),</span> 
+</span><span class="label"><a id="x23-155018r91"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">alpha=0.1,</span> 
+</span><span class="label"><a id="x23-155019r92"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">Xr</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lab_hist)</span> 
+</span><span class="label"><a id="x23-155020r93"></a></span><span style="color:#000000"><span class="ec-lmtt-9">domain</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ApplicabilityDomain(n_components=2, alpha=0.01).fit(Xr)</span> 
+</span><span class="label"><a id="x23-155021r94"></a></span><span style="color:#000000"><span class="ec-lmtt-9">feed_v</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ratio_v = (</span> 
+</span><span class="label"><a id="x23-155022r95"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">100 + 6 * rng.standard_normal(300),</span> 
+</span><span class="label"><a id="x23-155023r96"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rng.uniform(0.5, 1.1, 300),</span> 
+</span><span class="label"><a id="x23-155024r97"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">a separate validation set</span> 
+</span><span class="label"><a id="x23-155025r98"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Yv</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= flows(feed_v, ratio_v) + rng.normal(0, sigma, (300, 7))</span> 
+</span><span class="label"><a id="x23-155026r99"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rmse_val</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x23-155027r100"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">np.sqrt(</span> 
+</span><span class="label"><a id="x23-155028r101"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">np.mean(</span> 
+</span><span class="label"><a id="x23-155029r102"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">(</span> 
+</span><span class="label"><a id="x23-155030r103"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">model.predict(reconciler.transform(Yv))</span> 
+</span><span class="label"><a id="x23-155031r104"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">- purity(ratio_v)</span> 
+</span><span class="label"><a id="x23-155032r105"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">- rng.normal(0, 0.1, 300)</span> 
+</span><span class="label"><a id="x23-155033r106"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x23-155034r107"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">** 2</span> 
+</span><span class="label"><a id="x23-155035r108"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x23-155036r109"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x23-155037r110"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x23-155038r111"></a></span><span style="color:#000000"><span class="ec-lmtt-9">service</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= SoftSensorService(</span> 
+</span><span class="label"><a id="x23-155039r112"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">model,</span> 
+</span><span class="label"><a id="x23-155040r113"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">hist,</span> 
+</span><span class="label"><a id="x23-155041r114"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rmse_val,</span> 
+</span><span class="label"><a id="x23-155042r115"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">policy=RetrainPolicy(max_lab_bias=2.0, min_lab_samples=5),</span> 
+</span><span class="label"><a id="x23-155043r116"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">reconciler=reconciler,</span> 
+</span><span class="label"><a id="x23-155044r117"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">balance_check=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y: global_test(reconcile_linear(A, y, sigma))[</span> 
+</span><span class="label"><a id="x23-155045r118"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">gross_error</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span> 
+<span class="label"><a id="x23-155046r119"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">],</span> 
+</span><span class="label"><a id="x23-155047r120"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 79 --><p class="noindent"><span class="ec-lmr-8">Example
+                                             </span><span class="ec-lmtt-8">19_deployment/plot_01_runtime</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/19_deployment/plot_01_runtime.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/19_deployment/plot_01_runtime.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 81 --><p class="indent">   The validation error that sets the scale of the laboratory bias is measured on
+a separate validation sample, not derived from the conformal interval, which
+would assume normally distributed errors. Every decision of the review
+carries stable codes (<span class="ec-lmtt-10x-x-109">LAB_BIAS</span>, <span class="ec-lmtt-10x-x-109">BALANCE_VIOLATIONS</span>, <span class="ec-lmtt-10x-x-109">OUT_OF_RANGE</span>, …)
+besides its reasons in words; programs act on the codes, people read the
+words.
+</p><!-- l. 83 --><p class="indent">   Every day the runtime processes the new hours, and the review decides on the
+last two days. A decision to retrain on the evidence of a laboratory bias is
+answered by a recalibrated version, whose offset is re-estimated from the
+laboratory values of the last two days; a decision caused by inputs outside the
+training range is reported but not acted on, because no recalibration repairs an
+extrapolation.
+</p><!-- l. 85 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 86 --><pre class="lstinputlisting" id="listing-83"><span class="label"><a id="x23-155051r153"></a></span><span style="color:#000000"><span class="ec-lmtt-9">historian</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= Historian.from_frame(record.assign(QI_lab=lab))</span> 
+</span><span class="label"><a id="x23-155052r154"></a></span><span style="color:#000000"><span class="ec-lmtt-9">runtime</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= SoftSensorRuntime(</span> 
+</span><span class="label"><a id="x23-155053r155"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">service,</span> 
+</span><span class="label"><a id="x23-155054r156"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">historian,</span> 
+</span><span class="label"><a id="x23-155055r157"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">tags,</span> 
+</span><span class="label"><a id="x23-155056r158"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">lab_tag=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">QI_lab</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x23-155057r159"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">name=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">QI101</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x23-155058r160"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">validity=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x: domain.inside(reconciler.transform(x)),</span> 
+</span><span class="label"><a id="x23-155059r161"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x23-155060r162"></a></span> 
+<span class="label"><a id="x23-155061r163"></a></span> 
+<span class="label"><a id="x23-155062r164"></a></span><span style="color:#000000"><span class="ec-lmtt-9">decisions</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">last_action = [], 0</span> 
+</span><span class="label"><a id="x23-155063r165"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">day</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(1,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">31):</span> 
+</span><span class="label"><a id="x23-155064r166"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">historian.advance(day * 24 - 1)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">a day of data has arrived</span> 
+</span><span class="label"><a id="x23-155065r167"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">runtime.poll()</span> 
+</span><span class="label"><a id="x23-155066r168"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">hours_since = day * 24 - last_action</span> 
+</span><span class="label"><a id="x23-155067r169"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hours_since &lt; 24:</span> 
+</span><span class="label"><a id="x23-155068r170"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">continue</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">judge a new version on its own data</span> 
+</span><span class="label"><a id="x23-155069r171"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">d = service.review(window=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">min</span></span><span style="color:#000000"><span class="ec-lmtt-9">(48,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hours_since))</span> 
+</span><span class="label"><a id="x23-155070r172"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">d.action ==</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">none</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x23-155071r173"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">continue</span></span> 
+<span class="label"><a id="x23-155072r174"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">decisions.append((day, d.action,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">;</span></span><span style="color:#008662"> <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">d</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">reasons</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x23-155073r175"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span> 
+</span><span class="label"><a id="x23-155074r176"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">d.action ==</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">retrain</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">and</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">LAB_BIAS</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">d.codes</span> 
+</span><span class="label"><a id="x23-155075r177"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">):</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">a stable code, not the wording</span> 
+</span><span class="label"><a id="x23-155076r178"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f = service.frame().iloc[-48:]</span> 
+</span><span class="label"><a id="x23-155077r179"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">service.model = Recalibrated(</span> 
+</span><span class="label"><a id="x23-155078r180"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">service.model,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">((</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lab</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- f[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">prediction</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">mean</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x23-155079r181"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x23-155080r182"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">decisions[-1] = (day,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">recalibrate</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">decisions[-1][2])</span> 
+</span><span class="label"><a id="x23-155081r183"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">last_action = day * 24</span> 
+</span><span class="label"><a id="x23-155082r184"></a></span><span style="color:#000000"><span class="ec-lmtt-9">out</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= historian.read(</span> 
+</span><span class="label"><a id="x23-155083r185"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">QI101</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">QI101</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">lo</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">QI101</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">hi</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">QI101</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">valid</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">start=-1</span> 
+</span><span class="label"><a id="x23-155084r186"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x23-155085r187"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">day, action, why</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">decisions:</span> 
+</span><span class="label"><a id="x23-155086r188"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">day</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{day:2d}: {action:17s} {why}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 86 --><p class="noindent"><span class="ec-lmr-8">Example
+                                                                     
+
+                                                                     
+                                             </span><span class="ec-lmtt-8">19_deployment/plot_01_runtime</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/19_deployment/plot_01_runtime.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 86 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/19_deployment/plot_01_runtime.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<figure class="figure">
+<!-- l. 88 --><p class="noindent"><img alt="Figure 19.3" class="exfig" src="figures/19_deployment/plot_01_runtime_1.png"/><a id="x23-155089r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 19.3. </span></span><span class="content"><span class="ec-lmr-10">Thirty days of the purity soft sensor in operation. Top: true purity,
+laboratory values, prediction with its 90 percent interval, and predictions flagged as
+outside the applicability domain. Bottom: share of hourly samples failing the global
+balance test. Dotted lines: decisions of the daily review (red: check instruments;
+green: recalibrate; orange: inputs outside the training range).</span> </span></figcaption><!-- tex4ht:label?: x23-155089r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/19_deployment/plot_01_runtime.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/19_deployment/plot_01_runtime.html" target="_blank" rel="noopener">Example <code>plot_01_runtime.py</code> in the gallery</a></p></figure>
+<!-- l. 90 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>The decisions follow the events (fig. <a href="#x23-155089r3">19.3</a>). From day 9 to day 12
+the review reports balance violations in 54 to 96 percent of the hours and asks for
+the instruments to be checked; it postpones retraining even though the interval
+coverage falls, because the inputs cannot be trusted. Reconciliation keeps the
+prediction close to the truth meanwhile. After the catalyst change the laboratory
+disagrees with the prediction while the balances are clean. On day 19 the interval
+coverage has already fallen and the review asks for retraining, without
+a measured bias yet; on day 21, when enough laboratory values have
+accumulated, the review finds a bias of 4.4 validation errors and the recalibrated
+version brings the prediction back. From day 25 most inputs lie outside the
+training range: the predictions are flagged, the review asks for a new
+model, and the prediction indeed drifts away from the truth, by up to
+half a percentage point, because the model extrapolates. Nothing in the
+review needed a human to look at a plot; every decision was made from
+the three signals of table <a href="18-adaptive-soft-sensors-and-their.html#x22-147003r1">18.1</a> and written to the decision log with its
+reasons.
+</p><!-- l. 92 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Three signals — balances, applicability domain, laboratory — are
+enough to tell an instrument fault, a process change and an extrapolation apart,
+and to act on each in the right way.
+</p>
+</div>
+<div class="box hintbox">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Before a soft sensor goes live</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">The test error on a period later than all modelling choices beats the last
+   available laboratory or analyser value, in the units of the quality.
+   </li>
+<li class="itemize">The reconciliation used in training is the one used in operation, and its
+   model is versioned.
+   </li>
+<li class="itemize">Every prediction carries an interval, a validity flag and the model version;
+   invalid inputs produce invalid flags, not numbers.
+   </li>
+<li class="itemize">The maintenance policy, its thresholds and the owner of each action are
+   written down; instrument faults go to maintenance, not to retraining.
+   </li>
+<li class="itemize">The  model  card  states  the  intended  use,  the  training  period,  the
+   applicability domain and the known limitations.
+   </li>
+<li class="itemize">A shadow period on live data precedes the first use in a control loop.</li></ul>
+</div>
+<div class="box summarybox">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Deployment</span>
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+1. </dt><dd class="enumerate-enumitem">Run the soft sensor as a service beside the historian; read inputs and
+   write prediction, interval and validity as tags; publish through the DCS.
+   </dd><dt class="enumerate-enumitem">
+2. </dt><dd class="enumerate-enumitem">Make it robust to its inputs, traceable to model versions, and secure as
+   part of the control system.
+   </dd><dt class="enumerate-enumitem">
+3. </dt><dd class="enumerate-enumitem">Test the whole chain offline by replaying recorded data through the same
+   runtime.
+   </dd><dt class="enumerate-enumitem">
+4. </dt><dd class="enumerate-enumitem">Let  the  review  decide  from  three  signals  —  balances,  applicability
+   domain, laboratory — and record every decision with its reason.</dd></dl>
+</div>
+<!-- l. 116 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Where we go next. </span>The book ends here, where the work in a plant begins.
+The appendices collect the mathematics used throughout (chapter <a href="a-mathematical-background.html#x24-156000A">A</a>), the
+interface of the package (chapter <a href="b-api-reference.html#x25-163000B">B</a>) and the list of all examples with their
+scripts (chapter <a href="c-the-example-gallery.html#x26-184000C">C</a>).
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 47 -->
+<!-- l. 47 --><p class="indent"> <a id="tailmain_webch19.html"></a> </p>
+<nav class='pager'><a class='prev' href='18-adaptive-soft-sensors-and-their.html'><small>Previous</small>Adaptive soft sensors and their lifecycle</a><a class='next' href='a-mathematical-background.html'><small>Next</small>Mathematical background</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x23-15300019.1'>19.1 Where a soft sensor lives</a></li><li><a href='#x23-15400019.2'>19.2 Reading, predicting, writing</a></li><li><a href='#x23-15500019.3'>19.3 A complete case</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

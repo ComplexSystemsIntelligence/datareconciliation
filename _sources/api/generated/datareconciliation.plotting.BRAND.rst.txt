@@ -1,0 +1,6 @@
+﻿datareconciliation.plotting.BRAND
+=================================
+
+.. currentmodule:: datareconciliation.plotting
+
+.. autodata:: BRAND

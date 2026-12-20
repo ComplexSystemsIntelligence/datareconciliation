@@ -1,0 +1,12 @@
+﻿datareconciliation.softsensors.kernel\_pls
+==========================================
+
+.. currentmodule:: datareconciliation.softsensors
+
+.. autofunction:: kernel_pls
+
+.. include:: datareconciliation.softsensors.kernel_pls.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,31 @@
+Observability and redundancy
+============================
+
+.. currentmodule:: datareconciliation.classify
+
+.. automodule:: datareconciliation.classify
+   :no-members:
+
+Algebraic and graph-based classification of the variables, equivalent sets.
+
+Classes
+-------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+
+   Classification
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   classify
+   classify_graph
+   equivalent_sets
+   bias_circuits
+   equivalency_classes

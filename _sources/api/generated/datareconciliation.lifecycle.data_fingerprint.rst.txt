@@ -1,0 +1,12 @@
+﻿datareconciliation.lifecycle.data\_fingerprint
+==============================================
+
+.. currentmodule:: datareconciliation.lifecycle
+
+.. autofunction:: data_fingerprint
+
+.. include:: datareconciliation.lifecycle.data_fingerprint.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

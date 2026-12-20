@@ -1,0 +1,31 @@
+Dynamic reconciliation
+======================
+
+.. currentmodule:: datareconciliation.dynamic
+
+.. automodule:: datareconciliation.dynamic
+   :no-members:
+
+Kalman filters with constraints, the extended Kalman filter and moving-horizon estimation.
+
+Classes
+-------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+
+   KalmanFilter
+   ExtendedKalmanFilter
+   MovingHorizonEstimator
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   augment_input_model
+   moving_window_reconciliation
+   exponential_filter

@@ -1,0 +1,12 @@
+﻿datareconciliation.lifecycle.log\_to\_mlflow
+============================================
+
+.. currentmodule:: datareconciliation.lifecycle
+
+.. autofunction:: log_to_mlflow
+
+.. include:: datareconciliation.lifecycle.log_to_mlflow.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

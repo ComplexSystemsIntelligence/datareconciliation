@@ -1,0 +1,12 @@
+﻿datareconciliation.benchmarks.crowe\_leak\_example
+==================================================
+
+.. currentmodule:: datareconciliation.benchmarks
+
+.. autofunction:: crowe_leak_example
+
+.. include:: datareconciliation.benchmarks.crowe_leak_example.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿datareconciliation.linear.estimate\_variances
+=============================================
+
+.. currentmodule:: datareconciliation.linear
+
+.. autofunction:: estimate_variances
+
+.. include:: datareconciliation.linear.estimate_variances.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

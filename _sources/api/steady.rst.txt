@@ -1,0 +1,20 @@
+Steady-state detection
+======================
+
+.. currentmodule:: datareconciliation.steady
+
+.. automodule:: datareconciliation.steady
+   :no-members:
+
+The R statistic of Cao and Rhinehart and steady windows.
+
+Functions
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+
+   r_statistic
+   steady_state_mask
+   steady_segments

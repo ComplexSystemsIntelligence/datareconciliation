@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>14 Data-driven soft sensors · Data Reconciliation in Python</title>
+<meta name="description" content="A soft sensor predicts a quality that is measured rarely, late or expensively from variables that are measured continuously." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/14-data-driven-soft-sensors.html" />
+<meta property="og:title" content="14 Data-driven soft sensors · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/14-data-driven-soft-sensors.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="A soft sensor predicts a quality that is measured rarely, late or expensively from variables that are measured continuously." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/14-data-driven-soft-sensors.html#chapter","name":"14 Data-driven soft sensors","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/14-data-driven-soft-sensors.html","description":"A soft sensor predicts a quality that is measured rarely, late or expensively from variables that are measured continuously.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/#book","name":"Data Reconciliation in Python","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/datareconciliation/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","affiliation":{"@type":"Organization","name":"University of Pannonia"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/datareconciliation/book/14-data-driven-soft-sensors.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li class='current'><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to read this book</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 14</span><br/><a id="x18-12400014"></a>Data-driven soft sensors</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   A soft sensor predicts a quality that is measured rarely, late or expensively
+from variables that are measured continuously. Part IV builds soft sensors on the
+foundations of the first three parts: reconciled inputs, known balances, honest
+uncertainties. This chapter starts with the purely data-driven sensor,
+because it is what most plants build first and because its failure modes
+motivate the rest of the part. It shows how the dynamics of the process
+enter a regression through delayed inputs and delayed analyser values,
+why time-ordered data need time-ordered validation, and why the most
+flexible model is rarely the best one in the future of its training data.
+The benchmark throughout is the debutanizer column of Fortuna and
+co-workers.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-56"><colgroup id="TBL-56-1g"><col id="TBL-56-1"/><col id="TBL-56-2"/></colgroup><tr id="TBL-56-1-"><td class="td01" id="TBL-56-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-56-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">How
+  is
+  a
+  data-driven
+  soft
+  sensor
+  built
+  and
+  validated
+  so
+  that
+  its
+  error
+  in
+  operation
+  is
+  known
+  in
+  advance?</span> </p></td>
+</tr><tr id="TBL-56-2-"><td class="td01" id="TBL-56-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Given</span> </p></td><td class="td10" id="TBL-56-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Historical
+  records
+  of
+  online
+  measurements
+  and
+  of
+  the
+  target
+  quality,
+  in
+  time
+  order</span> </p></td>
+</tr><tr id="TBL-56-3-"><td class="td01" id="TBL-56-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Assumptions</span> </p></td><td class="td10" id="TBL-56-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">The
+  relation
+  between
+  inputs
+  and
+  target
+  stays
+  as
+  it
+  was
+  in
+  the
+  training
+  period;
+  the
+  target
+  is
+  measured
+  often
+  enough
+  to
+  validate
+  the
+  model</span> </p></td>
+</tr><tr id="TBL-56-4-"><td class="td01" id="TBL-56-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-56-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">A
+  dynamic
+  regression
+  model
+  and
+  an
+  estimate
+  of
+  its
+  error
+  on
+  future
+  data</span> </p></td>
+</tr><tr id="TBL-56-5-"><td class="td01" id="TBL-56-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">In
+the
+package</span> </p></td><td class="td10" id="TBL-56-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">lagged</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">cross_correlation_delay</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">chronological_split</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">BlockedSplit</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">ForwardSplit</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">regression_metrics</span> </p></td>
+</tr><tr id="TBL-56-6-"><td class="td01" id="TBL-56-6-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-14-1"><span class="titlemark">14.1   </span> <a id="x18-12500014.1"></a>What a soft sensor is for</h3>
+<!-- l. 14 --><p class="noindent">Quality variables are expensive to measure. A composition is measured by a gas
+chromatograph that needs minutes to analyse a sample and an hour of
+maintenance a week; a melt index or a viscosity is measured in the laboratory a
+few times a shift; an emission is measured by an analyser that drifts and
+needs calibration gases. Between two values the process runs blind, and a
+controller that waits for the analyser reacts to disturbances that happened
+half an hour earlier. A soft sensor, also called an inferential sensor or a
+virtual analyser, fills the gap with a model that computes the quality
+from variables measured every second: temperatures, pressures, flows [<a id="x18-125001"></a><a href="main_webli4.html#cite.0@fortuna2007">15</a>,
+<a id="x18-125002"></a><a href="main_webli4.html#cite.0@kadlec2009">74</a>]. Surveys of the process industries find soft sensors among the most
+common applications of process data, used for monitoring, as a backup of a
+hardware analyser, and as the controlled variable of a control loop [<a id="x18-125003"></a><a href="main_webli4.html#cite.0@kano2010">82</a>, <a id="x18-125004"></a><a href="main_webli4.html#cite.0@ge2017">83</a>,
+<a id="x18-125005"></a><a href="main_webli4.html#cite.0@perera2023">84</a>].
+</p><!-- l. 16 --><p class="indent">   Figure <a href="#x18-125006r1">14.1</a> shows the workflow that the literature converged on [<a href="main_webli4.html#cite.0@fortuna2007">15</a>, <a href="main_webli4.html#cite.0@kadlec2009">74</a>]:
+collect and inspect data, select the inputs and their delays, choose a model
+structure, fit it, validate it on data it has not seen, and maintain it in
+operation. The steps are not new; what part IV adds is reconciliation at the
+points marked in the figure: clean and consistent inputs (chapter <a href="15-reconciliation-before-and-beside-the.html#x19-13100015">15</a>),
+balances that structure the model (chapter <a href="16-hybrid-soft-sensors.html#x20-13600016">16</a>), and balance statistics
+that tell whether the inputs can be trusted in operation (chapters <a href="17-monitoring-diagnosis-and-the-applicability.html#x21-14100017">17</a>
+and <a href="18-adaptive-soft-sensors-and-their.html#x22-14600018">18</a>).
+</p>
+<figure class="figure">
+<!-- l. 19 --><p class="noindent"><img alt="Figure 14.1" src="main_web25x.svg"/>
+<a id="x18-125006r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 14.1. </span></span><span class="content"><span class="ec-lmr-10">The workflow of soft-sensor development. Reconciliation enters at
+the preparation of the data, in the structure of the model, and in operation, where
+the balances tell whether the inputs can be trusted.</span>
+</span></figcaption><!-- tex4ht:label?: x18-125006r1  -->
+</figure>
+<h3 class="sectionHead" id="sec-14-2"><span class="titlemark">14.2   </span> <a id="x18-12600014.2"></a>A benchmark: the debutanizer column</h3>
+<!-- l. 41 --><p class="noindent">The debutanizer column of a refinery in Syracuse, Italy, separates propane and
+butane from a naphtha stream. The butane content of the bottom product must
+be kept low, but it is measured by a gas chromatograph installed on
+the overhead of a downstream column, which reports with a long delay.
+Fortuna, Graziani and Xibilia published seven online measurements of the
+column and the analyser values, 2394 samples of 15 minutes, normalised to
+<!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>: the top temperature
+<!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mn>1</mn></mrow></msub></math>, the top pressure
+<!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mn>2</mn></mrow></msub></math>, the reflux flow
+<!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mn>3</mn></mrow></msub></math>, the flow to the next
+process <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mn>4</mn></mrow></msub></math>, the temperature
+of the sixth tray <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mn>5</mn></mrow></msub></math> and two
+bottom temperatures <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mn>6</mn></mrow></msub></math>
+and <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mn>7</mn></mrow></msub></math>
+[<a id="x18-126001"></a><a href="main_webli4.html#cite.0@fortuna2007">15</a>, <a id="x18-126002"></a><a href="main_webli4.html#cite.0@fortuna2005">85</a>]. The providers shifted the analyser values by eight samples so that
+<!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>t</mi><mo class="MathClass-close" stretchy="false">]</mo></mrow></math> belongs to the state of
+the column at time <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math>.
+In operation the newest available analyser value at time
+<!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi></math> is
+therefore <!-- l. 41 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>t</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>8</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>.
+</p>
+<div class="box exbox">
+<a id="x18-126003r1"></a>
+<!-- l. 43 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 14.1 The debutanizer record</span>
+</p><!-- l. 45 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Load the debutanizer data, split them in time into a training and a
+test half separated by a gap of twelve samples, and compare the two
+halves.
+</p><!-- l. 47 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 48 --><pre class="lstinputlisting" id="listing-64"><span class="label"><a id="x18-126005r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y = load_debutanizer()</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">2394 samples, normalised to [0, 1]</span> 
+</span><span class="label"><a id="x18-126006r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">train</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test = chronological_split(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">train=0.5, gap=12)</span> 
+</span><span class="label"><a id="x18-126007r35"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">shape</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">train</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{len(train)}, test {len(test)} samples"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x18-126008r36"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x18-126009r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">target</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">mean {y.iloc[train].mean():.3f} / {y.iloc[test].mean():.3f}, "</span> 
+</span><span class="label"><a id="x18-126010r38"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">std</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{y.iloc[train].std():.3f} / {y.iloc[test].std():.3f} (train / test)"</span> 
+</span><span class="label"><a id="x18-126011r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 48 --><p class="noindent"><span class="ec-lmr-8">Example
+                                                                     
+
+                                                                     
+                                         </span><span class="ec-lmtt-8">14_datadriven/plot_01_debutanizer</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/14_datadriven/plot_01_debutanizer.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 48 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/14_datadriven/plot_01_debutanizer.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 50 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>The record is split in time before anything else is done: the
+first half for training, the second half, after a gap of twelve samples,
+for testing. Every later choice — delays, regressors, model structure,
+hyperparameters — is made on the training half only, so that the test half stays
+untouched. Figure <a href="#x18-126014r2">14.2</a> shows why the split matters: the test half varies more
+than the training half (standard deviation 0.174 against 0.142), and, as
+section <a href="#x18-12900014.5">14.5</a> will show, its inputs move in combinations the training half rarely
+saw.
+</p>
+<figure class="figure">
+<!-- l. 52 --><p class="noindent"><img alt="Figure 14.2" class="exfig" src="figures/14_datadriven/plot_01_debutanizer_1.png"/><a id="x18-126014r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 14.2. </span></span><span class="content"><span class="ec-lmr-10">The debutanizer record: the butane content of the bottom product
+(top) and two of the seven inputs (bottom). The first half trains the models, the
+shaded second half tests them.</span> </span></figcaption><!-- tex4ht:label?: x18-126014r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/14_datadriven/plot_01_debutanizer.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/14_datadriven/plot_01_debutanizer.html" target="_blank" rel="noopener">Example <code>plot_01_debutanizer.py</code> in the gallery</a></p></figure>
+<!-- l. 54 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Split in time before anything else is done; a test half that varies more
+than the training half is the normal case in a plant, not an accident.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-14-3"><span class="titlemark">14.3   </span> <a id="x18-12700014.3"></a>Delays and dynamic regressors</h3>
+<!-- l. 60 --><p class="noindent">A quality responds to its inputs with transport delays and with the dynamics of
+the vessels between them. A regression on the current inputs alone cannot
+represent this. The common remedy is a finite impulse response (FIR) structure:
+every input enters with a set of past values, </p><table class="equation"><tr><td>
+<!-- l. 61 --><p class="indent">
+</p><!-- l. 61 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x18-127001r1"></mstyle><!-- endlabel --><mi>ŷ</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>t</mi><mo class="MathClass-close" stretchy="false">]</mo><mspace class="thickpace" width="0.28em"></mspace> <mo class="MathClass-rel" stretchy="false">=</mo> <mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mo>∑</mo>
+</mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mo> ∑</mo>
+</mrow><mrow><mi>k</mi><mo class="MathClass-rel" stretchy="false">∈</mo><msub><mrow><mi>K</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></msub><msub><mrow><mi>b</mi></mrow><mrow><mi mathvariant="italic">jk</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>u</mi></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-open" stretchy="false">[</mo><mi>t</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">]</mo><mspace class="thickpace" width="0.28em"></mspace> <mo class="MathClass-bin" stretchy="false">+</mo> <mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mo>∑</mo>
+</mrow><mrow><mi>k</mi><mo class="MathClass-rel" stretchy="false">≥</mo><mi>d</mi></mrow></msub><msub><mrow><mi>a</mi></mrow><mrow><mi>k</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><mi>y</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>t</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>k</mi><mo class="MathClass-close" stretchy="false">]</mo><mspace class="thickpace" width="0.28em"></mspace> <mo class="MathClass-bin" stretchy="false">+</mo> <mspace class="thickpace" width="0.28em"></mspace><msub><mrow><mi>b</mi></mrow><mrow><mn>0</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(14.1)</td></tr></table>
+<!-- l. 64 --><p class="indent">   and, when the analyser values are available with a delay
+<!-- l. 64 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi></math>, the delayed
+analyser values join the regressors as autoregressive terms; the result is an ARX model [<a id="x18-127002"></a><a href="main_webli4.html#cite.0@fortuna2007">15</a>].
+The delays <!-- l. 64 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>K</mi></mrow><mrow><mi>j</mi></mrow></msub></math>
+can be chosen from the cross-correlation of each input with the target,
+computed on the training half only. Differencing both series first removes
+the slow common trends that make every pair of process variables look
+correlated.
+</p>
+<div class="box exbox">
+<a id="x18-127003r2"></a>
+<!-- l. 66 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 14.2 Delays from cross-correlations</span>
+</p><!-- l. 68 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Compute the cross-correlation of each differenced input with the
+differenced target on the training half, and choose the lags of the regressors from
+it.
+</p><!-- l. 70 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 71 --><pre class="lstinputlisting" id="listing-65"><span class="label"><a id="x18-127005r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">delays</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">chosen on the training half only: the test half stays untouched</span> 
+</span><span class="label"><a id="x18-127006r44"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">X:</span> 
+</span><span class="label"><a id="x18-127007r45"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">k, r = cross_correlation_delay(</span> 
+</span><span class="label"><a id="x18-127008r46"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">np.diff(X[c].iloc[train]), np.diff(y.iloc[train]), max_lag=20</span> 
+</span><span class="label"><a id="x18-127009r47"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x18-127010r48"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">delays[c] = (k, r)</span> 
+</span><span class="label"><a id="x18-127011r49"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">c</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">strongest correlation {r[k]:+.2f} at lag {k}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 71 --><p class="noindent"><span class="ec-lmr-8">Example
+                                         </span><span class="ec-lmtt-8">14_datadriven/plot_01_debutanizer</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/14_datadriven/plot_01_debutanizer.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 71 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/14_datadriven/plot_01_debutanizer.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<figure class="figure">
+<!-- l. 73 --><p class="noindent"><img alt="Figure 14.3" class="exfig" src="figures/14_datadriven/plot_01_debutanizer_2.png"/><a id="x18-127014r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 14.3.  </span></span><span class="content"><span class="ec-lmr-10">Cross-correlation  of  the  differenced  inputs  with  the  differenced
+butane content on the training half, as a function of the lag. The tray temperature</span>
+<!-- l. 73 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mn>5</mn></mrow></msub></math><span class="ec-lmr-10">,
+the top temperature </span><!-- l. 73 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+<span class="ec-lmr-10">and the bottom temperatures respond with lags of 11 to 13 samples (about three
+hours).</span> </span></figcaption><!-- tex4ht:label?: x18-127014r3  -->
+</figure>
+<!-- l. 75 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.   </span>The tray temperature
+<!-- l. 75 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mn>5</mn></mrow></msub></math>
+(<!-- l. 75 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mn>0.37</mn></mrow></math>, lag 11) and the
+top temperature <!-- l. 75 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mn>1</mn></mrow></msub></math>
+(<!-- l. 75 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mn>0.20</mn></mrow></math>,
+lag 13) carry most of the information; the reflux flow
+<!-- l. 75 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mn>3</mn></mrow></msub></math>
+acts faster, at lag 9 (fig. <a href="#x18-127014r3">14.3</a>). The regressors of the following sections
+therefore contain each input at lags 0 to 14 and the analyser values
+<!-- l. 75 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>t</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>8</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></math> to
+<!-- l. 75 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>t</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>11</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>, built
+in one call:
+</p><!-- l. 77 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 78 --><pre class="lstinputlisting" id="listing-66"><span class="label"><a id="x18-127016r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y = load_debutanizer()</span> 
+</span><span class="label"><a id="x18-127017r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">D</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= X.assign(y=y)</span> 
+</span><span class="label"><a id="x18-127018r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">lags</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x18-127019r44"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">**{c:</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(15)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">X},</span> 
+</span><span class="label"><a id="x18-127020r45"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">y</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[8, 9, 10, 11],</span> 
+</span><span class="label"><a id="x18-127021r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">analyser values older than its delay</span> 
+</span><span class="label"><a id="x18-127022r47"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Z</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= lagged(D, lags)</span> 
+</span><span class="label"><a id="x18-127023r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">target</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= y.loc[Z.index].to_numpy()</span> 
+</span><span class="label"><a id="x18-127024r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Z</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= Z.to_numpy()</span> 
+</span><span class="label"><a id="x18-127025r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">train</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test = chronological_split(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">target</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">train=0.5, gap=12)</span></span>
+   </pre>
+<!-- l. 78 --><p class="noindent"><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">14_datadriven/plot_02_validation</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/14_datadriven/plot_02_validation.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/14_datadriven/plot_02_validation.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 80 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Differencing removes the common slow trends; what remains shows the
+delays with which each input acts on the quality.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-14-4"><span class="titlemark">14.4   </span> <a id="x18-12800014.4"></a>Validation that respects time</h3>
+<!-- l. 86 --><p class="noindent">Cross-validation estimates the error of a model on data it has not seen by fitting
+it repeatedly on parts of the data and testing it on the rest. Random
+<!-- l. 86 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>K</mi></math>-fold
+cross-validation assumes that the samples are exchangeable, which process data
+are not: neighbouring samples are almost copies of each other, so with random
+folds every test sample has its neighbours in the training set. A model that
+memorises neighbourhoods — a tree ensemble, a nearest-neighbour model, a
+large neural network — then reports an error it will never reach in operation [<a id="x18-128001"></a><a href="main_webli4.html#cite.0@bergmeir2012">86</a>,
+<a id="x18-128002"></a><a href="main_webli4.html#cite.0@roberts2017">87</a>]. Figure <a href="#x18-128003r4">14.4</a> contrasts the schemes: <span class="ec-lmri-10x-x-109">blocked </span>cross-validation tests on
+                                                                     
+
+                                                                     
+contiguous blocks and removes a gap on both sides of the test block from the
+training set; <span class="ec-lmri-10x-x-109">forward chaining </span>trains only on the past of each test block, exactly
+as the model will be used.
+</p>
+<figure class="figure">
+<!-- l. 89 --><p class="noindent"><img alt="Figure 14.4" src="main_web26x.svg"/>
+<a id="x18-128003r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 14.4. </span></span><span class="content"><span class="ec-lmr-10">One fold of three cross-validation schemes. Random folds scatter the
+test samples among their neighbours; blocked folds test on a contiguous block and
+leave a gap on both sides; forward chaining trains on the past only.</span>
+</span></figcaption><!-- tex4ht:label?: x18-128003r4  -->
+</figure>
+<div class="box exbox">
+<a id="x18-128004r3"></a>
+<!-- l. 122 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 14.3 Three validation schemes against the future</span>
+</p><!-- l. 124 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Apply random folds, blocked folds and forward chaining to the
+training half of the debutanizer record, with a linear ARX model and with
+gradient-boosted trees on the same regressors, and compare the estimates with
+the true error on the test half.
+</p><!-- l. 126 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 127 --><pre class="lstinputlisting" id="listing-67"><span class="label"><a id="x18-128006r54"></a></span><span style="color:#000000"><span class="ec-lmtt-9">models</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x18-128007r55"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">linear</span></span><span style="color:#008662"> <span class="ec-lmtt-9">ARX"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">LinearRegression(),</span> 
+</span><span class="label"><a id="x18-128008r56"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">boosted</span></span><span style="color:#008662"> <span class="ec-lmtt-9">trees"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">HistGradientBoostingRegressor(</span> 
+</span><span class="label"><a id="x18-128009r57"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">max_iter=200, learning_rate=0.05, random_state=0</span> 
+</span><span class="label"><a id="x18-128010r58"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">),</span> 
+</span><span class="label"><a id="x18-128011r59"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x18-128012r60"></a></span><span style="color:#000000"><span class="ec-lmtt-9">schemes</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x18-128013r61"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">random</span></span><span style="color:#008662"> <span class="ec-lmtt-9">5-fold"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">KFold(5, shuffle=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">random_state=0),</span> 
+</span><span class="label"><a id="x18-128014r62"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">blocked</span></span><span style="color:#008662"> <span class="ec-lmtt-9">5-fold"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">BlockedSplit(5, gap=20),</span> 
+</span><span class="label"><a id="x18-128015r63"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">forward</span></span><span style="color:#008662"> <span class="ec-lmtt-9">chaining"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ForwardSplit(4, gap=20, min_train=0.4),</span> 
+</span><span class="label"><a id="x18-128016r64"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x18-128017r65"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rmse</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
+</span><span class="label"><a id="x18-128018r66"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, model</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">models.items():</span> 
+</span><span class="label"><a id="x18-128019r67"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s, cv</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">schemes.items():</span> 
+</span><span class="label"><a id="x18-128020r68"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">folds =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">list</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">cv</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">split</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">Z</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">train</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x18-128021r69"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">pred = np.concatenate(</span> 
+</span><span class="label"><a id="x18-128022r70"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">[</span> 
+</span><span class="label"><a id="x18-128023r71"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">clone(model)</span> 
+</span><span class="label"><a id="x18-128024r72"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">.fit(Z[train][a], target[train][a])</span> 
+</span><span class="label"><a id="x18-128025r73"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">.predict(Z[train][b])</span> 
+</span><span class="label"><a id="x18-128026r74"></a></span><span style="color:#000000">                </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">a, b</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">folds</span> 
+</span><span class="label"><a id="x18-128027r75"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">]</span> 
+</span><span class="label"><a id="x18-128028r76"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x18-128029r77"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">tested = np.concatenate([b</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_, b</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">folds])</span> 
+</span><span class="label"><a id="x18-128030r78"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">rmse[(name, s)] = regression_metrics(target[train][tested], pred)[</span> 
+</span><span class="label"><a id="x18-128031r79"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span> 
+<span class="label"><a id="x18-128032r80"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">]</span> 
+</span><span class="label"><a id="x18-128033r81"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">model.fit(Z[train], target[train])</span> 
+</span><span class="label"><a id="x18-128034r82"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rmse[(name,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">future</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(test half)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= regression_metrics(</span> 
+</span><span class="label"><a id="x18-128035r83"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">target[test], model.predict(Z[test])</span> 
+</span><span class="label"><a id="x18-128036r84"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x18-128037r85"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.Series(rmse).unstack(0)</span> 
+</span><span class="label"><a id="x18-128038r86"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 127 --><p class="noindent"><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">14_datadriven/plot_02_validation</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/14_datadriven/plot_02_validation.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 127 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/14_datadriven/plot_02_validation.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<figure class="figure">
+<!-- l. 129 --><p class="noindent"><img alt="Figure 14.5" class="exfig" src="figures/14_datadriven/plot_02_validation_1.png"/><a id="x18-128041r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 14.5. </span></span><span class="content"><span class="ec-lmr-10">Root-mean-square error of two soft sensors of the debutanizer as
+estimated by three cross-validation schemes on the training half, and as measured
+on the test half. Random folds rank the models the wrong way round.</span> </span></figcaption><!-- tex4ht:label?: x18-128041r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/14_datadriven/plot_02_validation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/14_datadriven/plot_02_validation.html" target="_blank" rel="noopener">Example <code>plot_02_validation.py</code> in the gallery</a></p></figure>
+<!-- l. 131 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>Random folds rate the boosted trees best, with an error of 0.024
+against 0.036 for the linear model (fig. <a href="#x18-128041r5">14.5</a>). On the test half the order is
+reversed and the gap is wide: 0.176 for the trees, 0.043 for the linear model.
+Blocked folds (0.076 and 0.041) and forward chaining (0.089 and 0.049) rank
+the models correctly. Neither estimate is uniformly the closer one: for
+the linear model the blocked estimate is (0.041 against a test error of
+0.043), for the trees forward chaining is (0.089 against 0.176). Even the
+honest schemes underestimate the error of the trees by a factor of two; the
+gap has a second cause besides leakage, which the next section shows:
+the inputs of the test half move into a region the training half rarely
+visited.
+</p><!-- l. 133 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Random folds leak the future into training and reward models that
+memorise neighbours; time-respecting schemes rank the models correctly, though
+none of them foresees a change of operating region.
+</p>
+</div>
+<div class="box hintbox">
+<!-- l. 137 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Rules for validating a soft sensor</span>
+</p>
+<ul class="itemize1">
+<li class="itemize">Never use random folds on time series. Use blocked folds with a gap at
+   least as long as the longest lag in the regressors, or forward chaining.
+   </li>
+<li class="itemize">Keep a final test period, later than everything used for choosing inputs,
+   lags and hyperparameters, and look at it once.
+   </li>
+<li class="itemize">Compare with the trivial predictor: the last available analyser value. A
+   soft sensor that does not beat it is not worth deploying.
+   </li>
+<li class="itemize">Report the error in the units of the quality and next to its specification
+   limits, not only as <!-- l. 142 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msup></math>.</li></ul>
+</div>
+<h3 class="sectionHead" id="sec-14-5"><span class="titlemark">14.5   </span> <a id="x18-12900014.5"></a>From a static regression to a dynamic soft sensor</h3>
+<div class="box exbox">
+<a id="x18-129001r4"></a>
+<!-- l. 148 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 14.4 Five soft sensors of the debutanizer</span>
+</p><!-- l. 150 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Compare five predictors on the test half: the <span class="ec-lmri-10x-x-109">analyser
+hold</span>, which repeats the newest available analyser value
+<!-- l. 150 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>t</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>8</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>; a
+<span class="ec-lmri-10x-x-109">static </span>linear regression on the seven current inputs; an <span class="ec-lmri-10x-x-109">FIR </span>regression on the
+inputs at lags 0 to 14; the <span class="ec-lmri-10x-x-109">ARX </span>model (<a href="#x18-127001r1">14.1<!-- tex4ht:ref: eq:dd:arx  --></a>), as a ridge regression with the
+regularisation chosen by internal cross-validation; and the same ARX regressors
+in gradient-boosted trees.
+</p><!-- l. 152 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 153 --><pre class="lstinputlisting" id="listing-68"><span class="label"><a id="x18-129003r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y = load_debutanizer()</span> 
+</span><span class="label"><a id="x18-129004r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">D</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= X.assign(y=y)</span> 
+</span><span class="label"><a id="x18-129005r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">L</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= lagged(D, {**{c:</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(15)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">X},</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">y</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[8, 9, 10, 11]})</span> 
+</span><span class="label"><a id="x18-129006r44"></a></span><span style="color:#000000"><span class="ec-lmtt-9">t</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= L.index</span> 
+</span><span class="label"><a id="x18-129007r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">target</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= y.loc[t].to_numpy()</span> 
+</span><span class="label"><a id="x18-129008r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">train</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test = chronological_split(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">t</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">train=0.5, gap=12)</span> 
+</span><span class="label"><a id="x18-129009r47"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cols</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x18-129010r48"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">static</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">c</span></span><span style="color:#008662"><span class="ec-lmtt-9">}[</span></span><span style="color:#008662"><span class="ec-lmtt-9">t</span></span><span style="color:#008662"><span class="ec-lmtt-9">]</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">X],</span> 
+</span><span class="label"><a id="x18-129011r49"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">FIR</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">L</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">not</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c.startswith(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">y</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x18-129012r50"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ARX</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">list</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">L</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">columns</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x18-129013r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x18-129014r52"></a></span><span style="color:#000000"><span class="ec-lmtt-9">models</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x18-129015r53"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">static</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">static</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">LinearRegression()),</span> 
+</span><span class="label"><a id="x18-129016r54"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">FIR</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">FIR</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">LinearRegression()),</span> 
+</span><span class="label"><a id="x18-129017r55"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ARX</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">linear"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span> 
+</span><span class="label"><a id="x18-129018r56"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ARX</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x18-129019r57"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">make_pipeline(StandardScaler(), RidgeCV(np.logspace(-3, 3, 13))),</span> 
+</span><span class="label"><a id="x18-129020r58"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">),</span> 
+</span><span class="label"><a id="x18-129021r59"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ARX</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">boosted trees"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span> 
+</span><span class="label"><a id="x18-129022r60"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ARX</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x18-129023r61"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">HistGradientBoostingRegressor(</span> 
+</span><span class="label"><a id="x18-129024r62"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">max_iter=200, learning_rate=0.05, random_state=0</span> 
+</span><span class="label"><a id="x18-129025r63"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">),</span> 
+</span><span class="label"><a id="x18-129026r64"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">),</span> 
+</span><span class="label"><a id="x18-129027r65"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x18-129028r66"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pred</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">analyser</span></span><span style="color:#008662"> <span class="ec-lmtt-9">hold"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">L[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">y</span></span><span style="color:#008662"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">t</span></span><span style="color:#008662"><span class="ec-lmtt-9">-8]</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_numpy</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">test</span></span><span style="color:#000000"><span class="ec-lmtt-9">]}</span></span> 
+<span class="label"><a id="x18-129029r67"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, (c, m)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">models.items():</span> 
+</span><span class="label"><a id="x18-129030r68"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">m.fit(L[cols[c]].to_numpy()[train], target[train])</span> 
+</span><span class="label"><a id="x18-129031r69"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">pred[name] = m.predict(L[cols[c]].to_numpy()[test])</span> 
+</span><span class="label"><a id="x18-129032r70"></a></span><span style="color:#000000"><span class="ec-lmtt-9">scores</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(</span> 
+</span><span class="label"><a id="x18-129033r71"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">{k: regression_metrics(target[test], p)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, p</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pred.items()}</span> 
+</span><span class="label"><a id="x18-129034r72"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">T</span></span> 
+<span class="label"><a id="x18-129035r73"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">scores</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x18-129036r74"></a></span><span style="color:#000000"><span class="ec-lmtt-9">inside</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (target[test] &gt;= target[train].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">min</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&amp; (</span> 
+</span><span class="label"><a id="x18-129037r75"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">target[test] &lt;= target[train].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">max</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x18-129038r76"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x18-129039r77"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x18-129040r78"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">inside</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">()</span></span><span style="color:#008662"><span class="ec-lmtt-9">:.0%}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">of the test targets lie inside the training range;"</span> 
+</span><span class="label"><a id="x18-129041r79"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x18-129042r80"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ARX</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">linear"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ARX</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">boosted trees"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x18-129043r81"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">e = pred[k] - target[test]</span> 
+</span><span class="label"><a id="x18-129044r82"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x18-129045r83"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662">  <span class="ec-lmtt-9">{k}: RMSE {np.sqrt(np.mean(e[inside] ** 2)):.3f} inside, "</span> 
+</span><span class="label"><a id="x18-129046r84"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">np</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">sqrt</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">np</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">e</span></span><span style="color:#008662"><span class="ec-lmtt-9">[~</span></span><span style="color:#008662"><span class="ec-lmtt-9">inside</span></span><span style="color:#008662"><span class="ec-lmtt-9">]</span></span><span style="color:#008662"> <span class="ec-lmtt-9">** 2)):.3f} outside; "</span> 
+</span><span class="label"><a id="x18-129047r85"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">predictions</span></span><span style="color:#008662"> <span class="ec-lmtt-9">span {pred[k].min():.2f}-{pred[k].max():.2f} "</span> 
+</span><span class="label"><a id="x18-129048r86"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">training</span></span><span style="color:#008662"> <span class="ec-lmtt-9">targets {target[train].min():.2f}-{target[train].max():.2f})"</span> 
+</span><span class="label"><a id="x18-129049r87"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x18-129050r88"></a></span><span style="color:#000000"><span class="ec-lmtt-9">U</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= X.loc[t].to_numpy()</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the seven current inputs</span> 
+</span><span class="label"><a id="x18-129051r89"></a></span><span style="color:#000000"><span class="ec-lmtt-9">domain</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ApplicabilityDomain(n_components=5, alpha=0.01).fit(U[train])</span> 
+</span><span class="label"><a id="x18-129052r90"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x18-129053r91"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">inputs</span></span><span style="color:#008662"> <span class="ec-lmtt-9">outside the training domain: "</span> 
+</span><span class="label"><a id="x18-129054r92"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{1</span></span><span style="color:#008662"> <span class="ec-lmtt-9">- domain.coverage(U[train]):.0%} of training, "</span> 
+</span><span class="label"><a id="x18-129055r93"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{1</span></span><span style="color:#008662"> <span class="ec-lmtt-9">- domain.coverage(U[test]):.0%} of test samples"</span> 
+</span><span class="label"><a id="x18-129056r94"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 153 --><p class="noindent"><span class="ec-lmr-8">Example
+                                             </span><span class="ec-lmtt-8">14_datadriven/plot_03_models</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/14_datadriven/plot_03_models.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 153 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/14_datadriven/plot_03_models.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<a id="x18-129059r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 14.1. </span></span><span class="content"><span class="ec-lmr-10">Soft sensors of the butane content of the debutanizer, trained on the
+first half of the record and tested on the second (normalised units).</span> </span></figcaption><!-- tex4ht:label?: x18-129059r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-57"><colgroup id="TBL-57-1g"><col id="TBL-57-1"/><col id="TBL-57-2"/><col id="TBL-57-3"/><col id="TBL-57-4"/></colgroup><tr id="TBL-57-1-"><td class="td11" id="TBL-57-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">predictor                                                                                                                           </span></td><td class="td11" id="TBL-57-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">RMSE  </span></td><td class="td11" id="TBL-57-1-3" style="text-align:right; white-space:nowrap;"> <!-- l. 159 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msup></math> </td><td class="td11" id="TBL-57-1-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">max. error  </span></td>
+</tr><tr id="TBL-57-2-"><td class="td11" id="TBL-57-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">analyser hold, </span><!-- l. 161 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>t</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>8</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></math> </td><td class="td11" id="TBL-57-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.110  </span></td><td class="td11" id="TBL-57-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.60  </span></td><td class="td11" id="TBL-57-2-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.47  </span></td>
+</tr><tr id="TBL-57-3-"><td class="td11" id="TBL-57-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">static regression on </span><!-- l. 162 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>u</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>t</mi><mo class="MathClass-close" stretchy="false">]</mo></mrow></math> </td><td class="td11" id="TBL-57-3-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.181  </span></td><td class="td11" id="TBL-57-3-3" style="text-align:right; white-space:nowrap;"> <!-- l. 162 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>0.09</mn></mrow></math> </td><td class="td11" id="TBL-57-3-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.78  </span></td>
+</tr><tr id="TBL-57-4-"><td class="td11" id="TBL-57-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">FIR regression, lags 0–14                                                                                                       </span></td><td class="td11" id="TBL-57-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.142  </span></td><td class="td11" id="TBL-57-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.33  </span></td><td class="td11" id="TBL-57-4-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.46  </span></td>
+</tr><tr id="TBL-57-5-"><td class="td11" id="TBL-57-5-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">ARX, linear (ridge)                                                                                                              </span></td><td class="td11" id="TBL-57-5-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.043  </span></td><td class="td11" id="TBL-57-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.94  </span></td><td class="td11" id="TBL-57-5-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.20  </span></td>
+</tr><tr id="TBL-57-6-"><td class="td11" id="TBL-57-6-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">ARX, boosted trees                                                                                                              </span></td><td class="td11" id="TBL-57-6-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.176  </span></td><td class="td11" id="TBL-57-6-3" style="text-align:right; white-space:nowrap;"> <!-- l. 165 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>0.04</mn></mrow></math> </td><td class="td11" id="TBL-57-6-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.68  </span></td>
+</tr></table> </div>
+<!-- l. 170 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>Table <a href="#x18-129059r1">14.1</a> contains three lessons. First, the inputs alone are poor
+predictors of this quality in the future: the static regression is worse than predicting the
+mean (<!-- l. 170 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msup> <mo class="MathClass-rel" stretchy="false">&lt;</mo> <mn>0</mn></mrow></math>),
+and even with fourteen lags the FIR model explains only a third of the
+variance. Second, the analyser hold, the baseline every soft sensor has to
+beat, is far better than either. Third, the linear ARX model, which starts
+from the delayed analyser value and corrects it with what the inputs
+say has happened since, reduces the error of the hold by a factor of 2.6
+                                                                     
+
+                                                                     
+(<!-- l. 170 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msup> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0.94</mn></mrow></math>).
+The soft sensor does what a good operator does: it anticipates the analyser
+(fig. <a href="#x18-129060r6">14.6</a>).
+</p>
+<figure class="figure">
+<!-- l. 172 --><p class="noindent"><img alt="Figure 14.6" class="exfig" src="figures/14_datadriven/plot_03_models_1.png"/><a id="x18-129060r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 14.6. </span></span><span class="content"><span class="ec-lmr-10">Three and a half days of the test period: the analyser value shifted
+to process time (black), the analyser hold that is available in operation (dashed),
+and the linear and tree-based ARX soft sensors.</span> </span></figcaption><!-- tex4ht:label?: x18-129060r6  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/14_datadriven/plot_03_models.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/14_datadriven/plot_03_models.html" target="_blank" rel="noopener">Example <code>plot_03_models.py</code> in the gallery</a></p></figure>
+<!-- l. 174 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>The boosted trees, fitted to the same regressors, overshoot many
+peaks of the test period. The reason is not the range of the target: 96 percent of
+the test values lie within the range of the training values, and the trees are
+wrong mainly there (an error of 0.180 inside the range against 0.072
+outside). The reason is the inputs. A PCA model of the seven training
+inputs (section <a href="17-monitoring-diagnosis-and-the-applicability.html#x21-14500017.4">17.4</a>) finds 53 percent of the test samples outside the
+region of the training data, against 5 percent of the training samples. In
+that region a tree ensemble responds with the piecewise-constant, local
+structure it learned elsewhere, while the linear model carries over a smooth
+relation. (Boosting adds trees and could in principle leave the range of the
+training targets; here its predictions stay within it, 0.06 to 1.00.) This is not
+an argument against flexible models but against using them where the
+data do not support them; chapter <a href="17-monitoring-diagnosis-and-the-applicability.html#x21-14100017">17</a> shows how to detect such regions
+online.
+</p>
+<figure class="figure">
+<!-- l. 176 --><p class="noindent"><img alt="Figure 14.7" class="exfig" src="figures/14_datadriven/plot_03_models_2.png"/><a id="x18-129061r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 14.7. </span></span><span class="content"><span class="ec-lmr-10">Standardised coefficients of the input terms of the linear ARX model,
+by input and lag. The delayed analyser values carry most of the weight (0.46 for</span>
+<!-- l. 176 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>t</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>8</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></math><span class="ec-lmr-10">);
+the       input       terms       correct       it;       the       tray       temperature</span>
+<!-- l. 176 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mn>5</mn></mrow></msub></math>
+<span class="ec-lmr-10">has the largest coefficients, spread over many lags.</span> </span></figcaption><!-- tex4ht:label?: x18-129061r7  -->
+</figure>
+<!-- l. 178 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>Figure <a href="#x18-129061r7">14.7</a> shows the coefficients of the
+input terms. The analyser terms dominate: the coefficient of
+<!-- l. 178 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>t</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>8</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></math> is 0.46, and
+those of <!-- l. 178 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>t</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>9</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></math>
+and <!-- l. 178 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>y</mi><mo class="MathClass-open" stretchy="false">[</mo><mi>t</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mn>10</mn><mo class="MathClass-close" stretchy="false">]</mo></mrow></math> are
+negative (<!-- l. 178 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>0.23</mn></mrow></math>
+and <!-- l. 178 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow> <mo class="MathClass-bin" stretchy="false">−</mo><mn>0.16</mn></mrow></math>), so
+that the model extrapolates the latest trend of the analyser. Among the inputs, the tray
+temperature <!-- l. 178 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>u</mi></mrow><mrow><mn>5</mn></mrow></msub></math>
+contributes over a range of lags, in agreement with the cross-correlations of
+fig. <a href="#x18-127014r3">14.3</a>. A coefficient map of this kind is the simplest check that a model
+has learned something physically plausible; the variable importance in
+projection (VIP) of a PLS model plays the same role for correlated inputs
+[<a id="x18-129062"></a><a href="main_webli4.html#cite.0@wold2001">88</a>].
+</p><!-- l. 180 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>The trivial predictor is the benchmark; a soft sensor earns its place by
+anticipating the analyser, and a flexible model is only as good as the region of the
+inputs its training data cover.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-14-6"><span class="titlemark">14.6   </span> <a id="x18-13000014.6"></a>Model families</h3>
+<!-- l. 186 --><p class="noindent">The literature on data-driven soft sensors is large; reviews organise it by model
+family [<a id="x18-130001"></a><a href="main_webli4.html#cite.0@kadlec2009">74</a>, <a id="x18-130002"></a><a href="main_webli4.html#cite.0@sun2021">75</a>, <a id="x18-130003"></a><a href="main_webli4.html#cite.0@survey2024">89</a>, <a id="x18-130004"></a><a href="main_webli4.html#cite.0@cao2025">90</a>]. Linear models — multiple regression, ridge regression,
+principal component regression and partial least squares (PLS) — remain the
+workhorses, because they extrapolate predictably, need little data and
+can be inspected. PLS deals with many correlated inputs, the normal
+situation with lagged regressors, by regressing on a few latent variables [<a href="main_webli4.html#cite.0@wold2001">88</a>].
+Nonlinear models — neural networks, Gaussian processes, support vector
+regression, tree ensembles — capture curvature and interactions, at the
+price of more data, less transparency and uncertain behaviour outside
+the training region. Deep architectures add learned dynamics (recurrent
+and convolutional networks, autoencoders for unlabelled data) and have
+become the focus of recent research [<a href="main_webli4.html#cite.0@sun2021">75</a>]. Gaussian processes and ensembles
+provide a predictive variance, which is useful in operation if it is calibrated
+(chapter <a href="15-reconciliation-before-and-beside-the.html#x19-13100015">15</a>).
+                                                                     
+
+                                                                     
+</p><!-- l. 188 --><p class="indent">   Three properties matter more in practice than the family: how the model
+behaves outside the training data, how its uncertainty is estimated, and how it is
+maintained. A recent comparison of interpretable and stable soft sensors reached
+the same conclusion from a different angle [<a href="main_webli4.html#cite.0@cao2025">90</a>]. The rest of this part addresses
+the three in turn.
+</p>
+<div class="box summarybox">
+<!-- l. 190 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Data-driven soft sensors</span>
+</p><!-- l. 191 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+1. </dt><dd class="enumerate-enumitem">Build                  dynamic                  regressors:                  inputs
+   at the lags suggested by cross-correlations of differenced series, plus the
+   delayed analyser values when they exist (ARX).
+   </dd><dt class="enumerate-enumitem">
+2. </dt><dd class="enumerate-enumitem">Validate in time order: blocked folds with a gap, or forward chaining,
+   and a final test period in the future of all choices. Random folds overrate
+   flexible models.
+   </dd><dt class="enumerate-enumitem">
+3. </dt><dd class="enumerate-enumitem">Beat the trivial predictor, the last available analyser value; report errors
+   in the units of the quality.
+   </dd><dt class="enumerate-enumitem">
+4. </dt><dd class="enumerate-enumitem">Prefer models whose behaviour outside the training data is predictable;
+   inspect coefficients or VIP scores.</dd></dl>
+</div>
+<!-- l. 199 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Where we go next. </span>The data-driven models of this chapter took their inputs
+at face value. Chapter <a href="15-reconciliation-before-and-beside-the.html#x19-13100015">15</a> puts reconciliation in front of and beside the soft
+sensor: to clean its inputs, to propagate their uncertainty into the prediction, and
+to guard it against failing meters.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch14.html"></a> </p>
+<nav class='pager'><a class='prev' href='13-reconciliation-in-operation.html'><small>Previous</small>Reconciliation in operation</a><a class='next' href='15-reconciliation-before-and-beside-the.html'><small>Next</small>Reconciliation before and beside the soft sensor</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x18-12500014.1'>14.1 What a soft sensor is for</a></li><li><a href='#x18-12600014.2'>14.2 A benchmark: the debutanizer column</a></li><li><a href='#x18-12700014.3'>14.3 Delays and dynamic regressors</a></li><li><a href='#x18-12800014.4'>14.4 Validation that respects time</a></li><li><a href='#x18-12900014.5'>14.5 From a static regression to a dynamic soft sensor</a></li><li><a href='#x18-13000014.6'>14.6 Model families</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

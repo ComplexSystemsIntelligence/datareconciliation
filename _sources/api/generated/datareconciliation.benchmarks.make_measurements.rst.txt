@@ -1,0 +1,12 @@
+﻿datareconciliation.benchmarks.make\_measurements
+================================================
+
+.. currentmodule:: datareconciliation.benchmarks
+
+.. autofunction:: make_measurements
+
+.. include:: datareconciliation.benchmarks.make_measurements.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

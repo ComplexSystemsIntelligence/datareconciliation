@@ -1,0 +1,12 @@
+﻿datareconciliation.hierarchical.error\_weights
+==============================================
+
+.. currentmodule:: datareconciliation.hierarchical
+
+.. autofunction:: error_weights
+
+.. include:: datareconciliation.hierarchical.error_weights.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

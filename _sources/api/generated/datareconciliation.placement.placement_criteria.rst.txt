@@ -1,0 +1,12 @@
+﻿datareconciliation.placement.placement\_criteria
+================================================
+
+.. currentmodule:: datareconciliation.placement
+
+.. autofunction:: placement_criteria
+
+.. include:: datareconciliation.placement.placement_criteria.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

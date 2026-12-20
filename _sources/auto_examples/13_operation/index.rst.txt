@@ -1,0 +1,66 @@
+
+
+.. _sphx_glr_auto_examples_13_operation:
+
+Reconciliation in operation
+---------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A meter that drifts slowly is the hardest fault to see. Every single sample is consistent with the noise; the measurement test of any one reconciliation rarely exceeds its critical value. Over many samples, however, the standardised adjustment of the drifting meter has a mean that moves away from zero, and a cumulative-sum (CUSUM) chart of it detects the shift long before the per-sample test does.">
+
+.. only:: html
+
+  .. image:: /auto_examples/13_operation/images/thumb/sphx_glr_plot_01_drift_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/13_operation/plot_01_drift`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Catching a slow drift: monitoring the reconciliation over time</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A data-driven model in operation needs maintenance decisions: when is it retrained, and when are its inputs at fault? Reconciliation answers the second question. The inferential purity model of chapter 11 runs for 60 days on the teaching plant. Two things happen: on day 20 the recycle meter F6 starts reading 8 kg/h too high (an instrument fault), and on day 40 the catalyst is replaced, which shifts the purity by 0.6 percentage points at the same recycle ratio (a process change). The laboratory measures the purity once a day.">
+
+.. only:: html
+
+  .. image:: /auto_examples/13_operation/images/thumb/sphx_glr_plot_02_policy_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/13_operation/plot_02_policy`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Instruments first: a maintenance policy for a model in operation</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/13_operation/plot_01_drift
+   /auto_examples/13_operation/plot_02_policy
+

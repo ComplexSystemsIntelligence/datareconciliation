@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How to read this book · Data Reconciliation in Python</title>
+<meta name="description" content="The book is written to be read in order, but not every reader needs every chapter." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/how-to-read-this-book.html" />
+<meta property="og:title" content="How to read this book · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/how-to-read-this-book.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="The book is written to be read in order, but not every reader needs every chapter." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/how-to-read-this-book.html#chapter","name":"How to read this book","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/how-to-read-this-book.html","description":"The book is written to be read in order, but not every reader needs every chapter.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/#book","name":"Data Reconciliation in Python","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/datareconciliation/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","affiliation":{"@type":"Organization","name":"University of Pannonia"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/datareconciliation/book/how-to-read-this-book.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li class='current'><a href='how-to-read-this-book.html'><span class='num'></span>How to read this book</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="likechapterHead"><a id="x3-2000"></a>How to read this book</h2>
+<p><a id="Q1-3-4"></a>
+</p><!-- l. 3 --><p class="noindent">The book is written to be read in order, but not every reader needs every
+chapter. This guide shows how the parts depend on each other, suggests routes
+for different readers, and explains how the worked examples, the code and the
+data are organised.
+</p>
+<h3 class="likesectionHead"><a id="x3-3000"></a>The structure</h3>
+<!-- l. 7 --><p class="noindent">Figure <a href="#x3-3001r1">1</a> shows the four parts. <span class="ec-lmri-10x-x-109">Part I </span>is the common ground: it introduces the
+idea with an everyday example, states the error model and its assumptions, and
+turns a flowsheet into equations whose structure decides what can be
+computed and checked. <span class="ec-lmri-10x-x-109">Part II </span>develops reconciliation: the linear case,
+nonlinear and bilinear balances, gross errors and model errors, dynamic and
+hierarchical systems, and the design of measurement networks. <span class="ec-lmri-10x-x-109">Part III</span>
+connects reconciliation with modelling: parameter estimation, learning
+constraints and models from reconciled data, Bayesian and learning-based
+variants, and operation over years. <span class="ec-lmri-10x-x-109">Part IV </span>builds soft sensors on reconciled
+data, from data-driven and hybrid models to monitoring, adaptation and
+deployment.
+</p>
+<figure class="figure">
+<!-- l. 10 --><p class="noindent"><img alt="Figure 1" src="main_web0x.svg"/>
+<a id="x3-3001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1. </span></span><span class="content"><span class="ec-lmr-10">The structure of the book. Part I is needed by everything that follows;
+Part II can be read selectively after chapter </span><a href="04-linear-reconciliation.html#x8-360004"><span class="ec-lmr-10">4</span></a><span class="ec-lmr-10">; Parts III and IV build on the linear
+and gross-error chapters (chapters </span><a href="04-linear-reconciliation.html#x8-360004"><span class="ec-lmr-10">4</span></a> <span class="ec-lmr-10">and </span><a href="06-when-the-assumptions-fail-gross.html#x10-590006"><span class="ec-lmr-10">6</span></a><span class="ec-lmr-10">).</span>
+</span></figcaption><!-- tex4ht:label?: x3-3001r1  -->
+</figure>
+<h3 class="likesectionHead"><a id="x3-4000"></a>Routes through the book</h3>
+<dl class="description"><dt class="description">
+<span class="ec-lmbx-10x-x-109">A first course.</span> </dt><dd class="description">
+<!-- l. 52 --><p class="noindent"> Chapters 1 to 4 and <a href="06-when-the-assumptions-fail-gross.html#x10-590006">6</a> contain the core of the method: reconciliation of
+   linear balances, observability and redundancy, and the detection of gross
+   errors. With chapter <a href="05-nonlinear-reconciliation.html#x9-470005">5</a> they make a one-semester graduate course.
+   </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Process engineers in a plant.</span> </dt><dd class="description">
+<!-- l. 53 --><p class="noindent"> After the core chapters, chapter <a href="09-designing-measurement-networks.html#x13-850009">9</a> (where to put the meters), chapter <a href="13-reconciliation-in-operation.html#x17-11900013">13</a>
+   (running reconciliation for years) and the complete case of chapter <a href="19-deployment-and-a-complete-case.html#x23-15200019">19</a>.
+   </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Data scientists.</span> </dt><dd class="description">
+<!-- l. 54 --><p class="noindent"> Chapters <a href="01-where-models-meet-measurements.html#x5-70001">1</a>, <a href="02-measurements-errors-and-the-assumptions.html#x6-130002">2</a> and <a href="04-linear-reconciliation.html#x8-360004">4</a> for the idea and the estimator, then chapters <a href="11-learning-models-and-constraints-from.html#x15-10400011">11</a>
+   and <a href="12-bayesian-and-learning-based-reconciliation.html#x16-11000012">12</a> and Part IV; chapter <a href="03-from-flowsheet-to-equations-process.html#x7-230003">3</a> explains the structural questions that
+   data alone do not answer.
+   </p></dd><dt class="description">
+<span class="ec-lmbx-10x-x-109">Soft-sensor developers.</span> </dt><dd class="description">
+<!-- l. 55 --><p class="noindent"> Part IV, after chapters <a href="04-linear-reconciliation.html#x8-360004">4</a> and <a href="06-when-the-assumptions-fail-gross.html#x10-590006">6</a>. The companion book <span class="ec-lmri-10x-x-109">Soft Sensors in
+   Python </span>develops the soft-sensor side in full; the two books refer to each
+   other where their subjects meet.</p></dd></dl>
+<!-- l. 58 --><p class="noindent">
+</p>
+<h3 class="likesectionHead"><a id="x3-5000"></a>Worked examples, code and data</h3>
+<!-- l. 60 --><p class="noindent">Every important concept is introduced together with a worked example in a
+numbered, coloured box (Example 4.2 is the second example of chapter <a href="04-linear-reconciliation.html#x8-360004">4</a>). Each
+box states the <span class="ec-lmri-10x-x-109">task</span>, shows the <span class="ec-lmri-10x-x-109">computation </span>as an excerpt of a runnable script,
+describes <span class="ec-lmri-10x-x-109">what we see </span>in the printed results and the figure, and ends with the
+<span class="ec-lmri-10x-x-109">lesson</span>. The scripts are part of the package: every listing carries a link to its page
+in the online gallery and to a notebook that runs in Google Colab, and every
+number quoted in the text is printed by the script that the box shows. The first
+examples are everyday ones; the later ones use a small set of benchmarks that
+                                                                     
+
+                                                                     
+run through the book.
+</p><!-- l. 62 --><p class="indent">   Most benchmarks are <span class="ec-lmri-10x-x-109">simulated</span>: the true values are known, so the errors of
+every estimate can be computed, and the text says so wherever it uses them.
+Several classical examples of the literature — the heat exchanger with a bypass
+and the ammonia plant of Narasimhan and Jordache [<a id="x3-5001"></a><a href="main_webli4.html#cite.0@narasimhan1999">1</a>], and the examples of
+Ripps and of Crowe and co-workers [<a id="x3-5002"></a><a href="main_webli4.html#cite.0@crowe1983">2</a>] — are reproduced with their published
+data, so that the numbers can be compared with the originals. Part IV adds
+three industrial data sets of soft-sensor research, which the package downloads on
+first use.
+</p><!-- l. 64 --><p class="indent">   Boxes of other colours mark the <span class="ec-lmri-10x-x-109">algorithms </span>(blue-grey), the summaries of a
+method at the end of a section (<span class="ec-lmri-10x-x-109">In a nutshell</span>, green) and practical hints
+(orange). Each chapter opens with a short road map and a card that states its
+question, what is given, what is assumed and what results, and closes
+with a summary and the transition to the next chapter. The notation is
+listed on the next pages and is the same in the text, the code and the
+documentation.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webli2.html"></a> </p>
+<nav class='pager'><a class='prev' href='c-the-example-gallery.html'><small>Previous</small>The example gallery</a><span></span></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x3-3000'>The structure</a></li><li><a href='#x3-4000'>Routes through the book</a></li><li><a href='#x3-5000'>Worked examples, code and data</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

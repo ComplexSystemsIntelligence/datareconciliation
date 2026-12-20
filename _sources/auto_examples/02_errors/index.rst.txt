@@ -1,0 +1,66 @@
+
+
+.. _sphx_glr_auto_examples_02_errors:
+
+Measurements, errors and assumptions
+------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A measurement is the true value plus an error, and the error has several components with different causes and different remedies. The example simulates two days of a flow meter on the fresh feed of the teaching plant and adds the components one by one:">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_errors/images/thumb/sphx_glr_plot_01_error_types_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_errors/plot_01_error_types`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The anatomy of a measurement error</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Reconciliation weights every measurement by the inverse of its error variance, so the variances must be known. The direct method takes the sample variance of each signal during a period that looks steady. It overestimates the variance whenever the true value moves, because it cannot tell process variation from measurement noise. The indirect method of Almasy and Mah (1984) uses the balance residuals r = A y instead: the true values satisfy the balances, so they cancel from the residuals, and only the measurement errors remain.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_errors/images/thumb/sphx_glr_plot_02_variance_estimation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_errors/plot_02_variance_estimation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Estimating the error variances: direct and indirect methods</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/02_errors/plot_01_error_types
+   /auto_examples/02_errors/plot_02_variance_estimation
+

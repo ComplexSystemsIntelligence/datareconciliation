@@ -1,0 +1,12 @@
+﻿datareconciliation.benchmarks.ammonia\_flowsheet
+================================================
+
+.. currentmodule:: datareconciliation.benchmarks
+
+.. autofunction:: ammonia_flowsheet
+
+.. include:: datareconciliation.benchmarks.ammonia_flowsheet.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

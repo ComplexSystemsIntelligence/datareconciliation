@@ -1,0 +1,12 @@
+﻿datareconciliation.nonlinear.reconcile\_nonlinear
+=================================================
+
+.. currentmodule:: datareconciliation.nonlinear
+
+.. autofunction:: reconcile_nonlinear
+
+.. include:: datareconciliation.nonlinear.reconcile_nonlinear.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

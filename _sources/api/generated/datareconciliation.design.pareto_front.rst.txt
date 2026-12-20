@@ -1,0 +1,12 @@
+﻿datareconciliation.design.pareto\_front
+=======================================
+
+.. currentmodule:: datareconciliation.design
+
+.. autofunction:: pareto_front
+
+.. include:: datareconciliation.design.pareto_front.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

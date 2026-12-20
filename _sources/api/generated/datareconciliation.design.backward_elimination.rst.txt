@@ -1,0 +1,12 @@
+﻿datareconciliation.design.backward\_elimination
+===============================================
+
+.. currentmodule:: datareconciliation.design
+
+.. autofunction:: backward_elimination
+
+.. include:: datareconciliation.design.backward_elimination.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

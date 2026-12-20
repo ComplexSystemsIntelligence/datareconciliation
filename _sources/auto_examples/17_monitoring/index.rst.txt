@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_17_monitoring:
+
+Monitoring, diagnosis and the applicability domain
+--------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The Tennessee Eastman process (Downs and Vogel, 1993) is the standard benchmark of statistical process monitoring. The data of Braatz and co-workers contain 500 samples of normal operation for training and, for each of 21 faults, a test record of 960 samples (3-min sampling) with the fault introduced after sample 160.">
+
+.. only:: html
+
+  .. image:: /auto_examples/17_monitoring/images/thumb/sphx_glr_plot_01_tep_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/17_monitoring/plot_01_tep`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Fault detection on the Tennessee Eastman process</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An alarm says that something changed; the contributions of the variables to the statistic say where to look. For Q, the contribution of a variable is its squared residual from the PCA model; for T^2, the share of the statistic that passes through the variable.">
+
+.. only:: html
+
+  .. image:: /auto_examples/17_monitoring/images/thumb/sphx_glr_plot_02_diagnosis_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/17_monitoring/plot_02_diagnosis`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From an alarm to a cause: contributions</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A data-driven soft sensor interpolates between its training samples. Outside the region they cover, its prediction is an extrapolation of unknown quality, even if the number looks plausible. A PCA model of the training inputs measures how far a new input lies from that region, along the directions of normal variation (T^2) and across them (Q).">
+
+.. only:: html
+
+  .. image:: /auto_examples/17_monitoring/images/thumb/sphx_glr_plot_03_domain_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/17_monitoring/plot_03_domain`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">When not to trust a prediction: the applicability domain</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/17_monitoring/plot_01_tep
+   /auto_examples/17_monitoring/plot_02_diagnosis
+   /auto_examples/17_monitoring/plot_03_domain
+

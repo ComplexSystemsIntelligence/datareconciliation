@@ -1,0 +1,12 @@
+﻿datareconciliation.placement.moga
+=================================
+
+.. currentmodule:: datareconciliation.placement
+
+.. autofunction:: moga
+
+.. include:: datareconciliation.placement.moga.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

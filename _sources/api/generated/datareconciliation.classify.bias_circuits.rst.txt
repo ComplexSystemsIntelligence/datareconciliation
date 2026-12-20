@@ -1,0 +1,12 @@
+﻿datareconciliation.classify.bias\_circuits
+==========================================
+
+.. currentmodule:: datareconciliation.classify
+
+.. autofunction:: bias_circuits
+
+.. include:: datareconciliation.classify.bias_circuits.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

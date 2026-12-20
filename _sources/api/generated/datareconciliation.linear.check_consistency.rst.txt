@@ -1,0 +1,12 @@
+﻿datareconciliation.linear.check\_consistency
+============================================
+
+.. currentmodule:: datareconciliation.linear
+
+.. autofunction:: check_consistency
+
+.. include:: datareconciliation.linear.check_consistency.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

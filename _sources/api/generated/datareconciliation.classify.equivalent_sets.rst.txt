@@ -1,0 +1,12 @@
+﻿datareconciliation.classify.equivalent\_sets
+============================================
+
+.. currentmodule:: datareconciliation.classify
+
+.. autofunction:: equivalent_sets
+
+.. include:: datareconciliation.classify.equivalent_sets.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

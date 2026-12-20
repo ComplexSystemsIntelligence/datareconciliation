@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Preface · Data Reconciliation in Python</title>
+<meta name="description" content="Every measurement is wrong, and every model is incomplete. Where the two meet they disagree, and for a long time the disagreement was treated as a nuisance: a balance that does not close, a report whose levels do not add up, a…" />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/preface.html" />
+<meta property="og:title" content="Preface · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/preface.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="Every measurement is wrong, and every model is incomplete. Where the two meet they disagree, and for a long time the disagreement was treated as a nuisance: a balance that does not close, a report whose levels do not add up, a…" />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/preface.html#chapter","name":"Preface","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/preface.html","description":"Every measurement is wrong, and every model is incomplete. Where the two meet they disagree, and for a long time the disagreement was treated as a nuisance: a balance that does not close, a report whose levels do not add up, a…","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/#book","name":"Data Reconciliation in Python","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/datareconciliation/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","affiliation":{"@type":"Organization","name":"University of Pannonia"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/datareconciliation/book/preface.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li class='current'><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to read this book</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="likechapterHead"><a id="x2-1000"></a>Preface</h2>
+<p><a id="Q1-2-2"></a>
+</p><!-- l. 3 --><p class="noindent">Every measurement is wrong, and every model is incomplete. Where
+the two meet they disagree, and for a long time the disagreement was
+treated as a nuisance: a balance that does not close, a report whose levels
+do not add up, a model that does not fit the plant. This book treats
+it as information. Data reconciliation, the subject of the book, turns
+the disagreement between redundant measurements and the laws they
+should obey into better values, estimates of what is not measured, honest
+statements of precision, and a diagnosis of the instruments and of the
+model.
+                                                                     
+
+                                                                     
+</p><!-- l. 5 --><p class="indent">   The method grew up in chemical engineering, where the mass and energy
+balances of a plant offer the clearest example of redundancy, and its classical
+monographs were written for process engineers. The same mathematics is used,
+under other names, in the state estimation of power grids, the balancing of
+national accounts and material flows, the fusion of positioning systems
+and the reconciliation of forecasts. I have tried to write for this wider
+audience without losing the process engineer, who should recognise the
+plant on every page: the running examples are process units, but every
+method is stated first in the general form of measurements, constraints and
+uncertainty.
+</p><!-- l. 7 --><p class="indent">   The book has four parts. The first lays the foundations: the error
+model and the assumptions it rests on, and the way a flowsheet becomes a
+set of equations whose structure decides, before any data are collected,
+what can be computed and what can be checked. The second develops
+reconciliation itself, from the linear case to nonlinear, dynamic and hierarchical
+problems, together with the treatment of biased meters, non-Gaussian errors
+and errors of the model, and the design of measurement networks. The
+third connects reconciliation with modelling: the estimation of model
+parameters, learning models and constraints from data, Bayesian and
+learning-based formulations, and the operation of reconciliation as a service over
+years. The fourth builds soft sensors on reconciled data: data-driven and
+hybrid inferential models, reconciliation in front of and beside them,
+monitoring and the applicability domain, adaptation and the lifecycle of
+model versions, and deployment in the plant’s information systems, ending
+with a complete case from the flowsheet to a soft sensor in operation. Its
+examples use the classical open benchmarks of the field — the debutanizer
+column and the sulphur recovery unit of Fortuna and co-workers and the
+Tennessee Eastman process — besides simulated processes with known
+truth.
+</p><!-- l. 9 --><p class="indent">   Every method is implemented in the open-source Python package
+<span class="ec-lmtt-10x-x-109">datareconciliation</span>, and every figure that shows a computed result is produced
+by one of its example scripts. The listings in the text are excerpts of these scripts,
+with links to the online gallery and to notebooks that run in the browser. Most
+benchmarks are simulated with known true values, so that every number in the
+book can be checked against the truth, and the reader is encouraged to do so; the
+industrial benchmarks of Part IV are downloaded by the package on first
+use.
+</p><!-- l. 11 --><p class="indent">   Each chapter opens with a short roadmap and a card that states the question
+it answers, what is given, what is assumed and what results. Concept figures and
+                                                                     
+
+                                                                     
+flowsheets are drawn in a uniform style: flowsheets with orthogonal lines in the
+manner of piping and instrumentation diagrams, measured streams with an
+instrument bubble, and the four classes of observability and redundancy in four
+colours that are kept throughout the book. Each chapter ends with a summary of
+its method.
+</p><!-- l. 13 --><p class="indent">   The book builds on the research of the Complex Systems Research Group at
+the University of Pannonia, in particular on the work of Barbara Farsang on
+reconciliation in industrial practice and soft-sensor development, Gyula Dörgő
+on sensor placement, Pál Péter Hanzelik on the reconciliation of hierarchical
+predictions and the lifecycle of soft sensors, and András Rácz-Szabó on the
+reconciliation of positioning data. The research was supported by the National
+Research, Development and Innovation Office of Hungary (NKFIH) through
+project OTKA 143482.
+</p><!-- l. 16 --><p class="noindent">Veszprém, December 2026                                                     János
+Abonyi
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webli1.html"></a> </p>
+<nav class='pager'><a class='prev' href='index.html'><small>Previous</small>Title page</a><a class='next' href='01-where-models-meet-measurements.html'><small>Next</small>Where models meet measurements</a></nav>
+</main>
+<aside class="right"></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

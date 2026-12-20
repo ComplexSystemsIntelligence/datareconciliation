@@ -1,0 +1,12 @@
+﻿datareconciliation.monitor.population\_stability\_index
+=======================================================
+
+.. currentmodule:: datareconciliation.monitor
+
+.. autofunction:: population_stability_index
+
+.. include:: datareconciliation.monitor.population_stability_index.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

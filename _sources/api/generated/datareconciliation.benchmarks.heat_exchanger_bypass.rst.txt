@@ -1,0 +1,12 @@
+﻿datareconciliation.benchmarks.heat\_exchanger\_bypass
+=====================================================
+
+.. currentmodule:: datareconciliation.benchmarks
+
+.. autofunction:: heat_exchanger_bypass
+
+.. include:: datareconciliation.benchmarks.heat_exchanger_bypass.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

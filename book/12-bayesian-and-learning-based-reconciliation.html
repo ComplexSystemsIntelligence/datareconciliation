@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>12 Bayesian and learning-based reconciliation · Data Reconciliation in Python</title>
+<meta name="description" content="The classical estimator of the previous chapters answers one question, the most probable true values, under a flat prior and Gaussian errors." />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/12-bayesian-and-learning-based-reconciliation.html" />
+<meta property="og:title" content="12 Bayesian and learning-based reconciliation · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/12-bayesian-and-learning-based-reconciliation.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="The classical estimator of the previous chapters answers one question, the most probable true values, under a flat prior and Gaussian errors." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/12-bayesian-and-learning-based-reconciliation.html#chapter","name":"12 Bayesian and learning-based reconciliation","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/12-bayesian-and-learning-based-reconciliation.html","description":"The classical estimator of the previous chapters answers one question, the most probable true values, under a flat prior and Gaussian errors.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/#book","name":"Data Reconciliation in Python","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/datareconciliation/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","affiliation":{"@type":"Organization","name":"University of Pannonia"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/datareconciliation/book/12-bayesian-and-learning-based-reconciliation.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li class='current'><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to read this book</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 12</span><br/><a id="x16-11000012"></a>Bayesian and learning-based reconciliation</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   The classical estimator of the previous chapters answers one question, the
+most probable true values, under a flat prior and Gaussian errors. Modern
+reconciliation asks more: what does the plant’s history add to today’s
+measurements, how uncertain is a flow that sits near its bound, and how can
+learned models and constraints enter the problem. This chapter recasts
+reconciliation as Bayesian inference, shows what priors and full posteriors
+add, reviews the learning-based variants that have appeared in the last
+decade, and closes with a guide for choosing among the methods of the
+book.
+</p>
+</div>
+<!-- l. 10 --><p class="noindent"></p>
+<table class="tabular" id="TBL-47"><colgroup id="TBL-47-1g"><col id="TBL-47-1"/><col id="TBL-47-2"/></colgroup><tr id="TBL-47-1-"><td class="td01" id="TBL-47-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-47-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">What
+  does
+  a
+  probabilistic
+  view
+  add
+  to
+  reconciliation,
+  and
+  where
+  do
+  learned
+  models
+  fit
+  in?</span> </p></td>
+</tr><tr id="TBL-47-2-"><td class="td01" id="TBL-47-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Given</span> </p></td><td class="td10" id="TBL-47-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Measurements;
+  constraints;
+  prior
+  knowledge
+  from
+  history
+  or
+  from
+  experts;
+  possibly
+  data-driven
+  models</span> </p></td>
+</tr><tr id="TBL-47-3-"><td class="td01" id="TBL-47-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Assumptions</span> </p></td><td class="td10" id="TBL-47-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">The
+  prior
+  and
+  the
+  error
+  model
+  are
+  honest
+  descriptions
+  of
+  what
+  is
+  known</span> </p></td>
+</tr><tr id="TBL-47-4-"><td class="td01" id="TBL-47-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-47-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Posterior
+  distributions
+  of
+  all
+  variables,
+  credible
+  intervals,
+  estimates
+  of
+  variables
+  that
+  are
+  unobservable
+  from
+  today’s
+  measurements</span> </p></td>
+</tr><tr id="TBL-47-5-"><td class="td01" id="TBL-47-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">In
+the
+package</span> </p></td><td class="td10" id="TBL-47-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">gaussian_posterior</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">sample_bounded_posterior</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">PCAConstraints</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">ConstraintProjector</span> </p></td>
+</tr><tr id="TBL-47-6-"><td class="td01" id="TBL-47-6-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-12-1"><span class="titlemark">12.1   </span> <a id="x16-11100012.1"></a>Reconciliation as Bayesian inference</h3>
+<!-- l. 14 --><p class="noindent">Bayes’ rule combines what is known before the measurements, the prior
+<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
+with what the measurements say, the likelihood
+<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>y</mi></mstyle><mo class="MathClass-rel" stretchy="false">∣</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>, into
+the posterior </p><table class="equation"><tr><td>
+<!-- l. 15 --><p class="indent">
+</p><!-- l. 15 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x16-111001r1"></mstyle><!-- endlabel --><mi>p</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-rel" stretchy="false">∣</mo><mstyle mathvariant="bold"><mi>y</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mspace class="thickpace" width="0.28em"></mspace> <mo class="MathClass-rel" stretchy="false">∝</mo><mspace class="thickpace" width="0.28em"></mspace><mi>p</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>y</mi></mstyle><mo class="MathClass-rel" stretchy="false">∣</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mspace class="thinspace" width="0.17em"></mspace><mi>p</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">∈</mo><mo class="MathClass-open" stretchy="false">{</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-punc" stretchy="false">:</mo> <mspace class="nbsp" width="0.33em"></mspace><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>c</mi></mstyle><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(12.1)</td></tr></table>
+<!-- l. 18 --><p class="indent">   restricted to the values that satisfy the constraints. With Gaussian errors and
+a flat prior the posterior is a Gaussian on the constraint subspace whose mode
+and mean are the classical estimate (<a href="04-linear-reconciliation.html#x8-38002r3">4.3<!-- tex4ht:ref: eq:linear:solution  --></a>) and whose covariance is (<a href="04-linear-reconciliation.html#x8-38003r4">4.4<!-- tex4ht:ref: eq:linear:cov  --></a>):
+weighted least-squares reconciliation <span class="ec-lmri-10x-x-109">is </span>Bayesian inference with an uninformative
+prior. The Bayesian view adds three things. It makes the prior explicit, so that
+knowledge beyond today’s measurements can be used. It returns a distribution
+rather than a point, which matters when the distribution is not Gaussian, for
+instance near a bound. And it gives a common language for all sources of
+information — meters, models, history, expert judgement — weighted by their
+uncertainty.
+</p><!-- l. 20 --><p class="indent">   Bakshi and co-workers developed Bayesian rectification for process data with
+priors estimated from historical data [<a id="x16-111002"></a><a href="main_webli4.html#cite.0@bakshi2001">76</a>]. In mineral processing, the
+BayesMassBal software reconciles separation circuits by Markov chain Monte
+Carlo and compares error models by Bayes factors [<a id="x16-111003"></a><a href="main_webli4.html#cite.0@koermer2022">77</a>]. In material flow analysis,
+where the balances of whole economies are reconciled from scarce and
+heterogeneous data, Lupton and Allwood showed how Bayesian inference updates
+a flow account incrementally as new data arrive [<a id="x16-111004"></a><a href="main_webli4.html#cite.0@lupton2018">78</a>].
+                                                                     
+
+                                                                     
+</p><!-- l. 22 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-12-2"><span class="titlemark">12.2   </span> <a id="x16-11200012.2"></a>Priors from the history of the plant</h3>
+<!-- l. 24 --><p class="noindent">With a Gaussian prior <!-- l. 24 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="script"><mi>N</mi></mstyle><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mstyle mathvariant="bold"><mi>μ</mi></mstyle></mrow><mrow><mn>0</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle></mrow><mrow><mn>0</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+on all variables, Gaussian measurement errors and exact linear constraints, the
+posterior is Gaussian and available in closed form: a Kalman update with the
+measurements followed by the projection onto the constraints, the same two
+operations as in chapter <a href="07-dynamic-reconciliation.html#x11-740007">7</a>. The interesting case is a variable that the
+measurements do not determine. Classical reconciliation calls it unobservable and
+gives no estimate. The Bayesian posterior of such a variable is its prior,
+updated by whatever the measurements and the constraints say about
+it.
+</p>
+<div class="box exbox">
+<a id="x16-112001r1"></a>
+<!-- l. 26 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 12.1 A prior from a past measurement campaign</span>
+</p><!-- l. 28 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Return to meter set (a) of fig. <a href="03-from-flowsheet-to-equations-process.html#x7-30024r4">3.4</a>, with only the fresh
+feed and the product measured, and use as prior a past campaign
+in which all seven flows were metered: the recycle varied around
+80<!-- l. 28 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> with a standard
+deviation of 5<!-- l. 28 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>,
+and the purge was always 8 percent of the feed. Compare prior and posterior
+standard deviations.
+</p><!-- l. 30 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 31 --><pre class="lstinputlisting" id="listing-60"><span class="label"><a id="x16-112003r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x_true = teaching_plant()</span> 
+</span><span class="label"><a id="x16-112004r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">names = net.incidence(), net.stream_names</span> 
+</span><span class="label"><a id="x16-112005r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([1.5, 2.5, 2.5, 1.2, 1.8, 1.6, 0.4])</span> 
+</span><span class="label"><a id="x16-112006r38"></a></span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">history: a campaign with all seven meters, reconciled sample by sample</span> 
+</span><span class="label"><a id="x16-112007r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">feed</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 100 + 4 * rng.standard_normal(500)</span> 
+</span><span class="label"><a id="x16-112008r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">recycle</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 80 + 5 * rng.standard_normal(500)</span> 
+</span><span class="label"><a id="x16-112009r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">purge</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 0.08 * feed</span> 
+</span><span class="label"><a id="x16-112010r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.column_stack(</span> 
+</span><span class="label"><a id="x16-112011r43"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">[</span> 
+</span><span class="label"><a id="x16-112012r44"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">feed,</span> 
+</span><span class="label"><a id="x16-112013r45"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">feed + recycle,</span> 
+</span><span class="label"><a id="x16-112014r46"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">feed + recycle,</span> 
+</span><span class="label"><a id="x16-112015r47"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">feed - purge,</span> 
+</span><span class="label"><a id="x16-112016r48"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">recycle + purge,</span> 
+</span><span class="label"><a id="x16-112017r49"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">recycle,</span> 
+</span><span class="label"><a id="x16-112018r50"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">purge,</span> 
+</span><span class="label"><a id="x16-112019r51"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">]</span> 
+</span><span class="label"><a id="x16-112020r52"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x16-112021r53"></a></span><span style="color:#000000"><span class="ec-lmtt-9">H_rec</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array(</span> 
+</span><span class="label"><a id="x16-112022r54"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">[reconcile_linear(B, h + rng.normal(0, sigma), sigma).x_hat</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">h</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">H]</span> 
+</span><span class="label"><a id="x16-112023r55"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x16-112024r56"></a></span><span style="color:#000000"><span class="ec-lmtt-9">prior_mean</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">prior_cov = H_rec.mean(0), np.cov(H_rec, rowvar=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x16-112025r57"></a></span> 
+<span class="label"><a id="x16-112026r58"></a></span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">today: only F1 and F4 are measured</span> 
+</span><span class="label"><a id="x16-112027r59"></a></span><span style="color:#000000"><span class="ec-lmtt-9">measured</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= net.mask([</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x16-112028r60"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">classify</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">measured, names).to_dict())</span> 
+</span><span class="label"><a id="x16-112029r61"></a></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.where(measured, x_true.to_numpy() + rng.normal(0, sigma), np.nan)</span> 
+</span><span class="label"><a id="x16-112030r62"></a></span><span style="color:#000000"><span class="ec-lmtt-9">mean</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cov = gaussian_posterior(</span> 
+</span><span class="label"><a id="x16-112031r63"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">B, y, sigma, measured, prior_mean, prior_cov</span> 
+</span><span class="label"><a id="x16-112032r64"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x16-112033r65"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">nm, m0, s0, m, s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">zip</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x16-112034r66"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">names,</span> 
+</span><span class="label"><a id="x16-112035r67"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">prior_mean,</span> 
+</span><span class="label"><a id="x16-112036r68"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">np.sqrt(np.diag(prior_cov)),</span> 
+</span><span class="label"><a id="x16-112037r69"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">mean,</span> 
+</span><span class="label"><a id="x16-112038r70"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">np.sqrt(np.diag(cov)),</span> 
+</span><span class="label"><a id="x16-112039r71"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x16-112040r72"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x16-112041r73"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">nm</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">prior {m0:7.2f} +- {s0:5.2f}   posterior {m:7.2f} +- {s:5.2f}"</span> 
+</span><span class="label"><a id="x16-112042r74"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 31 --><p class="noindent"><span class="ec-lmr-8">Example
+                                                  </span><span class="ec-lmtt-8">12_modern/plot_01_prior</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/12_modern/plot_01_prior.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 31 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/12_modern/plot_01_prior.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 33 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>Figure <a href="#x16-112045r1">12.1</a> compares prior and posterior
+standard deviations. The loop flows stay uncertain —
+5.1<!-- l. 33 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> for the
+recycle, essentially the prior — because today’s measurements say almost nothing
+about them; the reactor flows become a little sharper because their feed share is
+now measured. The measured flows are sharper than their meters, 0.98 instead of
+                                                                     
+
+                                                                     
+1.5<!-- l. 33 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> for
+the feed: the prior carries the knowledge that the purge is a fixed fraction of the
+feed, which turns the overall balance into a second, independent piece of
+information. This is the strength of priors and their risk. A prior that encodes a
+relation that no longer holds — a new purge policy — would pull today’s
+estimates towards an outdated plant; priors need the same validation as
+models.
+</p>
+<figure class="figure">
+<!-- l. 35 --><p class="noindent"><img alt="Figure 12.1" class="exfig" src="figures/12_modern/plot_01_prior_1.png"/><a id="x16-112045r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.1. </span></span><span class="content"><span class="ec-lmr-10">Standard deviations of the seven flows of the teaching plant: prior
+from a past campaign (grey) and posterior after measuring only the feed and the
+product (blue). The loop flows, unobservable from the two meters, keep their prior
+uncertainty.</span> </span></figcaption><!-- tex4ht:label?: x16-112045r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/12_modern/plot_01_prior.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/12_modern/plot_01_prior.html" target="_blank" rel="noopener">Example <code>plot_01_prior.py</code> in the gallery</a></p></figure>
+<!-- l. 37 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>A prior makes unobservable variables estimable, but only as well as the
+prior knows them; the posterior shows honestly how much today’s measurements
+add.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-12-3"><span class="titlemark">12.3   </span> <a id="x16-11300012.3"></a>Posteriors near bounds</h3>
+<!-- l. 43 --><p class="noindent">Section <a href="04-linear-reconciliation.html#x8-460004.6">4.6</a> reconciled a purge of 0.8<!-- l. 43 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>
+that the closed form estimates negative in a third of the samples, and put those
+estimates on the bound zero. The bounded estimate is physically meaningful, but
+it carries no information about its own uncertainty, and the covariance of the
+unbounded problem no longer applies. The Bayesian answer is the posterior
+truncated to the feasible region. It has no closed form, but it is easy
+to sample: the Gaussian posterior lives on the affine subspace of the
+constraints, which the package parametrises by a basis of its null space; the
+bounds become linear inequalities on the coordinates, and a Gibbs sampler
+draws one coordinate at a time from a one-dimensional truncated normal
+distribution.
+</p>
+<div class="box exbox">
+<a id="x16-113001r2"></a>
+<!-- l. 45 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 12.2 The posterior of a small purge</span>
+</p><!-- l. 47 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Sample the posterior of the small purge of example <a href="04-linear-reconciliation.html#x8-46002r6">4.6</a>, truncated to
+non-negative flows, and check the calibration of its 90-percent intervals over 100
+simulated sets of measurements.
+</p><!-- l. 49 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 50 --><pre class="lstinputlisting" id="listing-61"><span class="label"><a id="x16-113003r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x = teaching_plant()</span> 
+</span><span class="label"><a id="x16-113004r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= x.copy()</span> 
+</span><span class="label"><a id="x16-113005r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F7</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 0.8, 80.8, 99.2</span> 
+</span><span class="label"><a id="x16-113006r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">names = net.incidence(), net.stream_names</span> 
+</span><span class="label"><a id="x16-113007r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">meters</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x16-113008r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">measured</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= net.mask(meters)</span> 
+</span><span class="label"><a id="x16-113009r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sig</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([1.5, 2.5, 2.5, 1.2, 1.8, 1.6, 0.4])</span> 
+</span><span class="label"><a id="x16-113010r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= make_measurements(x, sig, n=100, seed=3)</span> 
+</span><span class="label"><a id="x16-113011r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">est</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x16-113012r42"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">closed</span></span><span style="color:#008662"> <span class="ec-lmtt-9">form"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[],</span> 
+</span><span class="label"><a id="x16-113013r43"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bounded</span></span><span style="color:#008662"> <span class="ec-lmtt-9">least squares"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[],</span> 
+</span><span class="label"><a id="x16-113014r44"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">posterior</span></span><span style="color:#008662"> <span class="ec-lmtt-9">mean"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[],</span> 
+</span><span class="label"><a id="x16-113015r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x16-113016r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">covered</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x16-113017r47"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, (_, row)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">enumerate</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">Y</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">iterrows</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x16-113018r48"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">y = np.where(measured, row.to_numpy(), np.nan)</span> 
+</span><span class="label"><a id="x16-113019r49"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">est[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">closed</span></span><span style="color:#008662"> <span class="ec-lmtt-9">form"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">append</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x16-113020r50"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">reconcile(</span> 
+</span><span class="label"><a id="x16-113021r51"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">net, {s: row[s]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">meters},</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">dict</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">zip</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">names</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sig))</span> 
+</span><span class="label"><a id="x16-113022r52"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">).x_hat[6]</span> 
+</span><span class="label"><a id="x16-113023r53"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x16-113024r54"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">est[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bounded</span></span><span style="color:#008662"> <span class="ec-lmtt-9">least squares"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">append</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x16-113025r55"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">reconcile(</span> 
+</span><span class="label"><a id="x16-113026r56"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">net,</span> 
+</span><span class="label"><a id="x16-113027r57"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">{s: row[s]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">meters},</span> 
+</span><span class="label"><a id="x16-113028r58"></a></span><span style="color:#000000">            </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">dict</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">zip</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">names</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sig)),</span> 
+</span><span class="label"><a id="x16-113029r59"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">bounds=(0.0, np.inf),</span> 
+</span><span class="label"><a id="x16-113030r60"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">).x_hat[6]</span> 
+</span><span class="label"><a id="x16-113031r61"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x16-113032r62"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">mean, cov = gaussian_posterior(B, y, sig, measured)</span> 
+</span><span class="label"><a id="x16-113033r63"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">draws = sample_bounded_posterior(</span> 
+</span><span class="label"><a id="x16-113034r64"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">mean, cov, B, lower=0.0, n_samples=1500, burn=200, seed=k</span> 
+</span><span class="label"><a id="x16-113035r65"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x16-113036r66"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">est[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">posterior</span></span><span style="color:#008662"> <span class="ec-lmtt-9">mean"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">append</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">draws</span></span><span style="color:#000000"><span class="ec-lmtt-9">[:,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">6].mean())</span> 
+</span><span class="label"><a id="x16-113037r67"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">q5, q95 = np.percentile(draws[:, 6], [5, 95])</span> 
+</span><span class="label"><a id="x16-113038r68"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">covered.append(q5 &lt;= 0.8 &lt;= q95)</span> 
+</span><span class="label"><a id="x16-113039r69"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k == 2:</span> 
+</span><span class="label"><a id="x16-113040r70"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">example = (</span> 
+</span><span class="label"><a id="x16-113041r71"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">draws[:, 6],</span> 
+</span><span class="label"><a id="x16-113042r72"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">est[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">closed</span></span><span style="color:#008662"> <span class="ec-lmtt-9">form"</span></span><span style="color:#000000"><span class="ec-lmtt-9">][-1],</span></span> 
+<span class="label"><a id="x16-113043r73"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">est[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bounded</span></span><span style="color:#008662"> <span class="ec-lmtt-9">least squares"</span></span><span style="color:#000000"><span class="ec-lmtt-9">][-1],</span></span> 
+<span class="label"><a id="x16-113044r74"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x16-113045r75"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">est.items():</span> 
+</span><span class="label"><a id="x16-113046r76"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x16-113047r77"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:22</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">mean {np.mean(v):5.2f} (true 0.80), RMS error "</span> 
+</span><span class="label"><a id="x16-113048r78"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">np</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">sqrt</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">np</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">((</span></span><span style="color:#008662"><span class="ec-lmtt-9">np</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">array</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">v</span></span><span style="color:#008662"><span class="ec-lmtt-9">)</span></span><span style="color:#008662"> <span class="ec-lmtt-9">- 0.8) ** 2)):.2f}"</span> 
+</span><span class="label"><a id="x16-113049r79"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x16-113050r80"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x16-113051r81"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">90</span></span><span style="color:#008662"> <span class="ec-lmtt-9">%% posterior intervals contain the true purge in %d of 100 sets"</span> 
+</span><span class="label"><a id="x16-113052r82"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">%</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">covered</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x16-113053r83"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x16-113054r84"></a></span><span style="color:#000000"><span class="ec-lmtt-9">lo</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hi = np.percentile(example[0], [5, 95])</span> 
+</span><span class="label"><a id="x16-113055r85"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x16-113056r86"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sample</span></span><span style="color:#008662"> <span class="ec-lmtt-9">3: closed form %.2f, bounded LS %.2f, posterior 90%% interval "</span> 
+</span><span class="label"><a id="x16-113057r87"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">[%.2</span></span><span style="color:#008662"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">%.2f]"</span> 
+</span><span class="label"><a id="x16-113058r88"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">% (example[1], example[2], lo, hi)</span> 
+</span><span class="label"><a id="x16-113059r89"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 50 --><p class="noindent"><span class="ec-lmr-8">Example
+                                        </span><span class="ec-lmtt-8">12_modern/plot_02_bounded_posterior</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/12_modern/plot_02_bounded_posterior.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 50 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/12_modern/plot_02_bounded_posterior.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<figure class="figure">
+<!-- l. 52 --><p class="noindent"><img alt="Figure 12.2" class="exfig" src="figures/12_modern/plot_02_bounded_posterior_1.png"/><a id="x16-113062r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 12.2.  </span></span><span class="content"><span class="ec-lmr-10">Posterior  distribution  of  a  small  purge  flow,  truncated  to
+non-negative values, for one set of measurements, with the closed-form and the
+bounded least-squares estimates and the true value.</span> </span></figcaption><!-- tex4ht:label?: x16-113062r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/12_modern/plot_02_bounded_posterior.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/12_modern/plot_02_bounded_posterior.html" target="_blank" rel="noopener">Example <code>plot_02_bounded_posterior.py</code> in the gallery</a></p></figure>
+<!-- l. 54 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>For the set of measurements in fig. <a href="#x16-113062r2">12.2</a>
+the closed form and the bounded estimate both give
+0.08<!-- l. 54 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>;
+the posterior says that the purge lies between 0.12 and
+3.45<!-- l. 54 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>
+with 90 percent probability, and the true 0.8 is inside. Over 100 sets of
+measurements, the 90-percent intervals contain the true value 89 times. The
+95-percent Wilson interval of that rate, 81.4 to 93.7 percent, contains 90 percent:
+the uncertainty statement is consistent with calibration at this true value, though
+100 sets cannot show more, and a full check would repeat it for several true
+values, including some on the bound. As a point estimate, however, the posterior
+mean is not better: with a flat prior the truncation pushes it upwards, to
+2.0<!-- l. 54 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> on
+average, and its root-mean-square error (1.54) lies between those of the closed
+form (1.64) and of the bounded least-squares estimate (1.38). The lesson is a
+precise one. Near a bound a point estimate cannot be both unbiased and
+physical; the posterior does not resolve this, it makes it visible. When the
+decision needs a number, the bounded estimate is the better number;
+when it needs to know how far to trust the number, the posterior is the
+answer.
+</p><!-- l. 56 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Near a bound, the posterior gives the honest uncertainty that the
+bounded point estimate cannot; the point estimate and the interval answer
+different questions.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-12-4"><span class="titlemark">12.4   </span> <a id="x16-11400012.4"></a>Learning-based reconciliation</h3>
+<!-- l. 62 --><p class="noindent">Machine learning enters reconciliation in three roles, all of which appeared in
+earlier chapters.
+</p>
+<!-- l. 64 --><p class="noindent"><span class="paragraphHead"><a id="x16-115000"></a><span class="ec-lmbx-10x-x-109">Learned constraints.</span></span>
+   When first-principles balances are missing, incomplete or uncertain,
+constraints are learned from data: by iterative PCA for linear relations
+                                                                     
+
+                                                                     
+(section <a href="11-learning-models-and-constraints-from.html#x15-10600011.2">11.2</a>), and by nonlinear generalisations for curved manifolds. The
+learned constraints are then used exactly like balances, with the caveat that they
+hold only within the range of the training data.
+</p>
+<!-- l. 66 --><p class="noindent"><span class="paragraphHead"><a id="x16-116000"></a><span class="ec-lmbx-10x-x-109">Constrained learning.</span></span>
+   Data-driven models are made to respect the balances, either softly, by adding
+the constraint violation to the training loss as in physics-informed neural
+networks [<a id="x16-116001"></a><a href="main_webli4.html#cite.0@raissi2019">73</a>], or exactly, by a projection layer that is the reconciliation formula
+itself [<a id="x16-116002"></a><a href="main_webli4.html#cite.0@chen2024hpinn">72</a>] (section <a href="11-learning-models-and-constraints-from.html#x15-10800011.4">11.4</a>). The exact projection has the advantage that its effect on
+the error can be bounded.
+</p>
+<!-- l. 68 --><p class="noindent"><span class="paragraphHead"><a id="x16-117000"></a><span class="ec-lmbx-10x-x-109">Learned components of the estimator.</span></span>
+   Data-driven models supply the parts of the reconciliation problem that are
+hardest to specify: the error covariance (section <a href="11-learning-models-and-constraints-from.html#x15-10600011.2">11.2</a>), the prior (section <a href="#x16-11200012.2">12.2</a>),
+the dynamic model of a moving-horizon estimator, or predictions that enter the
+problem as additional uncertain measurements (section <a href="08-hierarchical-and-multi-scale-reconciliation.html#x12-840008.4">8.4</a>). Hybrid
+formulations of this kind, in which a learned model and a balance model are
+reconciled with each other, are an active research area, and their evaluation
+needs the same care as any reconciliation: calibrated uncertainty, tests
+on the residuals, and validation on data that the learning step has not
+seen.
+</p><!-- l. 70 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-12-5"><span class="titlemark">12.5   </span> <a id="x16-11800012.5"></a>Choosing a method</h3>
+<!-- l. 72 --><p class="noindent">Table <a href="#x16-118001r1">12.1</a> summarises the methods of the book by the situation in which each is
+the natural choice.
+</p>
+<div class="table">
+<!-- l. 74 --><p class="indent"> </p><figure class="float">
+<a id="x16-118001r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 12.1. </span></span><span class="content"><span class="ec-lmr-10">Which reconciliation method for which situation.</span> </span></figcaption><!-- tex4ht:label?: x16-118001r1  -->
+<table class="tabular" id="TBL-50"><colgroup id="TBL-50-1g"><col id="TBL-50-1"/><col id="TBL-50-2"/><col id="TBL-50-3"/></colgroup><tr id="TBL-50-1-"><td class="td01" id="TBL-50-1-1" style="text-align:left;"><!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Situation</span> </p></td><td class="td11" id="TBL-50-1-2" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Method</span> </p></td><td class="td10" id="TBL-50-1-3" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Chapter</span> </p></td>
+</tr><tr id="TBL-50-2-"><td class="td01" id="TBL-50-2-1" style="text-align:left;"><!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Linear
+balances,
+steady
+state,
+Gaussian
+errors</span> </p></td><td class="td11" id="TBL-50-2-2" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">closed-form
+  weighted
+  least
+  squares,
+  projection
+  for
+  unmeasured
+  variables</span> </p></td><td class="td10" id="TBL-50-2-3" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><a href="04-linear-reconciliation.html#x8-360004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:linear  --></a> </p></td>
+</tr><tr id="TBL-50-3-"><td class="td01" id="TBL-50-3-1" style="text-align:left;"><!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Variables
+near
+bounds</span> </p></td><td class="td11" id="TBL-50-3-2" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">bounded
+  quadratic
+  program;
+  posterior
+  sampling
+  for
+  uncertainty</span> </p></td><td class="td10" id="TBL-50-3-3" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><a href="04-linear-reconciliation.html#x8-360004"><span class="ec-lmr-10">4</span><!-- tex4ht:ref: ch:linear  --></a><span class="ec-lmr-10">,</span>
+<a href="#x16-11000012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:modern  --></a> </p></td>
+</tr><tr id="TBL-50-4-"><td class="td01" id="TBL-50-4-1" style="text-align:left;"><!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Component,
+energy,
+equilibrium,
+geometric
+constraints</span> </p></td><td class="td11" id="TBL-50-4-2" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">nonlinear
+  program
+  (SQP,
+  interior
+  point)</span> </p></td><td class="td10" id="TBL-50-4-3" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><a href="05-nonlinear-reconciliation.html#x9-470005"><span class="ec-lmr-10">5</span><!-- tex4ht:ref: ch:nonlinear  --></a> </p></td>
+</tr><tr id="TBL-50-5-"><td class="td01" id="TBL-50-5-1" style="text-align:left;"><!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Suspected
+biases
+or
+leaks</span> </p></td><td class="td11" id="TBL-50-5-2" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">global,
+  measurement
+  and
+  GLR
+  tests;
+  serial
+  elimination</span> </p></td><td class="td10" id="TBL-50-5-3" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><a href="06-when-the-assumptions-fail-gross.html#x10-590006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:gross  --></a> </p></td>
+</tr><tr id="TBL-50-6-"><td class="td01" id="TBL-50-6-1" style="text-align:left;"><!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Frequent
+outliers</span> </p></td><td class="td11" id="TBL-50-6-2" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">robust
+  M-estimators
+  (Huber,
+  Cauchy)</span> </p></td><td class="td10" id="TBL-50-6-3" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><a href="06-when-the-assumptions-fail-gross.html#x10-590006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:gross  --></a> </p></td>
+</tr><tr id="TBL-50-7-"><td class="td01" id="TBL-50-7-1" style="text-align:left;"><!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Approximate
+model</span> </p></td><td class="td11" id="TBL-50-7-2" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">model-error
+  covariance;
+  added
+  unmeasured
+  streams</span> </p></td><td class="td10" id="TBL-50-7-3" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><a href="06-when-the-assumptions-fail-gross.html#x10-590006"><span class="ec-lmr-10">6</span><!-- tex4ht:ref: ch:gross  --></a> </p></td>
+</tr><tr id="TBL-50-8-"><td class="td01" id="TBL-50-8-1" style="text-align:left;"><!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Moving
+plant</span> </p></td><td class="td11" id="TBL-50-8-2" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">steady-state
+  detection;
+  Kalman
+  filter;
+  moving-horizon
+  estimation</span> </p></td><td class="td10" id="TBL-50-8-3" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><a href="07-dynamic-reconciliation.html#x11-740007"><span class="ec-lmr-10">7</span><!-- tex4ht:ref: ch:dynamic  --></a> </p></td>
+</tr><tr id="TBL-50-9-"><td class="td01" id="TBL-50-9-1" style="text-align:left;"><!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Aggregated
+data
+or
+predictions</span> </p></td><td class="td11" id="TBL-50-9-2" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">hierarchical
+  (WLS,
+  MinT)
+  reconciliation</span> </p></td><td class="td10" id="TBL-50-9-3" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><a href="08-hierarchical-and-multi-scale-reconciliation.html#x12-800008"><span class="ec-lmr-10">8</span><!-- tex4ht:ref: ch:hierarchical  --></a> </p></td>
+</tr><tr id="TBL-50-10-"><td class="td01" id="TBL-50-10-1" style="text-align:left;"><!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Unknown
+parameters</span> </p></td><td class="td11" id="TBL-50-10-2" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">simultaneous
+  reconciliation
+  and
+  estimation;
+  errors
+  in
+  variables</span> </p></td><td class="td10" id="TBL-50-10-3" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><a href="10-reconciliation-and-parameter-estimation.html#x14-9800010"><span class="ec-lmr-10">10</span><!-- tex4ht:ref: ch:identification  --></a> </p></td>
+</tr><tr id="TBL-50-11-"><td class="td01" id="TBL-50-11-1" style="text-align:left;"><!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Unknown
+balances
+or
+variances</span> </p></td><td class="td11" id="TBL-50-11-2" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">iterative
+  PCA</span> </p></td><td class="td10" id="TBL-50-11-3" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><a href="11-learning-models-and-constraints-from.html#x15-10400011"><span class="ec-lmr-10">11</span><!-- tex4ht:ref: ch:learning  --></a> </p></td>
+</tr><tr id="TBL-50-12-"><td class="td01" id="TBL-50-12-1" style="text-align:left;"><!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Useful
+history,
+unobservable
+variables</span> </p></td><td class="td11" id="TBL-50-12-2" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><span class="ec-lmr-10">Bayesian
+  reconciliation
+  with
+  an
+  informative
+  prior</span> </p></td><td class="td10" id="TBL-50-12-3" style="text-align:left;"> <!-- l. 92 --><p class="noindent"><a href="#x16-11000012"><span class="ec-lmr-10">12</span><!-- tex4ht:ref: ch:modern  --></a> </p></td>
+</tr><tr id="TBL-50-13-"><td class="td01" id="TBL-50-13-1" style="text-align:left;"><!-- l. 92 --><p class="noindent"> </p></td></tr></table>
+</figure>
+</div>
+<div class="box summarybox">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Bayesian and learning-based reconciliation</span>
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+1. </dt><dd class="enumerate-enumitem">Classical reconciliation is Bayesian inference with a flat prior; state the
+   prior explicitly when there is knowledge to put in it.
+   </dd><dt class="enumerate-enumitem">
+2. </dt><dd class="enumerate-enumitem">Gaussian  prior,  linear  constraints:  the  posterior  is  a  Kalman  update
+   followed by the projection onto the constraints; unobservable variables
+   keep (and update) their prior.
+   </dd><dt class="enumerate-enumitem">
+3. </dt><dd class="enumerate-enumitem">Near bounds, sample the truncated posterior for calibrated intervals; use
+   the bounded estimate as the point value.
+   </dd><dt class="enumerate-enumitem">
+4. </dt><dd class="enumerate-enumitem">Learned constraints, constrained learning and learned components of the
+   estimator all reduce to the same problem: information with uncertainty,
+   reconciled.</dd></dl>
+</div>
+<!-- l. 104 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Where we go next. </span>The methods of Part III are only useful if they keep
+working for years. Chapter <a href="13-reconciliation-in-operation.html#x17-11900013">13</a> closes the part with reconciliation in operation:
+drifting meters, changing models, versioned configurations and the decisions
+taken on the basis of the balances.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch12.html"></a> </p>
+<nav class='pager'><a class='prev' href='11-learning-models-and-constraints-from.html'><small>Previous</small>Learning models and constraints from reconciled data</a><a class='next' href='13-reconciliation-in-operation.html'><small>Next</small>Reconciliation in operation</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x16-11100012.1'>12.1 Reconciliation as Bayesian inference</a></li><li><a href='#x16-11200012.2'>12.2 Priors from the history of the plant</a></li><li><a href='#x16-11300012.3'>12.3 Posteriors near bounds</a></li><li><a href='#x16-11400012.4'>12.4 Learning-based reconciliation</a></li><li><a href='#x16-11800012.5'>12.5 Choosing a method</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

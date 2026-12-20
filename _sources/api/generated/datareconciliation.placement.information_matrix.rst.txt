@@ -1,0 +1,12 @@
+﻿datareconciliation.placement.information\_matrix
+================================================
+
+.. currentmodule:: datareconciliation.placement
+
+.. autofunction:: information_matrix
+
+.. include:: datareconciliation.placement.information_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

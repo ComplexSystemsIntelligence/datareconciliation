@@ -1,0 +1,12 @@
+﻿datareconciliation.placement.nondominated
+=========================================
+
+.. currentmodule:: datareconciliation.placement
+
+.. autofunction:: nondominated
+
+.. include:: datareconciliation.placement.nondominated.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

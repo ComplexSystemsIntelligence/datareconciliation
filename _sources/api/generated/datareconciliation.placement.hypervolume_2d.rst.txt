@@ -1,0 +1,12 @@
+﻿datareconciliation.placement.hypervolume\_2d
+============================================
+
+.. currentmodule:: datareconciliation.placement
+
+.. autofunction:: hypervolume_2d
+
+.. include:: datareconciliation.placement.hypervolume_2d.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

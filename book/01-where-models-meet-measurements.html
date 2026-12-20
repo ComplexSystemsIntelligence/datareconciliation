@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1 Where models meet measurements · Data Reconciliation in Python</title>
+<meta name="description" content="Instruments disagree with each other and with the laws they are supposed to obey, and the disagreement is information. This chapter shows, on one small example, what data reconciliation does with it;" />
+<meta name="author" content="János Abonyi" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/01-where-models-meet-measurements.html" />
+<meta property="og:title" content="1 Where models meet measurements · Data Reconciliation in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/01-where-models-meet-measurements.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
+<meta property="og:description" content="Instruments disagree with each other and with the laws they are supposed to obey, and the disagreement is information. This chapter shows, on one small example, what data reconciliation does with it;" />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/01-where-models-meet-measurements.html#chapter","name":"1 Where models meet measurements","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/01-where-models-meet-measurements.html","description":"Instruments disagree with each other and with the laws they are supposed to obey, and the disagreement is information. This chapter shows, on one small example, what data reconciliation does with it;","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/#book","name":"Data Reconciliation in Python","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/datareconciliation/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","affiliation":{"@type":"Organization","name":"University of Pannonia"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/datareconciliation/book/01-where-models-meet-measurements.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li class='current'><a href='01-where-models-meet-measurements.html'><span class='num'>1</span>Where models meet measurements</a></li><li><a href='02-measurements-errors-and-the-assumptions.html'><span class='num'>2</span>Measurements, errors and the assumptions behind reconciliation</a></li><li><a href='03-from-flowsheet-to-equations-process.html'><span class='num'>3</span>From flowsheet to equations: process models as graphs</a></li><li><a href='04-linear-reconciliation.html'><span class='num'>4</span>Linear reconciliation</a></li><li><a href='05-nonlinear-reconciliation.html'><span class='num'>5</span>Nonlinear reconciliation</a></li><li><a href='06-when-the-assumptions-fail-gross.html'><span class='num'>6</span>When the assumptions fail: gross errors, non-Gaussian errors and
+model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='num'>7</span>Dynamic reconciliation</a></li><li><a href='08-hierarchical-and-multi-scale-reconciliation.html'><span class='num'>8</span>Hierarchical and multi-scale reconciliation</a></li><li><a href='09-designing-measurement-networks.html'><span class='num'>9</span>Designing measurement networks</a></li><li><a href='10-reconciliation-and-parameter-estimation.html'><span class='num'>10</span>Reconciliation and parameter estimation</a></li><li><a href='11-learning-models-and-constraints-from.html'><span class='num'>11</span>Learning models and constraints from reconciled data</a></li><li><a href='12-bayesian-and-learning-based-reconciliation.html'><span class='num'>12</span>Bayesian and learning-based reconciliation</a></li><li><a href='13-reconciliation-in-operation.html'><span class='num'>13</span>Reconciliation in operation</a></li><li><a href='14-data-driven-soft-sensors.html'><span class='num'>14</span>Data-driven soft sensors</a></li><li><a href='15-reconciliation-before-and-beside-the.html'><span class='num'>15</span>Reconciliation before and beside the soft sensor</a></li><li><a href='16-hybrid-soft-sensors.html'><span class='num'>16</span>Hybrid soft sensors</a></li><li><a href='17-monitoring-diagnosis-and-the-applicability.html'><span class='num'>17</span>Monitoring, diagnosis and the applicability domain</a></li><li><a href='18-adaptive-soft-sensors-and-their.html'><span class='num'>18</span>Adaptive soft sensors and their lifecycle</a></li><li><a href='19-deployment-and-a-complete-case.html'><span class='num'>19</span>Deployment and a complete case</a></li><li><a href='a-mathematical-background.html'><span class='num'>A</span>Mathematical background</a></li><li><a href='b-api-reference.html'><span class='num'>B</span>API reference</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to read this book</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 1</span><br/><a id="x5-70001"></a>Where models meet measurements</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Instruments disagree with each other and with the laws they are supposed to
+obey, and the disagreement is information. This chapter shows, on one small
+example, what data reconciliation does with it; places the method in the many
+fields where a model and redundant data meet; says what reconciliation is not;
+and introduces the book, the Python package and the examples that run through
+both.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-1-1"><span class="titlemark">1.1   </span> <a id="x5-80001.1"></a>Disagreement is information</h3>
+<!-- l. 8 --><p class="noindent">Two instruments never agree. A flow meter on the inlet of a reactor and another
+on its outlet show different numbers, although nothing accumulates in between.
+The sub-meters of a factory add up to more than its electricity bill. A positioning
+system places a forklift half a metre inside a rack. An energy balance around a
+heat exchanger leaves a few kilowatts unaccounted for. Each of these
+disagreements is a small proof that something is wrong — and, read carefully, a
+measure of how wrong.
+</p><!-- l. 10 --><p class="indent">   The reason is simple. Every measurement has an error, and the true values
+obey laws that are known exactly or nearly so: mass is conserved, parts add up to
+the whole, a vehicle stays in the aisle. When more is measured than the
+laws strictly need, the measurements over-determine the truth, and their
+disagreement with the laws carries information about their errors. <span class="ec-lmri-10x-x-109">Data
+reconciliation </span>uses this information. It adjusts the measurements so that they
+obey the model, by as little as their uncertainty allows; it computes the
+quantities that are not measured; it tells how precise all results are; and it
+points at the measurements, and the parts of the model, that cannot be
+trusted.
+</p><!-- l. 12 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-1-2"><span class="titlemark">1.2   </span> <a id="x5-90001.2"></a>The idea in one example</h3>
+<!-- l. 14 --><p class="noindent">Before a trip you weigh yourself on the bathroom scale, weigh the suitcase on a
+hand-held luggage scale, and finally step on the bathroom scale again with
+the suitcase in your hand. Nobody needs a model to know what the
+three numbers should satisfy: you and the suitcase together weigh as
+much as the two separately. The readings, of course, do not obey this
+rule exactly, and the question of this book is already here in full: what
+are the best values of the three weights, and how much can we trust
+them?
+</p>
+<div class="box exbox">
+<a id="x5-9001r1"></a>
+<!-- l. 16 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 1.1 A bathroom scale and a suitcase</span>
+</p><!-- l. 17 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.   </span>The  bathroom  scale  reads
+72.4<!-- l. 17 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi></mstyle></mrow></math> for you
+and 90.1<!-- l. 17 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi></mstyle></mrow></math>
+for you with the suitcase; the luggage scale reads
+18.9<!-- l. 17 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi></mstyle></mrow></math>
+for the suitcase. The readings imply an imbalance of
+<!-- l. 17 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>72</mn><mo class="MathClass-punc" stretchy="false">.</mo><mn>4</mn> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>18</mn><mo class="MathClass-punc" stretchy="false">.</mo><mn>9</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mn>90</mn><mo class="MathClass-punc" stretchy="false">.</mo><mn>1</mn> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1.2</mn></mrow></math><!-- l. 17 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi></mstyle></mrow></math>.
+The bathroom scale is known to be repeatable within about
+0.3<!-- l. 17 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi></mstyle></mrow></math>
+(one standard deviation), the cheap luggage scale within
+0.6<!-- l. 17 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi></mstyle></mrow></math>.
+The numbers are invented for the example.
+</p><!-- l. 19 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.  </span>The law <!-- l. 19 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>m</mi></mrow><mrow><mstyle class="text"><mtext>you</mtext></mstyle></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>m</mi></mrow><mrow><mstyle class="text"><mtext>case</mtext></mstyle></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>m</mi></mrow><mrow><mstyle class="text"><mtext>both</mtext></mstyle></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math>
+is a single linear constraint with the row
+<!-- l. 19 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>. We
+look for three weights that satisfy it and stay as close to the readings as
+possible, a deviation being counted in units of the scale’s standard deviation:
+</p><!-- l. 20 --><pre class="lstinputlisting" id="listing-1"><span class="label"><a id="x5-9003r24"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">datareconciliation</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">global_test, reconcile_linear</span> 
+</span><span class="label"><a id="x5-9004r25"></a></span> 
+<span class="label"><a id="x5-9005r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([72.4, 18.9, 90.1])</span>     </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">you, suitcase, you + suitcase (kg)</span> 
+</span><span class="label"><a id="x5-9006r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([0.3, 0.6, 0.3])</span>    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">bathroom scale, luggage scale</span> 
+</span><span class="label"><a id="x5-9007r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">A</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([[1.0, 1.0, -1.0]])</span>     </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">m_you + m_case - m_both = 0</span> 
+</span><span class="label"><a id="x5-9008r29"></a></span> 
+<span class="label"><a id="x5-9009r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= reconcile_linear(A, y, sigma, names=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">you</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">case</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">both</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x5-9010r31"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">imbalance</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">A</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">@ y), 2),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kg</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-9011r32"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_frame</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">measured</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reconciled</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sigma_hat</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-9012r33"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">global</span></span><span style="color:#008662"> <span class="ec-lmtt-9">test:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{k:</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">v</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">isinstance</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">v</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v</span> 
+</span><span class="label"><a id="x5-9013r34"></a></span><span style="color:#000000">                       </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">global_test(res).items()})</span></span>
+   </pre>
+<!-- l. 20 --><p class="noindent"><span class="ec-lmr-8">Example
+                                             </span><span class="ec-lmtt-8">01_introduction/plot_00_scale</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/01_introduction/plot_00_scale.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 20 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/01_introduction/plot_00_scale.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 22 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>The reconciled weights, 72.2, 18.1 and
+90.3<!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi></mstyle></mrow></math>, add up exactly.
+The imbalance of 1.2<!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi></mstyle></mrow></math>
+was not split equally: the luggage scale, whose variance is four times larger, absorbs two
+thirds of it (0.8<!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi></mstyle></mrow></math>),
+each reading of the bathroom scale one sixth
+(0.2<!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi></mstyle></mrow></math>). The
+standard deviations of the estimates are smaller than those of the scales (0.27 and 0.35 instead
+of 0.3 and 0.6<!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi></mstyle></mrow></math>):
+every weight is now known both directly and through the two others.
+The global test statistic, 2.67, is below the 5 % critical value 3.84 of a
+<!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>χ</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
+variable with one degree of freedom, so an imbalance of
+1.2<!-- l. 22 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi></mstyle></mrow></math> is
+in line with the stated precision of the scales (fig. <a href="#x5-9016r1">1.1</a>).
+</p>
+<figure class="figure">
+<!-- l. 24 --><p class="noindent"><img alt="Figure 1.1" class="exfig" src="figures/01_introduction/plot_00_scale_1.png"/><a id="x5-9016r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.1.  </span></span><span class="content"><span class="ec-lmr-10">Readings  (grey)  and  reconciled  weights  (blue)  with  one  standard
+deviation. The luggage scale, the least precise instrument, is corrected most, and
+all three estimates are more precise than the readings.</span> </span></figcaption><!-- tex4ht:label?: x5-9016r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/01_introduction/plot_00_scale.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_introduction/plot_00_scale.html" target="_blank" rel="noopener">Example <code>plot_00_scale.py</code> in the gallery</a></p></figure>
+<!-- l. 26 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Reconciliation needs three things: measurements, their uncertainty, and
+a law the true values obey. It returns values that obey the law, moves the least
+reliable readings most, makes every value more precise, and tells whether the
+disagreement is plausible at all. If the global test had rejected, a scale would have
+been suspect — the subject of chapter <a href="06-when-the-assumptions-fail-gross.html#x10-590006">6</a>.
+</p>
+</div>
+<!-- l. 29 --><p class="indent">   The same reasoning, with a flow meter in place of the scales and a mass
+balance in place of the obvious law, is the everyday work of reconciliation in a
+process plant.
+</p><!-- l. 31 --><p class="indent">   Two feeds are mixed, and three flow meters measure the two feeds
+and the mixed stream (fig. <a href="#x5-9017r2">1.2</a>). The meters read 61.2, 39.1 and
+103.0<!-- l. 31 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>: taken at face value,
+the mixer creates 2.7<!-- l. 31 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> out
+of nothing. The balance <!-- l. 31 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>F</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>F</mi></mrow><mrow><mn>2</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>F</mi></mrow><mrow><mn>3</mn></mrow></msub></mrow></math>
+is certainly true, and the meters certainly have errors, with standard deviations of 1.0,
+1.0 and 1.5<!-- l. 31 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>.
+</p>
+<figure class="figure">
+<!-- l. 34 --><p class="noindent"><img alt="Figure 1.2" src="main_web1x.svg"/>
+<a id="x5-9017r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.2.  </span></span><span class="content"><span class="ec-lmr-10">Three  flow  meters  around  a  mixer  (kg/h,  with  the  standard
+deviations   of   the   meters).   The   readings   violate   the   mass   balance   by
+2.7</span><!-- l. 46 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math><span class="ec-lmr-10">.</span>
+</span></figcaption><!-- tex4ht:label?: x5-9017r2  -->
+</figure>
+<!-- l. 49 --><p class="indent">   Reconciliation looks for the flows that satisfy the balance and are closest to
+the readings, distance being measured in units of the meters’ uncertainty. For a
+single linear balance the answer can be written down: the imbalance
+<!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>y</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>y</mi></mrow><mrow><mn>3</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mn>2.7</mn></mrow></math> is
+distributed over the meters in proportion to their variances, </p><table class="equation"><tr><td>
+<!-- l. 50 --><p class="indent">
+</p><!-- l. 50 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x5-9018r1"></mstyle><!-- endlabel --><msub><mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>y</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo> <mfrac><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>j</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>a</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow>
+<mrow><munder class="msub"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>k</mi></mrow></munder><msubsup><mrow><mi>a</mi></mrow><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msubsup><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>k</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac><mspace class="thinspace" width="0.17em"></mspace><mi>r</mi><mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mi>a</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(1.1)</td></tr></table>
+<!-- l. 53 --><p class="indent">   which gives 61.8353, 39.7353 and
+101.5706<!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>.
+The reconciled flows close the balance exactly — to be checked before rounding,
+since the values rounded to one decimal, 61.8 and 39.7, add up to 101.5 — and
+the least precise meter, F3, is corrected most.
+</p>
+<div class="box exbox">
+<a id="x5-9019r2"></a>
+<!-- l. 55 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 1.2 Three flow meters around a mixer</span>
+</p><!-- l. 56 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Reconcile the readings of fig. <a href="#x5-9017r2">1.2</a> with the package, and see what the
+result contains besides the corrected flows. The readings are invented for the
+illustration.
+</p><!-- l. 58 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.  </span>A flowsheet is described by its units and streams;
+the package builds the balance from it, so the incidence row
+<!-- l. 58 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mn>1</mn><mo class="MathClass-punc" stretchy="false">,</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> never
+has to be written by hand:  </p><!-- l. 59 --><pre class="lstinputlisting" id="listing-2"><span class="label"><a id="x5-9021r22"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">datareconciliation</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">FlowNetwork, global_test, reconcile</span> 
+</span><span class="label"><a id="x5-9022r23"></a></span> 
+<span class="label"><a id="x5-9023r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= FlowNetwork(</span> 
+</span><span class="label"><a id="x5-9024r25"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ENV</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">M</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ENV</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">M</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">M</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ENV</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x5-9025r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-9026r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">61.2,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">39.1,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">103.0}</span> 
+</span><span class="label"><a id="x5-9027r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1.0,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1.0,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1.5}</span> 
+</span><span class="label"><a id="x5-9028r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= reconcile(net, y, sigma)</span> 
+</span><span class="label"><a id="x5-9029r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x5-9030r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">res.to_frame()[</span> 
+</span><span class="label"><a id="x5-9031r32"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">measured</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sigma</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">reconciled</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sigma_hat</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">adjustment</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x5-9032r33"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span> 
+<span class="label"><a id="x5-9033r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-9034r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= res.x_hat</span> 
+</span><span class="label"><a id="x5-9035r36"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x5-9036r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">balance</span></span><span style="color:#008662"> <span class="ec-lmtt-9">before rounding: {x[0]:.4f} + {x[1]:.4f} - {x[2]:.4f} = "</span> 
+</span><span class="label"><a id="x5-9037r38"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">x</span></span><span style="color:#008662"><span class="ec-lmtt-9">[0]</span></span><span style="color:#008662"> <span class="ec-lmtt-9">+ x[1] - x[2]:.1e}"</span> 
+</span><span class="label"><a id="x5-9038r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-9039r40"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">global_test</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 59 --><p class="noindent"><span class="ec-lmr-8">Example
+                                      </span><span class="ec-lmtt-8">01_introduction/plot_01_first_session</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/01_introduction/plot_01_first_session.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/01_introduction/plot_01_first_session.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 61 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>The flows agree with the formula above to all printed digits. Each
+reconciled flow is more precise than its meter: the standard deviations drop from 1.0 to
+0.87<!-- l. 61 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> for the feeds
+and from 1.5 to 1.03<!-- l. 61 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>
+for the mixed stream, because each flow is now known twice, from its own meter
+and from the two others through the balance (fig. <a href="#x5-9042r3">1.3</a>). The global test statistic
+is <!-- l. 61 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>γ</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1.7153</mn></mrow></math>;
+with one degree of freedom its 5 % critical value is 3.84, so the imbalance of
+2.7<!-- l. 61 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> is
+plausible for meters of this precision.
+</p>
+<figure class="figure">
+<!-- l. 63 --><p class="noindent"><img alt="Figure 1.3" class="exfig" src="figures/01_introduction/plot_01_first_session_1.png"/><a id="x5-9042r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.3. </span></span><span class="content"><span class="ec-lmr-10">Measured (grey) and reconciled (blue) flows of the mixer with their
+standard deviations. The reconciled values close the balance and are more precise
+than the meters.</span> </span></figcaption><!-- tex4ht:label?: x5-9042r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/01_introduction/plot_01_first_session.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_introduction/plot_01_first_session.html" target="_blank" rel="noopener">Example <code>plot_01_first_session.py</code> in the gallery</a></p></figure>
+<!-- l. 65 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>The package turns a flowsheet and the precision of its meters into
+the reconciled flows, their uncertainty and a test of the whole — the
+three outputs that the rest of the book develops for larger and harder
+problems.
+</p>
+</div>
+<!-- l. 68 --><p class="indent">   The rest of the book generalises this example in every direction: to
+networks with hundreds of streams and unmeasured flows, to nonlinear
+models, to moving systems, to biased meters and wrong models, to the
+choice of the meters, and to the models that are built from the reconciled
+data.
+</p>
+<h3 class="sectionHead" id="sec-1-3"><span class="titlemark">1.3   </span> <a id="x5-100001.3"></a>Where models meet measurements</h3>
+<!-- l. 72 --><p class="noindent">The mixer is a process-engineering example, and process engineering is where
+reconciliation was developed: Kuehn and Davidson reconciled the material
+balance of a refinery in 1961 [<a id="x5-10001"></a><a href="main_webli4.html#cite.0@kuehn1961">3</a>], and the monographs of the field were written
+for chemical plants [<a id="x5-10002"></a><a href="main_webli4.html#cite.0@narasimhan1999">1</a>, <a id="x5-10003"></a><a href="main_webli4.html#cite.0@romagnoli2000">4</a>, <a id="x5-10004"></a><a href="main_webli4.html#cite.0@veverka1997">5</a>, <a id="x5-10005"></a><a href="main_webli4.html#cite.0@bagajewicz2010">6</a>]. But the problem — a model, redundant
+measurements, uncertainty — appears wherever models and data meet, often
+under another name (table <a href="#x5-10006r1">1.1</a>).
+</p>
+<div class="table">
+<!-- l. 74 --><p class="indent"> </p><figure class="float">
+<a id="x5-10006r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 1.1. </span></span><span class="content"><span class="ec-lmr-10">Fields where a model and redundant measurements meet, and what
+plays the role of the constraints.</span> </span></figcaption><!-- tex4ht:label?: x5-10006r1  -->
+<table class="tabular" id="TBL-5"><colgroup id="TBL-5-1g"><col id="TBL-5-1"/><col id="TBL-5-2"/><col id="TBL-5-3"/></colgroup><tr id="TBL-5-1-"><td class="td01" id="TBL-5-1-1" style="text-align:left;"><!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">Field</span> </p></td><td class="td11" id="TBL-5-1-2" style="text-align:left;"> <!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">Constraints</span> </p></td><td class="td10" id="TBL-5-1-3" style="text-align:left;"> <!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">Name,
+  reference</span> </p></td>
+</tr><tr id="TBL-5-2-"><td class="td01" id="TBL-5-2-1" style="text-align:left;"><!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">Process
+plants</span> </p></td><td class="td11" id="TBL-5-2-2" style="text-align:left;"> <!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">mass,
+  component
+  and
+  energy
+  balances;
+  equilibria</span> </p></td><td class="td10" id="TBL-5-2-3" style="text-align:left;"> <!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">data
+  reconciliation
+  [</span><a href="main_webli4.html#cite.0@narasimhan1999"><span class="ec-lmr-10">1</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-5-3-"><td class="td01" id="TBL-5-3-1" style="text-align:left;"><!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">Acceptance
+tests
+of
+power
+plants</span> </p></td><td class="td11" id="TBL-5-3-2" style="text-align:left;"> <!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">balances
+  of
+  the
+  test
+  boundary</span> </p></td><td class="td10" id="TBL-5-3-3" style="text-align:left;"> <!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">VDI
+  2048
+  [</span><a href="main_webli4.html#cite.0@vdi2048"><span class="ec-lmr-10">7</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-5-4-"><td class="td01" id="TBL-5-4-1" style="text-align:left;"><!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">Mineral
+processing,
+material
+flow
+analysis</span> </p></td><td class="td11" id="TBL-5-4-2" style="text-align:left;"> <!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">mass
+  balances
+  of
+  circuits
+  and
+  economies</span> </p></td><td class="td10" id="TBL-5-4-3" style="text-align:left;"> <!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">mass
+  balancing,
+  MFA
+  [</span><a href="main_webli4.html#cite.0@cencic2016"><span class="ec-lmr-10">8</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-5-5-"><td class="td01" id="TBL-5-5-1" style="text-align:left;"><!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">Power
+grids</span> </p></td><td class="td11" id="TBL-5-5-2" style="text-align:left;"> <!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">Kirchhoff
+  laws,
+  network
+  equations</span> </p></td><td class="td10" id="TBL-5-5-3" style="text-align:left;"> <!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">state
+  estimation
+  [</span><a href="main_webli4.html#cite.0@schweppe1970"><span class="ec-lmr-10">9</span></a><span class="ec-lmr-10">,</span>
+<a href="main_webli4.html#cite.0@abur2004"><span class="ec-lmr-10">10</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-5-6-"><td class="td01" id="TBL-5-6-1" style="text-align:left;"><!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">Positioning
+and
+navigation</span> </p></td><td class="td11" id="TBL-5-6-2" style="text-align:left;"> <!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">geometry,
+  kinematics,
+  layout</span> </p></td><td class="td10" id="TBL-5-6-3" style="text-align:left;"> <!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">sensor
+  fusion
+  [</span><a href="main_webli4.html#cite.0@racz2024"><span class="ec-lmr-10">11</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-5-7-"><td class="td01" id="TBL-5-7-1" style="text-align:left;"><!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">National
+accounts,
+energy
+statistics</span> </p></td><td class="td11" id="TBL-5-7-2" style="text-align:left;"> <!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">accounting
+  identities</span> </p></td><td class="td10" id="TBL-5-7-3" style="text-align:left;"> <!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">balancing
+  [</span><a href="main_webli4.html#cite.0@stone1942"><span class="ec-lmr-10">12</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-5-8-"><td class="td01" id="TBL-5-8-1" style="text-align:left;"><!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">Forecasts
+on
+several
+levels</span> </p></td><td class="td11" id="TBL-5-8-2" style="text-align:left;"> <!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">aggregation,
+  hierarchies</span> </p></td><td class="td10" id="TBL-5-8-3" style="text-align:left;"> <!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">forecast
+  reconciliation
+  [</span><a href="main_webli4.html#cite.0@hyndman2011"><span class="ec-lmr-10">13</span></a><span class="ec-lmr-10">,</span>
+<a href="main_webli4.html#cite.0@athanasopoulos2024"><span class="ec-lmr-10">14</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-5-9-"><td class="td01" id="TBL-5-9-1" style="text-align:left;"><!-- l. 88 --><p class="noindent"> </p></td></tr></table>
+</figure>
+</div>
+<!-- l. 91 --><p class="indent">   The book uses one language for all of them: <span class="ec-lmri-10x-x-109">measurements</span>, with an error
+model; <span class="ec-lmri-10x-x-109">constraints</span>, which the true values obey; and <span class="ec-lmri-10x-x-109">uncertainty</span>, which
+weighs the two. Process plants supply the running examples, because
+their balances are the clearest instance and because a process engineer
+should find the plant at once. But every chapter states its method in
+the general form first, and several examples come from elsewhere: the
+positioning system of a warehouse (section <a href="05-nonlinear-reconciliation.html#x9-530005.5">5.5</a>), the metering hierarchy of
+a site (chapter <a href="08-hierarchical-and-multi-scale-reconciliation.html#x12-800008">8</a>), and the reconciliation of the predictions of models
+(section <a href="08-hierarchical-and-multi-scale-reconciliation.html#x12-840008.4">8.4</a>).
+</p>
+<h3 class="sectionHead" id="sec-1-4"><span class="titlemark">1.4   </span> <a id="x5-110001.4"></a>What reconciliation is not</h3>
+<!-- l. 95 --><p class="noindent">Three neighbouring techniques are easily confused with reconciliation. <span class="ec-lmri-10x-x-109">Filtering</span>
+smooths one signal using its own past; it reduces noise but cannot detect a bias,
+because a biased signal is perfectly smooth. Reconciliation compares different
+signals through a model and finds exactly what filtering cannot. <span class="ec-lmri-10x-x-109">Rule-based data
+cleaning </span>removes values outside limits or frozen signals; it is a necessary first step
+(section <a href="13-reconciliation-in-operation.html#x17-12000013.1">13.1</a>), but it cannot tell which of two plausible meters is wrong. <span class="ec-lmri-10x-x-109">Model
+fitting </span>adjusts a model to the data; reconciliation adjusts the data to the
+model. The two meet when the model has parameters (chapter <a href="10-reconciliation-and-parameter-estimation.html#x14-9800010">10</a>) or is
+learned from the data (chapter <a href="11-learning-models-and-constraints-from.html#x15-10400011">11</a>), and the book treats these meetings
+explicitly.
+</p><!-- l. 97 --><p class="indent">   Reconciliation also has hard limits, set by the structure of the problem. It
+cannot correct a measurement that nothing else checks, it cannot compute a
+quantity that the measurements do not determine, and it cannot tell apart two
+errors that change the balances in the same way. These limits are known before
+any data are collected (chapter <a href="03-from-flowsheet-to-equations-process.html#x7-230003">3</a>), which is what makes the design of
+measurement networks possible (chapter <a href="09-designing-measurement-networks.html#x13-850009">9</a>).
+</p><!-- l. 99 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-1-5"><span class="titlemark">1.5   </span> <a id="x5-120001.5"></a>The book and the package</h3>
+<!-- l. 101 --><p class="noindent">The book ends where the work of an engineer in a plant begins. Its last chapter
+replays a month of operation of a soft sensor on the plant of chapter <a href="03-from-flowsheet-to-equations-process.html#x7-230003">3</a>: a meter
+fails, the catalyst is changed, the plant moves into a region it has never been in,
+and each time the question is the one of the mixer above, asked every day
+— do the model and the measurements still agree, and if not, is it the
+instrument, the model or the process that changed? The reader who has worked
+through the chapters can answer it without help, and chapter <a href="19-deployment-and-a-complete-case.html#x23-15200019">19</a> checks the
+answers.
+</p><!-- l. 103 --><p class="indent">   The structure of the book is drawn in fig. <a href="how-to-read-this-book.html#x3-3001r1">1</a> of the reading guide. <span class="ec-lmri-10x-x-109">Part I </span>lays
+the foundations: how measurements go wrong and what reconciliation assumes
+about it (chapter <a href="02-measurements-errors-and-the-assumptions.html#x6-130002">2</a>), and how a flowsheet becomes a set of equations whose
+structure decides what can be computed and checked (chapter <a href="03-from-flowsheet-to-equations-process.html#x7-230003">3</a>). <span class="ec-lmri-10x-x-109">Part II</span>
+develops reconciliation itself: linear (chapter <a href="04-linear-reconciliation.html#x8-360004">4</a>), nonlinear (chapter <a href="05-nonlinear-reconciliation.html#x9-470005">5</a>) and
+dynamic (chapter <a href="07-dynamic-reconciliation.html#x11-740007">7</a>), the treatment of gross errors, non-Gaussian errors and
+model errors (chapter <a href="06-when-the-assumptions-fail-gross.html#x10-590006">6</a>), hierarchies across structure and time (chapter <a href="08-hierarchical-and-multi-scale-reconciliation.html#x12-800008">8</a>),
+and the design of measurement networks (chapter <a href="09-designing-measurement-networks.html#x13-850009">9</a>). <span class="ec-lmri-10x-x-109">Part III </span>connects
+reconciliation with modelling: parameter estimation (chapter <a href="10-reconciliation-and-parameter-estimation.html#x14-9800010">10</a>), learning
+models and constraints from reconciled data (chapter <a href="11-learning-models-and-constraints-from.html#x15-10400011">11</a>), Bayesian and
+learning-based variants (chapter <a href="12-bayesian-and-learning-based-reconciliation.html#x16-11000012">12</a>), and operation over the long run
+(chapter <a href="13-reconciliation-in-operation.html#x17-11900013">13</a>). <span class="ec-lmri-10x-x-109">Part IV </span>builds soft sensors on reconciled data: data-driven
+sensors and their validation (chapter <a href="14-data-driven-soft-sensors.html#x18-12400014">14</a>), reconciliation in front of and
+beside the model (chapter <a href="15-reconciliation-before-and-beside-the.html#x19-13100015">15</a>), hybrid sensors (chapter <a href="16-hybrid-soft-sensors.html#x20-13600016">16</a>), monitoring
+and the applicability domain (chapter <a href="17-monitoring-diagnosis-and-the-applicability.html#x21-14100017">17</a>), adaptation and the lifecycle
+of model versions (chapter <a href="18-adaptive-soft-sensors-and-their.html#x22-14600018">18</a>), and deployment with a complete case
+(chapter <a href="19-deployment-and-a-complete-case.html#x23-15200019">19</a>).
+</p><!-- l. 105 --><p class="indent">   Every method of the book is implemented in the Python package
+<span class="ec-lmtt-10x-x-109">datareconciliation</span>, released under the MIT license and installed from a
+tagged version on GitHub (the installation page of the documentation gives the
+command for the current version). The package builds on NumPy, SciPy, pandas,
+scikit-learn and NetworkX; its estimators that learn from data follow the
+scikit-learn conventions, so they compose with the rest of the Python ecosystem.
+Every figure of the book that shows a computed result is produced by an
+example script of the package, and every code listing is an excerpt of such a
+script, marked with links to its page in the online gallery and to a notebook
+that runs in Google Colab. The examples use a small set of benchmarks
+that run through the book: the teaching plant introduced in chapter <a href="03-from-flowsheet-to-equations-process.html#x7-230003">3</a>,
+a steam network of the size of the classical gross-error studies, a heat
+exchanger, a flash drum, an exothermic reactor, a warehouse positioning
+                                                                     
+
+                                                                     
+system, a metering hierarchy and a polymerisation reactor with grade
+changes. All are simulated with known true values, so every number can be
+checked against the truth. Part IV adds three industrial benchmarks of
+soft-sensor research: the debutanizer column and the sulphur recovery
+unit of Fortuna and co-workers [<a id="x5-12001"></a><a href="main_webli4.html#cite.0@fortuna2007">15</a>], and the Tennessee Eastman process
+[<a id="x5-12002"></a><a href="main_webli4.html#cite.0@downs1993">16</a>].
+</p><!-- l. 107 --><p class="indent">   The book stands on a tradition of half a century. The monographs of
+Narasimhan and Jordache [<a id="x5-12003"></a><a href="main_webli4.html#cite.0@narasimhan1999">1</a>], Romagnoli and Sánchez [<a id="x5-12004"></a><a href="main_webli4.html#cite.0@romagnoli2000">4</a>], Veverka and Madron
+[<a id="x5-12005"></a><a href="main_webli4.html#cite.0@veverka1997">5</a>] and Bagajewicz [<a id="x5-12006"></a><a href="main_webli4.html#cite.0@bagajewicz2010">6</a>] cover the process-engineering side in depth, and VDI 2048
+states it as an engineering guideline [<a id="x5-12007"></a><a href="main_webli4.html#cite.0@vdi2048">7</a>]; several of their worked examples are
+reproduced in the following chapters with the package, so that the reader can
+compare the numbers with the originals. The same mathematics appears as state
+estimation in power systems, presented by Abur and Expósito [<a id="x5-12008"></a><a href="main_webli4.html#cite.0@abur2004">10</a>], and as
+forecast reconciliation in statistics, reviewed by Athanasopoulos and co-workers
+[<a id="x5-12009"></a><a href="main_webli4.html#cite.0@athanasopoulos2024">14</a>].
+</p>
+<div class="box summarybox">
+<!-- l. 109 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Where models meet measurements</span>
+</p><!-- l. 110 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+1. </dt><dd class="enumerate-enumitem">Measurements disagree with each other and with the laws they should
+   obey; when more is measured than the laws need, the disagreement is
+   information.
+   </dd><dt class="enumerate-enumitem">
+2. </dt><dd class="enumerate-enumitem">Reconciliation finds the values that obey the laws and are closest to the
+   measurements in units of their uncertainty; it moves the least reliable
+   readings most, makes every value more precise and tests whether the
+   disagreement is plausible.
+   </dd><dt class="enumerate-enumitem">
+3. </dt><dd class="enumerate-enumitem">The  same  problem  appears  as  state  estimation,  mass  balancing,
+   national-accounts balancing and forecast reconciliation; reconciliation is
+   not filtering, not fitting and not a substitute for calibration.
+   </dd><dt class="enumerate-enumitem">
+4. </dt><dd class="enumerate-enumitem">It is limited by structure: it cannot check a measurement that nothing
+   else checks, nor compute what the measurements do not determine.</dd></dl>
+</div>
+<!-- l. 117 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Where we go next. </span>Both examples of this chapter rested on assumptions that
+were stated in one sentence: the errors are random, unbiased and of known
+                                                                     
+
+                                                                     
+variance, and the law is exact. Chapter <a href="02-measurements-errors-and-the-assumptions.html#x6-130002">2</a> takes these assumptions apart, shows
+how real measurements violate them, and explains where the variances come
+from.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch1.html"></a> </p>
+<nav class='pager'><a class='prev' href='preface.html'><small>Previous</small>Preface</a><a class='next' href='02-measurements-errors-and-the-assumptions.html'><small>Next</small>Measurements, errors and the assumptions behind reconciliation</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x5-80001.1'>1.1 Disagreement is information</a></li><li><a href='#x5-90001.2'>1.2 The idea in one example</a></li><li><a href='#x5-100001.3'>1.3 Where models meet measurements</a></li><li><a href='#x5-110001.4'>1.4 What reconciliation is not</a></li><li><a href='#x5-120001.5'>1.5 The book and the package</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+</body>
+</html>

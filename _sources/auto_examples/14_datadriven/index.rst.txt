@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_14_datadriven:
+
+Data-driven soft sensors
+------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The debutanizer data of Fortuna et al. (2007) are the most used open benchmark of soft-sensor research: seven online measurements of a refinery column and the butane (C4) content of its bottom product, measured by a gas chromatograph that reports with a delay. The providers shifted the analyser values by eight samples so that y[t] belongs to the process at time t; at time t the newest available analyser value is therefore y[t-8].">
+
+.. only:: html
+
+  .. image:: /auto_examples/14_datadriven/images/thumb/sphx_glr_plot_01_debutanizer_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/14_datadriven/plot_01_debutanizer`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The debutanizer column: a soft-sensor problem and its delays</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Random K-fold cross-validation assumes exchangeable samples. Process data are not exchangeable: the sample after a test sample is almost a copy of it. With random folds every test sample has its neighbours in the training set, and a flexible model that memorises the neighbourhood looks excellent.">
+
+.. only:: html
+
+  .. image:: /auto_examples/14_datadriven/images/thumb/sphx_glr_plot_02_validation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/14_datadriven/plot_02_validation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Validation that respects time</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Five predictors of the butane content of the debutanizer are compared on the test half of the record, trained on the first half:">
+
+.. only:: html
+
+  .. image:: /auto_examples/14_datadriven/images/thumb/sphx_glr_plot_03_models_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/14_datadriven/plot_03_models`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">From a static regression to a dynamic soft sensor</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/14_datadriven/plot_01_debutanizer
+   /auto_examples/14_datadriven/plot_02_validation
+   /auto_examples/14_datadriven/plot_03_models
+

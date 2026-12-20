@@ -1,0 +1,66 @@
+
+
+.. _sphx_glr_auto_examples_12_modern:
+
+Bayesian and learning-based reconciliation
+------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="With meters on the fresh feed and the product only (meter set (a) of chapter 3), the four flows of the recycle loop of the teaching plant are unobservable: classical reconciliation cannot estimate them at all. Yet the plant has a history. Over the past months the recycle varied between about 70 and 90 kg/h; that knowledge is a prior distribution.">
+
+.. only:: html
+
+  .. image:: /auto_examples/12_modern/images/thumb/sphx_glr_plot_01_prior_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/12_modern/plot_01_prior`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Bayesian reconciliation: what the history of the plant knows</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Chapter 4 reconciled a small purge flow (true value 0.8 kg/h) that the closed form estimated negative in a third of the samples, and put such estimates on the bound zero by solving a quadratic program. The bounded point estimate is biased upwards and tells nothing about its own uncertainty. The Bayesian answer is the posterior distribution truncated to non-negative flows, sampled here by a Gibbs sampler on the null space of the balances.">
+
+.. only:: html
+
+  .. image:: /auto_examples/12_modern/images/thumb/sphx_glr_plot_02_bounded_posterior_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/12_modern/plot_02_bounded_posterior`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The full posterior of a flow near its bound</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/12_modern/plot_01_prior
+   /auto_examples/12_modern/plot_02_bounded_posterior
+

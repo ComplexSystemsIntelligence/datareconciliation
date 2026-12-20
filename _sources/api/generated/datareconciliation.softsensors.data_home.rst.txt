@@ -1,0 +1,12 @@
+﻿datareconciliation.softsensors.data\_home
+=========================================
+
+.. currentmodule:: datareconciliation.softsensors
+
+.. autofunction:: data_home
+
+.. include:: datareconciliation.softsensors.data_home.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

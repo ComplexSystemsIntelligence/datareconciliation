@@ -1,0 +1,12 @@
+﻿datareconciliation.softsensors.evaluate
+=======================================
+
+.. currentmodule:: datareconciliation.softsensors
+
+.. autofunction:: evaluate
+
+.. include:: datareconciliation.softsensors.evaluate.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

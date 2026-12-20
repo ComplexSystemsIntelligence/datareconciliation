@@ -1,0 +1,226 @@
+
+:orphan:
+
+.. _sphx_glr_sg_execution_times:
+
+
+Computation times
+=================
+**06:35.146** total execution time for 64 files **from all galleries**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_07_dynamic_plot_03_mhe_cstr.py` (``_gallery_src/07_dynamic/plot_03_mhe_cstr.py``)
+     - 01:45.863
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_10_identification_plot_02_eiv.py` (``_gallery_src/10_identification/plot_02_eiv.py``)
+     - 01:27.229
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_12_modern_plot_02_bounded_posterior.py` (``_gallery_src/12_modern/plot_02_bounded_posterior.py``)
+     - 01:25.387
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_design_plot_06_metaheuristics.py` (``_gallery_src/09_design/plot_06_metaheuristics.py``)
+     - 00:27.983
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_design_plot_07_activity_time.py` (``_gallery_src/09_design/plot_07_activity_time.py``)
+     - 00:17.283
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_18_adaptation_plot_02_drift.py` (``_gallery_src/18_adaptation/plot_02_drift.py``)
+     - 00:12.346
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_14_datadriven_plot_02_validation.py` (``_gallery_src/14_datadriven/plot_02_validation.py``)
+     - 00:10.025
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_gross_plot_03_power.py` (``_gallery_src/06_gross/plot_03_power.py``)
+     - 00:08.137
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_18_adaptation_plot_01_memory.py` (``_gallery_src/18_adaptation/plot_01_memory.py``)
+     - 00:06.043
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_design_plot_08_hen.py` (``_gallery_src/09_design/plot_08_hen.py``)
+     - 00:05.354
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_gross_plot_04_robust.py` (``_gallery_src/06_gross/plot_04_robust.py``)
+     - 00:04.917
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_17_monitoring_plot_01_tep.py` (``_gallery_src/17_monitoring/plot_01_tep.py``)
+     - 00:04.225
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_nonlinear_plot_03_heat_exchanger.py` (``_gallery_src/05_nonlinear/plot_03_heat_exchanger.py``)
+     - 00:03.217
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_10_identification_plot_01_drpe_ua.py` (``_gallery_src/10_identification/plot_01_drpe_ua.py``)
+     - 00:02.121
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_19_deployment_plot_01_runtime.py` (``_gallery_src/19_deployment/plot_01_runtime.py``)
+     - 00:01.917
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_10_identification_plot_03_fouling.py` (``_gallery_src/10_identification/plot_03_fouling.py``)
+     - 00:01.300
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_linear_plot_03_precision.py` (``_gallery_src/04_linear/plot_03_precision.py``)
+     - 00:01.252
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_14_datadriven_plot_03_models.py` (``_gallery_src/14_datadriven/plot_03_models.py``)
+     - 00:01.045
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_design_plot_02_greedy.py` (``_gallery_src/09_design/plot_02_greedy.py``)
+     - 00:00.704
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_13_operation_plot_02_policy.py` (``_gallery_src/13_operation/plot_02_policy.py``)
+     - 00:00.595
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_15_beside_plot_02_gross.py` (``_gallery_src/15_beside/plot_02_gross.py``)
+     - 00:00.577
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_13_operation_plot_01_drift.py` (``_gallery_src/13_operation/plot_01_drift.py``)
+     - 00:00.566
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_17_monitoring_plot_03_domain.py` (``_gallery_src/17_monitoring/plot_03_domain.py``)
+     - 00:00.561
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_14_datadriven_plot_01_debutanizer.py` (``_gallery_src/14_datadriven/plot_01_debutanizer.py``)
+     - 00:00.401
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_errors_plot_01_error_types.py` (``_gallery_src/02_errors/plot_01_error_types.py``)
+     - 00:00.398
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_linear_plot_05_bounds.py` (``_gallery_src/04_linear/plot_05_bounds.py``)
+     - 00:00.357
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_nonlinear_plot_04_positioning.py` (``_gallery_src/05_nonlinear/plot_04_positioning.py``)
+     - 00:00.330
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_17_monitoring_plot_02_diagnosis.py` (``_gallery_src/17_monitoring/plot_02_diagnosis.py``)
+     - 00:00.262
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_dynamic_plot_01_steady_state.py` (``_gallery_src/07_dynamic/plot_01_steady_state.py``)
+     - 00:00.254
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_models_plot_02_meter_by_meter.py` (``_gallery_src/03_models/plot_02_meter_by_meter.py``)
+     - 00:00.249
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_nonlinear_plot_05_solvers.py` (``_gallery_src/05_nonlinear/plot_05_solvers.py``)
+     - 00:00.242
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_linear_plot_01_geometry.py` (``_gallery_src/04_linear/plot_01_geometry.py``)
+     - 00:00.239
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_16_hybrid_plot_02_melt_index.py` (``_gallery_src/16_hybrid/plot_02_melt_index.py``)
+     - 00:00.233
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_11_learning_plot_01_ipca.py` (``_gallery_src/11_learning/plot_01_ipca.py``)
+     - 00:00.232
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_design_plot_05_redundancy.py` (``_gallery_src/09_design/plot_05_redundancy.py``)
+     - 00:00.214
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_15_beside_plot_01_uncertainty.py` (``_gallery_src/15_beside/plot_01_uncertainty.py``)
+     - 00:00.192
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_linear_plot_04_pca_view.py` (``_gallery_src/04_linear/plot_04_pca_view.py``)
+     - 00:00.184
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_dynamic_plot_02_inventory_kalman.py` (``_gallery_src/07_dynamic/plot_02_inventory_kalman.py``)
+     - 00:00.177
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_18_adaptation_plot_03_lifecycle.py` (``_gallery_src/18_adaptation/plot_03_lifecycle.py``)
+     - 00:00.168
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_hierarchical_plot_03_predictions.py` (``_gallery_src/08_hierarchical/plot_03_predictions.py``)
+     - 00:00.156
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_gross_plot_05_model_error.py` (``_gallery_src/06_gross/plot_05_model_error.py``)
+     - 00:00.152
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_design_plot_04_ammonia.py` (``_gallery_src/09_design/plot_04_ammonia.py``)
+     - 00:00.145
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_introduction_plot_00_scale.py` (``_gallery_src/01_introduction/plot_00_scale.py``)
+     - 00:00.142
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_gross_plot_01_smearing_tests.py` (``_gallery_src/06_gross/plot_01_smearing_tests.py``)
+     - 00:00.128
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_16_hybrid_plot_01_cstr.py` (``_gallery_src/16_hybrid/plot_01_cstr.py``)
+     - 00:00.127
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_design_plot_01_pareto.py` (``_gallery_src/09_design/plot_01_pareto.py``)
+     - 00:00.123
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_models_plot_04_bypass.py` (``_gallery_src/03_models/plot_04_bypass.py``)
+     - 00:00.121
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_12_modern_plot_01_prior.py` (``_gallery_src/12_modern/plot_01_prior.py``)
+     - 00:00.118
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_models_plot_03_steam_network.py` (``_gallery_src/03_models/plot_03_steam_network.py``)
+     - 00:00.105
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_gross_plot_07_multiple.py` (``_gallery_src/06_gross/plot_07_multiple.py``)
+     - 00:00.102
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_nonlinear_plot_02_flash.py` (``_gallery_src/05_nonlinear/plot_02_flash.py``)
+     - 00:00.101
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_11_learning_plot_02_training_data.py` (``_gallery_src/11_learning/plot_02_training_data.py``)
+     - 00:00.094
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_11_learning_plot_03_projection.py` (``_gallery_src/11_learning/plot_03_projection.py``)
+     - 00:00.091
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_nonlinear_plot_01_bilinear.py` (``_gallery_src/05_nonlinear/plot_01_bilinear.py``)
+     - 00:00.083
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_hierarchical_plot_02_temporal.py` (``_gallery_src/08_hierarchical/plot_02_temporal.py``)
+     - 00:00.080
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_gross_plot_06_classics.py` (``_gallery_src/06_gross/plot_06_classics.py``)
+     - 00:00.080
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_errors_plot_02_variance_estimation.py` (``_gallery_src/02_errors/plot_02_variance_estimation.py``)
+     - 00:00.079
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_hierarchical_plot_01_submetering.py` (``_gallery_src/08_hierarchical/plot_01_submetering.py``)
+     - 00:00.077
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_linear_plot_06_classics.py` (``_gallery_src/04_linear/plot_06_classics.py``)
+     - 00:00.074
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_linear_plot_02_partially_measured.py` (``_gallery_src/04_linear/plot_02_partially_measured.py``)
+     - 00:00.061
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_introduction_plot_01_first_session.py` (``_gallery_src/01_introduction/plot_01_first_session.py``)
+     - 00:00.059
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_models_plot_01_incidence.py` (``_gallery_src/03_models/plot_01_incidence.py``)
+     - 00:00.051
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_gross_plot_02_identification.py` (``_gallery_src/06_gross/plot_02_identification.py``)
+     - 00:00.011
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_design_plot_03_regimes.py` (``_gallery_src/09_design/plot_03_regimes.py``)
+     - 00:00.008
+     - 0.0

@@ -1,0 +1,12 @@
+﻿datareconciliation.placement.mosa
+=================================
+
+.. currentmodule:: datareconciliation.placement
+
+.. autofunction:: mosa
+
+.. include:: datareconciliation.placement.mosa.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

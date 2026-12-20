@@ -1,0 +1,21 @@
+Learning
+========
+
+.. currentmodule:: datareconciliation.learning
+
+.. automodule:: datareconciliation.learning
+   :no-members:
+
+Iterative PCA, reconciling transformers, constraint projection of predictions, conformal intervals.
+
+Classes
+-------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+
+   PCAConstraints
+   ReconcilingTransformer
+   ConstraintProjector
+   ConformalRegressor

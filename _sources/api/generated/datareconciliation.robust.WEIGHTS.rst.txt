@@ -1,0 +1,6 @@
+﻿datareconciliation.robust.WEIGHTS
+=================================
+
+.. currentmodule:: datareconciliation.robust
+
+.. autodata:: WEIGHTS

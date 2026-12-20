@@ -1,0 +1,12 @@
+﻿datareconciliation.classify.equivalency\_classes
+================================================
+
+.. currentmodule:: datareconciliation.classify
+
+.. autofunction:: equivalency_classes
+
+.. include:: datareconciliation.classify.equivalency_classes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

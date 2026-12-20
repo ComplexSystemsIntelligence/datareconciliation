@@ -1,0 +1,6 @@
+﻿datareconciliation.plotting.PALETTE
+===================================
+
+.. currentmodule:: datareconciliation.plotting
+
+.. autodata:: PALETTE

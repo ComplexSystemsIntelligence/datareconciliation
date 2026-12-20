@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_08_hierarchical:
+
+Hierarchical and multi-scale reconciliation
+-------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The electricity of a site is measured by a precise fiscal meter at the grid connection, by two plant meters and by sub-meters on five process units. The sum of the sub-meters never equals the plant meter, and the plant meters never add up to the site meter. The hierarchy is a set of linear constraints, parent = sum of children, and reconciliation makes the readings coherent, weighting every meter by its uncertainty. One unit (U5) has no sub-meter; its consumption follows from the difference of its plant meter and the other sub-meters.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_hierarchical/images/thumb/sphx_glr_plot_01_submetering_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_hierarchical/plot_01_submetering`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sub-metering: when the sub-meters do not add up</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Aggregation also happens in time. An online flow meter reports hourly quantities with an error of 3 percent; a fiscal meter at the custody transfer point, calibrated and certified, reports only the daily total, with an error of 0.3 percent. The hourly values of a day must add up to the daily total: 24 variables and one constraint per day, a temporal hierarchy (Athanasopoulos et al. 2017).">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_hierarchical/images/thumb/sphx_glr_plot_02_temporal_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_hierarchical/plot_02_temporal`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Temporal hierarchies: hourly readings and a daily fiscal total</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="When a quantity is predicted on several levels of a hierarchy by independent models (soft sensors on units, a model of the plant, a forecast of the site), the predictions do not add up. The aggregation rules are constraints, and the predictions can be reconciled exactly like measurements: their errors, estimated on validation data, give the weights (Hanzelik et al.). In the forecasting literature the same estimator is the WLS or MinT reconciliation of Hyndman et al. (2011) and Wickramasuriya et al. (2019).">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_hierarchical/images/thumb/sphx_glr_plot_03_predictions_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_hierarchical/plot_03_predictions`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reconciling the predictions of models on several levels</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/08_hierarchical/plot_01_submetering
+   /auto_examples/08_hierarchical/plot_02_temporal
+   /auto_examples/08_hierarchical/plot_03_predictions
+
