@@ -4,20 +4,18 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>1 Where models meet measurements · Data Reconciliation in Python</title>
-<meta name="description" content="Instruments disagree with each other and with the laws they are supposed to obey, and the disagreement is information. This chapter shows, on one small example, what data reconciliation does with it;" />
+<meta name="description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, multi-objective sensor placement, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
 <meta name="author" content="János Abonyi" />
 <link rel="canonical" href="https://complexsystemsintelligence.github.io/datareconciliation/book/01-where-models-meet-measurements.html" />
 <meta property="og:title" content="1 Where models meet measurements · Data Reconciliation in Python" />
 <meta property="og:type" content="book" />
 <meta property="og:url" content="https://complexsystemsintelligence.github.io/datareconciliation/book/01-where-models-meet-measurements.html" />
 <meta property="og:image" content="https://complexsystemsintelligence.github.io/datareconciliation/book/cover.png" />
-<meta property="og:description" content="Instruments disagree with each other and with the laws they are supposed to obey, and the disagreement is information. This chapter shows, on one small example, what data reconciliation does with it;" />
+<meta property="og:description" content="Open-access book on data reconciliation in Python with the datareconciliation toolbox: error models, process models as graphs, observability and redundancy, linear, nonlinear, dynamic and hierarchical reconciliation, gross errors and robust estimation, multi-objective sensor placement, parameter estimation, learning constraints from data, Bayesian reconciliation and operation, with runnable examples." />
 <link rel="icon" href="../_static/favicon.png" />
 <link rel="stylesheet" href="main_web.css" />
 <link rel="stylesheet" href="web.css" />
 <script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/01-where-models-meet-measurements.html#chapter","name":"1 Where models meet measurements","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/01-where-models-meet-measurements.html","description":"Instruments disagree with each other and with the laws they are supposed to obey, and the disagreement is information. This chapter shows, on one small example, what data reconciliation does with it;","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/datareconciliation/book/#book","name":"Data Reconciliation in Python","url":"https://complexsystemsintelligence.github.io/datareconciliation/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/datareconciliation/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","affiliation":{"@type":"Organization","name":"University of Pannonia"}}}</script>
-<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/datareconciliation/book/01-where-models-meet-measurements.md">
 </head>
 <body class="">
 <header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Data Reconciliation in Python</b><small>Where models meet measurements</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../datareconciliation-book.pdf'>PDF</a><a href='../datareconciliation-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
@@ -369,10 +367,9 @@ and the applicability domain (chapter <a href="17-monitoring-diagnosis-and-the-
 of model versions (chapter <a href="18-adaptive-soft-sensors-and-their.html#x22-14600018">18</a>), and deployment with a complete case
 (chapter <a href="19-deployment-and-a-complete-case.html#x23-15200019">19</a>).
 </p><!-- l. 105 --><p class="indent">   Every method of the book is implemented in the Python package
-<span class="ec-lmtt-10x-x-109">datareconciliation</span>, released under the MIT license and installed from a
-tagged version on GitHub (the installation page of the documentation gives the
-command for the current version). The package builds on NumPy, SciPy, pandas,
-scikit-learn and NetworkX; its estimators that learn from data follow the
+<span class="ec-lmtt-10x-x-109">datareconciliation</span>, released under the MIT license and installed from PyPI
+with <span class="ec-lmtt-10x-x-109">pip install datareconciliation</span>. The package builds on NumPy, SciPy,
+pandas, scikit-learn and NetworkX; its estimators that learn from data follow the
 scikit-learn conventions, so they compose with the rest of the Python ecosystem.
 Every figure of the book that shows a computed result is produced by an
 example script of the package, and every code listing is an excerpt of such a
@@ -381,10 +378,10 @@ that runs in Google Colab. The examples use a small set of benchmarks
 that run through the book: the teaching plant introduced in chapter <a href="03-from-flowsheet-to-equations-process.html#x7-230003">3</a>,
 a steam network of the size of the classical gross-error studies, a heat
 exchanger, a flash drum, an exothermic reactor, a warehouse positioning
+system, a metering hierarchy and a polymerisation reactor with grade
                                                                      
 
                                                                      
-system, a metering hierarchy and a polymerisation reactor with grade
 changes. All are simulated with known true values, so every number can be
 checked against the truth. Part IV adds three industrial benchmarks of
 soft-sensor research: the debutanizer column and the sulphur recovery
@@ -422,10 +419,10 @@ forecast reconciliation in statistics, reviewed by Athanasopoulos and co-workers
 </div>
 <!-- l. 117 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Where we go next. </span>Both examples of this chapter rested on assumptions that
 were stated in one sentence: the errors are random, unbiased and of known
+variance, and the law is exact. Chapter <a href="02-measurements-errors-and-the-assumptions.html#x6-130002">2</a> takes these assumptions apart, shows
                                                                      
 
                                                                      
-variance, and the law is exact. Chapter <a href="02-measurements-errors-and-the-assumptions.html#x6-130002">2</a> takes these assumptions apart, shows
 how real measurements violate them, and explains where the variances come
 from.
                                                                      
@@ -438,6 +435,6 @@ from.
 </main>
 <aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x5-80001.1'>1.1 Disagreement is information</a></li><li><a href='#x5-90001.2'>1.2 The idea in one example</a></li><li><a href='#x5-100001.3'>1.3 Where models meet measurements</a></li><li><a href='#x5-110001.4'>1.4 What reconciliation is not</a></li><li><a href='#x5-120001.5'>1.5 The book and the package</a></li></ul></nav></aside>
 </div>
-<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code></footer>
+<footer class='foot'>© 2026 János Abonyi, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/' target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../datareconciliation-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/datareconciliation' target="_blank" rel="noopener">datareconciliation</a> (MIT) · <code>pip install datareconciliation</code> · DOI <a href='https://doi.org/10.5281/zenodo.25445522' target="_blank" rel="noopener">10.5281/zenodo.25445522</a></footer>
 </body>
 </html>
