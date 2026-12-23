@@ -148,6 +148,9 @@ def tex4ht_safe(s: str) -> str:
     # \T is a superscript macro; after a subscript tex4ht only nests the scripts
     # correctly when it sees the ^ itself
     s = re.sub(r"\\T(?![A-Za-z])", r"^{\\mathsf{T}}", s)
+    # some make4ht versions delete the last row of every matrix, not only an empty one:
+    # end each matrix with an empty row, which is the one that goes
+    s = re.sub(r"(?:\\\\)?\s*\\end\{((?:[bpvBV]?matrix)|cases|array)\}", r"\\\\ \\end{\1}", s)
     # inline code inside math text: plain typewriter instead of \lstinline
     s = re.sub(r"\\text\{\\py\{([^}]*)\}\}",
                lambda m: r"\text{\texttt{" + m.group(1).replace("_", r"\_") + "}}", s)
