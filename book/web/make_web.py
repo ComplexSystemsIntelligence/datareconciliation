@@ -278,7 +278,7 @@ def build_site() -> None:
         pager += "</nav>"
         content = body.decode_contents() + pager
         title = f"{p['number']} {p['title']}".strip()
-        (SITE / p["new"]).write_text(wrap(title, content, nav_html(pages, p["new"]), right, page=p["new"]),
+        (SITE / p["new"]).write_text(wrap(title, ep.EMPTY_ROW_RE.sub("", content), nav_html(pages, p["new"]), right, page=p["new"]),
                                      encoding="utf-8")
 
     # title page with the cover, the links and the full table of contents

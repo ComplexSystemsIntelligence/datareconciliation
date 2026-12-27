@@ -135,6 +135,31 @@ def brace_scripts(s: str) -> str:
     return "".join(out)
 
 
+TAG_RE = re.compile(r"<!--.*?-->|<(/?)([A-Za-z][\w:-]*)((?:[^<>\"']|\"[^\"]*\"|'[^']*')*?)(/?)>", re.S)
+EMPTY_ROW_RE = re.compile(r"<mtr[^>]*>(?:\s|<!--.*?-->|<mtd[^>]*/>|<mtd[^>]*>(?:\s|<!--(?:(?!-->).)*-->)*</mtd>)*</mtr>"
+                          r"(?=(?:\s|<!--(?:(?!-->).)*-->)*</mtable>)", re.S)
+
+
+def clean_page(t: str) -> str:
+    """Remove what tex4ht leaves behind on some pages: the empty last row of a matrix
+    (see ``tex4ht_safe``) and closing MathML tags without an opening one."""
+    t = EMPTY_ROW_RE.sub("", t)
+    stack, out, pos = [], [], 0
+    for m in TAG_RE.finditer(t):
+        close, name, _, single = m.groups()
+        if not name or single:
+            continue
+        if not close:
+            stack.append(name)
+        elif name in stack:
+            while stack.pop() != name:
+                pass
+        elif name[0] == "m":
+            out.append(t[pos:m.start()])
+            pos = m.end()
+    return "".join(out) + t[pos:]
+
+
 def tex4ht_safe(s: str) -> str:
     """Source changes that tex4ht needs and the PDF does not."""
     # adjustbox wrappers of TikZ pictures only shrink wide figures in the PDF
@@ -264,6 +289,7 @@ def tidy_and_pack(src: pathlib.Path, out: pathlib.Path) -> None:
             lambda x: x.group(1) + (f"<mi>{x.group(2).strip()}</mi>" if x.group(2).strip() else x.group(2)),
             m.group(2)) + m.group(3), t)
         t = fix_mathml_text(t)
+        t = clean_page(t)
         if t != s:
             page.write_text(t, encoding="utf-8")
     opf = src / "OEBPS" / "content.opf"
