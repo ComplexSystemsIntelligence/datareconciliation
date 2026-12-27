@@ -25,14 +25,14 @@ model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='n
 <main class="content">
 
 <!-- l. 1 -->
-<h2 class="chapterHead"><span class="titlemark">Chapter 17</span><br/><a id="x21-14100017"></a>Monitoring, diagnosis and the applicability domain</h2>
+<h2 class="chapterHead" id="monitoring-diagnosis-and-the-applicability-domain"><span class="titlemark">Chapter 17</span><br/> <a id="x21-14100017"></a>Monitoring, diagnosis and the applicability domain</h2>
 <div class="box roadmap">
 <!-- l. 3 --><p class="indent">   A soft sensor in operation needs a second model beside it: one
 that tells whether the plant still looks like the data the soft sensor
 was built on. Statistical process monitoring provides it. This chapter
 introduces the two statistics of multivariate monitoring, Hotelling’s
-<!-- l. 3 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math> and the squared
-prediction error <!-- l. 3 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math>,
+<!-- l. 3 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math> and the squared
+prediction error <!-- l. 3 --><math display="inline"><mi>Q</mi></math>,
 tests them on the Tennessee Eastman benchmark, and shows how contributions
 lead from an alarm to a cause. It then turns the same statistics into the
 applicability domain of a soft sensor: the region of inputs in which its predictions
@@ -41,7 +41,7 @@ from reconciliation, complete the picture.
 </p>
 </div>
 <!-- l. 10 --><p class="noindent"></p>
-<table class="tabular" id="TBL-69"><colgroup id="TBL-69-1g"><col id="TBL-69-1"/><col id="TBL-69-2"/></colgroup><tr id="TBL-69-1-"><td class="td01" id="TBL-69-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-69-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">How
+<table class="tabular" id="TBL-69"><colgroup id="TBL-69-1g"><col id="TBL-69-1"/><col id="TBL-69-2"/></colgroup><tr id="TBL-69-1-"><td class="td01" id="TBL-69-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent">Question         </p></td><td class="td10" id="TBL-69-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent">How
   do
   we
   know,
@@ -66,8 +66,8 @@ from reconciliation, complete the picture.
   models
   were
   built
-  for?</span> </p></td>
-</tr><tr id="TBL-69-2-"><td class="td01" id="TBL-69-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Given</span> </p></td><td class="td10" id="TBL-69-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Data
+  for?                                                                      </p></td>
+</tr><tr id="TBL-69-2-"><td class="td01" id="TBL-69-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent">Given             </p></td><td class="td10" id="TBL-69-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent">Data
   of
   normal
   operation;
@@ -78,8 +78,8 @@ from reconciliation, complete the picture.
   soft
   sensor
   in
-  operation</span> </p></td>
-</tr><tr id="TBL-69-3-"><td class="td01" id="TBL-69-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Assumptions</span> </p></td><td class="td10" id="TBL-69-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Normal
+  operation                                                               </p></td>
+</tr><tr id="TBL-69-3-"><td class="td01" id="TBL-69-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent">Assumptions    </p></td><td class="td10" id="TBL-69-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent">Normal
   operation
   is
   described
@@ -90,8 +90,8 @@ from reconciliation, complete the picture.
   of
   the
   training
-  data</span> </p></td>
-</tr><tr id="TBL-69-4-"><td class="td01" id="TBL-69-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-69-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Alarms
+  data                                                                      </p></td>
+</tr><tr id="TBL-69-4-"><td class="td01" id="TBL-69-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent">Result             </p></td><td class="td10" id="TBL-69-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent">Alarms
   with
   controlled
   false-alarm
@@ -107,61 +107,56 @@ from reconciliation, complete the picture.
   flag
   for
   each
-  prediction</span> </p></td>
-</tr><tr id="TBL-69-5-"><td class="td01" id="TBL-69-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">In
+  prediction                                                              </p></td>
+</tr><tr id="TBL-69-5-"><td class="td01" id="TBL-69-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent">In
 the
-package</span> </p></td><td class="td10" id="TBL-69-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">PCAMonitor</span><span class="ec-lmr-10">,
-  </span><span class="ec-lmtt-10">ApplicabilityDomain</span><span class="ec-lmr-10">,
-  </span><span class="ec-lmtt-10">BalanceMonitor</span><span class="ec-lmr-10">,
-  </span><span class="ec-lmtt-10">load_tep</span> </p></td>
-</tr><tr id="TBL-69-6-"><td class="td01" id="TBL-69-6-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"> </p></td>
+package           </p></td><td class="td10" id="TBL-69-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent">PCAMonitor,
+  ApplicabilityDomain,
+  BalanceMonitor,
+  load_tep                                        </p></td>
 </tr></table>
 <h3 class="sectionHead" id="sec-17-1"><span class="titlemark">17.1   </span> <a id="x21-14200017.1"></a>Two statistics</h3>
 <!-- l. 14 --><p class="noindent">Process variables are correlated: flows, temperatures and pressures of a
 plant move together because the plant links them. Principal component
 analysis (PCA) of standardised normal-operation data finds the
 few directions in which they move, and two statistics measure how
-a new sample departs from this picture [<a id="x21-142001"></a><a href="main_webli4.html#cite.0@macgregor1995">81</a>, <a id="x21-142002"></a><a href="main_webli4.html#cite.0@qin2003">98</a>]. With the loadings
-<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>P</mi></mstyle></math> of the first
-<!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>k</mi></math> components and
-their variances <!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>a</mi></mrow></msub></math>, a
-standardised sample <!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi>z</mi></mstyle></math>
-has the scores <!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>t</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><msup><mrow> <mstyle mathvariant="bold"><mi>P</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>z</mi></mstyle></mrow></math>
-and the residual <!-- l. 14 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>e</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>z</mi></mstyle> <mo class="MathClass-bin" stretchy="false">−</mo><mstyle mathvariant="bold"><mi>P</mi></mstyle><mstyle mathvariant="bold"><mi>t</mi></mstyle></mrow></math>,
+a new sample departs from this picture [<a id="x21-142001"></a><a id="page.441"></a><a href="#X0-macgregor1995">81</a>, <a id="x21-142002"></a><a href="#X0-qin2003">98</a>]. With the loadings
+<!-- l. 14 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></math> of the first
+<!-- l. 14 --><math display="inline"><mi>k</mi></math> components and
+their variances <!-- l. 14 --><math display="inline"><msub><mrow><mi>λ</mi></mrow><mrow><mi>a</mi></mrow></msub></math>, a
+standardised sample <!-- l. 14 --><math display="inline"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></math>
+has the scores <!-- l. 14 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐭</mtext></mstyle><mo>=</mo><msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow></math>
+and the residual <!-- l. 14 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐞</mtext></mstyle><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle><mo>−</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐭</mtext></mstyle></mrow></math>,
 and </p><table class="equation"><tr><td>
-<!-- l. 15 --><p class="indent">
-</p><!-- l. 15 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
-<mstyle class="label" id="x21-142003r1"></mstyle><!-- endlabel --><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup> <mo class="MathClass-rel" stretchy="false">=</mo><munderover accent="false" accentunder="false"><mrow><mtext> ∑</mtext></mrow><mrow>
-<mi>a</mi><mo class="MathClass-rel" stretchy="false">=</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></munderover><mfrac><mrow><msubsup><mrow><mi>t</mi></mrow><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow>
-<mrow><msub><mrow><mi>λ</mi></mrow><mrow><mi>a</mi></mrow></msub></mrow></mfrac> <mo class="MathClass-punc" stretchy="false">,</mo><mspace class="qquad" width="2em"></mspace><mi>Q</mi> <mo class="MathClass-rel" stretchy="false">=</mo><msup><mrow> <mstyle mathvariant="bold"><mi>e</mi></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mi>T</mi></mstyle></mrow></msup><mstyle mathvariant="bold"><mi>e</mi></mstyle><mo class="MathClass-punc" stretchy="false">.</mo>
-</mrow></math></td><td class="eq-no">(17.1)</td></tr></table>
-<!-- l. 18 --><p class="indent"> <!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math> is
+<!-- l. 15 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x21-142003r1"></mstyle><!-- endlabel --><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></munderover><mfrac><mrow><msubsup><mrow><mi>t</mi></mrow><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow>
+<mrow><msub><mrow><mi>λ</mi></mrow><mrow><mi>a</mi></mrow></msub></mrow></mfrac><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi>Q</mi><mo>=</mo><msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐞</mtext></mstyle></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐞</mtext></mstyle><mo>.</mo></mrow></math></td><td class="eq-no">(17.1)</td></tr></table>
+<!-- l. 17 --><p class="noindent"><!-- l. 18 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math> is
 large when the sample moves along the usual directions but further than usual;
-<!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math> is
+<!-- l. 18 --><math display="inline"><mi>Q</mi></math> is
 large when it breaks the correlation structure, moving in a direction
-the training data never moved (fig. <a href="#x21-142005r1">17.1</a>). Control limits follow from an
-<!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>F</mi></math> distribution
-for <!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
+the training data never moved (fig. <a href="#hotellings-t-and-q">17.1</a>). Control limits follow from an
+<!-- l. 18 --><math display="inline"><mi>F</mi></math> distribution
+for <!-- l. 18 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
 and from the approximation of Jackson and Mudholkar for
-<!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math>
-[<a id="x21-142004"></a><a href="main_webli4.html#cite.0@jackson1979">99</a>].
+<!-- l. 18 --><math display="inline"><mi>Q</mi></math>
+[<a id="x21-142004"></a><a href="#X0-jackson1979">99</a>].
 </p>
 <figure class="figure">
-<!-- l. 21 --><p class="noindent"><img alt="Figure 17.1" src="main_web30x.svg"/>
-<a id="x21-142005r1"></a>
+<!-- l. 21 --><p class="noindent" id="hotellings-t-and-q"><img alt="Figure 17.1" src="main_web34x.svg"/> <a id="x21-142005r1"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 17.1.      </span></span><span class="content"><span class="ec-lmr-10">Normal-operation      data      (grey)      and      their      PCA
-model.     A     sample     far     along     the     model     plane     has     a     large</span>
-<!-- l. 33 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math><span class="ec-lmr-10">;
-a   sample   off   the   plane,   breaking   the   correlation   structure,   has   a   large</span>
-<!-- l. 33 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math><span class="ec-lmr-10">.</span>
+<figcaption class="caption"><span class="id">Figure 17.1.      </span><span class="content">Normal-operation      data      (grey)      and      their      PCA
+model.     A     sample     far     along     the     model     plane     has     a     large
+<!-- l. 33 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>;
+a   sample   off   the   plane,   breaking   the   correlation   structure,   has   a   large
+<!-- l. 33 --><math display="inline"><mi>Q</mi></math>.
 </span></figcaption><!-- tex4ht:label?: x21-142005r1  -->
 </figure>
 <!-- l. 36 --><p class="indent">   Reconciliation has its own monitoring statistics: the global test statistic and
-the standardised adjustments of every sample (chapter <a href="06-when-the-assumptions-fail-gross.html#x10-590006">6</a>), followed over
-time with CUSUM or EWMA charts (section <a href="13-reconciliation-in-operation.html#x17-12100013.2">13.2</a>). They differ from
-<!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math> and
-<!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math> in
+the standardised adjustments of every sample (chapter <a href="06-when-the-assumptions-fail-gross.html#when-the-assumptions-fail-gross-errors-nongaussian-errors-and-model-errors">6</a>), followed over
+time with CUSUM or EWMA charts (section <a href="13-reconciliation-in-operation.html#monitoring-slow-faults">13.2</a>). They differ from
+<!-- l. 36 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math> and
+<!-- l. 36 --><math display="inline"><mi>Q</mi></math> in
 one important respect: their reference is a model of physics, not a sample
 of history. A balance holds in every operating regime, including those
 never seen before; a PCA model of history knows only the regimes in
@@ -169,106 +164,106 @@ its training data. The two kinds of statistic therefore complement each
 other: balance statistics are specific to instruments and immune to new
 regimes, PCA statistics see every kind of change, including those no balance
 describes.
+   
 </p>
 <h3 class="sectionHead" id="sec-17-2"><span class="titlemark">17.2   </span> <a id="x21-14300017.2"></a>The Tennessee Eastman benchmark</h3>
 <!-- l. 40 --><p class="noindent">The Tennessee Eastman process is a simulated chemical plant with five units —
 reactor, condenser, recycle compressor, separator and stripper — and four
-reactions, published by Downs and Vogel as a plant-wide control problem [<a id="x21-143001"></a><a href="main_webli4.html#cite.0@downs1993">16</a>].
+reactions, published by Downs and Vogel as a plant-wide control problem [<a id="x21-143001"></a><a id="page.444"></a><a href="#X0-downs1993">16</a>].
 The data set of Braatz and co-workers, simulated with the plant under
 closed-loop control, became the standard benchmark of process monitoring
-[<a id="x21-143002"></a><a href="main_webli4.html#cite.0@russell2000">100</a>, <a id="x21-143003"></a><a href="main_webli4.html#cite.0@chiang2001book">101</a>]: 41 measurements and 11 manipulated variables sampled every
+[<a id="x21-143002"></a><a href="#X0-russell2000">100</a>, <a id="x21-143003"></a><a href="#X0-chiang2001book">101</a>]: 41 measurements and 11 manipulated variables sampled every
 three minutes, 500 samples of normal operation for training, and for
 each of 21 faults a test record of 960 samples with the fault introduced
 after sample 160. The package downloads the records on first use with
-<span class="ec-lmtt-10x-x-109">load_tep</span>.
+load_tep.
 </p>
-<div class="box exbox">
+<div class="box exbox" id="examplesmonitoringplotteppy">
 <a id="x21-143004r1"></a>
-<!-- l. 42 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 17.1 Fault detection on the Tennessee Eastman process</span>
-</p><!-- l. 44 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Fit a PCA model with nine components to the normal
+<!-- l. 42 --><p class="noindent">Example 17.1 Fault detection on the Tennessee Eastman process
+</p><!-- l. 44 --><p class="noindent">Task.  Fit a PCA model with nine components to the normal
 training record of the Tennessee Eastman process, set the limits of
-<!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math> and
-<!-- l. 44 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math>
+<!-- l. 44 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math> and
+<!-- l. 44 --><math display="inline"><mi>Q</mi></math>
 at a nominal level of 1 percent, and compute the false-alarm rates on
-the normal test record and the detection rates and delays for the 21
                                                                      
 
                                                                      
+the normal test record and the detection rates and delays for the 21
 faults.
-</p><!-- l. 46 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 47 --><pre class="lstinputlisting" id="listing-75"><span class="label"><a id="x21-143006r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">normal</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= load_tep(0)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">500 x 52</span> 
-</span><span class="label"><a id="x21-143007r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">monitor</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= PCAMonitor(n_components=9, alpha=0.01).fit(normal.to_numpy())</span> 
-</span><span class="label"><a id="x21-143008r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s0</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= monitor.statistics(load_tep(0,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">test</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_numpy</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x21-143009r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">a0</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= s0.alarm.to_numpy()</span> 
-</span><span class="label"><a id="x21-143010r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">episodes</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">a0</span></span><span style="color:#000000"><span class="ec-lmtt-9">[1:]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&amp; ~a0[:-1]) + a0[0])</span> 
-</span><span class="label"><a id="x21-143011r35"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
-<span class="label"><a id="x21-143012r36"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">normal</span></span><span style="color:#008662"> <span class="ec-lmtt-9">test record: false alarms T2 {np.mean(s0.T2 &gt; s0.T2_limit):.1%}, "</span> 
-</span><span class="label"><a id="x21-143013r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Q</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{np.mean(s0.Q &gt; s0.Q_limit):.1%}, either {a0.mean():.1%} in "</span> 
-</span><span class="label"><a id="x21-143014r38"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">episodes</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">episodes"</span> 
-</span><span class="label"><a id="x21-143015r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x21-143016r40"></a></span> 
-<span class="label"><a id="x21-143017r41"></a></span> 
-<span class="label"><a id="x21-143018r42"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">detection_delay(alarm, onset=160, run=3):</span> 
-</span><span class="label"><a id="x21-143019r43"></a></span><span style="color:#000000">    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">"""</span></span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">Minutes</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">from the onset to the first of ‘‘run‘‘ consecutive alarms (3-min samples)."""</span> 
-</span><span class="label"><a id="x21-143020r44"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">onset</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">alarm</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- run + 1):</span> 
-</span><span class="label"><a id="x21-143021r45"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">alarm[k : k + run].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">all</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
-<span class="label"><a id="x21-143022r46"></a></span><span style="color:#000000">            </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3 * (k - onset)</span> 
-</span><span class="label"><a id="x21-143023r47"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.nan</span> 
-</span><span class="label"><a id="x21-143024r48"></a></span> 
-<span class="label"><a id="x21-143025r49"></a></span> 
-<span class="label"><a id="x21-143026r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
-</span><span class="label"><a id="x21-143027r51"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">f</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(1,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">22):</span> 
-</span><span class="label"><a id="x21-143028r52"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">s = monitor.statistics(load_tep(f,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">test</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_numpy</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x21-143029r53"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">after = np.arange(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&gt;= 160</span> 
-</span><span class="label"><a id="x21-143030r54"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">t2, q, alarm = (</span> 
-</span><span class="label"><a id="x21-143031r55"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">(s.T2 &gt; s.T2_limit).to_numpy(),</span> 
-</span><span class="label"><a id="x21-143032r56"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">(s.Q &gt; s.Q_limit).to_numpy(),</span> 
-</span><span class="label"><a id="x21-143033r57"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">s.alarm.to_numpy(),</span> 
-</span><span class="label"><a id="x21-143034r58"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x21-143035r59"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows[f] = {</span> 
-</span><span class="label"><a id="x21-143036r60"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t2[after].mean(),</span> 
-</span><span class="label"><a id="x21-143037r61"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Q</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">q[after].mean(),</span> 
-</span><span class="label"><a id="x21-143038r62"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">either</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">alarm[after].mean(),</span> 
-</span><span class="label"><a id="x21-143039r63"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">false</span></span><span style="color:#008662"> <span class="ec-lmtt-9">alarms"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">alarm[~after].mean(),</span> 
-</span><span class="label"><a id="x21-143040r64"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">delay</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(min)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">detection_delay(alarm),</span> 
-</span><span class="label"><a id="x21-143041r65"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">}</span> 
-</span><span class="label"><a id="x21-143042r66"></a></span><span style="color:#000000"><span class="ec-lmtt-9">detection</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(rows).T</span> 
-</span><span class="label"><a id="x21-143043r67"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">detection</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+</p><!-- l. 46 --><p class="noindent">Computation.   </p><!-- l. 47 --><pre class="lstinputlisting" id="listing-75"><span class="label"><a id="x21-143005r30"></a></span><span style="color:#000000">normal = load_tep(0)  </span><span style="color:#6B7785"># 500 x 52 
+</span><span class="label"><a id="x21-143006r31"></a></span><span style="color:#000000">monitor = PCAMonitor(n_components=9, alpha=0.01).fit(normal.to_numpy()) 
+</span><span class="label"><a id="x21-143007r32"></a></span><span style="color:#000000">s0 = monitor.statistics(load_tep(0, </span><span style="color:#008662">"test"</span><span style="color:#000000">).to_numpy()) 
+</span><span class="label"><a id="x21-143008r33"></a></span><span style="color:#000000">a0 = s0.alarm.to_numpy() 
+</span><span class="label"><a id="x21-143009r34"></a></span><span style="color:#000000">episodes = </span><span style="color:#285780">int</span><span style="color:#000000">(np.</span><span style="color:#285780">sum</span><span style="color:#000000">(a0[1:] &amp; ~a0[:-1]) + a0[0]) 
+</span><span class="label"><a id="x21-143010r35"></a></span><span style="color:#285780">print</span><span style="color:#000000">( 
+</span><span class="label"><a id="x21-143011r36"></a></span><span style="color:#000000">    f</span><span style="color:#008662">"normal test record: false alarms T2 {np.mean(s0.T2 &gt; s0.T2_limit):.1%}, " 
+</span><span class="label"><a id="x21-143012r37"></a></span><span style="color:#000000">    f</span><span style="color:#008662">"Q {np.mean(s0.Q &gt; s0.Q_limit):.1%}, either {a0.mean():.1%} in " 
+</span><span class="label"><a id="x21-143013r38"></a></span><span style="color:#000000">    f</span><span style="color:#008662">"{episodes} episodes" 
+</span><span class="label"><a id="x21-143014r39"></a></span><span style="color:#000000">) 
+</span><span class="label"><a id="x21-143015r40"></a></span> 
+<span class="label"><a id="x21-143016r41"></a></span> 
+<span class="label"><a id="x21-143017r42"></a></span><span style="color:#285780">def</span><span style="color:#000000"> detection_delay(alarm, onset=160, run=3): 
+</span><span class="label"><a id="x21-143018r43"></a></span><span style="color:#000000">    </span><span style="color:#008662">"""Minutes from the onset to the first of ‘‘run‘‘ consecutive alarms (3-min samples).""" 
+</span><span class="label"><a id="x21-143019r44"></a></span><span style="color:#000000">    </span><span style="color:#285780">for</span><span style="color:#000000"> k </span><span style="color:#285780">in</span><span style="color:#000000"> </span><span style="color:#285780">range</span><span style="color:#000000">(onset, </span><span style="color:#285780">len</span><span style="color:#000000">(alarm) - run + 1): 
+</span><span class="label"><a id="x21-143020r45"></a></span><span style="color:#000000">        </span><span style="color:#285780">if</span><span style="color:#000000"> alarm[k : k + run].</span><span style="color:#285780">all</span><span style="color:#000000">(): 
+</span><span class="label"><a id="x21-143021r46"></a></span><span style="color:#000000">            </span><span style="color:#285780">return</span><span style="color:#000000"> 3 * (k - onset) 
+</span><span class="label"><a id="x21-143022r47"></a></span><span style="color:#000000">    </span><span style="color:#285780">return</span><span style="color:#000000"> np.nan 
+</span><span class="label"><a id="x21-143023r48"></a></span> 
+<span class="label"><a id="x21-143024r49"></a></span> 
+<span class="label"><a id="x21-143025r50"></a></span><span style="color:#000000">rows = {} 
+</span><span class="label"><a id="x21-143026r51"></a></span><span style="color:#285780">for</span><span style="color:#000000"> f </span><span style="color:#285780">in</span><span style="color:#000000"> </span><span style="color:#285780">range</span><span style="color:#000000">(1, 22): 
+</span><span class="label"><a id="x21-143027r52"></a></span><span style="color:#000000">    s = monitor.statistics(load_tep(f, </span><span style="color:#008662">"test"</span><span style="color:#000000">).to_numpy()) 
+</span><span class="label"><a id="x21-143028r53"></a></span><span style="color:#000000">    after = np.arange(</span><span style="color:#285780">len</span><span style="color:#000000">(s)) &gt;= 160 
+</span><span class="label"><a id="x21-143029r54"></a></span><span style="color:#000000">    t2, q, alarm = ( 
+</span><span class="label"><a id="x21-143030r55"></a></span><span style="color:#000000">        (s.T2 &gt; s.T2_limit).to_numpy(), 
+</span><span class="label"><a id="x21-143031r56"></a></span><span style="color:#000000">        (s.Q &gt; s.Q_limit).to_numpy(), 
+</span><span class="label"><a id="x21-143032r57"></a></span><span style="color:#000000">        s.alarm.to_numpy(), 
+</span><span class="label"><a id="x21-143033r58"></a></span><span style="color:#000000">    ) 
+</span><span class="label"><a id="x21-143034r59"></a></span><span style="color:#000000">    rows[f] = { 
+</span><span class="label"><a id="x21-143035r60"></a></span><span style="color:#000000">        </span><span style="color:#008662">"T2"</span><span style="color:#000000">: t2[after].mean(), 
+</span><span class="label"><a id="x21-143036r61"></a></span><span style="color:#000000">        </span><span style="color:#008662">"Q"</span><span style="color:#000000">: q[after].mean(), 
+</span><span class="label"><a id="x21-143037r62"></a></span><span style="color:#000000">        </span><span style="color:#008662">"either"</span><span style="color:#000000">: alarm[after].mean(), 
+</span><span class="label"><a id="x21-143038r63"></a></span><span style="color:#000000">        </span><span style="color:#008662">"false alarms"</span><span style="color:#000000">: alarm[~after].mean(), 
+</span><span class="label"><a id="x21-143039r64"></a></span><span style="color:#000000">        </span><span style="color:#008662">"delay (min)"</span><span style="color:#000000">: detection_delay(alarm), 
+</span><span class="label"><a id="x21-143040r65"></a></span><span style="color:#000000">    } 
+</span><span class="label"><a id="x21-143041r66"></a></span><span style="color:#000000">detection = pd.DataFrame(rows).T 
+</span><span class="label"><a id="x21-143042r67"></a></span><span style="color:#285780">print</span><span style="color:#000000">(detection.</span><span style="color:#285780">round</span><span style="color:#000000">(2))</span>
    </pre>
-<!-- l. 47 --><p class="noindent"><span class="ec-lmr-8">Example
-                                                </span><span class="ec-lmtt-8">17_monitoring/plot_01_tep</span><span class="ec-lmr-8">:</span>
-<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/17_monitoring/plot_01_tep.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 47 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
-<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/17_monitoring/plot_01_tep.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
-</p><!-- l. 49 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>A PCA model with nine components, fitted
+                                                              Example
+                                                17_monitoring/plot_01_tep:
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/17_monitoring/plot_01_tep.html" target="_blank" rel="noopener">gallery</a> <!-- l. 47 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/17_monitoring/plot_01_tep.ipynb" target="_blank" rel="noopener">Colab</a>
+<!-- l. 49 --><p class="noindent">What we see.  A PCA model with nine components, fitted
 to the normal data, has false-alarm rates of 2.1 percent for
-<!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math> and 5.2
-percent for <!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math>
+<!-- l. 49 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math> and 5.2
+percent for <!-- l. 49 --><math display="inline"><mi>Q</mi></math>
 on the normal test record, at a nominal level of 1 percent; with an alarm
 raised by either statistic the rate is 7.2 percent, in 44 separate alarm
 episodes over 48 hours. Operators judge a monitor by such episodes, and
 in practice an alarm is raised only after a few consecutive violations.
 The excess is typical: the records are autocorrelated and the training
 record is short, while the limits assume independent samples and a
-well-estimated covariance. Figure <a href="#x21-143048r2">17.2</a> shows the detection rates. Eleven faults
+well-estimated covariance. Figure <a href="#fault-detection-on-the-tennessee-eastman-process">17.2</a> shows the detection rates. Eleven faults
 are detected in more than 90 percent of the faulty samples, mostly by
-<!-- l. 49 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math>, and
+<!-- l. 49 --><math display="inline"><mi>Q</mi></math>, and
 for six of them three consecutive alarms follow within six minutes of the onset;
 faults 3, 9 and 15 are almost invisible (11, 10 and 16 percent, close to the
-false-alarm rate). This pattern is reported consistently in the literature [<a id="x21-143046"></a><a href="main_webli4.html#cite.0@russell2000">100</a>, <a id="x21-143047"></a><a href="main_webli4.html#cite.0@chiang2001book">101</a>]:
+false-alarm rate). This pattern is reported consistently in the literature [<a id="x21-143045"></a><a id="page.445"></a><a href="#X0-russell2000">100</a>, <a id="x21-143046"></a><a href="#X0-chiang2001book">101</a>]:
 the three faults change the measured variables so little that the control system
 absorbs them, and many studies leave them out of comparisons for that
 reason.
 </p>
 <figure class="figure">
-<!-- l. 51 --><p class="noindent"><img alt="Figure 17.2" class="exfig" src="figures/17_monitoring/plot_01_tep_1.png"/><a id="x21-143048r2"></a>
+<!-- l. 51 --><p class="noindent" id="fault-detection-on-the-tennessee-eastman-process"><img alt="Figure 17.2" class="exfig" src="figures/17_monitoring/plot_01_tep_1.png"/><a id="x21-143047r2"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 17.2.                      </span></span><span class="content"><span class="ec-lmr-10">Detection                      rates                      of</span>
-<!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
-<span class="ec-lmr-10">and</span>
-<!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math>
-<span class="ec-lmr-10">for the 21 faults of the Tennessee Eastman process (PCA with nine components,
-99 percent limits). Faults 3, 9 and 15 remain at the level of false alarms.</span> </span></figcaption><!-- tex4ht:label?: x21-143048r2  -->
+<figcaption class="caption"><span class="id">Figure 17.2.                      </span><span class="content">Detection                      rates                      of
+<!-- l. 51 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
+and
+<!-- l. 51 --><math display="inline"><mi>Q</mi></math>
+for the 21 faults of the Tennessee Eastman process (PCA with nine components,
+99 percent limits). Faults 3, 9 and 15 remain at the level of false alarms.        </span></figcaption><!-- tex4ht:label?: x21-143047r2  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/17_monitoring/plot_01_tep.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/17_monitoring/plot_01_tep.html" target="_blank" rel="noopener">Example <code>plot_01_tep.py</code> in the gallery</a></p></figure>
-<!-- l. 53 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Monitoring statistics see every change of the correlation structure, but
+<!-- l. 53 --><p class="noindent">Lesson.  Monitoring statistics see every change of the correlation structure, but
 their limits rest on assumptions — independence, a long training record — that
 plant data rarely meet; judge a monitor by its alarm episodes, not by nominal
 rates.
@@ -276,68 +271,67 @@ rates.
 </div>
 <h3 class="sectionHead" id="sec-17-3"><span class="titlemark">17.3   </span> <a id="x21-14400017.3"></a>From an alarm to a cause</h3>
 <!-- l. 59 --><p class="noindent">An alarm says that something changed; it does not say what. The contribution of
-variable <!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>j</mi></math> to
-<!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math> is its squared
-residual <!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>e</mi></mrow><mrow><mi>j</mi></mrow><mrow><mn>2</mn></mrow></msubsup></math>; its
-contribution to <!-- l. 59 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
+variable <!-- l. 59 --><math display="inline"><mi>j</mi></math> to
+<!-- l. 59 --><math display="inline"><mi>Q</mi></math> is its squared
+residual <!-- l. 59 --><math display="inline"><msubsup><mrow><mi>e</mi></mrow><mrow><mi>j</mi></mrow><mrow><mn>2</mn></mrow></msubsup></math>; its
+contribution to <!-- l. 59 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
 is the part of the statistic that passes through it. Variables with large
 contributions are where to look, with the caveat that a fault spreads through the
-controllers to variables it did not originally affect [<a id="x21-144001"></a><a href="main_webli4.html#cite.0@qin2003">98</a>, <a id="x21-144002"></a><a href="main_webli4.html#cite.0@yue2001">102</a>].
+controllers to variables it did not originally affect [<a id="x21-144001"></a><a id="page.448"></a><a href="#X0-qin2003">98</a>, <a id="x21-144002"></a><a href="#X0-yue2001">102</a>].
 </p>
-<div class="box exbox">
+<div class="box exbox" id="examplesmonitoringplotdiagnosispy">
 <a id="x21-144003r2"></a>
-<!-- l. 61 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 17.2 Diagnosing a cooling-water fault</span>
-</p><!-- l. 63 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Compute the contributions of the variables to
-<!-- l. 63 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math> and
-<!-- l. 63 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math> for
+<!-- l. 61 --><p class="noindent">Example 17.2 Diagnosing a cooling-water fault
+</p><!-- l. 63 --><p class="noindent">Task.  Compute the contributions of the variables to
+<!-- l. 63 --><math display="inline"><mi>Q</mi></math> and
+<!-- l. 63 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math> for
 fault 4 of the Tennessee Eastman process, a step in the inlet temperature of the
 reactor cooling water.
-</p><!-- l. 65 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 66 --><pre class="lstinputlisting" id="listing-76"><span class="label"><a id="x21-144005r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">normal</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= load_tep(0)</span> 
-</span><span class="label"><a id="x21-144006r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">monitor</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= PCAMonitor(n_components=9, alpha=0.01).fit(normal.to_numpy())</span> 
-</span><span class="label"><a id="x21-144007r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fault</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= load_tep(4,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">test</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x21-144008r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= monitor.statistics(fault.to_numpy())</span> 
-</span><span class="label"><a id="x21-144009r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cq</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= monitor.q_contributions(fault.to_numpy())[160:].mean(0)</span> 
-</span><span class="label"><a id="x21-144010r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ct</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= monitor.t2_contributions(fault.to_numpy())[160:].mean(0)</span> 
-</span><span class="label"><a id="x21-144011r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">top</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.argsort(cq)[::-1][:3]</span> 
-</span><span class="label"><a id="x21-144012r36"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
-<span class="label"><a id="x21-144013r37"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">largest</span></span><span style="color:#008662"> <span class="ec-lmtt-9">Q contributions:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
-<span class="label"><a id="x21-144014r38"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">fault</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">columns</span></span><span style="color:#008662"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">i</span></span><span style="color:#008662"><span class="ec-lmtt-9">]}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">({cq[i] / cq.sum():.0%})"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">top),</span> 
-</span><span class="label"><a id="x21-144015r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x21-144016r40"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">largest</span></span><span style="color:#008662"> <span class="ec-lmtt-9">T2 contribution:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">fault.columns[np.argmax(np.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">abs</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ct</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span>
+</p><!-- l. 65 --><p class="noindent">Computation.   </p><!-- l. 66 --><pre class="lstinputlisting" id="listing-76"><span class="label"><a id="x21-144004r29"></a></span><span style="color:#000000">normal = load_tep(0) 
+</span><span class="label"><a id="x21-144005r30"></a></span><span style="color:#000000">monitor = PCAMonitor(n_components=9, alpha=0.01).fit(normal.to_numpy()) 
+</span><span class="label"><a id="x21-144006r31"></a></span><span style="color:#000000">fault = load_tep(4, </span><span style="color:#008662">"test"</span><span style="color:#000000">) 
+</span><span class="label"><a id="x21-144007r32"></a></span><span style="color:#000000">s = monitor.statistics(fault.to_numpy()) 
+</span><span class="label"><a id="x21-144008r33"></a></span><span style="color:#000000">cq = monitor.q_contributions(fault.to_numpy())[160:].mean(0) 
+</span><span class="label"><a id="x21-144009r34"></a></span><span style="color:#000000">ct = monitor.t2_contributions(fault.to_numpy())[160:].mean(0) 
+</span><span class="label"><a id="x21-144010r35"></a></span><span style="color:#000000">top = np.argsort(cq)[::-1][:3] 
+</span><span class="label"><a id="x21-144011r36"></a></span><span style="color:#285780">print</span><span style="color:#000000">( 
+</span><span class="label"><a id="x21-144012r37"></a></span><span style="color:#000000">    </span><span style="color:#008662">"largest Q contributions:"</span><span style="color:#000000">, 
+</span><span class="label"><a id="x21-144013r38"></a></span><span style="color:#000000">    </span><span style="color:#008662">", "</span><span style="color:#000000">.join(f</span><span style="color:#008662">"{fault.columns[i]} ({cq[i] / cq.sum():.0%})"</span><span style="color:#000000"> </span><span style="color:#285780">for</span><span style="color:#000000"> i </span><span style="color:#285780">in</span><span style="color:#000000"> top), 
+</span><span class="label"><a id="x21-144014r39"></a></span><span style="color:#000000">) 
+</span><span class="label"><a id="x21-144015r40"></a></span><span style="color:#285780">print</span><span style="color:#000000">(</span><span style="color:#008662">"largest T2 contribution:"</span><span style="color:#000000">, fault.columns[np.argmax(np.</span><span style="color:#285780">abs</span><span style="color:#000000">(ct))])</span>
    </pre>
-<!-- l. 66 --><p class="noindent"><span class="ec-lmr-8">Example
-                                           </span><span class="ec-lmtt-8">17_monitoring/plot_02_diagnosis</span><span class="ec-lmr-8">:</span>
-<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/17_monitoring/plot_02_diagnosis.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
-<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/17_monitoring/plot_02_diagnosis.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
-</p><!-- l. 68 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>The temperature controller of the reactor opens the cooling-water
+                                                              Example
+                                           17_monitoring/plot_02_diagnosis:
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/17_monitoring/plot_02_diagnosis.html" target="_blank" rel="noopener">gallery</a> <!-- l. 66 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/17_monitoring/plot_02_diagnosis.ipynb" target="_blank" rel="noopener">Colab</a>
+<!-- l. 68 --><p class="noindent">What we see.  The temperature controller of the reactor opens the cooling-water
                                                                      
 
                                                                      
 valve to compensate, so that the reactor temperature itself returns to its set point.
-<!-- l. 68 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
+<!-- l. 68 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
 hardly moves (10 percent of the faulty samples flagged),
-<!-- l. 68 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math> flags all of
+<!-- l. 68 --><math display="inline"><mi>Q</mi></math> flags all of
 them, and its contributions point at the manipulated cooling-water flow XMV(10), with
-45 percent of <!-- l. 68 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math>,
+45 percent of <!-- l. 68 --><math display="inline"><mi>Q</mi></math>,
 followed by the reactor temperature XMEAS(9) and the cooling-water outlet
-temperature XMEAS(21), with 4 and 3 percent (fig. <a href="#x21-144019r3">17.3</a>). The diagnosis is
+temperature XMEAS(21), with 4 and 3 percent (fig. <a href="#diagnosis-of-a-coolingwater-fault">17.3</a>). The diagnosis is
 correct and instructive: the symptom appears in the controller’s action, not in
 the controlled variable. A soft sensor that used the reactor temperature as an
 input would see nothing unusual.
 </p>
 <figure class="figure">
-<!-- l. 70 --><p class="noindent"><img alt="Figure 17.3" class="exfig" src="figures/17_monitoring/plot_02_diagnosis_1.png"/><a id="x21-144019r3"></a>
+<!-- l. 70 --><p class="noindent" id="diagnosis-of-a-coolingwater-fault"><img alt="Figure 17.3" class="exfig" src="figures/17_monitoring/plot_02_diagnosis_1.png"/><a id="x21-144018r3"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 17.3.      </span></span><span class="content"><span class="ec-lmr-10">Fault      4      of      the      Tennessee      Eastman      process:</span>
-<!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
-<span class="ec-lmr-10">and</span>
-<!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math>
-<span class="ec-lmr-10">with their limits (the fault starts at the dotted line) and the mean contributions of
-the                             52                             variables                             to</span>
-<!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math>
-<span class="ec-lmr-10">in the faulty period.</span> </span></figcaption><!-- tex4ht:label?: x21-144019r3  -->
+<figcaption class="caption"><span class="id">Figure 17.3.      </span><span class="content">Fault      4      of      the      Tennessee      Eastman      process:
+<!-- l. 70 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
+and
+<!-- l. 70 --><math display="inline"><mi>Q</mi></math>
+with their limits (the fault starts at the dotted line) and the mean contributions of
+the                             52                             variables                             to
+<!-- l. 70 --><math display="inline"><mi>Q</mi></math>
+in the faulty period.                                                    </span></figcaption><!-- tex4ht:label?: x21-144018r3  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/17_monitoring/plot_02_diagnosis.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/17_monitoring/plot_02_diagnosis.html" target="_blank" rel="noopener">Example <code>plot_02_diagnosis.py</code> in the gallery</a></p></figure>
-<!-- l. 72 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Under closed-loop control the symptom of a fault appears in the
+<!-- l. 72 --><p class="noindent">Lesson.  Under closed-loop control the symptom of a fault appears in the
 controller’s action, not in the controlled variable; contributions must be read with
 the control structure in mind.
 </p>
@@ -345,103 +339,102 @@ the control structure in mind.
 <h3 class="sectionHead" id="sec-17-4"><span class="titlemark">17.4   </span> <a id="x21-14500017.4"></a>The applicability domain of a soft sensor</h3>
 <!-- l. 78 --><p class="noindent">A data-driven model interpolates between its training samples; outside the region
 they cover its prediction is an extrapolation of unknown quality, even when the
-number looks plausible. Section <a href="14-data-driven-soft-sensors.html#x18-12900014.5">14.5</a> showed the consequence for tree ensembles.
+number looks plausible. Section <a href="14-data-driven-soft-sensors.html#from-a-static-regression-to-a-dynamic-soft-sensor">14.5</a> showed the consequence for tree ensembles.
 A PCA model of the training inputs of a soft sensor describes that region,
 and the statistics (<a href="#x21-142003r1">17.1<!-- tex4ht:ref: eq:mon:stats  --></a>) of a new input measure how far it lies outside:
-<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math> for
+<!-- l. 78 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math> for
 an input that is unusually far along the directions of normal variation,
-<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math>
+<!-- l. 78 --><math display="inline"><mi>Q</mi></math>
 for one that breaks their correlation. Yue and Qin’s combined index
-<!-- l. 78 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>φ</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup><mo class="MathClass-bin" stretchy="false">∕</mo><msubsup><mrow><mi>T</mi></mrow><mrow><mtext class="qopname">lim</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo></mrow><mrow><mn>2</mn></mrow></msubsup> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>Q</mi><mo class="MathClass-bin" stretchy="false">∕</mo><msub><mrow><mi>Q</mi></mrow><mrow><mtext class="qopname">lim</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo></mrow></msub></mrow></math>
-summarises the two in one number [<a id="x21-145001"></a><a href="main_webli4.html#cite.0@yue2001">102</a>]. A prediction whose input is outside
+<!-- l. 78 --><math display="inline"><mrow><mi>φ</mi><mo>=</mo><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>∕</mo><msubsup><mrow><mi>T</mi></mrow><mrow><mi>lim</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>+</mo><mi>Q</mi><mo>∕</mo><msub><mrow><mi>Q</mi></mrow><mrow><mi>lim</mi></mrow></msub></mrow></math>
+summarises the two in one number [<a id="x21-145001"></a><a id="page.452"></a><a href="#X0-yue2001">102</a>]. A prediction whose input is outside
 both limits is flagged; the prediction itself is still computed, but it is not used for
 control or reporting without a warning.
 </p>
-<div class="box exbox">
+<div class="box exbox" id="examplesmonitoringplotdomainpy">
 <a id="x21-145002r3"></a>
-<!-- l. 80 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 17.3 The applicability domain of an
-H</span><!-- l. 80 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow></mrow><mrow><mn>2</mn></mrow></msub></math><span class="ec-lmbx-10x-x-109">S
-soft sensor</span>
-</p><!-- l. 82 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Train a ridge regression and gradient-boosted trees for the
-H<!-- l. 82 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow></mrow><mrow><mn>2</mn></mrow></msub></math>S
+<!-- l. 80 --><p class="noindent">Example 17.3 The applicability domain of an
+H<!-- l. 80 --><math display="inline"><msub><mrow></mrow><mrow><mn>2</mn></mrow></msub></math>S
+soft sensor
+</p><!-- l. 82 --><p class="noindent">Task.  Train a ridge regression and gradient-boosted trees for the
+H<!-- l. 82 --><math display="inline"><msub><mrow></mrow><mrow><mn>2</mn></mrow></msub></math>S
 concentration in the tail gas of the sulphur recovery unit of Fortuna and
-co-workers [<a id="x21-145003"></a><a href="main_webli4.html#cite.0@fortuna2007">15</a>, <a id="x21-145004"></a><a href="main_webli4.html#cite.0@fortuna2003">103</a>] on the first 4000 minutes of the record, run them for the
+co-workers [<a id="x21-145003"></a><a href="#X0-fortuna2007">15</a>, <a id="x21-145004"></a><a href="#X0-fortuna2003">103</a>] on the first 4000 minutes of the record, run them for the
 remaining six days, and flag the predictions whose inputs lie outside a
 three-component PCA model of the training inputs.
-</p><!-- l. 84 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 85 --><pre class="lstinputlisting" id="listing-77"><span class="label"><a id="x21-145006r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Y = load_sru()</span> 
-</span><span class="label"><a id="x21-145007r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">L</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= lagged(X, [0, 2, 5, 10])</span> 
-</span><span class="label"><a id="x21-145008r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= Y.loc[L.index,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">H2S</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_numpy</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
-<span class="label"><a id="x21-145009r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Z</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= L.to_numpy()</span> 
-</span><span class="label"><a id="x21-145010r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">train</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test = np.arange(0, 4000), np.arange(4100,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x21-145011r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">domain</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ApplicabilityDomain(n_components=3, alpha=0.01).fit(Z[train])</span> 
-</span><span class="label"><a id="x21-145012r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">inside</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= domain.inside(Z[test])</span> 
-</span><span class="label"><a id="x21-145013r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">models</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
-</span><span class="label"><a id="x21-145014r44"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ridge</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">make_pipeline(</span> 
-</span><span class="label"><a id="x21-145015r45"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">StandardScaler(), RidgeCV(np.logspace(-3, 3, 13))</span> 
-</span><span class="label"><a id="x21-145016r46"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">),</span> 
-</span><span class="label"><a id="x21-145017r47"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">boosted</span></span><span style="color:#008662"> <span class="ec-lmtt-9">trees"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">HistGradientBoostingRegressor(random_state=0),</span> 
-</span><span class="label"><a id="x21-145018r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
-<span class="label"><a id="x21-145019r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">err</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
-</span><span class="label"><a id="x21-145020r50"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">models.items():</span> 
-</span><span class="label"><a id="x21-145021r51"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">e = m.fit(Z[train], y[train]).predict(Z[test]) - y[test]</span> 
-</span><span class="label"><a id="x21-145022r52"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">err[name] = e</span> 
-</span><span class="label"><a id="x21-145023r53"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
-<span class="label"><a id="x21-145024r54"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:13</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">RMSE {np.sqrt(np.mean(e**2)):.4f} overall, "</span> 
-</span><span class="label"><a id="x21-145025r55"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">np</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">sqrt</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">np</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">e</span></span><span style="color:#008662"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">inside</span></span><span style="color:#008662"><span class="ec-lmtt-9">]</span></span><span style="color:#008662"> <span class="ec-lmtt-9">** 2)):.4f} inside, "</span> 
-</span><span class="label"><a id="x21-145026r56"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">np</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">sqrt</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">np</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">e</span></span><span style="color:#008662"><span class="ec-lmtt-9">[~</span></span><span style="color:#008662"><span class="ec-lmtt-9">inside</span></span><span style="color:#008662"><span class="ec-lmtt-9">]</span></span><span style="color:#008662"> <span class="ec-lmtt-9">** 2)):.4f} outside the domain"</span> 
-</span><span class="label"><a id="x21-145027r57"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x21-145028r58"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
-<span class="label"><a id="x21-145029r59"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">np</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">(~</span></span><span style="color:#008662"><span class="ec-lmtt-9">inside</span></span><span style="color:#008662"><span class="ec-lmtt-9">)</span></span><span style="color:#008662"><span class="ec-lmtt-9">:.0%}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">of the test samples lie outside the "</span> 
-</span><span class="label"><a id="x21-145030r60"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">applicability</span></span><span style="color:#008662"> <span class="ec-lmtt-9">domain"</span> 
-</span><span class="label"><a id="x21-145031r61"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+</p><!-- l. 84 --><p class="noindent">Computation.   </p><!-- l. 85 --><pre class="lstinputlisting" id="listing-77"><span class="label"><a id="x21-145005r36"></a></span><span style="color:#000000">X, Y = load_sru() 
+</span><span class="label"><a id="x21-145006r37"></a></span><span style="color:#000000">L = lagged(X, [0, 2, 5, 10]) 
+</span><span class="label"><a id="x21-145007r38"></a></span><span style="color:#000000">y = Y.loc[L.index, </span><span style="color:#008662">"H2S"</span><span style="color:#000000">].to_numpy() 
+</span><span class="label"><a id="x21-145008r39"></a></span><span style="color:#000000">Z = L.to_numpy() 
+</span><span class="label"><a id="x21-145009r40"></a></span><span style="color:#000000">train, test = np.arange(0, 4000), np.arange(4100, </span><span style="color:#285780">len</span><span style="color:#000000">(y)) 
+</span><span class="label"><a id="x21-145010r41"></a></span><span style="color:#000000">domain = ApplicabilityDomain(n_components=3, alpha=0.01).fit(Z[train]) 
+</span><span class="label"><a id="x21-145011r42"></a></span><span style="color:#000000">inside = domain.inside(Z[test]) 
+</span><span class="label"><a id="x21-145012r43"></a></span><span style="color:#000000">models = { 
+</span><span class="label"><a id="x21-145013r44"></a></span><span style="color:#000000">    </span><span style="color:#008662">"ridge"</span><span style="color:#000000">: make_pipeline( 
+</span><span class="label"><a id="x21-145014r45"></a></span><span style="color:#000000">        StandardScaler(), RidgeCV(np.logspace(-3, 3, 13)) 
+</span><span class="label"><a id="x21-145015r46"></a></span><span style="color:#000000">    ), 
+</span><span class="label"><a id="x21-145016r47"></a></span><span style="color:#000000">    </span><span style="color:#008662">"boosted trees"</span><span style="color:#000000">: HistGradientBoostingRegressor(random_state=0), 
+</span><span class="label"><a id="x21-145017r48"></a></span><span style="color:#000000">} 
+</span><span class="label"><a id="x21-145018r49"></a></span><span style="color:#000000">err = {} 
+</span><span class="label"><a id="x21-145019r50"></a></span><span style="color:#285780">for</span><span style="color:#000000"> name, m </span><span style="color:#285780">in</span><span style="color:#000000"> models.items(): 
+</span><span class="label"><a id="x21-145020r51"></a></span><span style="color:#000000">    e = m.fit(Z[train], y[train]).predict(Z[test]) - y[test] 
+</span><span class="label"><a id="x21-145021r52"></a></span><span style="color:#000000">    err[name] = e 
+</span><span class="label"><a id="x21-145022r53"></a></span><span style="color:#000000">    </span><span style="color:#285780">print</span><span style="color:#000000">( 
+</span><span class="label"><a id="x21-145023r54"></a></span><span style="color:#000000">        f</span><span style="color:#008662">"{name:13s}: RMSE {np.sqrt(np.mean(e**2)):.4f} overall, " 
+</span><span class="label"><a id="x21-145024r55"></a></span><span style="color:#000000">        f</span><span style="color:#008662">"{np.sqrt(np.mean(e[inside] ** 2)):.4f} inside, " 
+</span><span class="label"><a id="x21-145025r56"></a></span><span style="color:#000000">        f</span><span style="color:#008662">"{np.sqrt(np.mean(e[~inside] ** 2)):.4f} outside the domain" 
+</span><span class="label"><a id="x21-145026r57"></a></span><span style="color:#000000">    ) 
+</span><span class="label"><a id="x21-145027r58"></a></span><span style="color:#285780">print</span><span style="color:#000000">( 
+</span><span class="label"><a id="x21-145028r59"></a></span><span style="color:#000000">    f</span><span style="color:#008662">"{np.mean(~inside):.0%} of the test samples lie outside the " 
+</span><span class="label"><a id="x21-145029r60"></a></span><span style="color:#000000">    f</span><span style="color:#008662">"applicability domain" 
+</span><span class="label"><a id="x21-145030r61"></a></span><span style="color:#000000">)</span>
    </pre>
-<!-- l. 85 --><p class="noindent"><span class="ec-lmr-8">Example
-                                             </span><span class="ec-lmtt-8">17_monitoring/plot_03_domain</span><span class="ec-lmr-8">:</span>
-<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/17_monitoring/plot_03_domain.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 85 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
-<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/17_monitoring/plot_03_domain.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
-</p><!-- l. 87 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>A PCA model of the training inputs with three components
+                                                              Example
+                                             17_monitoring/plot_03_domain:
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/17_monitoring/plot_03_domain.html" target="_blank" rel="noopener">gallery</a> <!-- l. 85 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/17_monitoring/plot_03_domain.ipynb" target="_blank" rel="noopener">Colab</a>
+<!-- l. 87 --><p class="noindent">What we see.  A PCA model of the training inputs with three components
 finds 34 percent of the test samples outside the domain. That third carries most
-of the error (fig. <a href="#x21-145034r4">17.4</a>): the ridge regression has an error of 0.0285 inside and
+of the error (fig. <a href="#the-applicability-domain-in-operation">17.4</a>): the ridge regression has an error of 0.0285 inside and
 0.0437 outside, the boosted trees 0.0365 inside and 0.144 outside, four times as
 much. The domain does not repair the predictions; it says which ones not to
 believe, which is what an operator needs to know.
 </p>
 <figure class="figure">
-<!-- l. 89 --><p class="noindent"><img alt="Figure 17.4" class="exfig" src="figures/17_monitoring/plot_03_domain_1.png"/><a id="x21-145034r4"></a>
+<!-- l. 89 --><p class="noindent" id="the-applicability-domain-in-operation"><img alt="Figure 17.4" class="exfig" src="figures/17_monitoring/plot_03_domain_1.png"/><a id="x21-145033r4"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 17.4. </span></span><span class="content"><span class="ec-lmr-10">Absolute errors of two H</span><!-- l. 89 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow></mrow><mrow><mn>2</mn></mrow></msub></math><span class="ec-lmr-10">S
-soft  sensors  of  the  sulphur  recovery  unit  (top)  and  the  combined  index</span>
-<!-- l. 89 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>φ</mi></math>
-<span class="ec-lmr-10">of their inputs (bottom); shading marks samples outside the applicability domain.</span></span></figcaption><!-- tex4ht:label?: x21-145034r4  -->
+<figcaption class="caption"><span class="id">Figure 17.4. </span><span class="content">Absolute errors of two H<!-- l. 89 --><math display="inline"><msub><mrow></mrow><mrow><mn>2</mn></mrow></msub></math>S
+soft  sensors  of  the  sulphur  recovery  unit  (top)  and  the  combined  index
+<!-- l. 89 --><math display="inline"><mi>φ</mi></math>
+of their inputs (bottom); shading marks samples outside the applicability domain.</span></figcaption><!-- tex4ht:label?: x21-145033r4  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/17_monitoring/plot_03_domain.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/17_monitoring/plot_03_domain.html" target="_blank" rel="noopener">Example <code>plot_03_domain.py</code> in the gallery</a></p></figure>
-<!-- l. 91 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>The applicability domain does not repair a prediction; it says
+<!-- l. 91 --><p class="noindent">Lesson.  The applicability domain does not repair a prediction; it says
 which predictions not to believe, which is what an operator needs to
 know.
 </p>
 </div>
 <div class="box hintbox">
-<!-- l. 95 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Validity in operation: three questions per prediction</span>
-</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+<!-- l. 95 --><p class="noindent">Validity in operation: three questions per prediction
+   </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
 1. </dt><dd class="enumerate-enumitem">Are the inputs consistent with each other and with the balances? (global
-   test, chapter <a href="15-reconciliation-before-and-beside-the.html#x19-13100015">15</a>)
+   test, chapter <a href="15-reconciliation-before-and-beside-the.html#reconciliation-before-and-beside-the-soft-sensor">15</a>)
    </dd><dt class="enumerate-enumitem">
-2. </dt><dd class="enumerate-enumitem">Are the inputs inside the region the model was trained on? (<!-- l. 98 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>,
-   <!-- l. 98 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math>
-   or <!-- l. 98 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>φ</mi></math>
+2. </dt><dd class="enumerate-enumitem">Are the inputs inside the region the model was trained on? (<!-- l. 98 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>,
+   <!-- l. 98 --><math display="inline"><mi>Q</mi></math>
+   or <!-- l. 98 --><math display="inline"><mi>φ</mi></math>
    of the inputs)
    </dd><dt class="enumerate-enumitem">
 3. </dt><dd class="enumerate-enumitem">Is the model still right where it is used? (laboratory residuals, interval
-   coverage, chapter <a href="18-adaptive-soft-sensors-and-their.html#x22-14600018">18</a>)</dd></dl>
+   coverage, chapter <a href="18-adaptive-soft-sensors-and-their.html#adaptive-soft-sensors-and-their-lifecycle">18</a>)</dd></dl>
 <!-- l. 101 --><p class="noindent">A prediction that fails the first question points to an instrument; one that fails only
 the second points to a new operating regime; one that fails only the third points
 to a change of the process itself.
 </p>
 </div>
 <div class="box summarybox">
-<!-- l. 104 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Monitoring and the applicability domain</span>
-</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
-1. </dt><dd class="enumerate-enumitem">Monitor the plant with <!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
-   (variation along the usual directions) and <!-- l. 106 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>Q</mi></math>
+<!-- l. 104 --><p class="noindent">In a nutshell: Monitoring and the applicability domain
+   </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+1. </dt><dd class="enumerate-enumitem">Monitor the plant with <!-- l. 106 --><math display="inline"><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></math>
+   (variation along the usual directions) and <!-- l. 106 --><math display="inline"><mi>Q</mi></math>
    (new directions); set limits from normal data and check the false-alarm
    rate on separate normal data.
    </dd><dt class="enumerate-enumitem">
@@ -458,8 +451,8 @@ to a change of the process itself.
    with balance statistics, which are specific to instruments and valid in
    every regime.</dd></dl>
 </div>
-<!-- l. 113 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Where we go next. </span>Monitoring tells when a soft sensor no longer fits the
-plant; chapter <a href="18-adaptive-soft-sensors-and-their.html#x22-14600018">18</a> decides what to do then: update the model continuously, or
+<!-- l. 113 --><p class="noindent">Where we go next. Monitoring tells when a soft sensor no longer fits the
+plant; chapter <a href="18-adaptive-soft-sensors-and-their.html#adaptive-soft-sensors-and-their-lifecycle">18</a> decides what to do then: update the model continuously, or
 retrain it by rule, test the new version in shadow and promote it on
 evidence.
                                                                      

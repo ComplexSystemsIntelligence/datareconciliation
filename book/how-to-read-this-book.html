@@ -25,15 +25,16 @@ model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='n
 <main class="content">
 
 <!-- l. 1 -->
-<h2 class="likechapterHead"><a id="x3-2000"></a>How to read this book</h2>
-<p><a id="Q1-3-4"></a>
-</p><!-- l. 3 --><p class="noindent">The book is written to be read in order, but not every reader needs every
+<h2 class="likechapterHead" id="how-to-read-this-book"> <a id="x3-2000"></a>How to read this book</h2>
+<p id="how-to-read-this-book1"><a id="Q1-3-4"></a>
+<!-- l. 3 --></p><p class="noindent">The book is written to be read in order, but not every reader needs every
 chapter. This guide shows how the parts depend on each other, suggests routes
 for different readers, and explains how the worked examples, the code and the
 data are organised.
+   
 </p>
-<h3 class="likesectionHead"><a id="x3-3000"></a>The structure</h3>
-<!-- l. 7 --><p class="noindent">Figure <a href="#x3-3001r1">1</a> shows the four parts. <span class="ec-lmri-10x-x-109">Part I </span>is the common ground: it introduces the
+<h3 class="likesectionHead" id="the-structure"> <a id="x3-3000"></a>The structure</h3>
+<!-- l. 7 --><p class="noindent">Figure <a href="#the-structure-of-the-book">1</a> shows the four parts. <span class="ec-lmri-10x-x-109">Part I </span>is the common ground: it introduces the
 idea with an everyday example, states the error model and its assumptions, and
 turns a flowsheet into equations whose structure decides what can be
 computed and checked. <span class="ec-lmri-10x-x-109">Part II </span>develops reconciliation: the linear case,
@@ -46,39 +47,37 @@ data, from data-driven and hybrid models to monitoring, adaptation and
 deployment.
 </p>
 <figure class="figure">
-<!-- l. 10 --><p class="noindent"><img alt="Figure 1" src="main_web0x.svg"/>
+<!-- l. 10 --><p class="noindent" id="the-structure-of-the-book"><img alt="Figure 1" src="main_web0x.svg"/>
 <a id="x3-3001r1"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1. </span></span><span class="content"><span class="ec-lmr-10">The structure of the book. Part I is needed by everything that follows;
-Part II can be read selectively after chapter </span><a href="04-linear-reconciliation.html#x8-360004"><span class="ec-lmr-10">4</span></a><span class="ec-lmr-10">; Parts III and IV build on the linear
-and gross-error chapters (chapters </span><a href="04-linear-reconciliation.html#x8-360004"><span class="ec-lmr-10">4</span></a> <span class="ec-lmr-10">and </span><a href="06-when-the-assumptions-fail-gross.html#x10-590006"><span class="ec-lmr-10">6</span></a><span class="ec-lmr-10">).</span>
+Part II can be read selectively after chapter </span><a href="04-linear-reconciliation.html#linear-reconciliation"><span class="ec-lmr-10">4</span></a><span class="ec-lmr-10">; Parts III and IV build on the linear
+and gross-error chapters (chapters </span><a href="04-linear-reconciliation.html#linear-reconciliation"><span class="ec-lmr-10">4</span></a> <span class="ec-lmr-10">and </span><a href="06-when-the-assumptions-fail-gross.html#when-the-assumptions-fail-gross-errors-nongaussian-errors-and-model-errors"><span class="ec-lmr-10">6</span></a><span class="ec-lmr-10">).</span>
 </span></figcaption><!-- tex4ht:label?: x3-3001r1  -->
 </figure>
-<h3 class="likesectionHead"><a id="x3-4000"></a>Routes through the book</h3>
-<dl class="description"><dt class="description">
+<h3 class="likesectionHead" id="routes-through-the-book"> <a id="x3-4000"></a>Routes through the book</h3>
+<dl class="description"><dt class="description"><a id="x3-4001x"></a>
 <span class="ec-lmbx-10x-x-109">A first course.</span> </dt><dd class="description">
-<!-- l. 52 --><p class="noindent"> Chapters 1 to 4 and <a href="06-when-the-assumptions-fail-gross.html#x10-590006">6</a> contain the core of the method: reconciliation of
+<!-- l. 52 --><p class="noindent"> Chapters 1 to 4 and <a href="06-when-the-assumptions-fail-gross.html#when-the-assumptions-fail-gross-errors-nongaussian-errors-and-model-errors">6</a> contain the core of the method: reconciliation of
    linear balances, observability and redundancy, and the detection of gross
-   errors. With chapter <a href="05-nonlinear-reconciliation.html#x9-470005">5</a> they make a one-semester graduate course.
-   </p></dd><dt class="description">
+   errors. With chapter <a href="05-nonlinear-reconciliation.html#nonlinear-reconciliation">5</a> they make a one-semester graduate course.
+   </p></dd><dt class="description"><a id="x3-4002x"></a>
 <span class="ec-lmbx-10x-x-109">Process engineers in a plant.</span> </dt><dd class="description">
-<!-- l. 53 --><p class="noindent"> After the core chapters, chapter <a href="09-designing-measurement-networks.html#x13-850009">9</a> (where to put the meters), chapter <a href="13-reconciliation-in-operation.html#x17-11900013">13</a>
-   (running reconciliation for years) and the complete case of chapter <a href="19-deployment-and-a-complete-case.html#x23-15200019">19</a>.
-   </p></dd><dt class="description">
+<!-- l. 53 --><p class="noindent"> After the core chapters, chapter <a href="09-designing-measurement-networks.html#designing-measurement-networks">9</a> (where to put the meters), chapter <a href="13-reconciliation-in-operation.html#reconciliation-in-operation">13</a>
+   (running reconciliation for years) and the complete case of chapter <a href="19-deployment-and-a-complete-case.html#deployment-and-a-complete-case">19</a>.
+   </p></dd><dt class="description"><a id="x3-4003x"></a>
 <span class="ec-lmbx-10x-x-109">Data scientists.</span> </dt><dd class="description">
-<!-- l. 54 --><p class="noindent"> Chapters <a href="01-where-models-meet-measurements.html#x5-70001">1</a>, <a href="02-measurements-errors-and-the-assumptions.html#x6-130002">2</a> and <a href="04-linear-reconciliation.html#x8-360004">4</a> for the idea and the estimator, then chapters <a href="11-learning-models-and-constraints-from.html#x15-10400011">11</a>
-   and <a href="12-bayesian-and-learning-based-reconciliation.html#x16-11000012">12</a> and Part IV; chapter <a href="03-from-flowsheet-to-equations-process.html#x7-230003">3</a> explains the structural questions that
+<!-- l. 54 --><p class="noindent"> Chapters <a href="01-where-models-meet-measurements.html#where-models-meet-measurements">1</a>, <a href="02-measurements-errors-and-the-assumptions.html#measurements-errors-and-assumptions">2</a> and <a href="04-linear-reconciliation.html#linear-reconciliation">4</a> for the idea and the estimator, then chapters <a href="11-learning-models-and-constraints-from.html#learning-models-and-constraints-from-reconciled-data">11</a>
+   and <a href="12-bayesian-and-learning-based-reconciliation.html#bayesian-and-learningbased-reconciliation">12</a> and Part IV; chapter <a href="03-from-flowsheet-to-equations-process.html#from-flowsheet-to-equations-process-models-as-graphs">3</a> explains the structural questions that
    data alone do not answer.
-   </p></dd><dt class="description">
+   </p></dd><dt class="description"><a id="x3-4004x"></a>
 <span class="ec-lmbx-10x-x-109">Soft-sensor developers.</span> </dt><dd class="description">
-<!-- l. 55 --><p class="noindent"> Part IV, after chapters <a href="04-linear-reconciliation.html#x8-360004">4</a> and <a href="06-when-the-assumptions-fail-gross.html#x10-590006">6</a>. The companion book <span class="ec-lmri-10x-x-109">Soft Sensors in
+<!-- l. 55 --><p class="noindent"> Part IV, after chapters <a href="04-linear-reconciliation.html#linear-reconciliation">4</a> and <a href="06-when-the-assumptions-fail-gross.html#when-the-assumptions-fail-gross-errors-nongaussian-errors-and-model-errors">6</a>. The companion book <span class="ec-lmri-10x-x-109">Soft Sensors in
    Python </span>develops the soft-sensor side in full; the two books refer to each
    other where their subjects meet.</p></dd></dl>
-<!-- l. 58 --><p class="noindent">
-</p>
-<h3 class="likesectionHead"><a id="x3-5000"></a>Worked examples, code and data</h3>
+<h3 class="likesectionHead" id="worked-examples-code-and-data"> <a id="x3-5000"></a>Worked examples, code and data</h3>
 <!-- l. 60 --><p class="noindent">Every important concept is introduced together with a worked example in a
-numbered, coloured box (Example 4.2 is the second example of chapter <a href="04-linear-reconciliation.html#x8-360004">4</a>). Each
+numbered, coloured box (Example 4.2 is the second example of chapter <a href="04-linear-reconciliation.html#linear-reconciliation">4</a>). Each
 box states the <span class="ec-lmri-10x-x-109">task</span>, shows the <span class="ec-lmri-10x-x-109">computation </span>as an excerpt of a runnable script,
 describes <span class="ec-lmri-10x-x-109">what we see </span>in the printed results and the figure, and ends with the
 <span class="ec-lmri-10x-x-109">lesson</span>. The scripts are part of the package: every listing carries a link to its page
@@ -92,8 +91,8 @@ run through the book.
 </p><!-- l. 62 --><p class="indent">   Most benchmarks are <span class="ec-lmri-10x-x-109">simulated</span>: the true values are known, so the errors of
 every estimate can be computed, and the text says so wherever it uses them.
 Several classical examples of the literature — the heat exchanger with a bypass
-and the ammonia plant of Narasimhan and Jordache [<a id="x3-5001"></a><a href="main_webli4.html#cite.0@narasimhan1999">1</a>], and the examples of
-Ripps and of Crowe and co-workers [<a id="x3-5002"></a><a href="main_webli4.html#cite.0@crowe1983">2</a>] — are reproduced with their published
+and the ammonia plant of Narasimhan and Jordache [<a id="x3-5001"></a><a id="page.17"></a><a href="#X0-narasimhan1999">1</a>], and the examples of
+Ripps and of Crowe and co-workers [<a id="x3-5002"></a><a href="#X0-crowe1983">2</a>] — are reproduced with their published
 data, so that the numbers can be compared with the originals. Part IV adds
 three industrial data sets of soft-sensor research, which the package downloads on
 first use.

@@ -25,7 +25,7 @@ model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='n
 <main class="content">
 
 <!-- l. 1 -->
-<h2 class="chapterHead"><span class="titlemark">Chapter 13</span><br/><a id="x17-11900013"></a>Reconciliation in operation</h2>
+<h2 class="chapterHead" id="reconciliation-in-operation"><span class="titlemark">Chapter 13</span><br/> <a id="x17-11900013"></a>Reconciliation in operation</h2>
 <div class="box roadmap">
 <!-- l. 3 --><p class="indent">   A reconciliation study answers a question once; a reconciliation service
 answers it every hour for years, while meters age, the plant changes and the
@@ -37,7 +37,7 @@ that keeps the whole chain reproducible.
 </p>
 </div>
 <!-- l. 10 --><p class="noindent"></p>
-<table class="tabular" id="TBL-53"><colgroup id="TBL-53-1g"><col id="TBL-53-1"/><col id="TBL-53-2"/></colgroup><tr id="TBL-53-1-"><td class="td01" id="TBL-53-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-53-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">How
+<table class="tabular" id="TBL-53"><colgroup id="TBL-53-1g"><col id="TBL-53-1"/><col id="TBL-53-2"/></colgroup><tr id="TBL-53-1-"><td class="td01" id="TBL-53-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent">Question         </p></td><td class="td10" id="TBL-53-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent">How
   does
   reconciliation
   stay
@@ -49,8 +49,8 @@ that keeps the whole chain reproducible.
   over
   months
   of
-  operation?</span> </p></td>
-</tr><tr id="TBL-53-2-"><td class="td01" id="TBL-53-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Given</span> </p></td><td class="td10" id="TBL-53-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">A
+  operation?                                                              </p></td>
+</tr><tr id="TBL-53-2-"><td class="td01" id="TBL-53-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent">Given             </p></td><td class="td10" id="TBL-53-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent">A
   reconciliation
   model;
   a
@@ -64,8 +64,8 @@ that keeps the whole chain reproducible.
   use
   the
   reconciled
-  data</span> </p></td>
-</tr><tr id="TBL-53-3-"><td class="td01" id="TBL-53-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Assumptions</span> </p></td><td class="td10" id="TBL-53-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Faults
+  data                                                                      </p></td>
+</tr><tr id="TBL-53-3-"><td class="td01" id="TBL-53-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent">Assumptions    </p></td><td class="td10" id="TBL-53-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent">Faults
   develop
   slowly
   or
@@ -77,8 +77,8 @@ that keeps the whole chain reproducible.
   from
   time
   to
-  time</span> </p></td>
-</tr><tr id="TBL-53-4-"><td class="td01" id="TBL-53-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-53-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Alarms
+  time                                                                      </p></td>
+</tr><tr id="TBL-53-4-"><td class="td01" id="TBL-53-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent">Result             </p></td><td class="td10" id="TBL-53-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent">Alarms
   for
   drifting
   meters
@@ -89,116 +89,114 @@ that keeps the whole chain reproducible.
   decisions;
   versioned,
   documented
-  models</span> </p></td>
-</tr><tr id="TBL-53-5-"><td class="td01" id="TBL-53-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">In
+  models                                                                  </p></td>
+</tr><tr id="TBL-53-5-"><td class="td01" id="TBL-53-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent">In
 the
-package</span> </p></td><td class="td10" id="TBL-53-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">BalanceMonitor</span><span class="ec-lmr-10">,
-  </span><span class="ec-lmtt-10">cusum</span><span class="ec-lmr-10">,
-  </span><span class="ec-lmtt-10">ewma</span><span class="ec-lmr-10">,
-  </span><span class="ec-lmtt-10">RetrainPolicy</span><span class="ec-lmr-10">,
-  </span><span class="ec-lmtt-10">ModelCard</span><span class="ec-lmr-10">,
-  </span><span class="ec-lmtt-10">ModelRegistry</span> </p></td>
-</tr><tr id="TBL-53-6-"><td class="td01" id="TBL-53-6-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"> </p></td>
+package           </p></td><td class="td10" id="TBL-53-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent">BalanceMonitor,
+  cusum,
+  ewma,
+  RetrainPolicy,
+  ModelCard,
+  ModelRegistry                                   </p></td>
 </tr></table>
 <h3 class="sectionHead" id="sec-13-1"><span class="titlemark">13.1   </span> <a id="x17-12000013.1"></a>From a study to a service</h3>
-<!-- l. 14 --><p class="noindent">Figure <a href="#x17-120001r1">13.1</a> shows the cycle of an online reconciliation service. Raw signals are
+<!-- l. 14 --><p class="noindent">Figure <a href="#reconciliation-as-a-service">13.1</a> shows the cycle of an online reconciliation service. Raw signals are
 checked for validity (range, frozen values, spikes) before anything else, because a
 frozen transmitter is a gross error that no balance needs to find. Steady windows
 are selected and averaged, or a dynamic estimator runs on every sample. The
 reconciliation produces reconciled values, estimates of unmeasured variables and
-parameters, and the statistics of chapter <a href="06-when-the-assumptions-fail-gross.html#x10-590006">6</a>. These are stored with the raw data
+parameters, and the statistics of chapter <a href="06-when-the-assumptions-fail-gross.html#when-the-assumptions-fail-gross-errors-nongaussian-errors-and-model-errors">6</a>. These are stored with the raw data
 and with the version of the model that produced them, and passed on to the
-users: accounting, optimisation, the models of chapter <a href="11-learning-models-and-constraints-from.html#x15-10400011">11</a>, the operators. The
+users: accounting, optimisation, the models of chapter <a href="11-learning-models-and-constraints-from.html#learning-models-and-constraints-from-reconciled-data">11</a>, the operators. The
 monitoring layer watches the statistics over time, and its decisions — check an
 instrument, revise the model, retrain a data-driven model — close the
 loop.
 </p>
 <figure class="figure">
-<!-- l. 17 --><p class="noindent"><img alt="Figure 13.1" src="main_web24x.svg"/>
+<!-- l. 17 --><p class="noindent" id="reconciliation-as-a-service"><img alt="Figure 13.1" src="main_web28x.svg"/>
 <a id="x17-120001r1"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.1. </span></span><span class="content"><span class="ec-lmr-10">The cycle of an online reconciliation service: validate, reconcile, store
+<figcaption class="caption"><span class="id">Figure 13.1. </span><span class="content">The cycle of an online reconciliation service: validate, reconcile, store
 with the model version, monitor over time, and act on the instruments, the model
-or the models that use the data.</span>
+or the models that use the data.
 </span></figcaption><!-- tex4ht:label?: x17-120001r1  -->
 </figure>
 <!-- l. 35 --><p class="indent">   The cycle is the reconciliation counterpart of the lifecycle that the
 machine-learning community describes as MLOps or CRISP-ML(Q): versioned
-data and models, automated validation, monitoring and controlled updates [<a id="x17-120002"></a><a href="main_webli4.html#cite.0@studer2021">79</a>,
-<a id="x17-120003"></a><a href="main_webli4.html#cite.0@kreuzberger2023">80</a>]. Reconciliation brings something the generic lifecycle lacks, a physical
+data and models, automated validation, monitoring and controlled updates [<a id="x17-120002"></a><a id="page.358"></a><a href="#X0-studer2021">79</a>,
+<a id="x17-120003"></a><a href="#X0-kreuzberger2023">80</a>]. Reconciliation brings something the generic lifecycle lacks, a physical
 reference: whether the data obey the balances can be tested on every sample,
 without waiting for labels.
+   
 </p>
 <h3 class="sectionHead" id="sec-13-2"><span class="titlemark">13.2   </span> <a id="x17-12100013.2"></a>Monitoring slow faults</h3>
-<!-- l. 39 --><p class="noindent">The tests of chapter <a href="06-when-the-assumptions-fail-gross.html#x10-590006">6</a> judge one sample at a time. They catch a meter that
+<!-- l. 39 --><p class="noindent">The tests of chapter <a href="06-when-the-assumptions-fail-gross.html#when-the-assumptions-fail-gross-errors-nongaussian-errors-and-model-errors">6</a> judge one sample at a time. They catch a meter that
 jumps; they miss a meter that drifts, because at every instant the drift is
 small compared with the noise. Over many samples the standardised
 adjustment of the drifting meter acquires a mean that moves away from
 zero, and the classical charts of statistical process control detect such
 a shift: the exponentially weighted moving average (EWMA) and the
-cumulative sum (CUSUM) [<a id="x17-121001"></a><a href="main_webli4.html#cite.0@macgregor1995">81</a>]. Applied to the measurement-test statistics of a
+cumulative sum (CUSUM) [<a id="x17-121001"></a><a href="#X0-macgregor1995">81</a>]. Applied to the measurement-test statistics of a
 reconciliation service, they turn the residuals into an early warning of calibration
 drift.
 </p>
-<div class="box exbox">
+<div class="box exbox" id="examplesoperationplotdriftpy">
 <a id="x17-121002r1"></a>
-<!-- l. 41 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 13.1 A slowly drifting meter</span>
-</p><!-- l. 43 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Reconcile the teaching plant every hour for thirty simulated
+<!-- l. 41 --><p class="noindent">Example 13.1 A slowly drifting meter
+</p><!-- l. 43 --><p class="noindent">Task.  Reconcile the teaching plant every hour for thirty simulated
 days; from day 10 the reactor-feed meter F2 drifts upwards by
-0.3<!-- l. 43 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>
+0.3<!-- l. 43 --><math display="inline"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mtext mathvariant="normal">kg∕h</mtext></mstyle></mrow></math>
 per day. Compare the per-sample measurement test with a CUSUM chart of the
 same statistic.
-</p><!-- l. 45 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 46 --><pre class="lstinputlisting" id="listing-62"><span class="label"><a id="x17-121004r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x = teaching_plant()</span> 
-</span><span class="label"><a id="x17-121005r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">meters</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
-<span class="label"><a id="x17-121006r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sig</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1.5,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2.5,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">2.5,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1.2,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1.6}</span> 
-</span><span class="label"><a id="x17-121007r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">hours</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.arange(30 * 24)</span> 
-</span><span class="label"><a id="x17-121008r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">drift</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.clip(hours / 24 - 10, 0,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> <span class="ec-lmtt-9">* 0.3</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">kg/h, from day 10</span> 
-</span><span class="label"><a id="x17-121009r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">z</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">flagged = [], []</span> 
-</span><span class="label"><a id="x17-121010r36"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">h, d</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">zip</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">hours</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">drift):</span> 
-</span><span class="label"><a id="x17-121011r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">y = {</span> 
-</span><span class="label"><a id="x17-121012r38"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">s: x[s] + rng.normal(0, sig[s]) + (d</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s ==</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.0)</span> 
-</span><span class="label"><a id="x17-121013r39"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">meters</span> 
-</span><span class="label"><a id="x17-121014r40"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">}</span> 
-</span><span class="label"><a id="x17-121015r41"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">mt = measurement_test(reconcile(net, y, sig))</span> 
-</span><span class="label"><a id="x17-121016r42"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">mt.index = meters</span> 
-</span><span class="label"><a id="x17-121017r43"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">z.append(mt.loc[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">z</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
-<span class="label"><a id="x17-121018r44"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">flagged.append(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">bool</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">mt</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">loc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">suspect</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x17-121019r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">z</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array(z)</span> 
-</span><span class="label"><a id="x17-121020r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">chart</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= cusum(z, mu0=0.0, sigma=1.0, k=0.5, h=5.0)</span> 
-</span><span class="label"><a id="x17-121021r47"></a></span><span style="color:#000000"><span class="ec-lmtt-9">first</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= hours[chart[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">alarm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_numpy</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">][0]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">/ 24</span> 
-</span><span class="label"><a id="x17-121022r48"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
-<span class="label"><a id="x17-121023r49"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">per</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">sample</span></span><span style="color:#008662"> <span class="ec-lmtt-9">test flags F2 in %.1f %% of the hours after day 10"</span> 
-</span><span class="label"><a id="x17-121024r50"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">% (100 * np.mean(np.array(flagged)[hours &gt;= 240]))</span> 
-</span><span class="label"><a id="x17-121025r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x17-121026r52"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
-<span class="label"><a id="x17-121027r53"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">CUSUM</span></span><span style="color:#008662"> <span class="ec-lmtt-9">alarm on day %.1f, when the drift was %.2f kg/h (%.2f sigma of "</span> 
-</span><span class="label"><a id="x17-121028r54"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">the</span></span><span style="color:#008662"> <span class="ec-lmtt-9">meter)"</span> 
-</span><span class="label"><a id="x17-121029r55"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">% (first, (first - 10) * 0.3, (first - 10) * 0.3 / 2.5)</span> 
-</span><span class="label"><a id="x17-121030r56"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+</p><!-- l. 45 --><p class="noindent">Computation.   </p><!-- l. 46 --><pre class="lstinputlisting" id="listing-62"><span class="label"><a id="x17-121003r30"></a></span><span style="color:#000000">net, x = teaching_plant() 
+</span><span class="label"><a id="x17-121004r31"></a></span><span style="color:#000000">meters = [</span><span style="color:#008662">"F1"</span><span style="color:#000000">, </span><span style="color:#008662">"F2"</span><span style="color:#000000">, </span><span style="color:#008662">"F3"</span><span style="color:#000000">, </span><span style="color:#008662">"F4"</span><span style="color:#000000">, </span><span style="color:#008662">"F6"</span><span style="color:#000000">] 
+</span><span class="label"><a id="x17-121005r32"></a></span><span style="color:#000000">sig = {</span><span style="color:#008662">"F1"</span><span style="color:#000000">: 1.5, </span><span style="color:#008662">"F2"</span><span style="color:#000000">: 2.5, </span><span style="color:#008662">"F3"</span><span style="color:#000000">: 2.5, </span><span style="color:#008662">"F4"</span><span style="color:#000000">: 1.2, </span><span style="color:#008662">"F6"</span><span style="color:#000000">: 1.6} 
+</span><span class="label"><a id="x17-121006r33"></a></span><span style="color:#000000">hours = np.arange(30 * 24) 
+</span><span class="label"><a id="x17-121007r34"></a></span><span style="color:#000000">drift = np.clip(hours / 24 - 10, 0, </span><span style="color:#285780">None</span><span style="color:#000000">) * 0.3  </span><span style="color:#6B7785"># kg/h, from day 10 
+</span><span class="label"><a id="x17-121008r35"></a></span><span style="color:#000000">z, flagged = [], [] 
+</span><span class="label"><a id="x17-121009r36"></a></span><span style="color:#285780">for</span><span style="color:#000000"> h, d </span><span style="color:#285780">in</span><span style="color:#000000"> </span><span style="color:#285780">zip</span><span style="color:#000000">(hours, drift): 
+</span><span class="label"><a id="x17-121010r37"></a></span><span style="color:#000000">    y = { 
+</span><span class="label"><a id="x17-121011r38"></a></span><span style="color:#000000">        s: x[s] + rng.normal(0, sig[s]) + (d </span><span style="color:#285780">if</span><span style="color:#000000"> s == </span><span style="color:#008662">"F2"</span><span style="color:#000000"> </span><span style="color:#285780">else</span><span style="color:#000000"> 0.0) 
+</span><span class="label"><a id="x17-121012r39"></a></span><span style="color:#000000">        </span><span style="color:#285780">for</span><span style="color:#000000"> s </span><span style="color:#285780">in</span><span style="color:#000000"> meters 
+</span><span class="label"><a id="x17-121013r40"></a></span><span style="color:#000000">    } 
+</span><span class="label"><a id="x17-121014r41"></a></span><span style="color:#000000">    mt = measurement_test(reconcile(net, y, sig)) 
+</span><span class="label"><a id="x17-121015r42"></a></span><span style="color:#000000">    mt.index = meters 
+</span><span class="label"><a id="x17-121016r43"></a></span><span style="color:#000000">    z.append(mt.loc[</span><span style="color:#008662">"F2"</span><span style="color:#000000">, </span><span style="color:#008662">"z"</span><span style="color:#000000">]) 
+</span><span class="label"><a id="x17-121017r44"></a></span><span style="color:#000000">    flagged.append(</span><span style="color:#285780">bool</span><span style="color:#000000">(mt.loc[</span><span style="color:#008662">"F2"</span><span style="color:#000000">, </span><span style="color:#008662">"suspect"</span><span style="color:#000000">])) 
+</span><span class="label"><a id="x17-121018r45"></a></span><span style="color:#000000">z = np.array(z) 
+</span><span class="label"><a id="x17-121019r46"></a></span><span style="color:#000000">chart = cusum(z, mu0=0.0, sigma=1.0, k=0.5, h=5.0) 
+</span><span class="label"><a id="x17-121020r47"></a></span><span style="color:#000000">first = hours[chart[</span><span style="color:#008662">"alarm"</span><span style="color:#000000">].to_numpy()][0] / 24 
+</span><span class="label"><a id="x17-121021r48"></a></span><span style="color:#285780">print</span><span style="color:#000000">( 
+</span><span class="label"><a id="x17-121022r49"></a></span><span style="color:#000000">    </span><span style="color:#008662">"per-sample test flags F2 in %.1f %% of the hours after day 10" 
+</span><span class="label"><a id="x17-121023r50"></a></span><span style="color:#000000">    % (100 * np.mean(np.array(flagged)[hours &gt;= 240])) 
+</span><span class="label"><a id="x17-121024r51"></a></span><span style="color:#000000">) 
+</span><span class="label"><a id="x17-121025r52"></a></span><span style="color:#285780">print</span><span style="color:#000000">( 
+</span><span class="label"><a id="x17-121026r53"></a></span><span style="color:#000000">    </span><span style="color:#008662">"CUSUM alarm on day %.1f, when the drift was %.2f kg/h (%.2f sigma of " 
+</span><span class="label"><a id="x17-121027r54"></a></span><span style="color:#000000">    </span><span style="color:#008662">"the meter)" 
+</span><span class="label"><a id="x17-121028r55"></a></span><span style="color:#000000">    % (first, (first - 10) * 0.3, (first - 10) * 0.3 / 2.5) 
+</span><span class="label"><a id="x17-121029r56"></a></span><span style="color:#000000">)</span>
    </pre>
-<!-- l. 46 --><p class="noindent"><span class="ec-lmr-8">Example
-                                               </span><span class="ec-lmtt-8">13_operation/plot_01_drift</span><span class="ec-lmr-8">:</span>
-<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/13_operation/plot_01_drift.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 46 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
-<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/13_operation/plot_01_drift.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
-</p>
+                                                              Example
+                                               13_operation/plot_01_drift:
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/13_operation/plot_01_drift.html" target="_blank" rel="noopener">gallery</a> <!-- l. 46 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/13_operation/plot_01_drift.ipynb" target="_blank" rel="noopener">Colab</a>
 <figure class="figure">
-<!-- l. 48 --><p class="noindent"><img alt="Figure 13.2" class="exfig" src="figures/13_operation/plot_01_drift_1.png"/><a id="x17-121033r2"></a>
+<!-- l. 48 --><p class="noindent" id="detecting-a-slow-drift"><img alt="Figure 13.2" class="exfig" src="figures/13_operation/plot_01_drift_1.png"/><a id="x17-121032r2"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.2. </span></span><span class="content"><span class="ec-lmr-10">Hourly reconciliation of the teaching plant for 30 days; from day 10
+<figcaption class="caption"><span class="id">Figure 13.2. </span><span class="content">Hourly reconciliation of the teaching plant for 30 days; from day 10
 (dotted) the reactor-feed meter drifts. Top: the measurement-test statistic of the
 meter, sample by sample. Bottom: its CUSUM chart, which crosses the limit five
-days into the drift.</span> </span></figcaption><!-- tex4ht:label?: x17-121033r2  -->
+days into the drift.                                                     </span></figcaption><!-- tex4ht:label?: x17-121032r2  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/13_operation/plot_01_drift.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/13_operation/plot_01_drift.html" target="_blank" rel="noopener">Example <code>plot_01_drift.py</code> in the gallery</a></p></figure>
-<!-- l. 50 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>After the onset the per-sample measurement test flags the meter in
+<!-- l. 50 --><p class="noindent">What we see.  After the onset the per-sample measurement test flags the meter in
 only 10 percent of the hours, too rarely and too irregularly to act on. A CUSUM
 chart of the same statistic, with a reference value of half a standard deviation
 and a limit of five, raises an alarm on day 15.3, when the drift has reached
-1.6<!-- l. 50 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math>,
-two thirds of the meter’s standard deviation (fig. <a href="#x17-121033r2">13.2</a>). The meter can be
+1.6<!-- l. 50 --><math display="inline"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mtext mathvariant="normal">kg∕h</mtext></mstyle></mrow></math>,
+two thirds of the meter’s standard deviation (fig. <a href="#detecting-a-slow-drift">13.2</a>). The meter can be
 recalibrated long before its error matters for the balances, and the equivalent sets
-of section <a href="03-from-flowsheet-to-equations-process.html#x7-300003.6">3.6</a> tell in advance which drifts such a chart can attribute to a single
+of section <a href="03-from-flowsheet-to-equations-process.html#meter-by-meter">3.6</a> tell in advance which drifts such a chart can attribute to a single
 meter.
-</p><!-- l. 52 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Slow faults need memory: a CUSUM of the measurement test
+</p><!-- l. 52 --><p class="noindent">Lesson.  Slow faults need memory: a CUSUM of the measurement test
 accumulates evidence that a single sample cannot provide.
 </p>
 </div>
@@ -214,115 +212,113 @@ postpone any retraining, since inputs that violate the balances are not
 trustworthy training data; a laboratory bias with clean balances calls for
 retraining.
 </p>
-<div class="box exbox">
+<div class="box exbox" id="examplesoperationplotpolicypy">
 <a id="x17-122001r2"></a>
-<!-- l. 60 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 13.2 A maintenance policy in operation</span>
-</p><!-- l. 62 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Run the purity model of example <a href="11-learning-models-and-constraints-from.html#x15-107001r2">11.2</a> for sixty
+<!-- l. 60 --><p class="noindent">Example 13.2 A maintenance policy in operation
+</p><!-- l. 62 --><p class="noindent">Task.  Run the purity model of example <a href="11-learning-models-and-constraints-from.html#x15-107001r2">11.2</a> for sixty
 simulated days. On day 20 the recycle meter starts to read
-8<!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mi>kg</mi><mo class="MathClass-bin" stretchy="false">∕</mo><mi>h</mi></mstyle></mrow></math> too
+8<!-- l. 62 --><math display="inline"><mrow><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mtext mathvariant="normal">kg∕h</mtext></mstyle></mrow></math> too
 high and is repaired on day 30; on day 40 the catalyst is replaced, which lowers
 the purity by 0.6 percentage points at the same recycle ratio. Evaluate the policy
-once a day.
                                                                      
 
                                                                      
-</p><!-- l. 64 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 65 --><pre class="lstinputlisting" id="listing-63"><span class="label"><a id="x17-122003r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">net</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_ = teaching_plant()</span> 
-</span><span class="label"><a id="x17-122004r44"></a></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= net.incidence()</span> 
-</span><span class="label"><a id="x17-122005r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([1.5, 2.5, 2.5, 1.2, 1.8, 1.6, 0.4])</span> 
-</span><span class="label"><a id="x17-122006r46"></a></span> 
-<span class="label"><a id="x17-122007r47"></a></span> 
-<span class="label"><a id="x17-122008r48"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hour(ratio, day):</span> 
-</span><span class="label"><a id="x17-122009r49"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">feed = 100 + 6 * rng.standard_normal()</span> 
-</span><span class="label"><a id="x17-122010r50"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">recycle, purge = ratio * feed, 0.08 * feed</span> 
-</span><span class="label"><a id="x17-122011r51"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">x = np.array(</span> 
-</span><span class="label"><a id="x17-122012r52"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">[</span> 
-</span><span class="label"><a id="x17-122013r53"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">feed,</span> 
-</span><span class="label"><a id="x17-122014r54"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">feed + recycle,</span> 
-</span><span class="label"><a id="x17-122015r55"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">feed + recycle,</span> 
-</span><span class="label"><a id="x17-122016r56"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">feed - purge,</span> 
-</span><span class="label"><a id="x17-122017r57"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">recycle + purge,</span> 
-</span><span class="label"><a id="x17-122018r58"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">recycle,</span> 
-</span><span class="label"><a id="x17-122019r59"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">purge,</span> 
-</span><span class="label"><a id="x17-122020r60"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">]</span> 
-</span><span class="label"><a id="x17-122021r61"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x17-122022r62"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">y = x + rng.normal(0, sigma)</span> 
-</span><span class="label"><a id="x17-122023r63"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">day &gt;= 20</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">and</span></span><span style="color:#000000"> <span class="ec-lmtt-9">day &lt; 30:</span> 
-</span><span class="label"><a id="x17-122024r64"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">y[5] += 8.0</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">recycle meter fault, repaired on day 30</span> 
-</span><span class="label"><a id="x17-122025r65"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">purity = (</span> 
-</span><span class="label"><a id="x17-122026r66"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">99.5</span> 
-</span><span class="label"><a id="x17-122027r67"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">- 6.0 * np.exp(-3.0 * (ratio - 0.5))</span> 
-</span><span class="label"><a id="x17-122028r68"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">- (0.6</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">day &gt;= 40</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.0)</span> 
-</span><span class="label"><a id="x17-122029r69"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x17-122030r70"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y, purity</span> 
-</span><span class="label"><a id="x17-122031r71"></a></span> 
-<span class="label"><a id="x17-122032r72"></a></span> 
-<span class="label"><a id="x17-122033r73"></a></span><span style="color:#000000"><span class="ec-lmtt-9">train</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [hour(rng.uniform(0.5, 1.1), 0)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(400)</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
-<span class="label"><a id="x17-122034r74"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Ytr</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([t[0]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">train])</span> 
-</span><span class="label"><a id="x17-122035r75"></a></span><span style="color:#000000"><span class="ec-lmtt-9">lab_tr</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([t[1]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">train]) + rng.normal(0, 0.1, 400)</span> 
-</span><span class="label"><a id="x17-122036r76"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ratio</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= FunctionTransformer(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Y: (Y[:, 5] / Y[:, 0])[:,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
-<span class="label"><a id="x17-122037r77"></a></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= make_pipeline(</span> 
-</span><span class="label"><a id="x17-122038r78"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">ReconcilingTransformer(B, sigma),</span> 
-</span><span class="label"><a id="x17-122039r79"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">ratio,</span> 
-</span><span class="label"><a id="x17-122040r80"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">PolynomialFeatures(3),</span> 
-</span><span class="label"><a id="x17-122041r81"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">Ridge(1e-6),</span> 
-</span><span class="label"><a id="x17-122042r82"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">Ytr</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lab_tr)</span> 
-</span><span class="label"><a id="x17-122043r83"></a></span><span style="color:#000000"><span class="ec-lmtt-9">val</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [hour(rng.uniform(0.6, 1.0), 0)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(200)</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
-<span class="label"><a id="x17-122044r84"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rmse_val</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
-<span class="label"><a id="x17-122045r85"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">np.sqrt(</span> 
-</span><span class="label"><a id="x17-122046r86"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">np.mean(</span> 
-</span><span class="label"><a id="x17-122047r87"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">(</span> 
-</span><span class="label"><a id="x17-122048r88"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">model.predict(np.array([v[0]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">val]))</span> 
-</span><span class="label"><a id="x17-122049r89"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">- np.array([v[1]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">val])</span> 
-</span><span class="label"><a id="x17-122050r90"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x17-122051r91"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">** 2</span> 
-</span><span class="label"><a id="x17-122052r92"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x17-122053r93"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x17-122054r94"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x17-122055r95"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">validation</span></span><span style="color:#008662"> <span class="ec-lmtt-9">RMSE %.3f %%"</span></span><span style="color:#000000"> <span class="ec-lmtt-9">% rmse_val)</span> 
-</span><span class="label"><a id="x17-122056r96"></a></span><span style="color:#000000"><span class="ec-lmtt-9">policy</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= RetrainPolicy(</span> 
-</span><span class="label"><a id="x17-122057r97"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">max_violation_rate=0.2, max_lab_bias=2.5, min_lab_samples=8</span> 
-</span><span class="label"><a id="x17-122058r98"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x17-122059r99"></a></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">viol, lab_err = [], [], []</span> 
-</span><span class="label"><a id="x17-122060r100"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">day</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(60)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
-<span class="label"><a id="x17-122061r101"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">r = rng.uniform(0.6, 1.0)</span> 
-</span><span class="label"><a id="x17-122062r102"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">samples = [</span> 
-</span><span class="label"><a id="x17-122063r103"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">hour(r + 0.02 * rng.standard_normal(), day)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(24)</span></span> 
-<span class="label"><a id="x17-122064r104"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">]</span> 
-</span><span class="label"><a id="x17-122065r105"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">viol += [</span> 
-</span><span class="label"><a id="x17-122066r106"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">global_test(reconcile_linear(B, y, sigma))[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">gross_error</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
-<span class="label"><a id="x17-122067r107"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y, _</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">samples</span> 
-</span><span class="label"><a id="x17-122068r108"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">]</span> 
-</span><span class="label"><a id="x17-122069r109"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">y, purity = samples[12]</span> 
-</span><span class="label"><a id="x17-122070r110"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">lab_err.append(purity + rng.normal(0, 0.1) - model.predict(y[</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0])</span></span> 
-<span class="label"><a id="x17-122071r111"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">d = policy.evaluate(</span> 
-</span><span class="label"><a id="x17-122072r112"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">np.mean(viol[-48:]), np.array(lab_err[-8:]), rmse_val</span> 
-</span><span class="label"><a id="x17-122073r113"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x17-122074r114"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">log.append(</span> 
-</span><span class="label"><a id="x17-122075r115"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">{</span> 
-</span><span class="label"><a id="x17-122076r116"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">day</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">day,</span> 
-</span><span class="label"><a id="x17-122077r117"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">violations</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.mean(viol[-48:]),</span> 
-</span><span class="label"><a id="x17-122078r118"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lab_bias</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.mean(lab_err[-8:]),</span> 
-</span><span class="label"><a id="x17-122079r119"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">action</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">d.action,</span> 
-</span><span class="label"><a id="x17-122080r120"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">}</span> 
-</span><span class="label"><a id="x17-122081r121"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x17-122082r122"></a></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(log)</span> 
-</span><span class="label"><a id="x17-122083r123"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">log</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">groupby</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">action</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">day</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">agg</span></span><span style="color:#000000"><span class="ec-lmtt-9">([</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">max</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">count</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+once a day.
+</p><!-- l. 64 --><p class="noindent">Computation.   </p><!-- l. 65 --><pre class="lstinputlisting" id="listing-63"><span class="label"><a id="x17-122002r43"></a></span><span style="color:#000000">net, _ = teaching_plant() 
+</span><span class="label"><a id="x17-122003r44"></a></span><span style="color:#000000">B = net.incidence() 
+</span><span class="label"><a id="x17-122004r45"></a></span><span style="color:#000000">sigma = np.array([1.5, 2.5, 2.5, 1.2, 1.8, 1.6, 0.4]) 
+</span><span class="label"><a id="x17-122005r46"></a></span> 
+<span class="label"><a id="x17-122006r47"></a></span> 
+<span class="label"><a id="x17-122007r48"></a></span><span style="color:#285780">def</span><span style="color:#000000"> hour(ratio, day): 
+</span><span class="label"><a id="x17-122008r49"></a></span><span style="color:#000000">    feed = 100 + 6 * rng.standard_normal() 
+</span><span class="label"><a id="x17-122009r50"></a></span><span style="color:#000000">    recycle, purge = ratio * feed, 0.08 * feed 
+</span><span class="label"><a id="x17-122010r51"></a></span><span style="color:#000000">    x = np.array( 
+</span><span class="label"><a id="x17-122011r52"></a></span><span style="color:#000000">        [ 
+</span><span class="label"><a id="x17-122012r53"></a></span><span style="color:#000000">            feed, 
+</span><span class="label"><a id="x17-122013r54"></a></span><span style="color:#000000">            feed + recycle, 
+</span><span class="label"><a id="x17-122014r55"></a></span><span style="color:#000000">            feed + recycle, 
+</span><span class="label"><a id="x17-122015r56"></a></span><span style="color:#000000">            feed - purge, 
+</span><span class="label"><a id="x17-122016r57"></a></span><span style="color:#000000">            recycle + purge, 
+</span><span class="label"><a id="x17-122017r58"></a></span><span style="color:#000000">            recycle, 
+</span><span class="label"><a id="x17-122018r59"></a></span><span style="color:#000000">            purge, 
+</span><span class="label"><a id="x17-122019r60"></a></span><span style="color:#000000">        ] 
+</span><span class="label"><a id="x17-122020r61"></a></span><span style="color:#000000">    ) 
+</span><span class="label"><a id="x17-122021r62"></a></span><span style="color:#000000">    y = x + rng.normal(0, sigma) 
+</span><span class="label"><a id="x17-122022r63"></a></span><span style="color:#000000">    </span><span style="color:#285780">if</span><span style="color:#000000"> day &gt;= 20 </span><span style="color:#285780">and</span><span style="color:#000000"> day &lt; 30: 
+</span><span class="label"><a id="x17-122023r64"></a></span><span style="color:#000000">        y[5] += 8.0  </span><span style="color:#6B7785"># recycle meter fault, repaired on day 30 
+</span><span class="label"><a id="x17-122024r65"></a></span><span style="color:#000000">    purity = ( 
+</span><span class="label"><a id="x17-122025r66"></a></span><span style="color:#000000">        99.5 
+</span><span class="label"><a id="x17-122026r67"></a></span><span style="color:#000000">        - 6.0 * np.exp(-3.0 * (ratio - 0.5)) 
+</span><span class="label"><a id="x17-122027r68"></a></span><span style="color:#000000">        - (0.6 </span><span style="color:#285780">if</span><span style="color:#000000"> day &gt;= 40 </span><span style="color:#285780">else</span><span style="color:#000000"> 0.0) 
+</span><span class="label"><a id="x17-122028r69"></a></span><span style="color:#000000">    ) 
+</span><span class="label"><a id="x17-122029r70"></a></span><span style="color:#000000">    </span><span style="color:#285780">return</span><span style="color:#000000"> y, purity 
+</span><span class="label"><a id="x17-122030r71"></a></span> 
+<span class="label"><a id="x17-122031r72"></a></span> 
+<span class="label"><a id="x17-122032r73"></a></span><span style="color:#000000">train = [hour(rng.uniform(0.5, 1.1), 0) </span><span style="color:#285780">for</span><span style="color:#000000"> _ </span><span style="color:#285780">in</span><span style="color:#000000"> </span><span style="color:#285780">range</span><span style="color:#000000">(400)] 
+</span><span class="label"><a id="x17-122033r74"></a></span><span style="color:#000000">Ytr = np.array([t[0] </span><span style="color:#285780">for</span><span style="color:#000000"> t </span><span style="color:#285780">in</span><span style="color:#000000"> train]) 
+</span><span class="label"><a id="x17-122034r75"></a></span><span style="color:#000000">lab_tr = np.array([t[1] </span><span style="color:#285780">for</span><span style="color:#000000"> t </span><span style="color:#285780">in</span><span style="color:#000000"> train]) + rng.normal(0, 0.1, 400) 
+</span><span class="label"><a id="x17-122035r76"></a></span><span style="color:#000000">ratio = FunctionTransformer(</span><span style="color:#285780">lambda</span><span style="color:#000000"> Y: (Y[:, 5] / Y[:, 0])[:, </span><span style="color:#285780">None</span><span style="color:#000000">]) 
+</span><span class="label"><a id="x17-122036r77"></a></span><span style="color:#000000">model = make_pipeline( 
+</span><span class="label"><a id="x17-122037r78"></a></span><span style="color:#000000">    ReconcilingTransformer(B, sigma), 
+</span><span class="label"><a id="x17-122038r79"></a></span><span style="color:#000000">    ratio, 
+</span><span class="label"><a id="x17-122039r80"></a></span><span style="color:#000000">    PolynomialFeatures(3), 
+</span><span class="label"><a id="x17-122040r81"></a></span><span style="color:#000000">    Ridge(1e-6), 
+</span><span class="label"><a id="x17-122041r82"></a></span><span style="color:#000000">).fit(Ytr, lab_tr) 
+</span><span class="label"><a id="x17-122042r83"></a></span><span style="color:#000000">val = [hour(rng.uniform(0.6, 1.0), 0) </span><span style="color:#285780">for</span><span style="color:#000000"> _ </span><span style="color:#285780">in</span><span style="color:#000000"> </span><span style="color:#285780">range</span><span style="color:#000000">(200)] 
+</span><span class="label"><a id="x17-122043r84"></a></span><span style="color:#000000">rmse_val = </span><span style="color:#285780">float</span><span style="color:#000000">( 
+</span><span class="label"><a id="x17-122044r85"></a></span><span style="color:#000000">    np.sqrt( 
+</span><span class="label"><a id="x17-122045r86"></a></span><span style="color:#000000">        np.mean( 
+</span><span class="label"><a id="x17-122046r87"></a></span><span style="color:#000000">            ( 
+</span><span class="label"><a id="x17-122047r88"></a></span><span style="color:#000000">                model.predict(np.array([v[0] </span><span style="color:#285780">for</span><span style="color:#000000"> v </span><span style="color:#285780">in</span><span style="color:#000000"> val])) 
+</span><span class="label"><a id="x17-122048r89"></a></span><span style="color:#000000">                - np.array([v[1] </span><span style="color:#285780">for</span><span style="color:#000000"> v </span><span style="color:#285780">in</span><span style="color:#000000"> val]) 
+</span><span class="label"><a id="x17-122049r90"></a></span><span style="color:#000000">            ) 
+</span><span class="label"><a id="x17-122050r91"></a></span><span style="color:#000000">            ** 2 
+</span><span class="label"><a id="x17-122051r92"></a></span><span style="color:#000000">        ) 
+</span><span class="label"><a id="x17-122052r93"></a></span><span style="color:#000000">    ) 
+</span><span class="label"><a id="x17-122053r94"></a></span><span style="color:#000000">) 
+</span><span class="label"><a id="x17-122054r95"></a></span><span style="color:#285780">print</span><span style="color:#000000">(</span><span style="color:#008662">"validation RMSE %.3f %%"</span><span style="color:#000000"> % rmse_val) 
+</span><span class="label"><a id="x17-122055r96"></a></span><span style="color:#000000">policy = RetrainPolicy( 
+</span><span class="label"><a id="x17-122056r97"></a></span><span style="color:#000000">    max_violation_rate=0.2, max_lab_bias=2.5, min_lab_samples=8 
+</span><span class="label"><a id="x17-122057r98"></a></span><span style="color:#000000">) 
+</span><span class="label"><a id="x17-122058r99"></a></span><span style="color:#000000">log, viol, lab_err = [], [], [] 
+</span><span class="label"><a id="x17-122059r100"></a></span><span style="color:#285780">for</span><span style="color:#000000"> day </span><span style="color:#285780">in</span><span style="color:#000000"> </span><span style="color:#285780">range</span><span style="color:#000000">(60): 
+</span><span class="label"><a id="x17-122060r101"></a></span><span style="color:#000000">    r = rng.uniform(0.6, 1.0) 
+</span><span class="label"><a id="x17-122061r102"></a></span><span style="color:#000000">    samples = [ 
+</span><span class="label"><a id="x17-122062r103"></a></span><span style="color:#000000">        hour(r + 0.02 * rng.standard_normal(), day) </span><span style="color:#285780">for</span><span style="color:#000000"> _ </span><span style="color:#285780">in</span><span style="color:#000000"> </span><span style="color:#285780">range</span><span style="color:#000000">(24) 
+</span><span class="label"><a id="x17-122063r104"></a></span><span style="color:#000000">    ] 
+</span><span class="label"><a id="x17-122064r105"></a></span><span style="color:#000000">    viol += [ 
+</span><span class="label"><a id="x17-122065r106"></a></span><span style="color:#000000">        global_test(reconcile_linear(B, y, sigma))[</span><span style="color:#008662">"gross_error"</span><span style="color:#000000">] 
+</span><span class="label"><a id="x17-122066r107"></a></span><span style="color:#000000">        </span><span style="color:#285780">for</span><span style="color:#000000"> y, _ </span><span style="color:#285780">in</span><span style="color:#000000"> samples 
+</span><span class="label"><a id="x17-122067r108"></a></span><span style="color:#000000">    ] 
+</span><span class="label"><a id="x17-122068r109"></a></span><span style="color:#000000">    y, purity = samples[12] 
+</span><span class="label"><a id="x17-122069r110"></a></span><span style="color:#000000">    lab_err.append(purity + rng.normal(0, 0.1) - model.predict(y[</span><span style="color:#285780">None</span><span style="color:#000000">])[0]) 
+</span><span class="label"><a id="x17-122070r111"></a></span><span style="color:#000000">    d = policy.evaluate( 
+</span><span class="label"><a id="x17-122071r112"></a></span><span style="color:#000000">        np.mean(viol[-48:]), np.array(lab_err[-8:]), rmse_val 
+</span><span class="label"><a id="x17-122072r113"></a></span><span style="color:#000000">    ) 
+</span><span class="label"><a id="x17-122073r114"></a></span><span style="color:#000000">    log.append( 
+</span><span class="label"><a id="x17-122074r115"></a></span><span style="color:#000000">        { 
+</span><span class="label"><a id="x17-122075r116"></a></span><span style="color:#000000">            </span><span style="color:#008662">"day"</span><span style="color:#000000">: day, 
+</span><span class="label"><a id="x17-122076r117"></a></span><span style="color:#000000">            </span><span style="color:#008662">"violations"</span><span style="color:#000000">: np.mean(viol[-48:]), 
+</span><span class="label"><a id="x17-122077r118"></a></span><span style="color:#000000">            </span><span style="color:#008662">"lab_bias"</span><span style="color:#000000">: np.mean(lab_err[-8:]), 
+</span><span class="label"><a id="x17-122078r119"></a></span><span style="color:#000000">            </span><span style="color:#008662">"action"</span><span style="color:#000000">: d.action, 
+</span><span class="label"><a id="x17-122079r120"></a></span><span style="color:#000000">        } 
+</span><span class="label"><a id="x17-122080r121"></a></span><span style="color:#000000">    ) 
+</span><span class="label"><a id="x17-122081r122"></a></span><span style="color:#000000">log = pd.DataFrame(log) 
+</span><span class="label"><a id="x17-122082r123"></a></span><span style="color:#285780">print</span><span style="color:#000000">(log.groupby(</span><span style="color:#008662">"action"</span><span style="color:#000000">)[</span><span style="color:#008662">"day"</span><span style="color:#000000">].agg([</span><span style="color:#008662">"min"</span><span style="color:#000000">, </span><span style="color:#008662">"max"</span><span style="color:#000000">, </span><span style="color:#008662">"count"</span><span style="color:#000000">]))</span>
    </pre>
-<!-- l. 65 --><p class="noindent"><span class="ec-lmr-8">Example
-                                              </span><span class="ec-lmtt-8">13_operation/plot_02_policy</span><span class="ec-lmr-8">:</span>
-<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/13_operation/plot_02_policy.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
-<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/13_operation/plot_02_policy.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
-</p>
+                                                              Example
+                                              13_operation/plot_02_policy:
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/13_operation/plot_02_policy.html" target="_blank" rel="noopener">gallery</a> <!-- l. 65 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/13_operation/plot_02_policy.ipynb" target="_blank" rel="noopener">Colab</a>
 <figure class="figure">
-<!-- l. 67 --><p class="noindent"><img alt="Figure 13.3" class="exfig" src="figures/13_operation/plot_02_policy_1.png"/><a id="x17-122086r3"></a>
+<!-- l. 67 --><p class="noindent" id="a-maintenance-policy-in-operation"><img alt="Figure 13.3" class="exfig" src="figures/13_operation/plot_02_policy_1.png"/><a id="x17-122085r3"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.3.  </span></span><span class="content"><span class="ec-lmr-10">Sixty  days  of  the  inferential  purity  model  of  section </span><a href="11-learning-models-and-constraints-from.html#x15-10700011.3"><span class="ec-lmr-10">11.3</span></a> <span class="ec-lmr-10">in
+<figcaption class="caption"><span class="id">Figure 13.3.  </span><span class="content">Sixty  days  of  the  inferential  purity  model  of  section <a href="11-learning-models-and-constraints-from.html#training-on-reconciled-data">11.3</a>  in
 operation. Top: share of hourly samples of the last two days failing the global
 balance  test.  Bottom:  mean  laboratory  error  of  the  last  eight  days  in  units  of
 the validation error. Shaded: days with an instrument check (orange) and with
-retraining (green).</span> </span></figcaption><!-- tex4ht:label?: x17-122086r3  -->
+retraining (green).                                                     </span></figcaption><!-- tex4ht:label?: x17-122085r3  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/13_operation/plot_02_policy.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/13_operation/plot_02_policy.html" target="_blank" rel="noopener">Example <code>plot_02_policy.py</code> in the gallery</a></p></figure>
-<!-- l. 69 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>The policy, evaluated once a day, asks for an instrument check
+<!-- l. 69 --><p class="noindent">What we see.  The policy, evaluated once a day, asks for an instrument check
 from day 20 to day 30: the balance violations jump from a few percent to 80–95
 percent. During the fault the model’s predictions also drift away from the
 laboratory, because they are computed from the faulty recycle meter,
@@ -330,9 +326,9 @@ but the policy does not retrain: the inputs, not the model, are wrong.
 After the catalyst change the balances stay clean and the laboratory bias
 grows; the policy asks for retraining from day 44, four days after the
 change, when eight daily laboratory results have accumulated enough
-evidence (fig. <a href="#x17-122086r3">13.3</a>). There are no false actions in the forty days without a
+evidence (fig. <a href="#a-maintenance-policy-in-operation">13.3</a>). There are no false actions in the forty days without a
 fault.
-</p><!-- l. 71 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Balances tell an instrument fault from a process change: fix the
+</p><!-- l. 71 --><p class="noindent">Lesson.  Balances tell an instrument fault from a process change: fix the
 instrument when the balances fail, retrain the model when they hold and the
 laboratory disagrees.
 </p>
@@ -341,6 +337,7 @@ laboratory disagrees.
 a decision against false actions, exactly like the level of a statistical test. Their
 values should be chosen on historical data with known events, and revised as the
 plant and its instruments age.
+   
 </p>
 <h3 class="sectionHead" id="sec-13-4"><span class="titlemark">13.4   </span> <a id="x17-12300013.4"></a>Keeping the chain reproducible</h3>
 <!-- l. 79 --><p class="noindent">A reconciled value is the output of a model — a graph, a set of balances and
@@ -349,25 +346,25 @@ any of these change, the reconciled history changes too, and decisions made on i
 can no longer be explained. Four practices keep the chain reproducible.
 </p>
 <ul class="itemize1">
-<li class="itemize"><span class="ec-lmri-10x-x-109">Version the reconciliation model. </span>The incidence matrix, the constraints,
-   <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math>
+<li class="itemize">Version the reconciliation model. The incidence matrix, the constraints,
+   <!-- l. 81 --><math display="inline"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></math>
    and  the  bounds  are  configuration,  kept  under  version  control  and
    identified in every stored result.
    </li>
-<li class="itemize"><span class="ec-lmri-10x-x-109">Store raw data with the results. </span>Reconciliation is cheap to repeat; raw
+<li class="itemize">Store raw data with the results. Reconciliation is cheap to repeat; raw
    data cannot be recovered.
    </li>
-<li class="itemize"><span class="ec-lmri-10x-x-109">Document every model. </span>A model card states the purpose, the data, the
-   validation results, the known limitations and the owner of a model [<a id="x17-123001"></a><a href="main_webli4.html#cite.0@studer2021">79</a>];
-   the package’s <span class="ec-lmtt-10x-x-109">ModelCard </span>and <span class="ec-lmtt-10x-x-109">ModelRegistry </span>keep cards and versions of
+<li class="itemize">Document every model. A model card states the purpose, the data, the
+   validation results, the known limitations and the owner of a model [<a id="x17-123001"></a><a id="page.367"></a><a href="#X0-studer2021">79</a>];
+   the package’s ModelCard and ModelRegistry keep cards and versions of
    reconciliation and data-driven models together, with a fingerprint of the
    training data.
    </li>
-<li class="itemize"><span class="ec-lmri-10x-x-109">Record the decisions. </span>Instrument checks, model revisions and retraining
+<li class="itemize">Record the decisions. Instrument checks, model revisions and retraining
    are events in the history of the data; recorded with their reasons, they
    explain the discontinuities that every long data set has.</li></ul>
 <div class="box summarybox">
-<!-- l. 87 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Reconciliation in operation</span>
+<!-- l. 87 --><p class="noindent">In a nutshell: Reconciliation in operation
 </p><!-- l. 88 --><p class="indent">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
 1. </dt><dd class="enumerate-enumitem">Run the cycle: validate signals, reconcile steady windows (or MHE), store
@@ -383,9 +380,9 @@ can no longer be explained. Four practices keep the chain reproducible.
 4. </dt><dd class="enumerate-enumitem">Version the reconciliation model, keep the raw data, document models
    with cards, record every decision.</dd></dl>
 </div>
-<!-- l. 96 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Where we go next. </span>Part IV turns to the most common consumer of reconciled
+<!-- l. 96 --><p class="noindent">Where we go next. Part IV turns to the most common consumer of reconciled
 data in a plant: the soft sensor, which predicts a quality that is measured
-rarely or late. Chapter <a href="14-data-driven-soft-sensors.html#x18-12400014">14</a> builds data-driven soft sensors on classical
+rarely or late. Chapter <a href="14-data-driven-soft-sensors.html#datadriven-soft-sensors">14</a> builds data-driven soft sensors on classical
 benchmarks and sets the standards against which the later chapters are
 judged.
                                                                      

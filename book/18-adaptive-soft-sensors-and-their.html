@@ -25,7 +25,7 @@ model errors</a></li><li><a href='07-dynamic-reconciliation.html'><span class='n
 <main class="content">
 
 <!-- l. 1 -->
-<h2 class="chapterHead"><span class="titlemark">Chapter 18</span><br/><a id="x22-14600018"></a>Adaptive soft sensors and their lifecycle</h2>
+<h2 class="chapterHead" id="adaptive-soft-sensors-and-their-lifecycle"><span class="titlemark">Chapter 18</span><br/> <a id="x22-14600018"></a>Adaptive soft sensors and their lifecycle</h2>
 <div class="box roadmap">
 <!-- l. 3 --><p class="indent">   Processes change. Catalysts age, heat exchangers foul, feedstocks vary,
 instruments drift, and the relation a soft sensor learned slowly stops
@@ -42,7 +42,7 @@ model.
 </p>
 </div>
 <!-- l. 10 --><p class="noindent"></p>
-<table class="tabular" id="TBL-72"><colgroup id="TBL-72-1g"><col id="TBL-72-1"/><col id="TBL-72-2"/></colgroup><tr id="TBL-72-1-"><td class="td01" id="TBL-72-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-72-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">When
+<table class="tabular" id="TBL-72"><colgroup id="TBL-72-1g"><col id="TBL-72-1"/><col id="TBL-72-2"/></colgroup><tr id="TBL-72-1-"><td class="td01" id="TBL-72-1-1" style="text-align:left;"><!-- l. 10 --><p class="noindent">Question         </p></td><td class="td10" id="TBL-72-1-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent">When
   and
   how
   should
@@ -57,8 +57,8 @@ model.
   updates
   kept
   under
-  control?</span> </p></td>
-</tr><tr id="TBL-72-2-"><td class="td01" id="TBL-72-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Given</span> </p></td><td class="td10" id="TBL-72-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">A
+  control?                                                                 </p></td>
+</tr><tr id="TBL-72-2-"><td class="td01" id="TBL-72-2-1" style="text-align:left;"><!-- l. 10 --><p class="noindent">Given             </p></td><td class="td10" id="TBL-72-2-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent">A
   soft
   sensor
   in
@@ -73,8 +73,8 @@ model.
   statistics
   of
   its
-  inputs</span> </p></td>
-</tr><tr id="TBL-72-3-"><td class="td01" id="TBL-72-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Assumptions</span> </p></td><td class="td10" id="TBL-72-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Changes
+  inputs                                                                   </p></td>
+</tr><tr id="TBL-72-3-"><td class="td01" id="TBL-72-3-1" style="text-align:left;"><!-- l. 10 --><p class="noindent">Assumptions    </p></td><td class="td10" id="TBL-72-3-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent">Changes
   are
   slow
   or
@@ -85,8 +85,8 @@ model.
   rate
   of
   laboratory
-  values</span> </p></td>
-</tr><tr id="TBL-72-4-"><td class="td01" id="TBL-72-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-72-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">An
+  values                                                                    </p></td>
+</tr><tr id="TBL-72-4-"><td class="td01" id="TBL-72-4-1" style="text-align:left;"><!-- l. 10 --><p class="noindent">Result             </p></td><td class="td10" id="TBL-72-4-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent">An
   adaptation
   mechanism
   matched
@@ -100,47 +100,45 @@ model.
   reasons
   for
   every
-  change</span> </p></td>
-</tr><tr id="TBL-72-5-"><td class="td01" id="TBL-72-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"><span class="ec-lmbx-10">In
+  change                                                                   </p></td>
+</tr><tr id="TBL-72-5-"><td class="td01" id="TBL-72-5-1" style="text-align:left;"><!-- l. 10 --><p class="noindent">In
 the
-package</span> </p></td><td class="td10" id="TBL-72-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">RecursivePLS</span><span class="ec-lmr-10">,
-  </span><span class="ec-lmtt-10">MovingWindowRegressor</span><span class="ec-lmr-10">,
-  </span><span class="ec-lmtt-10">JustInTimeRegressor</span><span class="ec-lmr-10">,
-  </span><span class="ec-lmtt-10">RetrainPolicy</span><span class="ec-lmr-10">,
-  </span><span class="ec-lmtt-10">ModelRegistry</span><span class="ec-lmr-10">,
-  </span><span class="ec-lmtt-10">ModelCard</span><span class="ec-lmr-10">,
-  </span><span class="ec-lmtt-10">ShadowDeployment</span> </p></td>
-</tr><tr id="TBL-72-6-"><td class="td01" id="TBL-72-6-1" style="text-align:left;"><!-- l. 10 --><p class="noindent"> </p></td>
+package           </p></td><td class="td10" id="TBL-72-5-2" style="text-align:left;"> <!-- l. 10 --><p class="noindent">RecursivePLS,
+  MovingWindowRegressor,
+  JustInTimeRegressor,
+  RetrainPolicy,
+  ModelRegistry,
+  ModelCard,
+  ShadowDeployment                                </p></td>
 </tr></table>
 <h3 class="sectionHead" id="sec-18-1"><span class="titlemark">18.1   </span> <a id="x22-14700018.1"></a>What changes, and how it shows</h3>
 <!-- l. 14 --><p class="noindent">The machine-learning literature calls the degradation of a model by changes of its
-environment <span class="ec-lmri-10x-x-109">concept drift </span>and distinguishes two kinds [<a id="x22-147001"></a><a href="main_webli4.html#cite.0@gama2014">104</a>]. In <span class="ec-lmri-10x-x-109">covariate shift </span>the
+environment concept drift and distinguishes two kinds [<a id="x22-147001"></a><a id="page.461"></a><a href="#X0-gama2014">104</a>]. In covariate shift the
 distribution of the inputs changes but their relation to the target stays:
-the plant moves to a new operating region. In <span class="ec-lmri-10x-x-109">concept drift </span>proper the
+the plant moves to a new operating region. In concept drift proper the
 relation itself changes: the same inputs now mean a different quality. Both
 can be sudden (a new catalyst batch), gradual (deactivation, fouling) or
 recurring (seasons, feedstock campaigns). Kadlec, Grbić and Gabrys
 reviewed the adaptation mechanisms of soft sensors along these lines
-[<a id="x22-147002"></a><a href="main_webli4.html#cite.0@kadlec2011">105</a>].
+[<a id="x22-147002"></a><a href="#X0-kadlec2011">105</a>].
 </p><!-- l. 16 --><p class="indent">   For a soft sensor whose inputs are reconciled, a third kind of change must be
 kept apart: a fault of an input instrument. It looks like concept drift to the model
 — the laboratory disagrees with the prediction — but the cure is a technician,
-not retraining. Table <a href="#x22-147003r1">18.1</a> lists the signals that tell the three apart; section <a href="13-reconciliation-in-operation.html#x17-12200013.3">13.3</a>
+not retraining. Table <a href="#signals-of-change">18.1</a> lists the signals that tell the three apart; section <a href="13-reconciliation-in-operation.html#instruments-first-deciding-what-to-fix">13.3</a>
 turned them into a policy.
 </p>
 <div class="table">
-<!-- l. 18 --><p class="indent"> </p><figure class="float">
-<a id="x22-147003r1"></a>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 18.1. </span></span><span class="content"><span class="ec-lmr-10">Signals that distinguish the kinds of change a soft sensor meets.</span> </span></figcaption><!-- tex4ht:label?: x22-147003r1  -->
-<table class="tabular" id="TBL-75"><colgroup id="TBL-75-1g"><col id="TBL-75-1"/><col id="TBL-75-2"/><col id="TBL-75-3"/></colgroup><tr id="TBL-75-1-"><td class="td01" id="TBL-75-1-1" style="text-align:left;"><!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">change</span> </p></td><td class="td11" id="TBL-75-1-2" style="text-align:left;"> <!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">signal</span> </p></td><td class="td10" id="TBL-75-1-3" style="text-align:left;"> <!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">action</span> </p></td>
-</tr><tr id="TBL-75-2-"><td class="td01" id="TBL-75-2-1" style="text-align:left;"><!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">instrument
-fault</span> </p></td><td class="td11" id="TBL-75-2-2" style="text-align:left;"> <!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">balance
+<!-- l. 18 --><p class="indent"> </p><figure class="float" id="x22-147003r1"><span id="signals-of-change"></span>
+<figcaption class="caption"><span class="id">Table 18.1. </span><span class="content">Signals that distinguish the kinds of change a soft sensor meets.    </span></figcaption><!-- tex4ht:label?: x22-147003r1  -->
+<table class="tabular" id="TBL-75"><colgroup id="TBL-75-1g"><col id="TBL-75-1"/><col id="TBL-75-2"/><col id="TBL-75-3"/></colgroup><tr id="TBL-75-1-"><td class="td01" id="TBL-75-1-1" style="text-align:left;"><!-- l. 28 --><p class="noindent">change              </p></td><td class="td11" id="TBL-75-1-2" style="text-align:left;"> <!-- l. 28 --><p class="noindent">signal                                   </p></td><td class="td10" id="TBL-75-1-3" style="text-align:left;"> <!-- l. 28 --><p class="noindent">action                    </p></td>
+</tr><tr id="TBL-75-2-"><td class="td01" id="TBL-75-2-1" style="text-align:left;"><!-- l. 28 --><p class="noindent">instrument
+fault                  </p></td><td class="td11" id="TBL-75-2-2" style="text-align:left;"> <!-- l. 28 --><p class="noindent">balance
   violations,
   a
   persistent
   suspect
   meter
-  (chapter </span><a href="15-reconciliation-before-and-beside-the.html#x19-13100015"><span class="ec-lmr-10">15</span></a><span class="ec-lmr-10">)</span> </p></td><td class="td10" id="TBL-75-2-3" style="text-align:left;"> <!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">check
+  (chapter <a href="15-reconciliation-before-and-beside-the.html#reconciliation-before-and-beside-the-soft-sensor">15</a>)                          </p></td><td class="td10" id="TBL-75-2-3" style="text-align:left;"> <!-- l. 28 --><p class="noindent">check
   the
   instrument;
   keep
@@ -148,14 +146,14 @@ fault</span> </p></td><td class="td11" id="TBL-75-2-2" style="text-align:left;">
   data
   out
   of
-  training</span> </p></td>
-</tr><tr id="TBL-75-3-"><td class="td01" id="TBL-75-3-1" style="text-align:left;"><!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">covariate
-shift</span> </p></td><td class="td11" id="TBL-75-3-2" style="text-align:left;"> <!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">inputs
+  training                  </p></td>
+</tr><tr id="TBL-75-3-"><td class="td01" id="TBL-75-3-1" style="text-align:left;"><!-- l. 28 --><p class="noindent">covariate
+shift                   </p></td><td class="td11" id="TBL-75-3-2" style="text-align:left;"> <!-- l. 28 --><p class="noindent">inputs
   outside
   the
   applicability
   domain
-  (chapter </span><a href="17-monitoring-diagnosis-and-the-applicability.html#x21-14100017"><span class="ec-lmr-10">17</span></a><span class="ec-lmr-10">)</span> </p></td><td class="td10" id="TBL-75-3-3" style="text-align:left;"> <!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">flag
+  (chapter <a href="17-monitoring-diagnosis-and-the-applicability.html#monitoring-diagnosis-and-the-applicability-domain">17</a>)                          </p></td><td class="td10" id="TBL-75-3-3" style="text-align:left;"> <!-- l. 28 --><p class="noindent">flag
   predictions;
   collect
   laboratory
@@ -163,251 +161,249 @@ shift</span> </p></td><td class="td11" id="TBL-75-3-2" style="text-align:left;">
   in
   the
   new
-  region</span> </p></td>
-</tr><tr id="TBL-75-4-"><td class="td01" id="TBL-75-4-1" style="text-align:left;"><!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">concept
-drift</span> </p></td><td class="td11" id="TBL-75-4-2" style="text-align:left;"> <!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">laboratory
+  region                    </p></td>
+</tr><tr id="TBL-75-4-"><td class="td01" id="TBL-75-4-1" style="text-align:left;"><!-- l. 28 --><p class="noindent">concept
+drift                   </p></td><td class="td11" id="TBL-75-4-2" style="text-align:left;"> <!-- l. 28 --><p class="noindent">laboratory
   bias,
   falling
   interval
   coverage,
   with
   clean
-  balances</span> </p></td><td class="td10" id="TBL-75-4-3" style="text-align:left;"> <!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">adapt
+  balances                               </p></td><td class="td10" id="TBL-75-4-3" style="text-align:left;"> <!-- l. 28 --><p class="noindent">adapt
   or
   retrain
   the
-  model</span> </p></td>
-</tr><tr id="TBL-75-5-"><td class="td01" id="TBL-75-5-1" style="text-align:left;"><!-- l. 28 --><p class="noindent"> </p></td></tr></table>
+  model                    </p></td>
+</tr></table>
 </figure>
 </div>
 <h3 class="sectionHead" id="sec-18-2"><span class="titlemark">18.2   </span> <a id="x22-14800018.2"></a>Adaptation mechanisms</h3>
-<!-- l. 33 --><p class="noindent">Four mechanisms cover most of practice (fig. <a href="#x22-148004r1">18.1</a>).
-   </p><dl class="description"><dt class="description">
-<span class="ec-lmbx-10x-x-109">Bias update.</span> </dt><dd class="description">
+<!-- l. 33 --><p class="noindent">Four mechanisms cover most of practice (fig. <a href="#four-adaptation-mechanisms">18.1</a>).
+   </p><dl class="description"><dt class="description"><a id="x22-148001x18.2"></a>
+Bias update. </dt><dd class="description">
 <!-- l. 35 --><p class="noindent"> The prediction is corrected by an exponentially weighted mean of the
    recent laboratory residuals. It adapts one number, the offset, and is the
    standard practice for inferential control loops.
-   </p></dd><dt class="description">
-<span class="ec-lmbx-10x-x-109">Moving window.</span> </dt><dd class="description">
-<!-- l. 36 --><p class="noindent"> The model is refitted on the last <!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math>
+   </p></dd><dt class="description"><a id="x22-148002x18.2"></a>
+Moving window. </dt><dd class="description">
+<!-- l. 36 --><p class="noindent"> The model is refitted on the last <!-- l. 36 --><math display="inline"><mi>N</mi></math>
    labelled  samples.  It  adapts  everything,  with  a  memory  of  exactly
-   <!-- l. 36 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math>
+   <!-- l. 36 --><math display="inline"><mi>N</mi></math>
    samples.
-   </p></dd><dt class="description">
-<span class="ec-lmbx-10x-x-109">Recursive PLS.</span> </dt><dd class="description">
+   </p></dd><dt class="description"><a id="x22-148003x18.2"></a>
+Recursive PLS. </dt><dd class="description">
 <!-- l. 37 --><p class="noindent"> The means, variances and cross-products of the data are updated with
-   every labelled sample with a forgetting factor <!-- l. 37 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mi>λ</mi></math>,
-   and the PLS regression is recomputed from them [<a id="x22-148001"></a><a href="main_webli4.html#cite.0@qin1998">106</a>, <a id="x22-148002"></a><a href="main_webli4.html#cite.0@dayal1997">107</a>]. Its memory is
-   about <!-- l. 37 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>λ</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+   every labelled sample with a forgetting factor <!-- l. 37 --><math display="inline"><mi>λ</mi></math>,
+   and the PLS regression is recomputed from them [<a id="x22-148004"></a><a id="page.464"></a><a href="#X0-qin1998">106</a>, <a id="x22-148005"></a><a href="#X0-dayal1997">107</a>]. Its memory is
+   about <!-- l. 37 --><math display="inline"><mn>1</mn><mo>∕</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>λ</mi><mo>)</mo></math>
    samples, and older samples fade instead of dropping out.
-   </p></dd><dt class="description">
-<span class="ec-lmbx-10x-x-109">Just-in-time learning.</span> </dt><dd class="description">
+   </p></dd><dt class="description"><a id="x22-148006x18.2"></a>
+Just-in-time learning. </dt><dd class="description">
 <!-- l. 38 --><p class="noindent"> For  every  query  a  local  model  is  fitted  to  the  most  similar  stored
-   samples [<a id="x22-148003"></a><a href="main_webli4.html#cite.0@cheng2004">108</a>]. It adapts by adding samples to the database, and it handles
+   samples [<a id="x22-148007"></a><a href="#X0-cheng2004">108</a>]. It adapts by adding samples to the database, and it handles
    nonlinearity and recurring regimes, at the cost of a fit per prediction.</p></dd></dl>
 <figure class="figure">
-<!-- l. 42 --><p class="noindent"><img alt="Figure 18.1" src="main_web31x.svg"/>
-<a id="x22-148004r1"></a>
+<!-- l. 42 --><p class="noindent" id="four-adaptation-mechanisms"><img alt="Figure 18.1" src="main_web35x.svg"/>
+<a id="x22-148008r1"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 18.1. </span></span><span class="content"><span class="ec-lmr-10">Four adaptation mechanisms and the labelled samples each of them
-uses for the current prediction (colour intensity: weight).</span>
-</span></figcaption><!-- tex4ht:label?: x22-148004r1  -->
+<figcaption class="caption"><span class="id">Figure 18.1. </span><span class="content">Four adaptation mechanisms and the labelled samples each of them
+uses for the current prediction (colour intensity: weight).
+</span></figcaption><!-- tex4ht:label?: x22-148008r1  -->
 </figure>
 <!-- l. 59 --><p class="indent">   All four trade stability for plasticity. A short memory follows changes quickly
 but also learns the noise, the outliers and the collinearity of the latest samples; a
 long memory is stable but slow. The right memory depends on what changes and
 how fast, and the following two examples show that the answer can be “not at
 all” as well as “as fast as possible”.
+   
 </p>
 <h3 class="sectionHead" id="sec-18-3"><span class="titlemark">18.3   </span> <a id="x22-14900018.3"></a>When adaptation does not pay</h3>
-<div class="box exbox">
+<div class="box exbox" id="examplesadaptationplotmemorypy">
 <a id="x22-149001r1"></a>
-<!-- l. 63 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 18.1 Adaptive H</span><!-- l. 63 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow></mrow><mrow><mn>2</mn></mrow></msub></math><span class="ec-lmbx-10x-x-109">S
-soft sensors</span>
-</p><!-- l. 65 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Train the H<!-- l. 65 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow></mrow><mrow><mn>2</mn></mrow></msub></math>S
+<!-- l. 63 --><p class="noindent">Example 18.1 Adaptive H<!-- l. 63 --><math display="inline"><msub><mrow></mrow><mrow><mn>2</mn></mrow></msub></math>S
+soft sensors
+</p><!-- l. 65 --><p class="noindent">Task.  Train the H<!-- l. 65 --><math display="inline"><msub><mrow></mrow><mrow><mn>2</mn></mrow></msub></math>S
 soft sensor of example <a href="17-monitoring-diagnosis-and-the-applicability.html#x21-145002r3">17.3</a> on the first 4000 minutes and run it over the
 remaining six days with recursive PLS and moving windows of different
 memories. The analyser values arrive ten minutes late and use them for updating
 as soon as they arrive.
-</p><!-- l. 67 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 68 --><pre class="lstinputlisting" id="listing-78"><span class="label"><a id="x22-149003r46"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">run_online(model, every=1):</span> 
-</span><span class="label"><a id="x22-149004r47"></a></span><span style="color:#000000">    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">"""</span></span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">Predict</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">every minute; update with the analyser values as they arrive."""</span> 
-</span><span class="label"><a id="x22-149005r48"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">p = np.empty(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">test</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x22-149006r49"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">j, i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">enumerate</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">test</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
-<span class="label"><a id="x22-149007r50"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">p[j] = np.ravel(model.predict(Z[i : i + 1]))[0]</span> 
-</span><span class="label"><a id="x22-149008r51"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">k = i - delay</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the newest available analyser value</span> 
-</span><span class="label"><a id="x22-149009r52"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k &gt;= start</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">and</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k % every == 0:</span> 
-</span><span class="label"><a id="x22-149010r53"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">model.update(</span> 
-</span><span class="label"><a id="x22-149011r54"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">Z[k - every + 1 : k + 1], y[k - every + 1 : k + 1]</span> 
-</span><span class="label"><a id="x22-149012r55"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x22-149013r56"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">p</span> 
-</span><span class="label"><a id="x22-149014r57"></a></span> 
-<span class="label"><a id="x22-149015r58"></a></span> 
-<span class="label"><a id="x22-149016r59"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rmse</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">p: regression_metrics(y[test], p)[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
-<span class="label"><a id="x22-149017r60"></a></span><span style="color:#000000"><span class="ec-lmtt-9">static</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= make_pipeline(</span> 
-</span><span class="label"><a id="x22-149018r61"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">StandardScaler(), RidgeCV(np.logspace(-3, 3, 13))</span> 
-</span><span class="label"><a id="x22-149019r62"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">Z</span></span><span style="color:#000000"><span class="ec-lmtt-9">[:</span></span><span style="color:#000000"><span class="ec-lmtt-9">start</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y[:start])</span> 
-</span><span class="label"><a id="x22-149020r63"></a></span><span style="color:#000000"><span class="ec-lmtt-9">p_static</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= static.predict(Z[test])</span> 
-</span><span class="label"><a id="x22-149021r64"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rpls</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
-</span><span class="label"><a id="x22-149022r65"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">lam: rmse(run_online(RecursivePLS(5, lam).fit(Z[:start], y[:start])))</span> 
-</span><span class="label"><a id="x22-149023r66"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lam</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(0.995, 0.998, 0.999, 0.9995, 0.9999)</span> 
-</span><span class="label"><a id="x22-149024r67"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
-<span class="label"><a id="x22-149025r68"></a></span><span style="color:#000000"><span class="ec-lmtt-9">mw</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
-</span><span class="label"><a id="x22-149026r69"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">w: rmse(</span> 
-</span><span class="label"><a id="x22-149027r70"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">run_online(</span> 
-</span><span class="label"><a id="x22-149028r71"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">MovingWindowRegressor(</span> 
-</span><span class="label"><a id="x22-149029r72"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">make_pipeline(StandardScaler(), Ridge(1.0)),</span> 
-</span><span class="label"><a id="x22-149030r73"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">window=w,</span> 
-</span><span class="label"><a id="x22-149031r74"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">refit_every=60,</span> 
-</span><span class="label"><a id="x22-149032r75"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">).fit(Z[:start], y[:start]),</span> 
-</span><span class="label"><a id="x22-149033r76"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">every=60,</span> 
-</span><span class="label"><a id="x22-149034r77"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x22-149035r78"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x22-149036r79"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">w</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(1000, 2000, 4000)</span> 
-</span><span class="label"><a id="x22-149037r80"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
-<span class="label"><a id="x22-149038r81"></a></span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">bias update: exponentially weighted mean of the delayed analyser residuals</span> 
-</span><span class="label"><a id="x22-149039r82"></a></span><span style="color:#000000"><span class="ec-lmtt-9">e</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= y - static.predict(Z)</span> 
-</span><span class="label"><a id="x22-149040r83"></a></span><span style="color:#000000"><span class="ec-lmtt-9">bias</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">b = np.zeros(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.0</span> 
-</span><span class="label"><a id="x22-149041r84"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">start</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
-<span class="label"><a id="x22-149042r85"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">bias[i] = b</span> 
-</span><span class="label"><a id="x22-149043r86"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">b = 0.98 * b + 0.02 * e[i - delay]</span> 
-</span><span class="label"><a id="x22-149044r87"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
-<span class="label"><a id="x22-149045r88"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">static</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{rmse(p_static):.4f}, bias update "</span> 
-</span><span class="label"><a id="x22-149046r89"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">rmse</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">p_static</span></span><span style="color:#008662"> <span class="ec-lmtt-9">+ bias[test]):.4f}"</span> 
-</span><span class="label"><a id="x22-149047r90"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x22-149048r91"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
-<span class="label"><a id="x22-149049r92"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">recursive</span></span><span style="color:#008662"> <span class="ec-lmtt-9">PLS:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
-<span class="label"><a id="x22-149050r93"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">{f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{1</span></span><span style="color:#008662"> <span class="ec-lmtt-9">/ (1 - k):.0f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">v</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">4)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rpls.items()},</span> 
-</span><span class="label"><a id="x22-149051r94"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x22-149052r95"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">moving</span></span><span style="color:#008662"> <span class="ec-lmtt-9">window:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{k:</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">v</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">4)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">mw.items()})</span></span>
+</p><!-- l. 67 --><p class="noindent">Computation.   </p><!-- l. 68 --><pre class="lstinputlisting" id="listing-78"><span class="label"><a id="x22-149002r46"></a></span><span style="color:#285780">def</span><span style="color:#000000"> run_online(model, every=1): 
+</span><span class="label"><a id="x22-149003r47"></a></span><span style="color:#000000">    </span><span style="color:#008662">"""Predict every minute; update with the analyser values as they arrive.""" 
+</span><span class="label"><a id="x22-149004r48"></a></span><span style="color:#000000">    p = np.empty(</span><span style="color:#285780">len</span><span style="color:#000000">(test)) 
+</span><span class="label"><a id="x22-149005r49"></a></span><span style="color:#000000">    </span><span style="color:#285780">for</span><span style="color:#000000"> j, i </span><span style="color:#285780">in</span><span style="color:#000000"> </span><span style="color:#285780">enumerate</span><span style="color:#000000">(test): 
+</span><span class="label"><a id="x22-149006r50"></a></span><span style="color:#000000">        p[j] = np.ravel(model.predict(Z[i : i + 1]))[0] 
+</span><span class="label"><a id="x22-149007r51"></a></span><span style="color:#000000">        k = i - delay  </span><span style="color:#6B7785"># the newest available analyser value 
+</span><span class="label"><a id="x22-149008r52"></a></span><span style="color:#000000">        </span><span style="color:#285780">if</span><span style="color:#000000"> k &gt;= start </span><span style="color:#285780">and</span><span style="color:#000000"> k % every == 0: 
+</span><span class="label"><a id="x22-149009r53"></a></span><span style="color:#000000">            model.update( 
+</span><span class="label"><a id="x22-149010r54"></a></span><span style="color:#000000">                Z[k - every + 1 : k + 1], y[k - every + 1 : k + 1] 
+</span><span class="label"><a id="x22-149011r55"></a></span><span style="color:#000000">            ) 
+</span><span class="label"><a id="x22-149012r56"></a></span><span style="color:#000000">    </span><span style="color:#285780">return</span><span style="color:#000000"> p 
+</span><span class="label"><a id="x22-149013r57"></a></span> 
+<span class="label"><a id="x22-149014r58"></a></span> 
+<span class="label"><a id="x22-149015r59"></a></span><span style="color:#000000">rmse = </span><span style="color:#285780">lambda</span><span style="color:#000000"> p: regression_metrics(y[test], p)[</span><span style="color:#008662">"RMSE"</span><span style="color:#000000">] 
+</span><span class="label"><a id="x22-149016r60"></a></span><span style="color:#000000">static = make_pipeline( 
+</span><span class="label"><a id="x22-149017r61"></a></span><span style="color:#000000">    StandardScaler(), RidgeCV(np.logspace(-3, 3, 13)) 
+</span><span class="label"><a id="x22-149018r62"></a></span><span style="color:#000000">).fit(Z[:start], y[:start]) 
+</span><span class="label"><a id="x22-149019r63"></a></span><span style="color:#000000">p_static = static.predict(Z[test]) 
+</span><span class="label"><a id="x22-149020r64"></a></span><span style="color:#000000">rpls = { 
+</span><span class="label"><a id="x22-149021r65"></a></span><span style="color:#000000">    lam: rmse(run_online(RecursivePLS(5, lam).fit(Z[:start], y[:start]))) 
+</span><span class="label"><a id="x22-149022r66"></a></span><span style="color:#000000">    </span><span style="color:#285780">for</span><span style="color:#000000"> lam </span><span style="color:#285780">in</span><span style="color:#000000"> (0.995, 0.998, 0.999, 0.9995, 0.9999) 
+</span><span class="label"><a id="x22-149023r67"></a></span><span style="color:#000000">} 
+</span><span class="label"><a id="x22-149024r68"></a></span><span style="color:#000000">mw = { 
+</span><span class="label"><a id="x22-149025r69"></a></span><span style="color:#000000">    w: rmse( 
+</span><span class="label"><a id="x22-149026r70"></a></span><span style="color:#000000">        run_online( 
+</span><span class="label"><a id="x22-149027r71"></a></span><span style="color:#000000">            MovingWindowRegressor( 
+</span><span class="label"><a id="x22-149028r72"></a></span><span style="color:#000000">                make_pipeline(StandardScaler(), Ridge(1.0)), 
+</span><span class="label"><a id="x22-149029r73"></a></span><span style="color:#000000">                window=w, 
+</span><span class="label"><a id="x22-149030r74"></a></span><span style="color:#000000">                refit_every=60, 
+</span><span class="label"><a id="x22-149031r75"></a></span><span style="color:#000000">            ).fit(Z[:start], y[:start]), 
+</span><span class="label"><a id="x22-149032r76"></a></span><span style="color:#000000">            every=60, 
+</span><span class="label"><a id="x22-149033r77"></a></span><span style="color:#000000">        ) 
+</span><span class="label"><a id="x22-149034r78"></a></span><span style="color:#000000">    ) 
+</span><span class="label"><a id="x22-149035r79"></a></span><span style="color:#000000">    </span><span style="color:#285780">for</span><span style="color:#000000"> w </span><span style="color:#285780">in</span><span style="color:#000000"> (1000, 2000, 4000) 
+</span><span class="label"><a id="x22-149036r80"></a></span><span style="color:#000000">} 
+</span><span class="label"><a id="x22-149037r81"></a></span><span style="color:#6B7785"># bias update: exponentially weighted mean of the delayed analyser residuals 
+</span><span class="label"><a id="x22-149038r82"></a></span><span style="color:#000000">e = y - static.predict(Z) 
+</span><span class="label"><a id="x22-149039r83"></a></span><span style="color:#000000">bias, b = np.zeros(</span><span style="color:#285780">len</span><span style="color:#000000">(y)), 0.0 
+</span><span class="label"><a id="x22-149040r84"></a></span><span style="color:#285780">for</span><span style="color:#000000"> i </span><span style="color:#285780">in</span><span style="color:#000000"> </span><span style="color:#285780">range</span><span style="color:#000000">(start, </span><span style="color:#285780">len</span><span style="color:#000000">(y)): 
+</span><span class="label"><a id="x22-149041r85"></a></span><span style="color:#000000">    bias[i] = b 
+</span><span class="label"><a id="x22-149042r86"></a></span><span style="color:#000000">    b = 0.98 * b + 0.02 * e[i - delay] 
+</span><span class="label"><a id="x22-149043r87"></a></span><span style="color:#285780">print</span><span style="color:#000000">( 
+</span><span class="label"><a id="x22-149044r88"></a></span><span style="color:#000000">    f</span><span style="color:#008662">"static {rmse(p_static):.4f}, bias update " 
+</span><span class="label"><a id="x22-149045r89"></a></span><span style="color:#000000">    f</span><span style="color:#008662">"{rmse(p_static + bias[test]):.4f}" 
+</span><span class="label"><a id="x22-149046r90"></a></span><span style="color:#000000">) 
+</span><span class="label"><a id="x22-149047r91"></a></span><span style="color:#285780">print</span><span style="color:#000000">( 
+</span><span class="label"><a id="x22-149048r92"></a></span><span style="color:#000000">    </span><span style="color:#008662">"recursive PLS:"</span><span style="color:#000000">, 
+</span><span class="label"><a id="x22-149049r93"></a></span><span style="color:#000000">    {f</span><span style="color:#008662">"{1 / (1 - k):.0f}"</span><span style="color:#000000">: </span><span style="color:#285780">round</span><span style="color:#000000">(v, 4) </span><span style="color:#285780">for</span><span style="color:#000000"> k, v </span><span style="color:#285780">in</span><span style="color:#000000"> rpls.items()}, 
+</span><span class="label"><a id="x22-149050r94"></a></span><span style="color:#000000">) 
+</span><span class="label"><a id="x22-149051r95"></a></span><span style="color:#285780">print</span><span style="color:#000000">(</span><span style="color:#008662">"moving window:"</span><span style="color:#000000">, {k: </span><span style="color:#285780">round</span><span style="color:#000000">(v, 4) </span><span style="color:#285780">for</span><span style="color:#000000"> k, v </span><span style="color:#285780">in</span><span style="color:#000000"> mw.items()})</span>
    </pre>
-<!-- l. 68 --><p class="noindent"><span class="ec-lmr-8">Example
-                                             </span><span class="ec-lmtt-8">18_adaptation/plot_01_memory</span><span class="ec-lmr-8">:</span>
-<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/18_adaptation/plot_01_memory.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 68 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
-<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/18_adaptation/plot_01_memory.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
-</p><!-- l. 70 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>No adaptive model beats the static one by a useful
-margin (fig. <a href="#x22-149055r2">18.2</a>). With memories of 1000 samples or more recursive
+                                                              Example
+                                             18_adaptation/plot_01_memory:
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/18_adaptation/plot_01_memory.html" target="_blank" rel="noopener">gallery</a> <!-- l. 68 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/18_adaptation/plot_01_memory.ipynb" target="_blank" rel="noopener">Colab</a>
+<!-- l. 70 --><p class="noindent">What we see.  No adaptive model beats the static one by a useful
+margin (fig. <a href="#adaptive-soft-sensors-of-the-sulphur-recovery-unit">18.2</a>). With memories of 1000 samples or more recursive
 PLS stays within a few percent of the static error (0.035 against 0.034);
 with shorter memories it becomes worse, 0.075 at a memory of 500
 samples. The moving window behaves the same way, from 0.112 with
 1000 samples to the static value with 4000. A bias update gains three
-percent. The reason is visible in fig. <a href="17-monitoring-diagnosis-and-the-applicability.html#x21-145034r4">17.4</a>: the large errors of this soft sensor
+percent. The reason is visible in fig. <a href="17-monitoring-diagnosis-and-the-applicability.html#the-applicability-domain-in-operation">17.4</a>: the large errors of this soft sensor
 come in episodes in which the inputs leave the training region and the
-H<!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow></mrow><mrow><mn>2</mn></mrow></msub></math>S
+H<!-- l. 70 --><math display="inline"><msub><mrow></mrow><mrow><mn>2</mn></mrow></msub></math>S
+concentration peaks. A model refitted on a few hundred samples of such an
                                                                      
 
                                                                      
-concentration peaks. A model refitted on a few hundred samples of such an
 episode learns its peculiarities and extrapolates them into the next one. The
 change here is covariate shift, and adapting the regression does not cure
 it.
 </p>
 <figure class="figure">
-<!-- l. 72 --><p class="noindent"><img alt="Figure 18.2" class="exfig" src="figures/18_adaptation/plot_01_memory_1.png"/><a id="x22-149055r2"></a>
+<!-- l. 72 --><p class="noindent" id="adaptive-soft-sensors-of-the-sulphur-recovery-unit"><img alt="Figure 18.2" class="exfig" src="figures/18_adaptation/plot_01_memory_1.png"/><a id="x22-149054r2"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 18.2. </span></span><span class="content"><span class="ec-lmr-10">Test error of adaptive H</span><!-- l. 72 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow></mrow><mrow><mn>2</mn></mrow></msub></math><span class="ec-lmr-10">S
+<figcaption class="caption"><span class="id">Figure 18.2. </span><span class="content">Test error of adaptive H<!-- l. 72 --><math display="inline"><msub><mrow></mrow><mrow><mn>2</mn></mrow></msub></math>S
 soft sensors as a function of their memory, compared with the static model and
-with a bias update. Short memories make the soft sensor worse.</span> </span></figcaption><!-- tex4ht:label?: x22-149055r2  -->
+with a bias update. Short memories make the soft sensor worse.               </span></figcaption><!-- tex4ht:label?: x22-149054r2  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/18_adaptation/plot_01_memory.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/18_adaptation/plot_01_memory.html" target="_blank" rel="noopener">Example <code>plot_01_memory.py</code> in the gallery</a></p></figure>
-<!-- l. 74 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Adaptation cannot cure covariate shift: a model refitted on
+<!-- l. 74 --><p class="noindent">Lesson.  Adaptation cannot cure covariate shift: a model refitted on
 a short episode learns its peculiarities and carries them into the next
 one.
 </p>
 </div>
 <h3 class="sectionHead" id="sec-18-4"><span class="titlemark">18.4   </span> <a id="x22-15000018.4"></a>When adaptation is indispensable</h3>
-<!-- l. 80 --><p class="noindent">The melt-index reactor of section <a href="16-hybrid-soft-sensors.html#x20-13900016.3">16.3</a> is now run for 60 days
+<!-- l. 80 --><p class="noindent">The melt-index reactor of section <a href="16-hybrid-soft-sensors.html#a-meltindex-soft-sensor">16.3</a> is now run for 60 days
 with a catalyst that slowly loses activity: the instantaneous
-<!-- l. 80 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mstyle mathvariant="normal"><mi>MI</mi></mstyle></mrow></math> falls
+<!-- l. 80 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mstyle mathvariant="normal"><mtext mathvariant="normal">MI</mtext></mstyle></mrow></math> falls
 by 0.006 per day, and a new catalyst batch on day 40 lowers it by a further 0.12.
 The online measurements see neither change; only the laboratory does, every four
 hours and one hour late. The hybrid soft sensor is trained on the first 15 days
 and run in five ways.
 </p>
-<div class="box exbox">
+<div class="box exbox" id="examplesadaptationplotdriftpy"><span id="adaptation-under-catalyst-deactivation"></span>
 <a id="x22-150001r2"></a>
-<!-- l. 82 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 18.2 Adaptation under catalyst deactivation</span>
-</p><!-- l. 84 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Run the melt-index reactor for 60 simulated days with a slowly
+<!-- l. 82 --><p class="noindent">Example 18.2 Adaptation under catalyst deactivation
+</p><!-- l. 84 --><p class="noindent">Task.  Run the melt-index reactor for 60 simulated days with a slowly
 deactivating catalyst and a new batch on day 40, train the hybrid soft sensor on
-the first 15 days, and compare five ways of running it (table <a href="#x22-150047r2">18.2</a>).
-</p><!-- l. 86 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 87 --><pre class="lstinputlisting" id="listing-79"><span class="label"><a id="x22-150003r58"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">run(model):</span> 
-</span><span class="label"><a id="x22-150004r59"></a></span><span style="color:#000000">    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">"""</span></span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">Predict</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">every 6 min; a laboratory value is used 1 h after its sample was taken."""</span> 
-</span><span class="label"><a id="x22-150005r60"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">model.fit(F[first], lab[first])</span> 
-</span><span class="label"><a id="x22-150006r61"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">p, j = np.empty(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">df</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0</span> 
-</span><span class="label"><a id="x22-150007r62"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">df</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
-<span class="label"><a id="x22-150008r63"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">p[i] = np.ravel(model.predict(F[i : i + 1]))[0]</span> 
-</span><span class="label"><a id="x22-150009r64"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">j &lt;</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">later</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">and</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i == later[j] + 10:</span> 
-</span><span class="label"><a id="x22-150010r65"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">model.update(</span> 
-</span><span class="label"><a id="x22-150011r66"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">F[later[j] : later[j] + 1], lab[later[j] : later[j] + 1]</span> 
-</span><span class="label"><a id="x22-150012r67"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x22-150013r68"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">j += 1</span> 
-</span><span class="label"><a id="x22-150014r69"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">p</span> 
-</span><span class="label"><a id="x22-150015r70"></a></span> 
-<span class="label"><a id="x22-150016r71"></a></span> 
-<span class="label"><a id="x22-150017r72"></a></span><span style="color:#000000"><span class="ec-lmtt-9">static</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (</span> 
-</span><span class="label"><a id="x22-150018r73"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">LinearRegression(fit_intercept=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x22-150019r74"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">.fit(F[first], lab[first])</span> 
-</span><span class="label"><a id="x22-150020r75"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">.predict(F)</span> 
-</span><span class="label"><a id="x22-150021r76"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x22-150022r77"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pred</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
-</span><span class="label"><a id="x22-150023r78"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">static</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">static,</span> 
-</span><span class="label"><a id="x22-150024r79"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">recursive</span></span><span style="color:#008662"> <span class="ec-lmtt-9">LS (memory 10)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">run(RecursivePLS(3, forgetting=0.9)),</span> 
-</span><span class="label"><a id="x22-150025r80"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">moving</span></span><span style="color:#008662"> <span class="ec-lmtt-9">window (30)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">run(</span> 
-</span><span class="label"><a id="x22-150026r81"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">MovingWindowRegressor(</span> 
-</span><span class="label"><a id="x22-150027r82"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">LinearRegression(fit_intercept=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">window=30</span> 
-</span><span class="label"><a id="x22-150028r83"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x22-150029r84"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">),</span> 
-</span><span class="label"><a id="x22-150030r85"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">just</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">in</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">time</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(30)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">run(JustInTimeRegressor(Ridge(1e-6), k=30)),</span> 
-</span><span class="label"><a id="x22-150031r86"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
-<span class="label"><a id="x22-150032r87"></a></span><span style="color:#000000"><span class="ec-lmtt-9">bias</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">b, j = np.zeros(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">df</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.0, 0</span> 
-</span><span class="label"><a id="x22-150033r88"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">df</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
-<span class="label"><a id="x22-150034r89"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">bias[i] = b</span> 
-</span><span class="label"><a id="x22-150035r90"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">j &lt;</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">later</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">and</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i == later[j] + 10:</span> 
-</span><span class="label"><a id="x22-150036r91"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">b = 0.7 * b + 0.3 * (lab[later[j]] - static[later[j]])</span> 
-</span><span class="label"><a id="x22-150037r92"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">j += 1</span> 
-</span><span class="label"><a id="x22-150038r93"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pred</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bias</span></span><span style="color:#008662"> <span class="ec-lmtt-9">update"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= static + bias</span> 
-</span><span class="label"><a id="x22-150039r94"></a></span><span style="color:#000000"><span class="ec-lmtt-9">after</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= t &gt;= 15 * 24</span> 
-</span><span class="label"><a id="x22-150040r95"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, p</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pred.items():</span> 
-</span><span class="label"><a id="x22-150041r96"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
-<span class="label"><a id="x22-150042r97"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">k</span></span><span style="color:#008662"><span class="ec-lmtt-9">:25</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">RMSE of ln MI "</span> 
-</span><span class="label"><a id="x22-150043r98"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">regression_metrics</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">df</span></span><span style="color:#008662"><span class="ec-lmtt-9">[’</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnMI</span></span><span style="color:#008662"><span class="ec-lmtt-9">’][</span></span><span style="color:#008662"><span class="ec-lmtt-9">after</span></span><span style="color:#008662"><span class="ec-lmtt-9">],</span></span><span style="color:#008662"> <span class="ec-lmtt-9">p[after])[’RMSE’]:.3f}"</span> 
-</span><span class="label"><a id="x22-150044r99"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span></span>
+the first 15 days, and compare five ways of running it (table <a href="#adaptation-under-catalyst-deactivation">18.2</a>).
+</p><!-- l. 86 --><p class="noindent">Computation.   </p><!-- l. 87 --><pre class="lstinputlisting" id="listing-79"><span class="label"><a id="x22-150002r58"></a></span><span style="color:#285780">def</span><span style="color:#000000"> run(model): 
+</span><span class="label"><a id="x22-150003r59"></a></span><span style="color:#000000">    </span><span style="color:#008662">"""Predict every 6 min; a laboratory value is used 1 h after its sample was taken.""" 
+</span><span class="label"><a id="x22-150004r60"></a></span><span style="color:#000000">    model.fit(F[first], lab[first]) 
+</span><span class="label"><a id="x22-150005r61"></a></span><span style="color:#000000">    p, j = np.empty(</span><span style="color:#285780">len</span><span style="color:#000000">(df)), 0 
+</span><span class="label"><a id="x22-150006r62"></a></span><span style="color:#000000">    </span><span style="color:#285780">for</span><span style="color:#000000"> i </span><span style="color:#285780">in</span><span style="color:#000000"> </span><span style="color:#285780">range</span><span style="color:#000000">(</span><span style="color:#285780">len</span><span style="color:#000000">(df)): 
+</span><span class="label"><a id="x22-150007r63"></a></span><span style="color:#000000">        p[i] = np.ravel(model.predict(F[i : i + 1]))[0] 
+</span><span class="label"><a id="x22-150008r64"></a></span><span style="color:#000000">        </span><span style="color:#285780">if</span><span style="color:#000000"> j &lt; </span><span style="color:#285780">len</span><span style="color:#000000">(later) </span><span style="color:#285780">and</span><span style="color:#000000"> i == later[j] + 10: 
+</span><span class="label"><a id="x22-150009r65"></a></span><span style="color:#000000">            model.update( 
+</span><span class="label"><a id="x22-150010r66"></a></span><span style="color:#000000">                F[later[j] : later[j] + 1], lab[later[j] : later[j] + 1] 
+</span><span class="label"><a id="x22-150011r67"></a></span><span style="color:#000000">            ) 
+</span><span class="label"><a id="x22-150012r68"></a></span><span style="color:#000000">            j += 1 
+</span><span class="label"><a id="x22-150013r69"></a></span><span style="color:#000000">    </span><span style="color:#285780">return</span><span style="color:#000000"> p 
+</span><span class="label"><a id="x22-150014r70"></a></span> 
+<span class="label"><a id="x22-150015r71"></a></span> 
+<span class="label"><a id="x22-150016r72"></a></span><span style="color:#000000">static = ( 
+</span><span class="label"><a id="x22-150017r73"></a></span><span style="color:#000000">    LinearRegression(fit_intercept=</span><span style="color:#285780">False</span><span style="color:#000000">) 
+</span><span class="label"><a id="x22-150018r74"></a></span><span style="color:#000000">    .fit(F[first], lab[first]) 
+</span><span class="label"><a id="x22-150019r75"></a></span><span style="color:#000000">    .predict(F) 
+</span><span class="label"><a id="x22-150020r76"></a></span><span style="color:#000000">) 
+</span><span class="label"><a id="x22-150021r77"></a></span><span style="color:#000000">pred = { 
+</span><span class="label"><a id="x22-150022r78"></a></span><span style="color:#000000">    </span><span style="color:#008662">"static"</span><span style="color:#000000">: static, 
+</span><span class="label"><a id="x22-150023r79"></a></span><span style="color:#000000">    </span><span style="color:#008662">"recursive LS (memory 10)"</span><span style="color:#000000">: run(RecursivePLS(3, forgetting=0.9)), 
+</span><span class="label"><a id="x22-150024r80"></a></span><span style="color:#000000">    </span><span style="color:#008662">"moving window (30)"</span><span style="color:#000000">: run( 
+</span><span class="label"><a id="x22-150025r81"></a></span><span style="color:#000000">        MovingWindowRegressor( 
+</span><span class="label"><a id="x22-150026r82"></a></span><span style="color:#000000">            LinearRegression(fit_intercept=</span><span style="color:#285780">False</span><span style="color:#000000">), window=30 
+</span><span class="label"><a id="x22-150027r83"></a></span><span style="color:#000000">        ) 
+</span><span class="label"><a id="x22-150028r84"></a></span><span style="color:#000000">    ), 
+</span><span class="label"><a id="x22-150029r85"></a></span><span style="color:#000000">    </span><span style="color:#008662">"just-in-time (30)"</span><span style="color:#000000">: run(JustInTimeRegressor(Ridge(1e-6), k=30)), 
+</span><span class="label"><a id="x22-150030r86"></a></span><span style="color:#000000">} 
+</span><span class="label"><a id="x22-150031r87"></a></span><span style="color:#000000">bias, b, j = np.zeros(</span><span style="color:#285780">len</span><span style="color:#000000">(df)), 0.0, 0 
+</span><span class="label"><a id="x22-150032r88"></a></span><span style="color:#285780">for</span><span style="color:#000000"> i </span><span style="color:#285780">in</span><span style="color:#000000"> </span><span style="color:#285780">range</span><span style="color:#000000">(</span><span style="color:#285780">len</span><span style="color:#000000">(df)): 
+</span><span class="label"><a id="x22-150033r89"></a></span><span style="color:#000000">    bias[i] = b 
+</span><span class="label"><a id="x22-150034r90"></a></span><span style="color:#000000">    </span><span style="color:#285780">if</span><span style="color:#000000"> j &lt; </span><span style="color:#285780">len</span><span style="color:#000000">(later) </span><span style="color:#285780">and</span><span style="color:#000000"> i == later[j] + 10: 
+</span><span class="label"><a id="x22-150035r91"></a></span><span style="color:#000000">        b = 0.7 * b + 0.3 * (lab[later[j]] - static[later[j]]) 
+</span><span class="label"><a id="x22-150036r92"></a></span><span style="color:#000000">        j += 1 
+</span><span class="label"><a id="x22-150037r93"></a></span><span style="color:#000000">pred[</span><span style="color:#008662">"bias update"</span><span style="color:#000000">] = static + bias 
+</span><span class="label"><a id="x22-150038r94"></a></span><span style="color:#000000">after = t &gt;= 15 * 24 
+</span><span class="label"><a id="x22-150039r95"></a></span><span style="color:#285780">for</span><span style="color:#000000"> k, p </span><span style="color:#285780">in</span><span style="color:#000000"> pred.items(): 
+</span><span class="label"><a id="x22-150040r96"></a></span><span style="color:#000000">    </span><span style="color:#285780">print</span><span style="color:#000000">( 
+</span><span class="label"><a id="x22-150041r97"></a></span><span style="color:#000000">        f</span><span style="color:#008662">"{k:25s}: RMSE of ln MI " 
+</span><span class="label"><a id="x22-150042r98"></a></span><span style="color:#000000">        f</span><span style="color:#008662">"{regression_metrics(df[’lnMI’][after], p[after])[’RMSE’]:.3f}" 
+</span><span class="label"><a id="x22-150043r99"></a></span><span style="color:#000000">    )</span>
    </pre>
-<!-- l. 87 --><p class="noindent"><span class="ec-lmr-8">Example
-                                              </span><span class="ec-lmtt-8">18_adaptation/plot_02_drift</span><span class="ec-lmr-8">:</span>
-<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/18_adaptation/plot_02_drift.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
-<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/18_adaptation/plot_02_drift.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
-<a id="x22-150047r2"></a>
-</p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 18.2.                   </span></span><span class="content"><span class="ec-lmr-10">Root-mean-square                  error                  of</span>
-<!-- l. 90 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mstyle mathvariant="normal"><mi>MI</mi></mstyle></mrow></math>
-<span class="ec-lmr-10">from day 15 to day 60 with a deactivating catalyst.</span> </span></figcaption><!-- tex4ht:label?: x22-150047r2  -->
+                                                              Example
+                                              18_adaptation/plot_02_drift:
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/18_adaptation/plot_02_drift.html" target="_blank" rel="noopener">gallery</a> <!-- l. 87 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/18_adaptation/plot_02_drift.ipynb" target="_blank" rel="noopener">Colab</a>
+<a id="x22-150046r2"></a>
+<figcaption class="caption"><span class="id">Table 18.2.                   </span><span class="content">Root-mean-square                  error                  of
+<!-- l. 90 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mstyle mathvariant="normal"><mtext mathvariant="normal">MI</mtext></mstyle></mrow></math>
+from day 15 to day 60 with a deactivating catalyst.                          </span></figcaption><!-- tex4ht:label?: x22-150046r2  -->
 <div class="tabular">
-<table class="tabular" id="TBL-76"><colgroup id="TBL-76-1g"><col id="TBL-76-1"/><col id="TBL-76-2"/></colgroup><tr id="TBL-76-1-"><td class="td11" id="TBL-76-1-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">soft sensor                                    </span></td><td class="td11" id="TBL-76-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">RMSE  </span></td>
-</tr><tr id="TBL-76-2-"><td class="td11" id="TBL-76-2-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">static hybrid                                  </span></td><td class="td11" id="TBL-76-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.272  </span></td>
-</tr><tr id="TBL-76-3-"><td class="td11" id="TBL-76-3-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">just-in-time, 30 neighbours               </span></td><td class="td11" id="TBL-76-3-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.172  </span></td>
-</tr><tr id="TBL-76-4-"><td class="td11" id="TBL-76-4-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">moving window, 30 laboratory values  </span></td><td class="td11" id="TBL-76-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.025  </span></td>
-</tr><tr id="TBL-76-5-"><td class="td11" id="TBL-76-5-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">recursive least squares, memory 10     </span></td><td class="td11" id="TBL-76-5-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.023  </span></td>
-</tr><tr id="TBL-76-6-"><td class="td11" id="TBL-76-6-1" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">bias update                                   </span></td><td class="td11" id="TBL-76-6-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">0.021  </span></td>
+<table class="tabular" id="TBL-76"><colgroup id="TBL-76-1g"><col id="TBL-76-1"/><col id="TBL-76-2"/></colgroup><tr id="TBL-76-1-"><td class="td11" id="TBL-76-1-1" style="text-align:left; white-space:nowrap;"> soft sensor                                    </td><td class="td11" id="TBL-76-1-2" style="text-align:right; white-space:nowrap;"> RMSE  </td>
+</tr><tr id="TBL-76-2-"><td class="td11" id="TBL-76-2-1" style="text-align:left; white-space:nowrap;"> static hybrid                                  </td><td class="td11" id="TBL-76-2-2" style="text-align:right; white-space:nowrap;">  0.272  </td>
+</tr><tr id="TBL-76-3-"><td class="td11" id="TBL-76-3-1" style="text-align:left; white-space:nowrap;"> just-in-time, 30 neighbours               </td><td class="td11" id="TBL-76-3-2" style="text-align:right; white-space:nowrap;">  0.172  </td>
+</tr><tr id="TBL-76-4-"><td class="td11" id="TBL-76-4-1" style="text-align:left; white-space:nowrap;"> moving window, 30 laboratory values  </td><td class="td11" id="TBL-76-4-2" style="text-align:right; white-space:nowrap;">  0.025  </td>
+</tr><tr id="TBL-76-5-"><td class="td11" id="TBL-76-5-1" style="text-align:left; white-space:nowrap;"> recursive least squares, memory 10     </td><td class="td11" id="TBL-76-5-2" style="text-align:right; white-space:nowrap;">  0.023  </td>
+</tr><tr id="TBL-76-6-"><td class="td11" id="TBL-76-6-1" style="text-align:left; white-space:nowrap;"> bias update                                   </td><td class="td11" id="TBL-76-6-2" style="text-align:right; white-space:nowrap;">  0.021  </td>
 </tr></table> </div>
-<!-- l. 104 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>Without adaptation the error grows with the age of the catalyst
-and jumps on day 40 (fig. <a href="#x22-150048r3">18.3</a>); over the 45 days it averages 0.27 in
-<!-- l. 104 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mstyle mathvariant="normal"><mi>MI</mi></mstyle></mrow></math>,
+<!-- l. 104 --><p class="noindent">What we see.  Without adaptation the error grows with the age of the catalyst
+and jumps on day 40 (fig. <a href="#adaptation-under-catalyst-deactivation1">18.3</a>); over the 45 days it averages 0.27 in
+<!-- l. 104 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mstyle mathvariant="normal"><mtext mathvariant="normal">MI</mtext></mstyle></mrow></math>,
 about 30 percent of the melt index. Three mechanisms keep the error near
-the level of the laboratory, 0.02–0.03 (table <a href="#x22-150047r2">18.2</a>). The simplest is the
+the level of the laboratory, 0.02–0.03 (table <a href="#adaptation-under-catalyst-deactivation">18.2</a>). The simplest is the
 best: the bias update matches the structure of the change, which shifts
-<!-- l. 104 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><msub><mrow><mstyle mathvariant="normal"><mi>MI</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub></mrow></math> by an
+<!-- l. 104 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">MI</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub></mrow></math> by an
 offset, and adapting one number is less noisy than adapting three. Just-in-time
 learning fails because its notion of similarity is the inputs, and the inputs do not
 show the change: the most similar past samples are the old ones, from the time
 when the catalyst was fresh.
 </p>
 <figure class="figure">
-<!-- l. 106 --><p class="noindent"><img alt="Figure 18.3" class="exfig" src="figures/18_adaptation/plot_02_drift_1.png"/><a id="x22-150048r3"></a>
+<!-- l. 106 --><p class="noindent" id="adaptation-under-catalyst-deactivation1"><img alt="Figure 18.3" class="exfig" src="figures/18_adaptation/plot_02_drift_1.png"/><a id="x22-150047r3"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 18.3. </span></span><span class="content"><span class="ec-lmr-10">Error of five melt-index soft sensors under a deactivating catalyst,
+<figcaption class="caption"><span class="id">Figure 18.3. </span><span class="content">Error of five melt-index soft sensors under a deactivating catalyst,
 with a new catalyst batch on day 40. The static model drifts away; bias update,
-recursive least squares and the moving window follow the change.</span> </span></figcaption><!-- tex4ht:label?: x22-150048r3  -->
+recursive least squares and the moving window follow the change.              </span></figcaption><!-- tex4ht:label?: x22-150047r3  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/18_adaptation/plot_02_drift.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/18_adaptation/plot_02_drift.html" target="_blank" rel="noopener">Example <code>plot_02_drift.py</code> in the gallery</a></p></figure>
-<!-- l. 108 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Adaptation pays when it models the change: a bias update
+<!-- l. 108 --><p class="noindent">Lesson.  Adaptation pays when it models the change: a bias update
 follows an offset in the relation better than any mechanism that adapts
 more.
 </p>
@@ -418,128 +414,128 @@ follow, and it hurts when the change is in the inputs or faster than the laborat
 can teach. The choice should be made on historical data with known
 events, like any other modelling choice, and re-examined when the plant
 changes.
+   
 </p>
 <h3 class="sectionHead" id="sec-18-5"><span class="titlemark">18.5   </span> <a id="x22-15100018.5"></a>Versions instead of continuous change</h3>
 <!-- l. 116 --><p class="noindent">Continuous adaptation changes the model with every laboratory value, and after
 a year no one can say which model made a given prediction. Many plants prefer
 discrete, documented versions, a practice that the machine-learning community
-formalised as MLOps and CRISP-ML(Q) [<a id="x22-151001"></a><a href="main_webli4.html#cite.0@studer2021">79</a>, <a id="x22-151002"></a><a href="main_webli4.html#cite.0@kreuzberger2023">80</a>] and that Hanzelik, Kummer
-and Abonyi adapted to soft sensors running on edge devices [<a id="x22-151003"></a><a href="main_webli4.html#cite.0@hanzelik2022">109</a>]. Figure <a href="#x22-151005r4">18.4</a>
-shows the cycle. A version is <span class="ec-lmri-10x-x-109">trained </span>on a documented period, described
+formalised as MLOps and CRISP-ML(Q) [<a id="x22-151001"></a><a id="page.475"></a><a href="#X0-studer2021">79</a>, <a id="x22-151002"></a><a href="#X0-kreuzberger2023">80</a>] and that Hanzelik, Kummer
+and Abonyi adapted to soft sensors running on edge devices [<a id="x22-151003"></a><a href="#X0-hanzelik2022">109</a>]. Figure <a href="#the-lifecycle-of-a-softsensor-version">18.4</a>
+shows the cycle. A version is trained on a documented period, described
 by a model card (purpose, inputs, training data fingerprint, validation
 metrics, reconciliation model, known limitations) and registered as a
-<span class="ec-lmri-10x-x-109">candidate</span>. It runs in <span class="ec-lmri-10x-x-109">shadow </span>beside the production version, on the same
-inputs, without being used. It is <span class="ec-lmri-10x-x-109">promoted </span>only when the laboratory values
+candidate. It runs in shadow beside the production version, on the same
+inputs, without being used. It is promoted only when the laboratory values
 collected in the shadow period favour it, and the version it replaces is
-<span class="ec-lmri-10x-x-109">archived</span>. Every transition is recorded with its reason. Machine-learning
+archived. Every transition is recorded with its reason. Machine-learning
 systems accumulate hidden technical debt when such discipline is missing
-[<a id="x22-151004"></a><a href="main_webli4.html#cite.0@sculley2015">110</a>].
+[<a id="x22-151004"></a><a href="#X0-sculley2015">110</a>].
 </p>
 <figure class="figure">
-<!-- l. 119 --><p class="noindent"><img alt="Figure 18.4" src="main_web32x.svg"/>
+<!-- l. 119 --><p class="noindent" id="the-lifecycle-of-a-softsensor-version"><img alt="Figure 18.4" src="main_web36x.svg"/>
 <a id="x22-151005r4"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 18.4. </span></span><span class="content"><span class="ec-lmr-10">The lifecycle of a soft-sensor version: a review triggers retraining,
+<figcaption class="caption"><span class="id">Figure 18.4. </span><span class="content">The lifecycle of a soft-sensor version: a review triggers retraining,
 the candidate runs in the shadow of the production version, and it is promoted only
-on the evidence of new laboratory values.</span>
+on the evidence of new laboratory values.
 </span></figcaption><!-- tex4ht:label?: x22-151005r4  -->
 </figure>
 <!-- l. 137 --><p class="indent">   The comparison in the shadow period is a paired test: both versions predict
 the same laboratory samples, and the difference of their squared errors is tested
-for a mean greater than zero, the idea of the Diebold–Mariano test [<a id="x22-151006"></a><a href="main_webli4.html#cite.0@diebold1995">111</a>].
+for a mean greater than zero, the idea of the Diebold–Mariano test [<a id="x22-151006"></a><a id="page.478"></a><a href="#X0-diebold1995">111</a>].
 Laboratory samples a few hours apart are nearly independent; for closer samples
 the variance of the mean must account for autocorrelation.
 </p>
-<div class="box exbox">
+<div class="box exbox" id="examplesadaptationplotlifecyclepy">
 <a id="x22-151007r3"></a>
-<!-- l. 139 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 18.3 Versions of a melt-index soft sensor</span>
-</p><!-- l. 141 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Task.  </span>Run the melt-index reactor for 60 simulated days with two step changes
+<!-- l. 139 --><p class="noindent">Example 18.3 Versions of a melt-index soft sensor
+</p><!-- l. 141 --><p class="noindent">Task.  Run the melt-index reactor for 60 simulated days with two step changes
 that the online meters do not see — a new catalyst batch on day 25 and a change
 of the comonomer supplier on day 45 — and manage the soft sensor as discrete
 versions: retrain by rule, test in shadow with a paired test, promote on
 evidence.
-</p><!-- l. 143 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Computation.</span> </p><!-- l. 144 --><pre class="lstinputlisting" id="listing-80"><span class="label"><a id="x22-151009r97"></a></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">card, rmse_val = train(0, 15)</span> 
-</span><span class="label"><a id="x22-151010r98"></a></span><span style="color:#000000"><span class="ec-lmtt-9">registry</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">promote</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
-<span class="label"><a id="x22-151011r99"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">melt</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">index</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">card.version,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">production</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">initial</span></span><span style="color:#008662"> <span class="ec-lmtt-9">version"</span> 
-</span><span class="label"><a id="x22-151012r100"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x22-151013r101"></a></span><span style="color:#000000"><span class="ec-lmtt-9">events</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">shadow, shadow_end, records = [],</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[]</span> 
-</span><span class="label"><a id="x22-151014r102"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cand_card</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span> 
-<span class="label"><a id="x22-151015r103"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">d</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(16,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">60):</span> 
-</span><span class="label"><a id="x22-151016r104"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">recent = labelled[(day[labelled] &gt;= d - 2) &amp; (day[labelled] &lt; d)]</span> 
-</span><span class="label"><a id="x22-151017r105"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">labelled[</span> 
-</span><span class="label"><a id="x22-151018r106"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">(day[labelled] &gt;= d - 1) &amp; (day[labelled] &lt; d)</span> 
-</span><span class="label"><a id="x22-151019r107"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">]:</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the last day’s results</span> 
-</span><span class="label"><a id="x22-151020r108"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">records.append(</span> 
-</span><span class="label"><a id="x22-151021r109"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">{</span> 
-</span><span class="label"><a id="x22-151022r110"></a></span><span style="color:#000000">                </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">day</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">day[i],</span> 
-</span><span class="label"><a id="x22-151023r111"></a></span><span style="color:#000000">                </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">error</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lab[i] - model.predict(F[i : i + 1])[0],</span> 
-</span><span class="label"><a id="x22-151024r112"></a></span><span style="color:#000000">                </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">version</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">card.version,</span> 
-</span><span class="label"><a id="x22-151025r113"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">}</span> 
-</span><span class="label"><a id="x22-151026r114"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x22-151027r115"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span> 
-</span><span class="label"><a id="x22-151028r116"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">shadow</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">is</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">not</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">and</span></span><span style="color:#000000"> <span class="ec-lmtt-9">d &gt;= shadow_end</span> 
-</span><span class="label"><a id="x22-151029r117"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">):</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">end of the shadow period: compare</span> 
-</span><span class="label"><a id="x22-151030r118"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">idx = labelled[</span> 
-</span><span class="label"><a id="x22-151031r119"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">(day[labelled] &gt;= shadow_end - 2)</span> 
-</span><span class="label"><a id="x22-151032r120"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">&amp; (day[labelled] &lt; shadow_end)</span> 
-</span><span class="label"><a id="x22-151033r121"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">]</span> 
-</span><span class="label"><a id="x22-151034r122"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">shadow.predict(F[idx], lab[idx])</span> 
-</span><span class="label"><a id="x22-151035r123"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">v = shadow.verdict()</span> 
-</span><span class="label"><a id="x22-151036r124"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">promote</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]:</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the policy keeps the error scale of v1;</span> 
-</span><span class="label"><a id="x22-151037r125"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">registry.promote(</span> 
-</span><span class="label"><a id="x22-151038r126"></a></span><span style="color:#000000">                </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">melt</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">index</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
-<span class="label"><a id="x22-151039r127"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">cand_card.version,</span> 
-</span><span class="label"><a id="x22-151040r128"></a></span><span style="color:#000000">                </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">production</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
-<span class="label"><a id="x22-151041r129"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">shadow</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">RMSE {v[’rmse_challenger’]:.3f} vs "</span> 
-</span><span class="label"><a id="x22-151042r130"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">v</span></span><span style="color:#008662"><span class="ec-lmtt-9">[’</span></span><span style="color:#008662"><span class="ec-lmtt-9">rmse_champion</span></span><span style="color:#008662"><span class="ec-lmtt-9">’]:.3</span></span><span style="color:#008662"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">},</span></span><span style="color:#008662"> <span class="ec-lmtt-9">p={v[’p’]:.3g}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
-<span class="label"><a id="x22-151043r131"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x22-151044r132"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">model, card = (</span> 
-</span><span class="label"><a id="x22-151045r133"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">shadow.challenger,</span> 
-</span><span class="label"><a id="x22-151046r134"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">cand_card,</span> 
-</span><span class="label"><a id="x22-151047r135"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the new error stays on its card</span> 
-</span><span class="label"><a id="x22-151048r136"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">events.append(</span> 
-</span><span class="label"><a id="x22-151049r137"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">(</span> 
-</span><span class="label"><a id="x22-151050r138"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">d,</span> 
-</span><span class="label"><a id="x22-151051r139"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">v</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">cand_card</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">version</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{’promoted’ if v[’promote’] else ’rejected’}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
-<span class="label"><a id="x22-151052r140"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x22-151053r141"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x22-151054r142"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">shadow =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span> 
-<span class="label"><a id="x22-151055r143"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">continue</span></span> 
-<span class="label"><a id="x22-151056r144"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">shadow</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">is</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
-<span class="label"><a id="x22-151057r145"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">decision = policy.evaluate(</span> 
-</span><span class="label"><a id="x22-151058r146"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">0.0, lab[recent] - model.predict(F[recent]), rmse_val</span> 
-</span><span class="label"><a id="x22-151059r147"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x22-151060r148"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">decision.action ==</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">retrain</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
-<span class="label"><a id="x22-151061r149"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">cand, cand_card, _ = train(d - 1, d, base=model)</span> 
-</span><span class="label"><a id="x22-151062r150"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">registry.promote(</span> 
-</span><span class="label"><a id="x22-151063r151"></a></span><span style="color:#000000">                </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">melt</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">index</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
-<span class="label"><a id="x22-151064r152"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">cand_card.version,</span> 
-</span><span class="label"><a id="x22-151065r153"></a></span><span style="color:#000000">                </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">shadow</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
-<span class="label"><a id="x22-151066r154"></a></span><span style="color:#000000">                </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">;</span></span><span style="color:#008662"> <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">decision</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">reasons</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
-<span class="label"><a id="x22-151067r155"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">)</span> 
-</span><span class="label"><a id="x22-151068r156"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">shadow, shadow_end = ShadowDeployment(model, cand), d + 2</span> 
-</span><span class="label"><a id="x22-151069r157"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">events.append((d, f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">retrain</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">v{cand_card.version} in shadow"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x22-151070r158"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">d, e</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">events:</span> 
-</span><span class="label"><a id="x22-151071r159"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">day</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{d}: {e}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x22-151072r160"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
-<span class="label"><a id="x22-151073r161"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">registry.versions(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">melt</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">index</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x22-151074r162"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">.sort_values(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">version</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">version</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">stage</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">metric_rmse_fit</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]]</span></span> 
-<span class="label"><a id="x22-151075r163"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span> 
-<span class="label"><a id="x22-151076r164"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">.to_string(index=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x22-151077r165"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+</p><!-- l. 143 --><p class="noindent">Computation.   </p><!-- l. 144 --><pre class="lstinputlisting" id="listing-80"><span class="label"><a id="x22-151008r97"></a></span><span style="color:#000000">model, card, rmse_val = train(0, 15) 
+</span><span class="label"><a id="x22-151009r98"></a></span><span style="color:#000000">registry.promote( 
+</span><span class="label"><a id="x22-151010r99"></a></span><span style="color:#000000">    </span><span style="color:#008662">"melt-index"</span><span style="color:#000000">, card.version, </span><span style="color:#008662">"production"</span><span style="color:#000000">, </span><span style="color:#008662">"initial version" 
+</span><span class="label"><a id="x22-151011r100"></a></span><span style="color:#000000">) 
+</span><span class="label"><a id="x22-151012r101"></a></span><span style="color:#000000">events, shadow, shadow_end, records = [], </span><span style="color:#285780">None</span><span style="color:#000000">, </span><span style="color:#285780">None</span><span style="color:#000000">, [] 
+</span><span class="label"><a id="x22-151013r102"></a></span><span style="color:#000000">cand_card = </span><span style="color:#285780">None 
+</span><span class="label"><a id="x22-151014r103"></a></span><span style="color:#285780">for</span><span style="color:#000000"> d </span><span style="color:#285780">in</span><span style="color:#000000"> </span><span style="color:#285780">range</span><span style="color:#000000">(16, 60): 
+</span><span class="label"><a id="x22-151015r104"></a></span><span style="color:#000000">    recent = labelled[(day[labelled] &gt;= d - 2) &amp; (day[labelled] &lt; d)] 
+</span><span class="label"><a id="x22-151016r105"></a></span><span style="color:#000000">    </span><span style="color:#285780">for</span><span style="color:#000000"> i </span><span style="color:#285780">in</span><span style="color:#000000"> labelled[ 
+</span><span class="label"><a id="x22-151017r106"></a></span><span style="color:#000000">        (day[labelled] &gt;= d - 1) &amp; (day[labelled] &lt; d) 
+</span><span class="label"><a id="x22-151018r107"></a></span><span style="color:#000000">    ]:  </span><span style="color:#6B7785"># the last day’s results 
+</span><span class="label"><a id="x22-151019r108"></a></span><span style="color:#000000">        records.append( 
+</span><span class="label"><a id="x22-151020r109"></a></span><span style="color:#000000">            { 
+</span><span class="label"><a id="x22-151021r110"></a></span><span style="color:#000000">                </span><span style="color:#008662">"day"</span><span style="color:#000000">: day[i], 
+</span><span class="label"><a id="x22-151022r111"></a></span><span style="color:#000000">                </span><span style="color:#008662">"error"</span><span style="color:#000000">: lab[i] - model.predict(F[i : i + 1])[0], 
+</span><span class="label"><a id="x22-151023r112"></a></span><span style="color:#000000">                </span><span style="color:#008662">"version"</span><span style="color:#000000">: card.version, 
+</span><span class="label"><a id="x22-151024r113"></a></span><span style="color:#000000">            } 
+</span><span class="label"><a id="x22-151025r114"></a></span><span style="color:#000000">        ) 
+</span><span class="label"><a id="x22-151026r115"></a></span><span style="color:#000000">    </span><span style="color:#285780">if</span><span style="color:#000000"> ( 
+</span><span class="label"><a id="x22-151027r116"></a></span><span style="color:#000000">        shadow </span><span style="color:#285780">is</span><span style="color:#000000"> </span><span style="color:#285780">not</span><span style="color:#000000"> </span><span style="color:#285780">None</span><span style="color:#000000"> </span><span style="color:#285780">and</span><span style="color:#000000"> d &gt;= shadow_end 
+</span><span class="label"><a id="x22-151028r117"></a></span><span style="color:#000000">    ):  </span><span style="color:#6B7785"># end of the shadow period: compare 
+</span><span class="label"><a id="x22-151029r118"></a></span><span style="color:#000000">        idx = labelled[ 
+</span><span class="label"><a id="x22-151030r119"></a></span><span style="color:#000000">            (day[labelled] &gt;= shadow_end - 2) 
+</span><span class="label"><a id="x22-151031r120"></a></span><span style="color:#000000">            &amp; (day[labelled] &lt; shadow_end) 
+</span><span class="label"><a id="x22-151032r121"></a></span><span style="color:#000000">        ] 
+</span><span class="label"><a id="x22-151033r122"></a></span><span style="color:#000000">        shadow.predict(F[idx], lab[idx]) 
+</span><span class="label"><a id="x22-151034r123"></a></span><span style="color:#000000">        v = shadow.verdict() 
+</span><span class="label"><a id="x22-151035r124"></a></span><span style="color:#000000">        </span><span style="color:#285780">if</span><span style="color:#000000"> v[</span><span style="color:#008662">"promote"</span><span style="color:#000000">]:  </span><span style="color:#6B7785"># the policy keeps the error scale of v1; 
+</span><span class="label"><a id="x22-151036r125"></a></span><span style="color:#000000">            registry.promote( 
+</span><span class="label"><a id="x22-151037r126"></a></span><span style="color:#000000">                </span><span style="color:#008662">"melt-index"</span><span style="color:#000000">, 
+</span><span class="label"><a id="x22-151038r127"></a></span><span style="color:#000000">                cand_card.version, 
+</span><span class="label"><a id="x22-151039r128"></a></span><span style="color:#000000">                </span><span style="color:#008662">"production"</span><span style="color:#000000">, 
+</span><span class="label"><a id="x22-151040r129"></a></span><span style="color:#000000">                f</span><span style="color:#008662">"shadow: RMSE {v[’rmse_challenger’]:.3f} vs " 
+</span><span class="label"><a id="x22-151041r130"></a></span><span style="color:#000000">                f</span><span style="color:#008662">"{v[’rmse_champion’]:.3f}, p={v[’p’]:.3g}"</span><span style="color:#000000">, 
+</span><span class="label"><a id="x22-151042r131"></a></span><span style="color:#000000">            ) 
+</span><span class="label"><a id="x22-151043r132"></a></span><span style="color:#000000">            model, card = ( 
+</span><span class="label"><a id="x22-151044r133"></a></span><span style="color:#000000">                shadow.challenger, 
+</span><span class="label"><a id="x22-151045r134"></a></span><span style="color:#000000">                cand_card, 
+</span><span class="label"><a id="x22-151046r135"></a></span><span style="color:#000000">            )  </span><span style="color:#6B7785"># the new error stays on its card 
+</span><span class="label"><a id="x22-151047r136"></a></span><span style="color:#000000">        events.append( 
+</span><span class="label"><a id="x22-151048r137"></a></span><span style="color:#000000">            ( 
+</span><span class="label"><a id="x22-151049r138"></a></span><span style="color:#000000">                d, 
+</span><span class="label"><a id="x22-151050r139"></a></span><span style="color:#000000">                f</span><span style="color:#008662">"v{cand_card.version} {’promoted’ if v[’promote’] else ’rejected’}"</span><span style="color:#000000">, 
+</span><span class="label"><a id="x22-151051r140"></a></span><span style="color:#000000">            ) 
+</span><span class="label"><a id="x22-151052r141"></a></span><span style="color:#000000">        ) 
+</span><span class="label"><a id="x22-151053r142"></a></span><span style="color:#000000">        shadow = </span><span style="color:#285780">None 
+</span><span class="label"><a id="x22-151054r143"></a></span><span style="color:#000000">        </span><span style="color:#285780">continue 
+</span><span class="label"><a id="x22-151055r144"></a></span><span style="color:#000000">    </span><span style="color:#285780">if</span><span style="color:#000000"> shadow </span><span style="color:#285780">is</span><span style="color:#000000"> </span><span style="color:#285780">None</span><span style="color:#000000">: 
+</span><span class="label"><a id="x22-151056r145"></a></span><span style="color:#000000">        decision = policy.evaluate( 
+</span><span class="label"><a id="x22-151057r146"></a></span><span style="color:#000000">            0.0, lab[recent] - model.predict(F[recent]), rmse_val 
+</span><span class="label"><a id="x22-151058r147"></a></span><span style="color:#000000">        ) 
+</span><span class="label"><a id="x22-151059r148"></a></span><span style="color:#000000">        </span><span style="color:#285780">if</span><span style="color:#000000"> decision.action == </span><span style="color:#008662">"retrain"</span><span style="color:#000000">: 
+</span><span class="label"><a id="x22-151060r149"></a></span><span style="color:#000000">            cand, cand_card, _ = train(d - 1, d, base=model) 
+</span><span class="label"><a id="x22-151061r150"></a></span><span style="color:#000000">            registry.promote( 
+</span><span class="label"><a id="x22-151062r151"></a></span><span style="color:#000000">                </span><span style="color:#008662">"melt-index"</span><span style="color:#000000">, 
+</span><span class="label"><a id="x22-151063r152"></a></span><span style="color:#000000">                cand_card.version, 
+</span><span class="label"><a id="x22-151064r153"></a></span><span style="color:#000000">                </span><span style="color:#008662">"shadow"</span><span style="color:#000000">, 
+</span><span class="label"><a id="x22-151065r154"></a></span><span style="color:#000000">                </span><span style="color:#008662">"; "</span><span style="color:#000000">.join(decision.reasons), 
+</span><span class="label"><a id="x22-151066r155"></a></span><span style="color:#000000">            ) 
+</span><span class="label"><a id="x22-151067r156"></a></span><span style="color:#000000">            shadow, shadow_end = ShadowDeployment(model, cand), d + 2 
+</span><span class="label"><a id="x22-151068r157"></a></span><span style="color:#000000">            events.append((d, f</span><span style="color:#008662">"retrain: v{cand_card.version} in shadow"</span><span style="color:#000000">)) 
+</span><span class="label"><a id="x22-151069r158"></a></span><span style="color:#285780">for</span><span style="color:#000000"> d, e </span><span style="color:#285780">in</span><span style="color:#000000"> events: 
+</span><span class="label"><a id="x22-151070r159"></a></span><span style="color:#000000">    </span><span style="color:#285780">print</span><span style="color:#000000">(f</span><span style="color:#008662">"day {d}: {e}"</span><span style="color:#000000">) 
+</span><span class="label"><a id="x22-151071r160"></a></span><span style="color:#285780">print</span><span style="color:#000000">( 
+</span><span class="label"><a id="x22-151072r161"></a></span><span style="color:#000000">    registry.versions(</span><span style="color:#008662">"melt-index"</span><span style="color:#000000">) 
+</span><span class="label"><a id="x22-151073r162"></a></span><span style="color:#000000">    .sort_values(</span><span style="color:#008662">"version"</span><span style="color:#000000">)[[</span><span style="color:#008662">"version"</span><span style="color:#000000">, </span><span style="color:#008662">"stage"</span><span style="color:#000000">, </span><span style="color:#008662">"metric_rmse_fit"</span><span style="color:#000000">]] 
+</span><span class="label"><a id="x22-151074r163"></a></span><span style="color:#000000">    .</span><span style="color:#285780">round</span><span style="color:#000000">(3) 
+</span><span class="label"><a id="x22-151075r164"></a></span><span style="color:#000000">    .to_string(index=</span><span style="color:#285780">False</span><span style="color:#000000">) 
+</span><span class="label"><a id="x22-151076r165"></a></span><span style="color:#000000">)</span>
    </pre>
-<!-- l. 144 --><p class="noindent"><span class="ec-lmr-8">Example
-                                           </span><span class="ec-lmtt-8">18_adaptation/plot_03_lifecycle</span><span class="ec-lmr-8">:</span>
-<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/18_adaptation/plot_03_lifecycle.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 144 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
-<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/18_adaptation/plot_03_lifecycle.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
-</p><!-- l. 146 --><p class="noindent"><span class="ec-lmbx-10x-x-109">What we see.  </span>The new catalyst batch lowers
-<!-- l. 146 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><msub><mrow><mstyle mathvariant="normal"><mi>MI</mi></mstyle></mrow><mrow><mi>i</mi></mrow></msub></mrow></math> by
+                                                              Example
+                                           18_adaptation/plot_03_lifecycle:
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/auto_examples/18_adaptation/plot_03_lifecycle.html" target="_blank" rel="noopener">gallery</a> <!-- l. 144 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/18_adaptation/plot_03_lifecycle.ipynb" target="_blank" rel="noopener">Colab</a>
+<!-- l. 146 --><p class="noindent">What we see.  The new catalyst batch lowers
+<!-- l. 146 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">MI</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub></mrow></math> by
 0.15, the new comonomer supplier raises it by 0.10. Version 1 is trained on the
-first 15 days. A daily review applies the policy of section <a href="13-reconciliation-in-operation.html#x17-12200013.3">13.3</a> to the laboratory
+first 15 days. A daily review applies the policy of section <a href="13-reconciliation-in-operation.html#instruments-first-deciding-what-to-fix">13.3</a> to the laboratory
 errors of the last two days. On day 26 it asks for retraining; a candidate,
 recalibrated on the laboratory values of the last day, shadows the production
 model for two days and is promoted on day 28. The same happens after the
-second change, on days 47 and 49 (fig. <a href="#x22-151080r5">18.5</a>). The registry ends with three
+second change, on days 47 and 49 (fig. <a href="#versions-of-a-meltindex-soft-sensor">18.5</a>). The registry ends with three
 versions, each with its card, training period, fit error and the reasons
 for each transition. The policy keeps judging every version against the
 validated error scale of version 1, so that its thresholds do not move
@@ -547,20 +543,20 @@ with each recalibration; the fit error of each new version stays on its own
 card.
 </p>
 <figure class="figure">
-<!-- l. 148 --><p class="noindent"><img alt="Figure 18.5" class="exfig" src="figures/18_adaptation/plot_03_lifecycle_1.png"/><a id="x22-151080r5"></a>
+<!-- l. 148 --><p class="noindent" id="versions-of-a-meltindex-soft-sensor"><img alt="Figure 18.5" class="exfig" src="figures/18_adaptation/plot_03_lifecycle_1.png"/><a id="x22-151079r5"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 18.5. </span></span><span class="content"><span class="ec-lmr-10">Laboratory errors of the production version of the melt-index soft
+<figcaption class="caption"><span class="id">Figure 18.5. </span><span class="content">Laboratory errors of the production version of the melt-index soft
 sensor over 60 days with two unseen step changes. Dotted lines: a candidate enters
-the shadow; solid lines: it is promoted.</span> </span></figcaption><!-- tex4ht:label?: x22-151080r5  -->
+the shadow; solid lines: it is promoted.                                    </span></figcaption><!-- tex4ht:label?: x22-151079r5  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/datareconciliation/blob/gh-pages/notebooks/auto_examples/18_adaptation/plot_03_lifecycle.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/18_adaptation/plot_03_lifecycle.html" target="_blank" rel="noopener">Example <code>plot_03_lifecycle.py</code> in the gallery</a></p></figure>
-<!-- l. 150 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Lesson.  </span>Discrete versions with recorded evidence make every change of a soft
+<!-- l. 150 --><p class="noindent">Lesson.  Discrete versions with recorded evidence make every change of a soft
 sensor traceable; the price is a delay of a few days, which the shadow test makes
 safe.
 </p>
 </div>
 <div class="box summarybox">
-<!-- l. 154 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Adaptive soft sensors and their lifecycle</span>
-</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+<!-- l. 154 --><p class="noindent">In a nutshell: Adaptive soft sensors and their lifecycle
+   </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
 1. </dt><dd class="enumerate-enumitem">Tell instrument faults, covariate shift and concept drift apart: balance
    violations, the applicability domain and laboratory residuals point to
    different actions.
@@ -578,7 +574,7 @@ safe.
    </dd><dt class="enumerate-enumitem">
 5. </dt><dd class="enumerate-enumitem">Never train on data that violate the balances.</dd></dl>
 </div>
-<!-- l. 164 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Where we go next. </span>All pieces are now in place. Chapter <a href="19-deployment-and-a-complete-case.html#x23-15200019">19</a> puts them
+<!-- l. 164 --><p class="noindent">Where we go next. All pieces are now in place. Chapter <a href="19-deployment-and-a-complete-case.html#deployment-and-a-complete-case">19</a> puts them
 together in one runtime and replays a month of operation of a soft sensor on the
 teaching plant, from the historian to the decisions of the review.
                                                                      
